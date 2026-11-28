@@ -527,11 +527,13 @@ def test_worker_pause_is_drawn_from_0_8_to_1_2_seconds(lab, monkeypatch):
 
 
 
-# The pool waits for a connection (package B13, the lead's answer to Q74, 2026-11-25T22:15Z): a request waits for a
-# free connection of its service's pool at most 3 s, the services' statement_timeout, and after the wait fails with
-# 503 as before. The pool is the one main() builds for the service (psycopg2's ThreadedConnectionPool replaced by
-# FakeConnections, the HTTP server by one whose serve_forever runs the test), so its size is the service's own.
-WAIT_S = 3  # The lead's answer to Q74: the wait equals the statement_timeout of the services, 3 s.
+# The pool waits for a connection (package B13, the lead's answer to Q74, 2026-11-25T22:15Z; package B19, the lead's
+# answer to Q91, 2026-11-28T07:50Z): a request waits for a free connection of its service's pool at most the
+# generator's client timeout, and after the wait fails with 503 as before; each statement still runs at most 3 s. The
+# pool is the one main() builds for the service (psycopg2's ThreadedConnectionPool replaced by FakeConnections, the
+# HTTP server by one whose serve_forever runs the test), so its size is the service's own.
+WAIT_S = 10  # The lead's answer to Q91: the wait equals the client timeout of scripts/host_traffic.py, 10 s.
+STATEMENT_S = 3  # The services' statement_timeout (Q74), which the lock of the event zamok_tabulky ends a write by.
 PRODUCT = (1, "produkt", 990, "kategoria", "opis")
 PRODUCT_SQL = "FROM products WHERE id="  # lab/services.py SQL_PRODUCT, the statement of a product detail.
 
@@ -636,7 +638,8 @@ def served(monkeypatch, service, scenario):
 def test_every_http_service_listens_with_the_backlog_of_package_b15(monkeypatch):
     """Package B15 (Q80): the server of every HTTP service listens with LISTEN_BACKLOG queued connections, not the 5 of
     Python's socketserver, which overflowed in long run 17 of G2 at eshop_high (the catalog's port 8081). Package B19
-    (Q91) raised it from 2048 to 16384: 987.6 requests a second at the measured throughput x the client's 10 s."""
+    (Q91) raised it from 2048 to 16384: the busiest second at the measured throughput (1286 requests in a sliding 1 s,
+    series 39 of G2) x the client's 10 s."""
     for service, port in (("catalog", 8081), ("auth", 8082), ("orders", 8083), ("docs", 8084)):
         s, _ = served(monkeypatch, service, lambda s, connections: None)
         assert s.listened == (("127.0.0.1", port), s.LISTEN_BACKLOG)
@@ -645,16 +648,16 @@ def test_every_http_service_listens_with_the_backlog_of_package_b15(monkeypatch)
 
 def test_nginx_listens_with_the_backlog_of_the_services_of_package_b19(monkeypatch):
     """Package B19 (Q91): nginx, which every request passes, listens with the services' LISTEN_BACKLOG, not nginx's
-    default of 511, which overflowed with the services' 2048 at a pause of the guest of about 1 s (long run 35 of G2:
-    TcpExtListenOverflows 1974 on VM a, the generator's connections reset by passt after 10 s)."""
+    default of 511, which overflowed when the guest stalled for 0.5 to 0.7 s (long run 35 of G2: 55 and 7 of the
+    generator's connections reset after 10 s, TcpExtListenOverflows 1974 on VM a)."""
     s = load_services(monkeypatch)
     listens = re.findall(r"^\s*listen\s+([^;]+);", (LAB / "nginx.conf").read_text(), re.M)
     assert listens == [f"8080 backlog={s.LISTEN_BACKLOG}"]
 
 
 def test_the_guest_kernel_queues_follow_the_backlog_of_package_b19(monkeypatch):
-    """Package B19: lab/hyptcn-lab-sysctl.conf raises net.core.somaxconn, which caps every listen backlog, and the
-    queue of half-open connections to LISTEN_BACKLOG, and sets nothing else."""
+    """Package B19: lab/hyptcn-lab-sysctl.conf raises net.core.somaxconn, which caps every listen backlog, and
+    net.ipv4.tcp_max_syn_backlog to LISTEN_BACKLOG, and sets nothing else."""
     s = load_services(monkeypatch)
     lines = [line.split("#", 1)[0].strip() for line in (LAB / "hyptcn-lab-sysctl.conf").read_text().splitlines()]
     settings = dict((key.strip(), value.strip()) for key, value in (line.split("=", 1) for line in lines if line))
@@ -698,6 +701,84 @@ def test_the_deployment_applies_the_kernel_queues_before_the_units_listen_and_en
     assert calls.read_text().splitlines() == [
         link, "sysctl -q -p /etc/sysctl.d/90-hyptcn-lab.conf", "sysctl -n net.core.somaxconn",
         "sysctl -n net.ipv4.tcp_max_syn_backlog", *(["done"] if code == 0 else [])]
+
+
+NGINX_SED = r"sed -i -E 's/^([[:space:]]*worker_connections)[[:space:]]+[0-9]+;/\1 32768;/' /etc/nginx/nginx.conf"
+NGINX_LINK = "ln -sfn /opt/hyptcn-lab/hyptcn-lab-nginx-main.conf /etc/nginx/modules-enabled/90-hyptcn-lab.conf"
+# The start of Debian 12's /etc/nginx/nginx.conf (nginx 1.22) as this test models it, its main context and the events
+# block with the 768 of the guests' alerts, and a commented line of the same directive added: what the sed edits. The
+# deployment's nginx -T check is what binds the real file.
+DEBIAN_NGINX = ("user www-data;\nworker_processes auto;\npid /run/nginx.pid;\n"
+                "include /etc/nginx/modules-enabled/*.conf;\n\nevents {\n\tworker_connections 768;\n"
+                "\t# multi_accept on;\n\t#worker_connections 1024;\n}\n\nhttp {\n\tsendfile on;\n}\n")
+
+
+def test_nginx_holds_the_connections_of_its_queue_of_package_b19(monkeypatch):
+    """Package B19 (Q92): a worker of nginx may accept every connection its queue holds, and a proxied request holds
+    two, the client's and the upstream's, so lab/install.sh sets worker_connections to twice LISTEN_BACKLOG and checks
+    it. The deployed main-context file gives a worker a descriptor for each connection and each file it serves, two a
+    request at most, and for its logs and sockets: the next power of two, checked as well; it sets nothing else."""
+    s = load_services(monkeypatch)
+    lines = [line.split("#", 1)[0].strip() for line in (LAB / "hyptcn-lab-nginx-main.conf").read_text().splitlines()]
+    assert [line for line in lines if line] == [f"worker_rlimit_nofile {4 * s.LISTEN_BACKLOG};"]
+    script = (LAB / "install.sh").read_text().splitlines()
+    assert NGINX_SED in script and f"\\1 {2 * s.LISTEN_BACKLOG};/" in NGINX_SED
+    check = next(line for line in script if line.startswith('if [ "$connections"'))
+    assert check == (f'if [ "$connections" != "{2 * s.LISTEN_BACKLOG};" ] || [ "$nofile" != '
+                     f'"{4 * s.LISTEN_BACKLOG};" ]; then')
+
+
+def test_the_sed_of_the_deployment_sets_worker_connections_in_debians_events_block(tmp_path):
+    """lab/install.sh's expression, run by this host's GNU sed on a copy of Debian's nginx.conf (never on this host's
+    /etc): the one worker_connections line of the events block takes 32768, a second deployment leaves the file as it
+    is, and nothing else changes, not the commented line of the same directive."""
+    conf = tmp_path / "nginx.conf"
+    conf.write_text(DEBIAN_NGINX)
+    command = NGINX_SED.replace("/etc/nginx/nginx.conf", str(conf))
+    for _ in range(2):
+        reply = subprocess.run(["bash", "-c", command], capture_output=True, text=True, timeout=30)
+        assert (reply.returncode, reply.stderr) == (0, "")
+        assert conf.read_text() == DEBIAN_NGINX.replace("\tworker_connections 768;", "\tworker_connections 32768;")
+
+
+@pytest.mark.parametrize("connections, nofile, code", [
+    ("32768;", "65536;", 0), ("768;", "65536;", 1), ("32768;", "", 1),
+], ids=["applied", "worker_connections_not_applied", "main_context_not_included"])
+def test_the_deployment_sets_the_connections_of_nginx_before_its_reload_and_ends_unless_nginx_shows_them(
+        tmp_path, monkeypatch, connections, nofile, code):
+    """lab/install.sh (package B19, Q92): after the lab's nginx.conf is installed and before nginx -t and the reload,
+    worker_connections is set in Debian's nginx.conf and the main-context file linked into /etc/nginx/modules-enabled/
+    (the guest manifest covers the deployed file), and nginx -T must show both values. The block runs here in bash with
+    sed, ln and nginx as shell functions that only record (the configuration nginx -T prints is the case's) and the
+    real awk, so nothing on this host is touched."""
+    s = load_services(monkeypatch)
+    script = (LAB / "install.sh").read_text().splitlines()
+    first = script.index(NGINX_SED)
+    last = next(i for i in range(first, len(script)) if script[i] == "fi")
+    assert script.index("install -m 644 nginx.conf /etc/nginx/conf.d/hyptcn-lab.conf") < first
+    assert last < script.index("nginx -t") < script.index("systemctl reload nginx")
+    # The block runs no command but the faked ones, awk and shell builtins (a new command there must be faked first).
+    assert {line.split()[0] for line in script[first:last + 1]} == {
+        "sed", "ln", "connections=$(nginx", "nofile=$(nginx", "if", "echo", '"65536', "exit", "fi"}
+    assert script[first + 1] == NGINX_LINK
+    fakes = ('sed() { echo "sed $*" >> "$CALLS"; }\n'
+             'ln() { echo "ln $*" >> "$CALLS"; }\n'
+             'nginx() { echo "nginx $*" >> "$CALLS"; '
+             "printf '# configuration file /etc/nginx/nginx.conf:\\nevents {\\n\\tworker_connections %s\\n}\\n' "
+             '"$CONNECTIONS"; if [ -n "$NOFILE" ]; then printf "# configuration file '
+             '/etc/nginx/modules-enabled/90-hyptcn-lab.conf:\\n# worker_rlimit_nofile in a comment\\n'
+             'worker_rlimit_nofile %s\\n" "$NOFILE"; fi; }\n')
+    calls = tmp_path / "calls"
+    block = "set -euo pipefail\n" + fakes + "\n".join(script[first:last + 1]) + "\necho done >> \"$CALLS\"\n"
+    reply = subprocess.run(["bash", "-c", block], capture_output=True, text=True, timeout=30,
+                           env={"PATH": "/usr/bin:/bin", "CALLS": str(calls), "CONNECTIONS": connections,
+                                "NOFILE": nofile})
+    error = "" if code == 0 else (f"nginx is configured with worker_connections {connections} and "
+                                  f"worker_rlimit_nofile {nofile}, not {2 * s.LISTEN_BACKLOG} and "
+                                  f"{4 * s.LISTEN_BACKLOG} (lab/install.sh, lab/hyptcn-lab-nginx-main.conf)\n")
+    assert (reply.returncode, reply.stderr) == (code, error)
+    assert calls.read_text().splitlines() == [
+        NGINX_SED.replace("'", ""), NGINX_LINK, "nginx -T", "nginx -T", *(["done"] if code == 0 else [])]
 
 
 def test_journald_keeps_every_request_line_of_the_lab_units_of_package_b17():
@@ -783,13 +864,23 @@ def test_the_thirteenth_concurrent_request_waits_and_succeeds_once_a_connection_
     assert status == 200 and body["id"] == 1 and ended - started >= .5
     assert len(results) == 13 and sorted(r[1] for r in results) == [200] * 13
     assert connections.out == set() and connections.taken == 13
-    # Every transaction first limits its statements to the same 3 s.
-    assert connections.statements.count("SET LOCAL statement_timeout = '3s'") == 13
+    # Every transaction first limits its statements to the same 3 s, not to the pool's wait.
+    assert connections.statements.count(f"SET LOCAL statement_timeout = '{STATEMENT_S}s'") == 13
 
 
-def test_a_request_that_would_wait_more_than_3_s_gets_503(monkeypatch, capsys):
-    """All 12 connections stay taken: the 13th request waits 3 s, then gets 503 from the PoolError as before, its
-    journal line "dependency error: connection pool exhausted"; the 12 then finish and return theirs."""
+def test_the_pool_waits_as_long_as_the_client_and_a_statement_runs_3_s_of_package_b19(monkeypatch):
+    """Package B19 (the lead's answer to Q91): the pool waits as long as the generator's client waits for a reply, so
+    nothing on a request's path refuses it before the client; the statement_timeout stays the 3 s of Q74, by which the
+    lock of the event zamok_tabulky ends an order write with a 503 (lab/udalosti.py _orders_locked)."""
+    from scripts import host_traffic
+    s = load_services(monkeypatch)
+    assert (s.POOL_WAIT_S, s.DATABASE_TIMEOUT_S) == (host_traffic.TIMEOUT_S, STATEMENT_S) == (WAIT_S, 3)
+    assert s.STATEMENT_TIMEOUT == "SET LOCAL statement_timeout = '3s'"
+
+
+def test_a_request_that_would_wait_longer_than_the_client_gets_503(monkeypatch, capsys):
+    """All 12 connections stay taken: the 13th request waits the pool's 10 s, then gets 503 from the PoolError as
+    before, its journal line "dependency error: connection pool exhausted"; the 12 then finish and return theirs."""
     results = []
 
     def scenario(s, connections):

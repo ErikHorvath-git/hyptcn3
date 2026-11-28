@@ -381,6 +381,67 @@ def oracle_peak(run_dir):
             "sessions_per_s": round(admitted / seconds, 6), "requests_per_s": round(len(reqs) / seconds, 6)}
 
 
+def oracle_tail(run_dir):
+    """The tail of the cart and order requests of the measure phase (the lead's answer to Q91), from the whole log."""
+    def tail(values):
+        values = sorted(values)
+        return {"requests": len(values), "p99_ms": values[-(-99 * len(values) // 100) - 1] if values else None,
+                "max_ms": values[-1] if values else None, "over_2000_ms": sum(v > 2000 for v in values),
+                "over_5000_ms": sum(v > 5000 for v in values)}
+    reqs = [r for r in records_of(run_dir / "traffic_requests.jsonl", "request")
+            if r["phase"] == "measure" and r["route"] in ("/api/cart", "/api/orders")]
+    keys = sorted({f"{r['method']} {r['route']}" for r in reqs})
+    return {"routes": ["/api/cart", "/api/orders"], "phase": "measure",
+            "by_request": {k: tail(r["duration_ms"] for r in reqs if f"{r['method']} {r['route']}" == k)
+                           for k in keys},
+            "all": tail(r["duration_ms"] for r in reqs)}
+
+
+def test_the_write_tail_holds_the_cart_and_order_requests_of_the_measure_phase_and_names_a_finding_over_8_s(
+        tmp_path):
+    """The lead's answers to Q89 (addition 1) and Q91 (package B19): by request and over all of them, the count, p99
+    (exact nearest rank), max and the requests longer than 2 s and than 5 s of the cart and order requests that the
+    measure phase started, every method and outcome; other routes, other phases and arrival records stay out. A
+    request longer than 8 s is a finding for the lead, in the run or a step of a series, one of exactly 8 s is not; a
+    tail that cannot be computed is a problem of the run, not its end."""
+    from scripts import lab_trial
+    rows = [("measure", "POST", "/api/cart", ms) for ms in (5000.5, 10.0, 2000.0, 5000.0, 2000.5)]
+    rows += [("measure", "GET", "/api/cart", 30.0), ("measure", "POST", "/api/orders", 8000.0),
+             ("warmup", "POST", "/api/orders", 9000.0), ("drain", "GET", "/api/cart", 9000.0),
+             ("measure", "GET", "/api/catalog", 9000.0), ("measure", "POST", "/", 9000.0)]
+    records = [{"type": "header"}, {"type": "arrival", "phase": "measure", "route": "/api/cart", "duration_ms": 9e3}]
+    records += [{"type": "request", "phase": phase, "method": method, "route": route, "duration_ms": ms,
+                 "outcome": "ok"} for phase, method, route, ms in rows]
+    log = tmp_path / "traffic_requests.jsonl"
+
+    def tail(*more):
+        log.write_text("".join(json.dumps(r) + "\n" for r in [*records, *more]))
+        return lab_trial.tail_or_error(tmp_path)
+    found = tail()
+    assert found == {"routes": ["/api/cart", "/api/orders"], "phase": "measure", "by_request": {
+        "GET /api/cart": {"requests": 1, "p99_ms": 30.0, "max_ms": 30.0, "over_2000_ms": 0, "over_5000_ms": 0},
+        "POST /api/cart": {"requests": 5, "p99_ms": 5000.5, "max_ms": 5000.5, "over_2000_ms": 3, "over_5000_ms": 1},
+        "POST /api/orders": {"requests": 1, "p99_ms": 8000.0, "max_ms": 8000.0, "over_2000_ms": 1,
+                             "over_5000_ms": 1}},
+        "all": {"requests": 7, "p99_ms": 8000.0, "max_ms": 8000.0, "over_2000_ms": 4, "over_5000_ms": 2}}
+    assert found == oracle_tail(tmp_path) and lab_trial.findings({"write_tail": found}) == []
+    longer = tail({"type": "request", "phase": "measure", "method": "POST", "route": "/api/orders",
+                   "duration_ms": 8000.001, "outcome": "error"})
+    finding = ("the longest cart or order request of the measure phase lasted 8000.001 ms, over 8000 ms: a finding "
+               "for the lead (Q91), not a problem of the run")
+    assert lab_trial.findings({"write_tail": longer}) == [finding]
+    assert lab_trial.findings({"steps": [{"step": "step-02", "rate": 64.0, "write_tail": longer},
+                                         {"step": "step-03", "rate": 96.5, "write_tail": found}]}) == [
+        "step-02 (rate 64): " + finding]
+    broken = tail({"type": "request", "phase": "measure", "method": "GET", "route": "/api/cart"})
+    assert broken == {"error": "KeyError: 'duration_ms'"} and lab_trial.findings({"write_tail": broken}) == []
+    assert tail({"type": "request", "phase": "measure", "method": "GET", "route": "/api/cart", "duration_ms": "9e3"}) \
+        == {"error": "TypeError: duration_ms '9e3' is no number"}
+    assert lab_trial.tail_problems(broken, "step-01 (rate 8): ") == [
+        "step-01 (rate 8): write tail not computed: KeyError: 'duration_ms'"]
+    assert lab_trial.tail_problems(found) == [] and lab_trial.lead()["write_tail_finding_ms"] == 8000
+
+
 def test_saturation_runs_its_rates_in_order_then_bisects_the_bracket_on_a_copy_whose_cap_does_not_bind(env):
     """Package B11 (the lead's answer to Q5): the steps run on a copy of the protocol whose eshop max_concurrent is
     max(500, ceil(240 x 8)) = 1920; after the first failure, at 4, the bracket [2, 4] is bisected at its geometric
@@ -418,6 +479,9 @@ def test_saturation_runs_its_rates_in_order_then_bisects_the_bracket_on_a_copy_w
     assert (r["completed"], r["error"], r["problems"], r["rates"]) == (True, None, [], [1., 2., 4., 8.])
     assert r["protocol_sha256"] == hashlib.sha256(V5.read_bytes()).hexdigest() and r["lead"]["step_ratio_max"] == 1.15
     assert r["steps"][0]["run"]["stop"]["rc"] == 0 and env.health == ["http://127.0.0.1:18080"] * 6
+    # Q91: the tail of the cart and order requests of every step, from its own log; none of them over 8 s.
+    assert [s["write_tail"] for s in r["steps"]] == [oracle_tail(d) for d in steps] and r["findings"] == []
+    assert all(s["write_tail"]["all"]["requests"] > 0 for s in r["steps"])
 
 
 @pytest.mark.parametrize("outcomes, rates, code, problems", [
@@ -535,6 +599,7 @@ def test_long_runs_its_events_through_labctl_and_judges_the_journal_and_the_ngin
     assert fake_seen(out)["signals"] == ["SIGTERM", "SIGUSR1", "SIGUSR2"]
     assert [x["signal"] for x in r["run"]["signals"]] == ["SIGUSR1", "SIGUSR2"]
     assert (r["completed"], r["error"]) == (True, None)
+    assert r["write_tail"] == oracle_tail(out) and r["write_tail"]["all"]["requests"] > 0 and r["findings"] == []
     assert r["problems"] == ["1 nginx error log lines outside the event windows, the first: " + NGINX_OUTSIDE,
                              "1 tracebacks or worker errors in the journal outside the event windows, the first: "
                              + outside]
@@ -604,12 +669,28 @@ def test_record_assembles_every_step_with_the_provenance_of_data_results_and_pas
         "no long run of scenario corp_high",
         "PostgreSQL autovacuum launcher: spacing not measured: "
         + lab_trial.JOURNAL["PostgreSQL autovacuum launcher"][2]]
+    assert doc["findings"] == []  # No cart or order request of the synthetic runs lasted over 8 s.
     copy = env.tmp / "results_copy"
     copy.mkdir()
     shutil.copy(target, copy)
     check = subprocess.run(["bash", str(ROOT / "scripts/check_claims.sh"), "--json-hlavicky"], capture_output=True,
                            text=True, env={**os.environ, "VMIC_RESULTS_DIR": str(copy), "TMPDIR": str(env.tmp)})
     assert (check.returncode, check.stdout) == (0, f"check_claims.sh: hlavicky JSON v {copy} su v poriadku\n")
+
+
+def test_record_names_the_findings_of_each_run_for_the_lead(env):
+    """The lead's answer to Q91 (package B19): the findings of a run's result (a cart or order request over 8 s) go
+    into the record, each named by its run, beside its problems and not among them."""
+    dirs = [run_deploy(env), run_long(env)]
+    doc = json.loads((dirs[1] / "result.json").read_text())
+    doc["findings"] = ["the longest cart or order request of the measure phase lasted 8000.5 ms, over 8000 ms: a "
+                       "finding for the lead (Q91), not a problem of the run"]
+    (dirs[1] / "result.json").write_text(json.dumps(doc))
+    target = env.tmp / "record.json"
+    assert run("record", "--out-record", target, *dirs) == 0
+    record = json.loads(target.read_text())
+    assert record["findings"] == ["long-eshop_low: " + doc["findings"][0]]
+    assert not any("8000.5" in problem for problem in record["problems"])
 
 
 # ------------------------------------------------------------------ package B11: Q9, Q5 and the protocol

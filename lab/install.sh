@@ -24,7 +24,7 @@ if [ "$naptime" != 67s ] || [ "$autovacuum" != on ]; then
     exit 1
 fi
 # The connection queues of package B19 (Q91): the kernel caps every listen backlog at net.core.somaxconn, so the
-# deployed file raises it, and the queue of half-open connections, before the lab's units and nginx listen again; a
+# deployed file raises it, and net.ipv4.tcp_max_syn_backlog alike, before the lab's units and nginx listen again; a
 # guest without both values ends the deployment.
 ln -sfn /opt/hyptcn-lab/hyptcn-lab-sysctl.conf /etc/sysctl.d/90-hyptcn-lab.conf
 sysctl -q -p /etc/sysctl.d/90-hyptcn-lab.conf
@@ -66,6 +66,19 @@ ln -sfn /opt/hyptcn-lab/hyptcn-lab-udrzba.timer /etc/systemd/system/hyptcn-lab-u
 install -d -m 0755 -o root -g adm /var/log/hyptcn-lab
 install -d -m 0750 -o root -g adm /var/log/hyptcn-lab/segments
 install -m 644 nginx.conf /etc/nginx/conf.d/hyptcn-lab.conf
+# nginx's connections of package B19 (Q92): Debian's 768 a worker would bind long before the queue of lab/nginx.conf
+# fills. The events block of Debian's nginx.conf takes twice that queue, in place, and the deployed main-context file
+# (linked, so the guest manifest covers it) the file descriptors; the reload below applies both, and a configuration
+# without them ends the deployment.
+sed -i -E 's/^([[:space:]]*worker_connections)[[:space:]]+[0-9]+;/\1 32768;/' /etc/nginx/nginx.conf
+ln -sfn /opt/hyptcn-lab/hyptcn-lab-nginx-main.conf /etc/nginx/modules-enabled/90-hyptcn-lab.conf
+connections=$(nginx -T 2>/dev/null | awk '$1 == "worker_connections" {print $2}')
+nofile=$(nginx -T 2>/dev/null | awk '$1 == "worker_rlimit_nofile" {print $2}')
+if [ "$connections" != "32768;" ] || [ "$nofile" != "65536;" ]; then
+    echo "nginx is configured with worker_connections $connections and worker_rlimit_nofile $nofile, not 32768 and" \
+         "65536 (lab/install.sh, lab/hyptcn-lab-nginx-main.conf)" >&2
+    exit 1
+fi
 systemctl daemon-reload
 # Package refreshes and maintenance jobs are not part of the benign workload
 # model; they would change the guest or add unplanned activity mid-campaign.

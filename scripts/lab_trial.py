@@ -116,6 +116,13 @@ PROPOSED_CAP_FACTOR = 2  # Judgment: max_concurrent for collection is twice the 
 # lies 1 to 4 s from a multiple of interval_s (2.33 s at 22.33 s). Read as the remainder of the median spacing modulo
 # interval_s in [1, 4] s, which is at least 1 s from every multiple.
 AUTOVACUUM_REMAINDER_S = (1, 4)
+# The lead's answers to Q89 (addition 1, 2026-11-28T03:55Z) and to Q91 (2026-11-28T07:50Z, package B19): with the pool
+# waiting as long as the client (lab/services.py POOL_WAIT_S), a stalled write of the guest shows no longer as a 503
+# but as a long tail, so every traffic run and every step of a series records the tail of the cart and order requests
+# (write_tail), and one longer than WRITE_TAIL_FINDING_MS is a finding for the lead, not a problem of the run.
+WRITE_ROUTES = ("/api/cart", "/api/orders")  # lab/nginx.conf: both reach the orders service and its pool.
+WRITE_TAIL_OVER_MS = (2000, 5000)
+WRITE_TAIL_FINDING_MS = 8000
 
 
 class Refused(ValueError):
@@ -133,10 +140,13 @@ def judgment():
 
 
 def lead():
-    """The lead's numbers of his answers to Q5 and Q9 (2026-11-24) that this tool applies, stated in every result."""
+    """The lead's numbers of their answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28) that this tool
+    applies, stated in every result."""
     return {"step_ratio_max": STEP_RATIO_MAX, "cap_factor_s": CAP_FACTOR_S, "proposed_cap_factor": PROPOSED_CAP_FACTOR,
-            "autovacuum_remainder_s": list(AUTOVACUUM_REMAINDER_S),
-            "note": "the lead's answers to Q5 and Q9 (2026-11-24), none of them a value of the protocol"}
+            "autovacuum_remainder_s": list(AUTOVACUUM_REMAINDER_S), "write_routes": list(WRITE_ROUTES),
+            "write_tail_over_ms": list(WRITE_TAIL_OVER_MS), "write_tail_finding_ms": WRITE_TAIL_FINDING_MS,
+            "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a "
+                    "value of the protocol"}
 
 
 def commit():
@@ -325,6 +335,7 @@ def finish(out, result, problems):
     result["ended_unix"] = time.time()
     result["qemu_after"] = collection.qemu_process(result["domain"])  # record: the same QEMU in every run of a VM
     result["problems"] = problems(result)
+    result["findings"] = findings(result)
     write(out / "result.json", result)
     print(json.dumps({"result": str(out / "result.json"), "completed": result["completed"],
                       "problems": len(result["problems"])}), flush=True)
@@ -449,6 +460,61 @@ def traffic_summary(run):
             "measure": {key: m.get(key) for key in ("requests", "ok", "errors", "phase_duration_s",
                                                     "phase_request_rate_rps", "latency_ms",
                                                     "max_ok_completion_gap_s")}}
+
+
+def _tail(ordered):
+    """The tail of write_tail over durations in ascending order."""
+    return {"requests": len(ordered), "p99_ms": traffic_log.percentile(ordered, .99),
+            "max_ms": ordered[-1] if ordered else None,
+            **{f"over_{bound}_ms": sum(1 for value in ordered if value > bound) for bound in WRITE_TAIL_OVER_MS}}
+
+
+def write_tail(run):
+    """The tail of the cart and order requests (WRITE_ROUTES, every method and outcome) that the run's measure phase
+    started: by "METHOD route" and over all of them, their count, p99 (exact nearest rank) and max of duration_ms and
+    how many lasted longer than each bound of WRITE_TAIL_OVER_MS. The request log read as a stream (package B18), only
+    the durations of those requests held; a record without duration_ms raises its KeyError, one whose duration_ms is no
+    number a TypeError."""
+    durations = defaultdict(traffic_log.Values)
+    for _, r in traffic_log.JsonlStream(run / REQUESTS):
+        if r.get("type") == "request" and r.get("phase") == "measure" and r.get("route") in WRITE_ROUTES:
+            value = r.get("duration_ms", traffic_log.MISSING)
+            if value is not traffic_log.MISSING and type(value) not in (int, float):
+                raise TypeError(f"duration_ms {value!r} is no number")
+            durations[f"{r.get('method')} {r['route']}"].append(value)
+    ordered = {key: _sorted_or_raise(values, "duration_ms") for key, values in sorted(durations.items())}
+    return {"routes": list(WRITE_ROUTES), "phase": "measure",
+            "by_request": {key: _tail(values) for key, values in ordered.items()},
+            "all": _tail(sorted(value for values in ordered.values() for value in values))}
+
+
+def tail_or_error(run):
+    """write_tail of the run, or why it could not be computed (a problem of the run, never its end)."""
+    try:
+        return write_tail(run)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {"error": failure(error)}
+
+
+def tail_findings(tail, where=""):
+    """The finding for the lead of one tail of write_tail (Q91): its longest request over WRITE_TAIL_FINDING_MS."""
+    longest = ((tail or {}).get("all") or {}).get("max_ms")
+    if longest is None or longest <= WRITE_TAIL_FINDING_MS:
+        return []
+    return [f"{where}the longest cart or order request of the measure phase lasted {longest} ms, over "
+            f"{WRITE_TAIL_FINDING_MS} ms: a finding for the lead (Q91), not a problem of the run"]
+
+
+def findings(r):
+    """What the lead wants to see without the run failing: tail_findings of the run and of every step of a series."""
+    return tail_findings(r.get("write_tail")) + [
+        finding for s in r.get("steps", []) for finding in
+        tail_findings(s.get("write_tail"), f"{s['step']} (rate {s['rate']:g}): ")]
+
+
+def tail_problems(tail, where=""):
+    """A tail of write_tail that could not be computed: the lead wants it in every run (Q91)."""
+    return [f"{where}write tail not computed: {tail['error']}"] if tail and "error" in tail else []
 
 
 def analysis(run, p, scenario, windows):
@@ -836,6 +902,7 @@ def saturation(a, argv):
                 return "error"
             entry["log_problems"] = traffic_summary(run)["problems"][:10]
             entry["peak"] = peak_of(run)
+            entry["write_tail"] = tail_or_error(run)
             entry["errors"] = step_errors(entry["peak"])
             if entry["errors"]:
                 return "error"
@@ -893,6 +960,7 @@ def saturation_problems(r):
     for s in r["steps"]:
         if s.get("log_problems"):
             out.append(f"{s['step']} (rate {s['rate']:g}): traffic log problems: " + ", ".join(s["log_problems"][:3]))
+        out += tail_problems(s.get("write_tail"), f"{s['step']} (rate {s['rate']:g}): ")
     return out
 
 
@@ -923,7 +991,7 @@ def traffic_problems(r):
     load = realism.get("offered_load")
     if load and not load["ok"]:
         out.append(f"offered load {load['ratio']} of the plan ({load['offered']} of {load['planned']} user sessions)")
-    return out
+    return out + tail_problems(r.get("write_tail"))
 
 
 def scenario(a, argv):
@@ -943,6 +1011,7 @@ def scenario(a, argv):
         result["run"] = traffic_run(pv, out, t, DRAIN_S)
         if (out / REQUESTS).exists():
             result.update(analysis(out, p, a.scenario, []))
+            result["write_tail"] = tail_or_error(out)
         result["error"] = result["run"]["error"]
         result["completed"] = result["error"] is None
     except (OSError, ValueError, KeyError) as error:
@@ -1227,6 +1296,7 @@ def long_run(a, argv):
         result["segment"], result["journal"] = segment, journal
         if (out / REQUESTS).exists():
             result.update(analysis(out, p, a.scenario, windows))
+            result["write_tail"] = tail_or_error(out)
         result["nginx_errors"] = nginx_errors(segment_file(guest, segment, "-nginx-error.log"), windows)
         result["journal_errors"] = journal_errors(segment_file(guest, journal, "-journal.txt"), windows)
         result["periods"] = periods_of([out])
@@ -1493,6 +1563,8 @@ def record(a, argv):
         raise Refused("run directories of different protocols: " + ", ".join(protocols))
     p = json.loads((runs[0][0] / "protocol.json").read_text())
     problems = [f"{d.name}: {problem}" for d, doc in runs for problem in doc["problems"]]
+    # A run's findings for the lead (findings, Q91), named by the run; a result before them has none.
+    for_lead = [f"{d.name}: {finding}" for d, doc in runs for finding in doc.get("findings", [])]
     steps = defaultdict(list)
     for d, doc in runs:
         steps[doc["step"]].append((d, doc))
@@ -1601,7 +1673,7 @@ def record(a, argv):
                       "proposed_rate": proposed, "proposed_max_concurrent": caps,
                       "proposed_baseline": proposed_baseline(steps["long"], problems), "periods": pooled,
                       "autovacuum_property": autovacuum, "judgment": judgment(), "lead": lead()},
-           "problems": problems, "note": NOTE}
+           "problems": problems, "findings": for_lead, "note": NOTE}
     write(target, doc)
     print(json.dumps({"record": str(target), "runs": len(runs), "problems": len(problems)}), flush=True)
     return 0

@@ -35,16 +35,21 @@ from psycopg2.pool import PoolError, ThreadedConnectionPool
 PORTS = {"catalog": 8081, "auth": 8082, "orders": 8083, "docs": 8084}
 SECRET = os.environ.get("LAB_SECRET", "").encode()
 POOL = None  # The Pool of the service's process (main).
-# The lead's answer to Q74 (2026-11-25T22:15Z, package B13): a request waits for a free connection of its service's
-# pool at most as long as one statement of the services may run, their statement_timeout. One constant for both.
+# Each statement of the services runs at most DATABASE_TIMEOUT_S, their statement_timeout; the lock of the event
+# zamok_tabulky ends an order write by it with a 503 (lab/udalosti.py _orders_locked). Package B13 (Q74) let a request
+# wait as long for a free connection of its service's pool. The lead's answer to Q91 (2026-11-28T07:50Z, package B19):
+# it waits POOL_WAIT_S, the generator's client timeout (scripts/host_traffic.py TIMEOUT_S), as nothing on a request's
+# path may refuse it before the client does; a stalled write of the guest shows as a long tail, not as a 503 after 3 s.
 DATABASE_TIMEOUT_S = 3
 STATEMENT_TIMEOUT = f"SET LOCAL statement_timeout = '{DATABASE_TIMEOUT_S}s'"
+POOL_WAIT_S = 10
 POOL_SIZE, WORKER_POOL_SIZE = 12, 1  # The connections of a service's process, and of the worker's.
-# The listen backlog of every service's server and of nginx (packages B15 and B19, Q80 and Q91, the executor's decisions
-# without the lead): what the lab gets in the generator's client timeout at its peak, 987.6 requests a second at the
-# measured throughput of 128 sessions/s (series 39 of G2) x 10 s (scripts/host_traffic.py TIMEOUT_S), rounded up to a
-# power of two; lab/hyptcn-lab-sysctl.conf raises the guests' somaxconn to it. B15's 2048 (189 x 10 s, run 17) and
-# nginx's 511 overflowed at a pause of the guest of about 1 s (long run 35: TcpExtListenOverflows 1974 on VM a).
+# The listen backlog of every service's server and of nginx (packages B15 and B19, Q80 and Q91, the lead's decisions):
+# the most requests the lab gets in one second at its measured throughput, times the generator's client timeout
+# (scripts/host_traffic.py TIMEOUT_S, 10 s), rounded up to a power of two; lab/hyptcn-lab-sysctl.conf raises the guests'
+# somaxconn to it. At 128 sessions/s (series 39 of G2, step 3; a lower bound, as its next step was invalid) the busiest
+# second held 1237 requests in 1-s bins and 1286 in a sliding 1 s, so the value holds while that stays at most 1638.
+# nginx's 511 overflowed when the guest stalled for 0.5 to 0.7 s (long run 35: 55 and 7 connections reset after 10 s).
 LISTEN_BACKLOG = 16384
 # Journal line of a worker round that failed on a statement timeout; scripts/collection_logs.py
 # admits it only inside an event window, like a traceback. A failed report stage prints the same prefix.
@@ -119,7 +124,7 @@ class Pool:
     take() lends one for the length of a with block. psycopg2's getconn alone raises PoolError at once when all are
     taken: in the long run dokazy/G2/behy/07-long-a-eshop_high 7 requests got 503 right after the envelope's peak, their
     guest journal "dependency error: connection pool exhausted". The lead's answer to Q74 (2026-11-25T22:15Z, package
-    B13): a thread that holds no connection waits for a free one at most DATABASE_TIMEOUT_S, as an application's pool
+    B13): a thread that holds no connection waits for a free one at most POOL_WAIT_S, as an application's pool
     waits with a time limit, and holds none while it waits. A thread that holds one already never waits for another: it
     takes a free one at once or fails at once, as before. So no wait is for a connection of its own (on the worker's
     pool of one it would be), and no requests that each hold one wait for each other's. Without a connection in time
@@ -132,7 +137,7 @@ class Pool:
     @contextmanager
     def take(self):
         held = getattr(self.held, "count", 0)
-        if not (self.free.acquire(blocking=False) if held else self.free.acquire(timeout=DATABASE_TIMEOUT_S)):
+        if not (self.free.acquire(blocking=False) if held else self.free.acquire(timeout=POOL_WAIT_S)):
             raise PoolError("connection pool exhausted")
         try:
             conn = self.connections.getconn()

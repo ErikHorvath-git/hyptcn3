@@ -419,7 +419,7 @@ def _orders_locked():
     evidence.update(token_status=status, token_error=error)
     if not token:
         return False, evidence
-    # The orders service waits for the lock until its 3 s statement timeout and answers 503.
+    # The orders service answers 503 at its 3 s statement timeout on the lock; a full pool adds at most its 10 s wait.
     status, _, error = http("POST", ORDERS_URL, {"product_id": 1, "quantity": 1}, token, timeout=15)
     evidence.update(order_write_status=status, order_write_error=error)
     return status == 503, evidence

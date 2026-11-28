@@ -472,16 +472,17 @@ def test_the_manifest_counts_lines_as_before(tmp_path, monkeypatch):
 def test_no_reader_reads_the_request_log_whole(tmp_path, p, monkeypatch):
     """read_jsonl, Path.read_bytes and Path.read_text of the request log refused, and so are read() without a size and
     readlines() of a file of it that open, io.open or Path.open opened (Q88; reading it by lines or in pieces is
-    allowed): summarize, realism, the log audit, the readers of scripts/lab_trial.py and scripts/campaign_report.py
-    still give their results, and each of them opened the request log through the guard; and the compact index of the
-    log audit holds no record."""
+    allowed): summarize, realism, the log audit, the readers of scripts/lab_trial.py (with write_tail of package B19)
+    and scripts/campaign_report.py still give their results, and each of them opened the request log through the
+    guard; and the compact index of the log audit holds no record."""
     d = ttr.session(tmp_path, p, "steady", event=True)
     found = windows(d)
     expected = {"summarize": tl.summarize(d / "traffic_requests.jsonl", d / "traffic_intervals.jsonl"),
                 "realism": tl.realism(d / "traffic_requests.jsonl", d / "traffic_intervals.jsonl", p, "steady",
                                       windows=found),
                 "audit": logs.audit_logs(d, snapshot_times=TIMES), "analysis": lab_trial.analysis(d, p, "steady", found),
-                "peak": lab_trial.peak_of(d), "load": campaign_report.load_traffic(d, d.name, found, [])}
+                "peak": lab_trial.peak_of(d), "load": campaign_report.load_traffic(d, d.name, found, []),
+                "tail": lab_trial.write_tail(d)}
     request_log = (d / "traffic_requests.jsonl").resolve()
 
     def refuse(original):
@@ -539,7 +540,8 @@ def test_no_reader_reads_the_request_log_whole(tmp_path, p, monkeypatch):
                                              windows=found),
                "audit": lambda: logs.audit_logs(d, snapshot_times=TIMES),
                "analysis": lambda: lab_trial.analysis(d, p, "steady", found), "peak": lambda: lab_trial.peak_of(d),
-               "load": lambda: campaign_report.load_traffic(d, d.name, found, [])}
+               "load": lambda: campaign_report.load_traffic(d, d.name, found, []),
+               "tail": lambda: lab_trial.write_tail(d)}
     for name, read in readers.items():
         count = len(opened)
         assert read() == expected[name], name
