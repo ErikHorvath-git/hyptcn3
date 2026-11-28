@@ -66,14 +66,14 @@ ln -sfn /opt/hyptcn-lab/hyptcn-lab-udrzba.timer /etc/systemd/system/hyptcn-lab-u
 install -d -m 0755 -o root -g adm /var/log/hyptcn-lab
 install -d -m 0750 -o root -g adm /var/log/hyptcn-lab/segments
 install -m 644 nginx.conf /etc/nginx/conf.d/hyptcn-lab.conf
-# nginx's connections of package B19 (Q92): Debian's 768 a worker would bind long before the queue of lab/nginx.conf
-# fills. The events block of Debian's nginx.conf takes twice that queue, in place, and the deployed main-context file
-# (linked, so the guest manifest covers it) the file descriptors; the reload below applies both, and a configuration
-# without them ends the deployment.
-sed -i -E 's/^([[:space:]]*worker_connections)[[:space:]]+[0-9]+;/\1 32768;/' /etc/nginx/nginx.conf
-ln -sfn /opt/hyptcn-lab/hyptcn-lab-nginx-main.conf /etc/nginx/modules-enabled/90-hyptcn-lab.conf
-connections=$(nginx -T 2>/dev/null | awk '$1 == "worker_connections" {print $2}')
-nofile=$(nginx -T 2>/dev/null | awk '$1 == "worker_rlimit_nofile" {print $2}')
+# nginx's connections of package B19 (Q92, Q93): Debian's 768 a worker would bind long before the queue of
+# lab/nginx.conf fills. lab/hyptcn-lab-nginx-main.conf is Debian's nginx.conf with twice that queue as
+# worker_connections and with the file descriptors, installed, so the guest identity covers it; the reload below
+# applies it, and a configuration without both values ends the deployment, with nginx's own error where it has one.
+install -m 644 hyptcn-lab-nginx-main.conf /etc/nginx/nginx.conf
+configuration=$(nginx -T)
+connections=$(awk '$1 == "worker_connections" {print $2}' <<< "$configuration")
+nofile=$(awk '$1 == "worker_rlimit_nofile" {print $2}' <<< "$configuration")
 if [ "$connections" != "32768;" ] || [ "$nofile" != "65536;" ]; then
     echo "nginx is configured with worker_connections $connections and worker_rlimit_nofile $nofile, not 32768 and" \
          "65536 (lab/install.sh, lab/hyptcn-lab-nginx-main.conf)" >&2
@@ -99,13 +99,49 @@ systemctl restart hyptcn-lab@auth hyptcn-lab@catalog hyptcn-lab@orders hyptcn-la
 systemctl enable --now hyptcn-lab-udrzba.timer
 nginx -t
 systemctl reload nginx
+# The workers the reload started run with the file descriptors of lab/hyptcn-lab-nginx-main.conf (Q93); the old ones
+# leave as "worker process is shutting down". A reload that kept the old configuration ends the deployment.
+workers_hold() {
+    local pid title found=0
+    while read -r pid title; do
+        [ "$title" = "nginx: worker process" ] || continue
+        [ "$(awk '$1 == "Max" && $2 == "open" {print $4}' "/proc/$pid/limits")" = 65536 ] || return 1
+        found=$((found + 1))
+    done < <(ps -C nginx -o pid=,args=)
+    [ "$found" -gt 0 ]
+}
+held=
+for _ in $(seq 1 20); do
+    if workers_hold; then held=yes; break; fi
+    sleep 0.5
+done
+if [ -z "$held" ]; then
+    echo "nginx's workers do not run with 65536 open files after the reload (lab/hyptcn-lab-nginx-main.conf)" >&2
+    exit 1
+fi
+healthy=
 for _ in $(seq 1 30); do
     if curl -fsS http://127.0.0.1:8080/healthz && curl -fsS http://127.0.0.1:8084/healthz >/dev/null; then
         echo
-        echo 'Lab services ready'
-        exit 0
+        healthy=yes
+        break
     fi
     sleep 1
 done
-echo 'Lab services did not become healthy' >&2
-exit 1
+if [ -z "$healthy" ]; then
+    echo 'Lab services did not become healthy' >&2
+    exit 1
+fi
+# The limits of package B19 (Q93) on the running units (lab/hyptcn-lab@.service), read once they answer, as systemd
+# sets them in a unit's process before it runs: a deployment whose units do not run with them ends.
+for unit in auth catalog orders docs worker; do
+    pid=$(systemctl show -p MainPID --value "hyptcn-lab@$unit")
+    files=$(awk '$1 == "Max" && $2 == "open" {print $4}' "/proc/$pid/limits")
+    tasks=$(systemctl show -p TasksMax --value "hyptcn-lab@$unit")
+    if [ "$files" != 65536 ] || [ "$tasks" != 32768 ]; then
+        echo "hyptcn-lab@$unit runs with $files open files and TasksMax $tasks, not 65536 and 32768" \
+             "(lab/hyptcn-lab@.service)" >&2
+        exit 1
+    fi
+done
+echo 'Lab services ready'

@@ -30,6 +30,14 @@ ReadWritePaths=/var/lib/hyptcn-lab
 # the eshop saturation boundary. Not 0: systemd may take 0 for unset and leave journald's default limit.
 LogRateLimitIntervalSec=30s
 LogRateLimitBurst=1000000
+# Package B19 (Q93, the lead's decision), the rule of package B15: a service holds a thread and at most three file
+# descriptors (its connection, one call of another service and one file) for each request its queue holds
+# (lab/services.py LISTEN_BACKLOG 16384), rounded up to a power of two. systemd's defaults in the guests, 1024
+# descriptors and TasksMax 2348 (15 % of kernel.threads-max 15659), refused requests before the client gave up.
+# The user's limit of processes (7829, every service together) and threads-max stay; lab/install.sh checks both
+# values on the running units.
+LimitNOFILE=65536
+TasksMax=32768
 
 [Install]
 WantedBy=multi-user.target

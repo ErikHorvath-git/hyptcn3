@@ -119,7 +119,8 @@ AUTOVACUUM_REMAINDER_S = (1, 4)
 # The lead's answers to Q89 (addition 1, 2026-11-28T03:55Z) and to Q91 (2026-11-28T07:50Z, package B19): with the pool
 # waiting as long as the client (lab/services.py POOL_WAIT_S), a stalled write of the guest shows no longer as a 503
 # but as a long tail, so every traffic run and every step of a series records the tail of the cart and order requests
-# (write_tail), and one longer than WRITE_TAIL_FINDING_MS is a finding for the lead, not a problem of the run.
+# (write_tail), and one longer than WRITE_TAIL_FINDING_MS is a finding for the lead, not a problem of the run; in a
+# long run with events, one outside the event windows (Q93).
 WRITE_ROUTES = ("/api/cart", "/api/orders")  # lab/nginx.conf: both reach the orders service and its pool.
 WRITE_TAIL_OVER_MS = (2000, 5000)
 WRITE_TAIL_FINDING_MS = 8000
@@ -469,35 +470,43 @@ def _tail(ordered):
             **{f"over_{bound}_ms": sum(1 for value in ordered if value > bound) for bound in WRITE_TAIL_OVER_MS}}
 
 
-def write_tail(run):
+def write_tail(run, windows=()):
     """The tail of the cart and order requests (WRITE_ROUTES, every method and outcome) that the run's measure phase
     started: by "METHOD route" and over all of them, their count, p99 (exact nearest rank) and max of duration_ms and
-    how many lasted longer than each bound of WRITE_TAIL_OVER_MS. The request log read as a stream (package B18), only
-    the durations of those requests held; a record without duration_ms raises its KeyError, one whose duration_ms is no
-    number a TypeError."""
-    durations = defaultdict(traffic_log.Values)
+    how many lasted longer than each bound of WRITE_TAIL_OVER_MS. With event windows (unix times, as the log audit has
+    them) that tail holds the requests outside every window, as scripts/traffic_log.py realism counts them (neither the
+    start nor the end in one), and "in_events" the same tail of the others: the lock of zamok_tabulky fills the pool
+    of the orders service on purpose (Q93). The request log read as a stream (package B18), only the durations of those
+    requests held; a record without duration_ms raises its KeyError, one whose duration_ms is no number a TypeError."""
+    durations = {False: defaultdict(traffic_log.Values), True: defaultdict(traffic_log.Values)}
     for _, r in traffic_log.JsonlStream(run / REQUESTS):
         if r.get("type") == "request" and r.get("phase") == "measure" and r.get("route") in WRITE_ROUTES:
             value = r.get("duration_ms", traffic_log.MISSING)
             if value is not traffic_log.MISSING and type(value) not in (int, float):
                 raise TypeError(f"duration_ms {value!r} is no number")
-            durations[f"{r.get('method')} {r['route']}"].append(value)
-    ordered = {key: _sorted_or_raise(values, "duration_ms") for key, values in sorted(durations.items())}
-    return {"routes": list(WRITE_ROUTES), "phase": "measure",
-            "by_request": {key: _tail(values) for key, values in ordered.items()},
-            "all": _tail(sorted(value for values in ordered.values() for value in values))}
+            inside = bool(windows) and in_windows(windows, traffic_log._unix(r["t_start_utc"]),
+                                                  traffic_log._unix(r["t_end_utc"]))
+            durations[inside][f"{r.get('method')} {r['route']}"].append(value)
+
+    def tail(found):
+        ordered = {key: _sorted_or_raise(values, "duration_ms") for key, values in sorted(found.items())}
+        return {"by_request": {key: _tail(values) for key, values in ordered.items()},
+                "all": _tail(sorted(value for values in ordered.values() for value in values))}
+    return {"routes": list(WRITE_ROUTES), "phase": "measure", "event_windows": [list(w) for w in windows],
+            **tail(durations[False]), "in_events": tail(durations[True])}
 
 
-def tail_or_error(run):
+def tail_or_error(run, windows=()):
     """write_tail of the run, or why it could not be computed (a problem of the run, never its end)."""
     try:
-        return write_tail(run)
+        return write_tail(run, windows)
     except (OSError, ValueError, KeyError, TypeError) as error:
         return {"error": failure(error)}
 
 
 def tail_findings(tail, where=""):
-    """The finding for the lead of one tail of write_tail (Q91): its longest request over WRITE_TAIL_FINDING_MS."""
+    """The finding for the lead of one tail of write_tail (Q91): its longest request outside every event window (Q93)
+    over WRITE_TAIL_FINDING_MS."""
     longest = ((tail or {}).get("all") or {}).get("max_ms")
     if longest is None or longest <= WRITE_TAIL_FINDING_MS:
         return []
@@ -1296,7 +1305,7 @@ def long_run(a, argv):
         result["segment"], result["journal"] = segment, journal
         if (out / REQUESTS).exists():
             result.update(analysis(out, p, a.scenario, windows))
-            result["write_tail"] = tail_or_error(out)
+            result["write_tail"] = tail_or_error(out, windows)
         result["nginx_errors"] = nginx_errors(segment_file(guest, segment, "-nginx-error.log"), windows)
         result["journal_errors"] = journal_errors(segment_file(guest, journal, "-journal.txt"), windows)
         result["periods"] = periods_of([out])
@@ -1412,6 +1421,8 @@ NOT_IN_JOURNAL = {
     "control process batch loop": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the "
                                   "stop reads into the effect; its short processes write no journal line",
     "log segment reopen wait": "runs in labctl segment between runs; its output goes back to the host",
+    "deployment nginx workers wait": "runs in lab/install.sh under labctl deploy; its output is the deploy step's "
+                                     "(labctl_deploy.stdout)",
     "deployment health wait": "runs in lab/install.sh under labctl deploy; its output is the deploy step's "
                               "(labctl_deploy.stdout)",
     "PostgreSQL checkpointer": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, "

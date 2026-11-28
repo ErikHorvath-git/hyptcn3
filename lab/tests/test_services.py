@@ -10,6 +10,7 @@ from contextlib import contextmanager
 import copy
 from decimal import Decimal
 import gzip
+import hashlib
 import http.client
 import importlib.util
 import io
@@ -649,7 +650,8 @@ def test_every_http_service_listens_with_the_backlog_of_package_b15(monkeypatch)
 def test_nginx_listens_with_the_backlog_of_the_services_of_package_b19(monkeypatch):
     """Package B19 (Q91): nginx, which every request passes, listens with the services' LISTEN_BACKLOG, not nginx's
     default of 511, which overflowed when the guest stalled for 0.5 to 0.7 s (long run 35 of G2: 55 and 7 of the
-    generator's connections reset after 10 s, TcpExtListenOverflows 1974 on VM a)."""
+    generator's connections reset after 10 s). VM a counted 1974 listen overflows over a boot that also ran series 32,
+    39 and 40 and long run 33 (TcpExtListenOverflows, dokazy/B19/nstat_20261128T073632Z.txt)."""
     s = load_services(monkeypatch)
     listens = re.findall(r"^\s*listen\s+([^;]+);", (LAB / "nginx.conf").read_text(), re.M)
     assert listens == [f"8080 backlog={s.LISTEN_BACKLOG}"]
@@ -703,82 +705,196 @@ def test_the_deployment_applies_the_kernel_queues_before_the_units_listen_and_en
         "sysctl -n net.ipv4.tcp_max_syn_backlog", *(["done"] if code == 0 else [])]
 
 
-NGINX_SED = r"sed -i -E 's/^([[:space:]]*worker_connections)[[:space:]]+[0-9]+;/\1 32768;/' /etc/nginx/nginx.conf"
-NGINX_LINK = "ln -sfn /opt/hyptcn-lab/hyptcn-lab-nginx-main.conf /etc/nginx/modules-enabled/90-hyptcn-lab.conf"
-# The start of Debian 12's /etc/nginx/nginx.conf (nginx 1.22) as this test models it, its main context and the events
-# block with the 768 of the guests' alerts, and a commented line of the same directive added: what the sed edits. The
-# deployment's nginx -T check is what binds the real file.
-DEBIAN_NGINX = ("user www-data;\nworker_processes auto;\npid /run/nginx.pid;\n"
-                "include /etc/nginx/modules-enabled/*.conf;\n\nevents {\n\tworker_connections 768;\n"
-                "\t# multi_accept on;\n\t#worker_connections 1024;\n}\n\nhttp {\n\tsendfile on;\n}\n")
+# Debian 12's /etc/nginx/nginx.conf of nginx 1.22.1-9+deb12u10 byte for byte, as both lab guests had it before
+# package B19 was deployed: read read-only with guestfish from their shut-down images (2026-11-28T15:27Z). The lab's
+# main configuration is this file with two changes (package B19, Q92 and Q93).
+DEBIAN_NGINX = LAB / "tests" / "debian12-nginx.conf"
+DEBIAN_NGINX_SHA256 = "48c6a4ec1e1fd28ccf968490f07e34a1d7f755793b2108a3ed8670b1ee2a0aa2"
+NGINX_INSTALL = "install -m 644 hyptcn-lab-nginx-main.conf /etc/nginx/nginx.conf"
+UNITS_CHECK = "for unit in auth catalog orders docs worker; do"
+WORKERS_CHECK = "workers_hold() {"
+UNITS = ("auth", "catalog", "orders", "docs", "worker")
 
 
 def test_nginx_holds_the_connections_of_its_queue_of_package_b19(monkeypatch):
-    """Package B19 (Q92): a worker of nginx may accept every connection its queue holds, and a proxied request holds
-    two, the client's and the upstream's, so lab/install.sh sets worker_connections to twice LISTEN_BACKLOG and checks
-    it. The deployed main-context file gives a worker a descriptor for each connection and each file it serves, two a
-    request at most, and for its logs and sockets: the next power of two, checked as well; it sets nothing else."""
+    """Package B19 (Q92, Q93): lab/hyptcn-lab-nginx-main.conf is Debian's nginx.conf of the guests after a leading
+    comment, with two changes. A worker of nginx may accept every connection its queue holds, and a proxied request
+    holds two, the client's and the upstream's: worker_connections is twice LISTEN_BACKLOG. A worker needs a file
+    descriptor for each connection and each file it serves, two a request at most, and a few for its logs and sockets:
+    worker_rlimit_nofile is the next power of two, in the main context. Nothing else differs, and the guest identity
+    hashes the installed copy (scripts/collection.py LAB_INSTALLED)."""
+    from scripts import collection
     s = load_services(monkeypatch)
-    lines = [line.split("#", 1)[0].strip() for line in (LAB / "hyptcn-lab-nginx-main.conf").read_text().splitlines()]
-    assert [line for line in lines if line] == [f"worker_rlimit_nofile {4 * s.LISTEN_BACKLOG};"]
+    debian = DEBIAN_NGINX.read_bytes()
+    assert hashlib.sha256(debian).hexdigest() == DEBIAN_NGINX_SHA256
+    assert debian.decode().count("\tworker_connections 768;\n") == 1  # The 768 of the guests' alerts.
+    lines = (LAB / "hyptcn-lab-nginx-main.conf").read_text().splitlines(keepends=True)
+    head = next(i for i, line in enumerate(lines) if not line.startswith("#"))
+    include = "include /etc/nginx/modules-enabled/*.conf;\n"
+    assert head > 0 and "".join(lines[head:]) == debian.decode().replace(
+        include, f"{include}worker_rlimit_nofile {4 * s.LISTEN_BACKLOG};\n").replace(
+        "\tworker_connections 768;\n", f"\tworker_connections {2 * s.LISTEN_BACKLOG};\n")
+    assert collection.LAB_INSTALLED["/etc/nginx/nginx.conf"] == "lab/hyptcn-lab-nginx-main.conf"
     script = (LAB / "install.sh").read_text().splitlines()
-    assert NGINX_SED in script and f"\\1 {2 * s.LISTEN_BACKLOG};/" in NGINX_SED
     check = next(line for line in script if line.startswith('if [ "$connections"'))
     assert check == (f'if [ "$connections" != "{2 * s.LISTEN_BACKLOG};" ] || [ "$nofile" != '
                      f'"{4 * s.LISTEN_BACKLOG};" ]; then')
 
 
-def test_the_sed_of_the_deployment_sets_worker_connections_in_debians_events_block(tmp_path):
-    """lab/install.sh's expression, run by this host's GNU sed on a copy of Debian's nginx.conf (never on this host's
-    /etc): the one worker_connections line of the events block takes 32768, a second deployment leaves the file as it
-    is, and nothing else changes, not the commented line of the same directive."""
-    conf = tmp_path / "nginx.conf"
-    conf.write_text(DEBIAN_NGINX)
-    command = NGINX_SED.replace("/etc/nginx/nginx.conf", str(conf))
-    for _ in range(2):
-        reply = subprocess.run(["bash", "-c", command], capture_output=True, text=True, timeout=30)
-        assert (reply.returncode, reply.stderr) == (0, "")
-        assert conf.read_text() == DEBIAN_NGINX.replace("\tworker_connections 768;", "\tworker_connections 32768;")
-
-
-@pytest.mark.parametrize("connections, nofile, code", [
-    ("32768;", "65536;", 0), ("768;", "65536;", 1), ("32768;", "", 1),
-], ids=["applied", "worker_connections_not_applied", "main_context_not_included"])
-def test_the_deployment_sets_the_connections_of_nginx_before_its_reload_and_ends_unless_nginx_shows_them(
-        tmp_path, monkeypatch, connections, nofile, code):
-    """lab/install.sh (package B19, Q92): after the lab's nginx.conf is installed and before nginx -t and the reload,
-    worker_connections is set in Debian's nginx.conf and the main-context file linked into /etc/nginx/modules-enabled/
-    (the guest manifest covers the deployed file), and nginx -T must show both values. The block runs here in bash with
-    sed, ln and nginx as shell functions that only record (the configuration nginx -T prints is the case's) and the
+@pytest.mark.parametrize("connections, nofile, fails, code", [
+    ("32768;", "65536;", "", 0), ("768;", "65536;", "", 1), ("32768;", "", "", 1), ("", "", "1", 1),
+], ids=["applied", "worker_connections_not_applied", "rlimit_not_applied", "nginx_cannot_read_it"])
+def test_the_deployment_installs_the_main_configuration_of_nginx_before_its_reload_and_ends_unless_nginx_shows_it(
+        tmp_path, monkeypatch, connections, nofile, fails, code):
+    """lab/install.sh (package B19, Q92 and Q93): after the lab's nginx.conf is installed and before nginx -t and the
+    reload, the lab's main configuration is installed as /etc/nginx/nginx.conf, and nginx -T must show both values. A
+    configuration nginx cannot read ends the deployment with nginx's own error. The block runs here in bash with
+    install and nginx as shell functions that only record (the configuration nginx -T prints is the case's) and the
     real awk, so nothing on this host is touched."""
     s = load_services(monkeypatch)
     script = (LAB / "install.sh").read_text().splitlines()
-    first = script.index(NGINX_SED)
+    first = script.index(NGINX_INSTALL)
     last = next(i for i in range(first, len(script)) if script[i] == "fi")
     assert script.index("install -m 644 nginx.conf /etc/nginx/conf.d/hyptcn-lab.conf") < first
     assert last < script.index("nginx -t") < script.index("systemctl reload nginx")
     # The block runs no command but the faked ones, awk and shell builtins (a new command there must be faked first).
     assert {line.split()[0] for line in script[first:last + 1]} == {
-        "sed", "ln", "connections=$(nginx", "nofile=$(nginx", "if", "echo", '"65536', "exit", "fi"}
-    assert script[first + 1] == NGINX_LINK
-    fakes = ('sed() { echo "sed $*" >> "$CALLS"; }\n'
-             'ln() { echo "ln $*" >> "$CALLS"; }\n'
-             'nginx() { echo "nginx $*" >> "$CALLS"; '
-             "printf '# configuration file /etc/nginx/nginx.conf:\\nevents {\\n\\tworker_connections %s\\n}\\n' "
-             '"$CONNECTIONS"; if [ -n "$NOFILE" ]; then printf "# configuration file '
-             '/etc/nginx/modules-enabled/90-hyptcn-lab.conf:\\n# worker_rlimit_nofile in a comment\\n'
-             'worker_rlimit_nofile %s\\n" "$NOFILE"; fi; }\n')
+        "install", "configuration=$(nginx", "connections=$(awk", "nofile=$(awk", "if", "echo", '"65536', "exit", "fi"}
+    fakes = ('install() { echo "install $*" >> "$CALLS"; }\n'
+             'nginx() { echo "nginx $*" >> "$CALLS"; if [ -n "$FAILS" ]; then '
+             'echo "nginx: [emerg] unexpected end of file in /etc/nginx/nginx.conf:9" >&2; return 1; fi; '
+             "printf '# configuration file /etc/nginx/nginx.conf:\\n# worker_rlimit_nofile in a comment\\n'; "
+             'if [ -n "$NOFILE" ]; then printf "worker_rlimit_nofile %s\\n" "$NOFILE"; fi; '
+             "printf 'events {\\n\\tworker_connections %s\\n}\\n' \"$CONNECTIONS\"; }\n")
     calls = tmp_path / "calls"
     block = "set -euo pipefail\n" + fakes + "\n".join(script[first:last + 1]) + "\necho done >> \"$CALLS\"\n"
     reply = subprocess.run(["bash", "-c", block], capture_output=True, text=True, timeout=30,
                            env={"PATH": "/usr/bin:/bin", "CALLS": str(calls), "CONNECTIONS": connections,
-                                "NOFILE": nofile})
-    error = "" if code == 0 else (f"nginx is configured with worker_connections {connections} and "
-                                  f"worker_rlimit_nofile {nofile}, not {2 * s.LISTEN_BACKLOG} and "
-                                  f"{4 * s.LISTEN_BACKLOG} (lab/install.sh, lab/hyptcn-lab-nginx-main.conf)\n")
+                                "NOFILE": nofile, "FAILS": fails, "TMPDIR": str(tmp_path)})
+    if fails:
+        error = "nginx: [emerg] unexpected end of file in /etc/nginx/nginx.conf:9\n"
+    elif code:
+        error = (f"nginx is configured with worker_connections {connections} and worker_rlimit_nofile {nofile}, not "
+                 f"{2 * s.LISTEN_BACKLOG} and {4 * s.LISTEN_BACKLOG} (lab/install.sh, "
+                 "lab/hyptcn-lab-nginx-main.conf)\n")
+    else:
+        error = ""
     assert (reply.returncode, reply.stderr) == (code, error)
-    assert calls.read_text().splitlines() == [
-        NGINX_SED.replace("'", ""), NGINX_LINK, "nginx -T", "nginx -T", *(["done"] if code == 0 else [])]
+    assert calls.read_text().splitlines() == [NGINX_INSTALL, "nginx -T", *(["done"] if code == 0 else [])]
+
+
+def test_every_lab_unit_holds_the_threads_and_descriptors_of_its_queue_of_package_b19(monkeypatch):
+    """Package B19 (Q93), the rule of package B15: a service holds a thread and at most three file descriptors (its
+    connection, one call of another service and one file) for each request its queue holds, so lab/hyptcn-lab@.service
+    raises systemd's defaults in the guests (1024 descriptors, TasksMax 2348) to the next power of two."""
+    s = load_services(monkeypatch)
+    service = (LAB / "hyptcn-lab@.service").read_text().split("[Service]", 1)[1].split("[Install]", 1)[0]
+    settings = dict(re.findall(r"^(LimitNOFILE|TasksMax)=(\S+)$", service, re.M))
+    assert settings == {"LimitNOFILE": str(4 * s.LISTEN_BACKLOG), "TasksMax": str(2 * s.LISTEN_BACKLOG)}
+    assert 2 ** (3 * s.LISTEN_BACKLOG - 1).bit_length() == 4 * s.LISTEN_BACKLOG
+
+
+@pytest.mark.parametrize("files, tasks, code", [
+    ("65536", "32768", 0), ("1024", "32768", 1), ("65536", "2348", 1),
+], ids=["applied", "descriptors_not_applied", "tasks_not_applied"])
+def test_the_deployment_ends_unless_the_running_lab_units_hold_the_limits_of_their_unit(
+        tmp_path, monkeypatch, files, tasks, code):
+    """lab/install.sh (package B19, Q93): once the restarted units answer the health wait (systemd sets a unit's limits
+    in its process before it runs), each unit's main process must run with the unit's LimitNOFILE and the unit with its
+    TasksMax; the worker is the case's. The block runs here in bash with systemctl as a shell function that only records
+    and /proc as a directory of this test."""
+    s = load_services(monkeypatch)
+    script = (LAB / "install.sh").read_text().splitlines()
+    first = script.index(UNITS_CHECK)
+    last = next(i for i in range(first, len(script)) if script[i] == "done")
+    restart = "systemctl restart " + " ".join(f"hyptcn-lab@{unit}" for unit in UNITS)
+    assert script.index(restart) < script.index("for _ in $(seq 1 30); do") < first
+    assert script[last + 1:] == ["echo 'Lab services ready'"]
+    assert {line.split()[0] for line in script[first:last + 1]} == {
+        "for", "pid=$(systemctl", "files=$(awk", "tasks=$(systemctl", "if", "echo", '"(lab/hyptcn-lab@.service)"',
+        "exit", "fi", "done"}
+    proc = tmp_path / "proc"
+    for pid, unit in enumerate(UNITS, 100):
+        soft = files if unit == "worker" else "65536"
+        (proc / str(pid)).mkdir(parents=True)
+        (proc / str(pid) / "limits").write_text(
+            "Limit                     Soft Limit           Hard Limit           Units     \n"
+            "Max processes             7829                 7829                 processes \n"
+            f"Max open files            {soft:<20} {soft:<20} files     \n")
+    fakes = ('systemctl() { echo "systemctl $*" >> "$CALLS"; case "$*" in '
+             + " ".join(f"*MainPID*{unit}) echo {pid};;" for pid, unit in enumerate(UNITS, 100))
+             + ' *TasksMax*worker) echo "$TASKS";; *TasksMax*) echo 32768;; esac; }\n')
+    calls = tmp_path / "calls"
+    block = ("set -euo pipefail\n" + fakes + "\n".join(script[first:last + 1]).replace("/proc/", f"{proc}/")
+             + "\necho done >> \"$CALLS\"\n")
+    reply = subprocess.run(["bash", "-c", block], capture_output=True, text=True, timeout=30,
+                           env={"PATH": "/usr/bin:/bin", "CALLS": str(calls), "TASKS": tasks})
+    error = "" if code == 0 else (f"hyptcn-lab@worker runs with {files} open files and TasksMax {tasks}, not "
+                                  f"{4 * s.LISTEN_BACKLOG} and {2 * s.LISTEN_BACKLOG} (lab/hyptcn-lab@.service)\n")
+    assert (reply.returncode, reply.stderr) == (code, error)
+    shown = [f"systemctl show -p {name} --value hyptcn-lab@{unit}"
+             for unit in UNITS for name in ("MainPID", "TasksMax")]
+    assert calls.read_text().splitlines() == [*shown, *(["done"] if code == 0 else [])]
+
+
+MASTER = "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+
+
+@pytest.mark.parametrize("processes, code", [
+    ([("397", MASTER, "1024"), ("398", "nginx: worker process is shutting down", "1024"),
+      ("401", "nginx: worker process", "65536"), ("402", "nginx: worker process", "65536")], 0),
+    ([("397", MASTER, "1024"), ("398", "nginx: worker process", "1024"), ("401", "nginx: worker process", "65536")], 1),
+    ([("397", MASTER, "1024")], 1),
+], ids=["new_workers", "a_worker_of_the_old_configuration", "no_worker"])
+def test_the_deployment_ends_unless_the_workers_of_the_reload_hold_the_descriptors_of_the_main_configuration(
+        tmp_path, processes, code):
+    """lab/install.sh (package B19, Q93): after nginx's reload every process titled "nginx: worker process" (not one
+    that is shutting down, nor the master) must hold worker_rlimit_nofile of lab/hyptcn-lab-nginx-main.conf in its
+    /proc/<pid>/limits. The check tries 20 times 0.5 s apart, then ends the deployment. The block runs here in bash
+    with ps and sleep as shell functions that only record and /proc as a directory of this test."""
+    script = (LAB / "install.sh").read_text().splitlines()
+    first = script.index(WORKERS_CHECK)
+    last = next(i for i in range(first, len(script)) if script[i] == "fi")
+    assert script.index("systemctl reload nginx") < first and last < script.index("for _ in $(seq 1 30); do")
+    assert {line.split()[0] for line in script[first:last + 1]} == {
+        "workers_hold()", "local", "while", "[", "found=$((found", "done", "}", "held=", "for", "if", "sleep", "echo",
+        "exit", "fi"}
+    proc = tmp_path / "proc"
+    for pid, _, soft in processes:
+        (proc / pid).mkdir(parents=True)
+        (proc / pid / "limits").write_text(f"Max open files            {soft:<20} 524288               files     \n")
+    listing = "".join(f"{pid:>7} {title}{' ' * 20}\n" for pid, title, _ in processes)  # ps pads, as nginx's titles.
+    fakes = ('ps() { echo "ps $*" >> "$CALLS"; printf "%s" "$LISTING"; }\n'
+             'sleep() { echo "sleep $*" >> "$CALLS"; }\n')
+    calls = tmp_path / "calls"
+    block = ("set -euo pipefail\n" + fakes + "\n".join(script[first:last + 1]).replace("/proc/", f"{proc}/")
+             + "\necho done >> \"$CALLS\"\n")
+    reply = subprocess.run(["bash", "-c", block], capture_output=True, text=True, timeout=30,
+                           env={"PATH": "/usr/bin:/bin", "CALLS": str(calls), "LISTING": listing})
+    error = "" if code == 0 else ("nginx's workers do not run with 65536 open files after the reload "
+                                  "(lab/hyptcn-lab-nginx-main.conf)\n")
+    assert (reply.returncode, reply.stderr) == (code, error)
+    ps = "ps -C nginx -o pid=,args="
+    assert calls.read_text().splitlines() == ([ps, "done"] if code == 0 else [ps, "sleep 0.5"] * 20)
+
+
+def test_a_call_of_another_service_and_nginx_wait_as_long_as_the_client_of_package_b19(monkeypatch):
+    """Package B19 (Q93): fetch(), a service's call of another (the token at auth, the prices or the product at
+    catalog), waits as long as the generator's client; its 4 s ended a request whose callee waited for its pool. nginx
+    connects to a service as long (2 s before) and reads from one as long, as before."""
+    from scripts import host_traffic
+    s = load_services(monkeypatch)
+    seen = []
+
+    def urlopen(request, timeout):
+        seen.append((request.full_url, timeout))
+        return io.BytesIO(b'{"user": "u1"}')
+    monkeypatch.setattr(s.urllib.request, "urlopen", urlopen)
+    assert s.fetch("auth", "/api/auth/check", token="t", rid="r-1") == {"user": "u1"}
+    assert seen == [("http://127.0.0.1:8082/api/auth/check", host_traffic.TIMEOUT_S)]
+    assert s.FETCH_TIMEOUT_S == host_traffic.TIMEOUT_S == WAIT_S
+    timeouts = re.findall(r"^\s*proxy_(connect|read)_timeout\s+(\d+)s;", (LAB / "nginx.conf").read_text(), re.M)
+    assert timeouts == [("connect", str(host_traffic.TIMEOUT_S)), ("read", str(host_traffic.TIMEOUT_S))]
 
 
 def test_journald_keeps_every_request_line_of_the_lab_units_of_package_b17():

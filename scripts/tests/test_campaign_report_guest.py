@@ -14,8 +14,9 @@ from scripts import campaign_report, collection
 from scripts.tests import g2_tabulky as tab
 
 FILES = {"lab/services.py": "print('the lab services')\n", "lab/nginx.conf": "server { listen 80; }\n",
-         "lab/hyptcn-lab@.service": "[Service]\nRestart=on-failure\n", "lab/tests/test_lab.py": "assert True\n",
-         "README.md": "not lab\n"}
+         "lab/hyptcn-lab@.service": "[Service]\nRestart=on-failure\n",
+         "lab/hyptcn-lab-nginx-main.conf": "events { worker_connections 32768; }\n",  # Installed since B19 (Q93).
+         "lab/tests/test_lab.py": "assert True\n", "README.md": "not lab\n"}
 
 
 def git(repo, *args, env=None):
@@ -24,7 +25,7 @@ def git(repo, *args, env=None):
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
-    """A git repository with lab/ (three top-level files and a tests directory) committed once; (path, commit, the
+    """A git repository with lab/ (four top-level files and a tests directory) committed once; (path, commit, the
     sha256 of each file of lab/ at the commit)."""
     path = tmp_path / "repo"
     for name, text in FILES.items():

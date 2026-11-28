@@ -6870,7 +6870,7 @@ GUEST_RULE = (
     "such as lab/tests is not, as collection.lab_files takes files only), and the sha256 of a file is that of the "
     "bytes of git show <commit>:lab/<file>, checked against the blob's object id in the listing (git's hash of "
     "'blob <size>' and a NUL before the bytes), so no filter or text conversion passes unseen; the deployed set of the "
-    "commit is collection.deployed_paths of its files (/opt/hyptcn-lab/<file> and the two copies lab/install.sh "
+    "commit is collection.deployed_paths of its files (/opt/hyptcn-lab/<file> and the three copies lab/install.sh "
     "installs). Per session: its VM and the kind of its record, the commit and commit_dirty, and per guest path the "
     "guest's sha256, the commit's and whether they are equal (a path of the commit's set without a line, or a line of "
     "a path the set lacks, differs too); whether session.json lab_sha256 equals the commit's lab/ (else the session's "

@@ -489,8 +489,8 @@ def session_records(root):
 
 
 LAB_DEPLOYED = "/opt/hyptcn-lab/"  # labctl deploy unpacks every top-level file of lab/ here.
-# lab/install.sh installs two of them once more outside the deployment directory.
-LAB_INSTALLED = {"/etc/nginx/conf.d/hyptcn-lab.conf": "lab/nginx.conf",
+LAB_INSTALLED = {"/etc/nginx/conf.d/hyptcn-lab.conf": "lab/nginx.conf",  # lab/install.sh installs them once more.
+                 "/etc/nginx/nginx.conf": "lab/hyptcn-lab-nginx-main.conf",  # Since package B19 (Q93).
                  "/etc/systemd/system/hyptcn-lab@.service": "lab/hyptcn-lab@.service"}
 
 
@@ -528,7 +528,7 @@ def guest_identity(p):
     paths = list(deployed_paths(f"lab/{f.name}" for f in lab_files()))
     identity_command = (
         "uname -r; cat /proc/sys/kernel/random/boot_id; cat /etc/machine-id; "
-        # Every deployed file of lab/ and the two installed copies (guest_mismatch compares them with lab/).
+        # Every deployed file of lab/ and the three installed copies (guest_mismatch compares them with lab/).
         f"sha256sum {' '.join(map(shlex.quote, paths))} && "
         "dpkg-query -W nginx postgresql python3 python3-psycopg2 && "
         # Active (waiting) timers can start unplanned work; lab/install.sh leaves none.

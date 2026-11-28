@@ -381,20 +381,33 @@ def oracle_peak(run_dir):
             "sessions_per_s": round(admitted / seconds, 6), "requests_per_s": round(len(reqs) / seconds, 6)}
 
 
-def oracle_tail(run_dir):
-    """The tail of the cart and order requests of the measure phase (the lead's answer to Q91), from the whole log."""
+def oracle_tail(run_dir, windows=()):
+    """The tail of the cart and order requests of the measure phase (the lead's answer to Q91), from the whole log: of
+    those outside every event window (neither the start nor the end in one) and, under "in_events", of the others
+    (Q93)."""
     def tail(values):
         values = sorted(values)
         return {"requests": len(values), "p99_ms": values[-(-99 * len(values) // 100) - 1] if values else None,
                 "max_ms": values[-1] if values else None, "over_2000_ms": sum(v > 2000 for v in values),
                 "over_5000_ms": sum(v > 5000 for v in values)}
+
+    def of(reqs):
+        keys = sorted({f"{r['method']} {r['route']}" for r in reqs})
+        return {"by_request": {k: tail(r["duration_ms"] for r in reqs if f"{r['method']} {r['route']}" == k)
+                               for k in keys},
+                "all": tail(r["duration_ms"] for r in reqs)}
+
+    def inside(r):
+        times = [datetime.fromisoformat(r[key]).timestamp() for key in ("t_start_utc", "t_end_utc")] if windows else []
+        return any(lo <= time <= hi for time in times for lo, hi in windows)
     reqs = [r for r in records_of(run_dir / "traffic_requests.jsonl", "request")
             if r["phase"] == "measure" and r["route"] in ("/api/cart", "/api/orders")]
-    keys = sorted({f"{r['method']} {r['route']}" for r in reqs})
-    return {"routes": ["/api/cart", "/api/orders"], "phase": "measure",
-            "by_request": {k: tail(r["duration_ms"] for r in reqs if f"{r['method']} {r['route']}" == k)
-                           for k in keys},
-            "all": tail(r["duration_ms"] for r in reqs)}
+    return {"routes": ["/api/cart", "/api/orders"], "phase": "measure", "event_windows": [list(w) for w in windows],
+            **of([r for r in reqs if not inside(r)]), "in_events": of([r for r in reqs if inside(r)])}
+
+
+NO_TAIL = {"by_request": {}, "all": {"requests": 0, "p99_ms": None, "max_ms": None, "over_2000_ms": 0,
+                                     "over_5000_ms": 0}}
 
 
 def test_the_write_tail_holds_the_cart_and_order_requests_of_the_measure_phase_and_names_a_finding_over_8_s(
@@ -423,7 +436,8 @@ def test_the_write_tail_holds_the_cart_and_order_requests_of_the_measure_phase_a
         "POST /api/cart": {"requests": 5, "p99_ms": 5000.5, "max_ms": 5000.5, "over_2000_ms": 3, "over_5000_ms": 1},
         "POST /api/orders": {"requests": 1, "p99_ms": 8000.0, "max_ms": 8000.0, "over_2000_ms": 1,
                              "over_5000_ms": 1}},
-        "all": {"requests": 7, "p99_ms": 8000.0, "max_ms": 8000.0, "over_2000_ms": 4, "over_5000_ms": 2}}
+        "all": {"requests": 7, "p99_ms": 8000.0, "max_ms": 8000.0, "over_2000_ms": 4, "over_5000_ms": 2},
+        "event_windows": [], "in_events": NO_TAIL}
     assert found == oracle_tail(tmp_path) and lab_trial.findings({"write_tail": found}) == []
     longer = tail({"type": "request", "phase": "measure", "method": "POST", "route": "/api/orders",
                    "duration_ms": 8000.001, "outcome": "error"})
@@ -440,6 +454,35 @@ def test_the_write_tail_holds_the_cart_and_order_requests_of_the_measure_phase_a
     assert lab_trial.tail_problems(broken, "step-01 (rate 8): ") == [
         "step-01 (rate 8): write tail not computed: KeyError: 'duration_ms'"]
     assert lab_trial.tail_problems(found) == [] and lab_trial.lead()["write_tail_finding_ms"] == 8000
+
+
+def test_the_write_tail_of_a_run_with_events_holds_the_requests_outside_the_event_windows_and_the_others_apart(
+        tmp_path):
+    """Q93 (should_fix 3 of the seventh G0 verification): the lock of zamok_tabulky fills the pool of the orders
+    service on purpose, so with event windows the tail and its finding hold only the cart and order requests outside
+    every window. One whose start or end lies in a window, as scripts/traffic_log.py realism counts it, goes to
+    "in_events", where a request over 8 s is no finding; without the windows every request counts."""
+    from scripts import lab_trial
+    window = (BASE + 100, BASE + 200)
+    spans = [(10, 11, 100.0), (99, 101, 9000.0), (150, 160, 9500.0), (199, 201, 8500.0), (250, 260, 3000.0)]
+    records = [{"type": "header"}] + [
+        {"type": "request", "phase": "measure", "method": "POST", "route": "/api/orders", "duration_ms": ms,
+         "outcome": "ok", "t_start_utc": utc(BASE + start), "t_end_utc": utc(BASE + end)} for start, end, ms in spans]
+    log = tmp_path / "traffic_requests.jsonl"
+    log.write_text("".join(json.dumps(r) + "\n" for r in records))
+    found = lab_trial.tail_or_error(tmp_path, [window])
+    assert found == oracle_tail(tmp_path, [window]) and found["event_windows"] == [list(window)]
+    assert found["all"] == {"requests": 2, "p99_ms": 3000.0, "max_ms": 3000.0, "over_2000_ms": 1, "over_5000_ms": 0}
+    assert found["in_events"]["all"] == {"requests": 3, "p99_ms": 9500.0, "max_ms": 9500.0, "over_2000_ms": 3,
+                                         "over_5000_ms": 3}
+    assert lab_trial.findings({"write_tail": found}) == []
+    whole = lab_trial.tail_or_error(tmp_path)
+    assert whole == oracle_tail(tmp_path) and whole["all"]["max_ms"] == 9500.0 and whole["in_events"] == NO_TAIL
+    assert len(lab_trial.findings({"write_tail": whole})) == 1
+    records.append({"type": "request", "phase": "measure", "method": "GET", "route": "/api/cart", "duration_ms": 5.0,
+                    "outcome": "ok"})
+    log.write_text("".join(json.dumps(r) + "\n" for r in records))
+    assert lab_trial.tail_or_error(tmp_path, [window]) == {"error": "KeyError: 't_start_utc'"}
 
 
 def test_saturation_runs_its_rates_in_order_then_bisects_the_bracket_on_a_copy_whose_cap_does_not_bind(env):
@@ -599,10 +642,40 @@ def test_long_runs_its_events_through_labctl_and_judges_the_journal_and_the_ngin
     assert fake_seen(out)["signals"] == ["SIGTERM", "SIGUSR1", "SIGUSR2"]
     assert [x["signal"] for x in r["run"]["signals"]] == ["SIGUSR1", "SIGUSR2"]
     assert (r["completed"], r["error"]) == (True, None)
-    assert r["write_tail"] == oracle_tail(out) and r["write_tail"]["all"]["requests"] > 0 and r["findings"] == []
+    assert r["write_tail"] == oracle_tail(out, windows) and r["write_tail"]["event_windows"] == windows
+    assert r["write_tail"]["all"]["requests"] > 0 and r["findings"] == []
     assert r["problems"] == ["1 nginx error log lines outside the event windows, the first: " + NGINX_OUTSIDE,
                              "1 tracebacks or worker errors in the journal outside the event windows, the first: "
                              + outside]
+
+
+def test_a_long_run_names_a_request_over_8_s_among_its_findings_and_never_among_its_problems(env, monkeypatch):
+    """Should_fix 4 of the seventh G0 verification (Q93): a long run whose cart or order request outside the event
+    windows lasted over 8 s ends as it would without it, with the same problems, and names the request among its
+    findings; the record carries the finding beside the problems, not among them."""
+    from scripts import lab_trial
+    real = lab_trial.write_tail
+
+    def slower(run_dir, windows=()):
+        tail = real(run_dir, windows)
+        tail["all"]["max_ms"] = 8000.5
+        return tail
+    monkeypatch.setattr(lab_trial, "write_tail", slower)
+    deploy = run_deploy(env)
+    out = run_long(env)
+    r = result(out)
+    finding = ("the longest cart or order request of the measure phase lasted 8000.5 ms, over 8000 ms: a finding for "
+               "the lead (Q91), not a problem of the run")
+    outside = f"{utc(BASE + 50)} hyptcn-lab-a python3[805]: Traceback (most recent call last):"
+    assert (r["completed"], r["error"], r["findings"]) == (True, None, [finding])
+    assert r["problems"] == ["1 nginx error log lines outside the event windows, the first: " + NGINX_OUTSIDE,
+                             "1 tracebacks or worker errors in the journal outside the event windows, the first: "
+                             + outside]
+    target = env.tmp / "record.json"
+    assert run("record", "--out-record", target, deploy, out) == 0
+    record = json.loads(target.read_text())
+    assert record["findings"] == ["long-eshop_low: " + finding]
+    assert not any("8000.5" in problem for problem in record["problems"])
 
 
 # ------------------------------------------------------------------ periods

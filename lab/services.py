@@ -43,6 +43,9 @@ POOL = None  # The Pool of the service's process (main).
 DATABASE_TIMEOUT_S = 3
 STATEMENT_TIMEOUT = f"SET LOCAL statement_timeout = '{DATABASE_TIMEOUT_S}s'"
 POOL_WAIT_S = 10
+# A service's call of another (fetch: the token at auth, the prices or the product at catalog) waits as long as the
+# client by the same rule (package B19, Q93, the lead's decision): 4 s ended a request whose callee still waited.
+FETCH_TIMEOUT_S = 10
 POOL_SIZE, WORKER_POOL_SIZE = 12, 1  # The connections of a service's process, and of the worker's.
 # The listen backlog of every service's server and of nginx (packages B15 and B19, Q80 and Q91, the lead's decisions):
 # the most requests the lab gets in one second at its measured throughput, times the generator's client timeout
@@ -124,7 +127,7 @@ class Pool:
     take() lends one for the length of a with block. psycopg2's getconn alone raises PoolError at once when all are
     taken: in the long run dokazy/G2/behy/07-long-a-eshop_high 7 requests got 503 right after the envelope's peak, their
     guest journal "dependency error: connection pool exhausted". The lead's answer to Q74 (2026-11-25T22:15Z, package
-    B13): a thread that holds no connection waits for a free one at most POOL_WAIT_S, as an application's pool
+    B13): a thread that holds no connection waits for a free one (3 s; POOL_WAIT_S by Q91), as an application's pool
     waits with a time limit, and holds none while it waits. A thread that holds one already never waits for another: it
     takes a free one at once or fails at once, as before. So no wait is for a connection of its own (on the worker's
     pool of one it would be), and no requests that each hold one wait for each other's. Without a connection in time
@@ -208,7 +211,7 @@ def fetch(service, path, token="", rid=""):
     if rid:
         headers["X-Request-ID"] = rid  # Keep one correlation ID across internal calls.
     request = urllib.request.Request(f"http://127.0.0.1:{PORTS[service]}{path}", headers=headers)
-    with urllib.request.urlopen(request, timeout=4) as response:
+    with urllib.request.urlopen(request, timeout=FETCH_TIMEOUT_S) as response:
         return json.load(response)
 
 

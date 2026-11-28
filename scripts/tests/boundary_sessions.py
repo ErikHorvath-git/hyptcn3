@@ -54,12 +54,14 @@ _GOOD = {"model_valid": True, "behavior_valid": True, "traversals_complete": Tru
 DOMAIN = "hyptcn-test"  # The domain of protocol_doc's one VM.
 # The QEMU process of every session: the eBPF backend writes its pid into each sidecar as vm.vmid.
 QEMU = {"pid": 4242, "start_ticks": 1, "host_boot": "synthetic-host-boot"}
-# What a deployment of lab/ leaves in the guest: every top-level file under /opt/hyptcn-lab and two of them
-# installed once more (lab/install.sh). Synthetic digests; session.json lab_sha256 names the same ones.
+# What a deployment of lab/ leaves in the guest: every top-level file under /opt/hyptcn-lab and three of them
+# installed once more (lab/install.sh; nginx's main configuration since package B19, Q93). Synthetic digests;
+# session.json lab_sha256 names the same ones.
 LAB_SHA256 = {"lab/" + f.name: hashlib.sha256(b"synthetic " + f.name.encode()).hexdigest()
               for f in sorted((collection.ROOT / "lab").iterdir()) if f.is_file()}
 DEPLOYED = {**{"/opt/hyptcn-lab/" + name[4:]: name for name in LAB_SHA256},
             "/etc/nginx/conf.d/hyptcn-lab.conf": "lab/nginx.conf",
+            "/etc/nginx/nginx.conf": "lab/hyptcn-lab-nginx-main.conf",
             "/etc/systemd/system/hyptcn-lab@.service": "lab/hyptcn-lab@.service"}
 # The guest identity's manifest as collection.guest_identity reads it: sha256sum, the packages, the timers.
 STACK_MANIFEST = [*(f"{LAB_SHA256[source]}  {path}" for path, source in DEPLOYED.items()),

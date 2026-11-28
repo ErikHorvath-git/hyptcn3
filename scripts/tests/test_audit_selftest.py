@@ -288,14 +288,17 @@ def test_run_session_refuses_qemu_memory_that_was_swapped_before_start(small, tm
 
 
 def test_guest_identity_hashes_every_deployed_file(monkeypatch):
-    """Every top-level file of lab/ under /opt/hyptcn-lab and the two copies lab/install.sh installs."""
+    """Every top-level file of lab/ under /opt/hyptcn-lab and the three copies lab/install.sh installs (nginx's main
+    configuration since package B19, Q93)."""
     from scripts import collection
     names = sorted(f.name for f in (ROOT / "lab").iterdir() if f.is_file())
     deployed = ["/opt/hyptcn-lab/" + name for name in names] + ["/etc/nginx/conf.d/hyptcn-lab.conf",
+                                                                 "/etc/nginx/nginx.conf",
                                                                  "/etc/systemd/system/hyptcn-lab@.service"]
     lab = {"lab/" + name: sha256(ROOT / "lab" / name) for name in names}
     source = {**{"/opt/hyptcn-lab/" + name: "lab/" + name for name in names},
               "/etc/nginx/conf.d/hyptcn-lab.conf": "lab/nginx.conf",
+              "/etc/nginx/nginx.conf": "lab/hyptcn-lab-nginx-main.conf",
               "/etc/systemd/system/hyptcn-lab@.service": "lab/hyptcn-lab@.service"}
     lines = ["6.1.0-test", "boot", "machine", *(f"{lab[source[path]]}  {path}" for path in deployed),
              "nginx\t1", "postgresql\t15", "python3\t3", "python3-psycopg2\t2", "timers:"]
