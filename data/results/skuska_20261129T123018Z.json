@@ -1,0 +1,3347 @@
+{
+ "schema": "hyptcn3/lab-trial/1",
+ "stage": "skuska",
+ "date": "2026-11-29T12:30:23+00:00",
+ "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+ "host": "Debian GNU/Linux 13 (trixie), kernel 7.2.9+deb13-amd64",
+ "guest": {
+  "vms": [
+   {
+    "vm": "a",
+    "domain": "hyptcn-lab-a",
+    "identity": null
+   },
+   {
+    "vm": "b",
+    "domain": "hyptcn-lab-b",
+    "identity": null
+   }
+  ]
+ },
+ "command": "scripts/lab_trial.py record --out-record data/results/skuska_20261129T123018Z.json /mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high /mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high /mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high /mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high",
+ "n": 4,
+ "protocol": "/home/eh/hyptcn3-g2/config/collection-v5.json",
+ "protocol_sha256": "0c707811e1fa7d4a8f536bba537447096bf0041a849bf3f2d99df191f9d709ee",
+ "values": {
+  "runs": [
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "long",
+    "command": "scripts/lab_trial.py long --protocol config/collection-v5.json --vm a --scenario eshop_high --minutes 60 --events 0 --levels-every 60 --out /mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high",
+    "protocol": "/home/eh/hyptcn3-g2/config/collection-v5.json",
+    "protocol_sha256": "0c707811e1fa7d4a8f536bba537447096bf0041a849bf3f2d99df191f9d709ee",
+    "protocol_name": "server-normal-v5",
+    "vm": "a",
+    "domain": "hyptcn-lab-a",
+    "target": "http://127.0.0.1:18080",
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1795938886.1528976,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "rate": 102.4,
+    "minutes": 60.0,
+    "events_planned": [],
+    "pre_segment": {
+     "closed_unix": 1795938889.603373,
+     "files": [
+      {
+       "bytes": 997240619,
+       "file": "48-long-a-eshop_high-pre-nginx-access.jsonl.gz",
+       "file_sha256": "7cf5985d843ca0d70e11a4f596d507c5439902f17c6ab2dd23a9cf4d0fce4a78",
+       "first_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-28T06:56:55+00:00\",\"msec\":1795849015.314,\"rid\":\"health20261128065655-0001\",\"forwarded_rid\":\"health20261128065655-0001\",\"nginx_rid\":\"a9be00da9fc8a1098628bdbdd69b43d6\",\"method\":\"GET\",\"uri\":\"/healthz\",\"status\":200,\"bytes\":55,\"bytes_sent\":204,\"request_length\":167,\"request_time\":0.005,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.005\",\"upstream_response_time\":\"0.005\",\"connection\":4127202,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"Python-urllib/3.13\"}\n",
+       "gz_bytes": 128501594,
+       "gz_sha256": "7cf5985d843ca0d70e11a4f596d507c5439902f17c6ab2dd23a9cf4d0fce4a78",
+       "last_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T03:53:47+00:00\",\"msec\":1795924427.100,\"rid\":\"0e3ccf3454cd-u3271-0005\",\"forwarded_rid\":\"0e3ccf3454cd-u3271-0005\",\"nginx_rid\":\"39c5a40e53a213bc6f01cddc9eb59625\",\"method\":\"GET\",\"uri\":\"/api/reports/20261129T035305675026Z-892f3d00\",\"status\":200,\"bytes\":65,\"bytes_sent\":214,\"request_length\":381,\"request_time\":0.006,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.006\",\"upstream_response_time\":\"0.006\",\"connection\":1527305,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"hyptcn-host-traffic/4\"}\n",
+       "lines": 1830147,
+       "name": "48-long-a-eshop_high-pre-nginx-access.jsonl",
+       "sha256": "6b386b7bb3b9a5ac4160eadc19b4b6d646ad02f6a5235d85dcf955666cf8d13f",
+       "terminated": true
+      },
+      {
+       "bytes": 18987754,
+       "file": "48-long-a-eshop_high-pre-nginx-error.log.gz",
+       "file_sha256": "b9ab33217c302f99e98a2b8cb94b56623877ebdda9dc2b4b485e05c2b774bf2a",
+       "first_line": "2026/11/28 07:27:38 [alert] 1396#1396: 768 worker_connections are not enough\n",
+       "gz_bytes": 783613,
+       "gz_sha256": "b9ab33217c302f99e98a2b8cb94b56623877ebdda9dc2b4b485e05c2b774bf2a",
+       "last_line": "2026/11/29 03:28:09 [error] 1401#1401: *1357209 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"GET /api/docs?page=4&size=20 HTTP/1.1\", upstream: \"http://127.0.0.1:8084/api/docs?page=4&size=20\", host: \"127.0.0.1:18080\"\n",
+       "lines": 79694,
+       "name": "48-long-a-eshop_high-pre-nginx-error.log",
+       "sha256": "bcdba3a521e298ca838fe5b83fe11d214e1898736fcb546fd98082fcbb862660",
+       "terminated": true
+      }
+     ],
+     "label": "48-long-a-eshop_high-pre",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "run": {
+     "traffic": {
+      "generator": "scripts/host_traffic.py",
+      "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+      "profile": "eshop",
+      "scenario": "eshop_high",
+      "intensity": "high",
+      "rate": 102.4,
+      "rate_source": "protocol",
+      "seed_group": "skuska/long/eshop_high",
+      "seeds": {
+       "traffic": 11083196479149145586,
+       "traffic_arrivals": 5813425816133541513,
+       "traffic_choices": 5317306084777874785,
+       "traffic_sizes": 10327289602009475208
+      },
+      "target": "http://127.0.0.1:18080",
+      "dur_s": 3720,
+      "warmup_s": 120,
+      "summary_interval_s": 5,
+      "initial_phase": "warmup"
+     },
+     "error": null,
+     "health_attempts": 1,
+     "generator_command": [
+      "/home/eh/projects/hyptcn3/.venv/bin/python",
+      "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+      "--profile",
+      "eshop",
+      "--protocol",
+      "/mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high/protocol.json",
+      "--scenario",
+      "eshop_high",
+      "--seeds",
+      "{\"traffic\": 11083196479149145586, \"traffic_arrivals\": 5813425816133541513, \"traffic_choices\": 5317306084777874785, \"traffic_sizes\": 10327289602009475208}",
+      "--target",
+      "http://127.0.0.1:18080",
+      "--dur",
+      "3720",
+      "--warmup-s",
+      "120",
+      "--session-id",
+      "48-long-a-eshop_high",
+      "--requests-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high/traffic_requests.jsonl",
+      "--intervals-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high/traffic_intervals.jsonl",
+      "--summary-interval-s",
+      "5",
+      "--initial-phase",
+      "warmup",
+      "--out",
+      "/mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high/traffic.json"
+     ],
+     "run_id": "366dabfe0a27",
+     "start_unix": 1795938943.84028,
+     "signals": [
+      {
+       "signal": "SIGUSR1",
+       "unix": 1795939063.9551868
+      },
+      {
+       "signal": "SIGUSR2",
+       "unix": 1795942664.4154367
+      }
+     ],
+     "stop": {
+      "pid": 1247949,
+      "stopped_by": "SIGTERM",
+      "rc": 0
+     },
+     "status": {
+      "final": true,
+      "phase": "post",
+      "requests": 1190364,
+      "ok": 1166599,
+      "errors": 23765,
+      "intended_errors": 23765,
+      "intended_errors_matched": 23765,
+      "unexpected_results": 0,
+      "arrivals": 116884,
+      "admitted": 116884,
+      "dropped": 0,
+      "user_sessions_completed": 116884,
+      "logging_error": null,
+      "worker_errors": 0
+     }
+    },
+    "levels": {
+     "every_s": 60.0,
+     "file": "levels.jsonl",
+     "errors": [],
+     "samples": 68,
+     "band": {
+      "processes": [
+       -3.0,
+       0.0
+      ],
+      "MemAvailable_kb": [
+       -81783.04,
+       -12420.8
+      ]
+     }
+    },
+    "events": [],
+    "segment": {
+     "closed_unix": 1795942968.430429,
+     "files": [
+      {
+       "bytes": 650134449,
+       "file": "48-long-a-eshop_high-nginx-access.jsonl.gz",
+       "file_sha256": "b4fc58ad8c10c43e8002b7ae4809886cf92e11acd94e98aa75eaf94e60cfe9b4",
+       "first_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T07:55:43+00:00\",\"msec\":1795938943.631,\"rid\":\"health20261129075543-0001\",\"forwarded_rid\":\"health20261129075543-0001\",\"nginx_rid\":\"86e5aa53da58d5eb947af055ab191dc3\",\"method\":\"GET\",\"uri\":\"/healthz\",\"status\":200,\"bytes\":55,\"bytes_sent\":204,\"request_length\":167,\"request_time\":0.005,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.001\",\"upstream_header_time\":\"0.005\",\"upstream_response_time\":\"0.005\",\"connection\":1527307,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"Python-urllib/3.13\"}\n",
+       "gz_bytes": 84833953,
+       "gz_sha256": "b4fc58ad8c10c43e8002b7ae4809886cf92e11acd94e98aa75eaf94e60cfe9b4",
+       "last_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T09:01:20+00:00\",\"msec\":1795942880.884,\"rid\":\"366dabfe0a27-u116823-0026\",\"forwarded_rid\":\"366dabfe0a27-u116823-0026\",\"nginx_rid\":\"3cf27b4d559c068cbdeec6642513041f\",\"method\":\"POST\",\"uri\":\"/api/orders\",\"status\":201,\"bytes\":68,\"bytes_sent\":222,\"request_length\":413,\"request_time\":0.143,\"upstream_status\":\"201\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.141\",\"upstream_response_time\":\"0.141\",\"connection\":3440776,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"hyptcn-host-traffic/4\"}\n",
+       "lines": 1190365,
+       "name": "48-long-a-eshop_high-nginx-access.jsonl",
+       "sha256": "0b83ef967600a4c1cfb55bf3ecdb8099f8afceaf057831451e0261e331ec4baf",
+       "terminated": true
+      },
+      {
+       "bytes": 0,
+       "file": "48-long-a-eshop_high-nginx-error.log.gz",
+       "file_sha256": "42852936d2f34c8437e1d41758c809448218ba761a7f02daf24a279cac986f22",
+       "first_line": null,
+       "gz_bytes": 57,
+       "gz_sha256": "42852936d2f34c8437e1d41758c809448218ba761a7f02daf24a279cac986f22",
+       "last_line": null,
+       "lines": 0,
+       "name": "48-long-a-eshop_high-nginx-error.log",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      }
+     ],
+     "label": "48-long-a-eshop_high",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "journal": {
+     "files": [
+      {
+       "bytes": 149118718,
+       "file": "48-long-a-eshop_high-journal-journal.txt.gz",
+       "file_sha256": "175d28e3030cd0b2d1ce5cf3a2e74a1e0e7647100aae8b7ad5e0c243c31a5223",
+       "first_line": "2026-11-29T07:55:41.677682+0000 hyptcn-lab-a qemu-ga[373]: info: guest-exec called: \"/bin/bash -lc python3 /opt/hyptcn-lab/guest_state.py levels\"\n",
+       "gz_bytes": 13767849,
+       "gz_sha256": "175d28e3030cd0b2d1ce5cf3a2e74a1e0e7647100aae8b7ad5e0c243c31a5223",
+       "last_line": "2026-11-29T09:03:07.497721+0000 hyptcn-lab-a qemu-ga[373]: info: guest-exec-status called, pid: 1650325\n",
+       "lines": 850516,
+       "name": "48-long-a-eshop_high-journal-journal.txt",
+       "sha256": "7c7e136a95e5c46c00556a4439318fded311dadd490c974a151cfc4bdc0ff707",
+       "terminated": true
+      }
+     ],
+     "label": "48-long-a-eshop_high-journal",
+     "schema": "hyptcn3/guest-journal-segment/1",
+     "since_unix": 1795938941.592206,
+     "until_unix": 1795942987.813855
+    },
+    "windows": [],
+    "summary": {
+     "problems": [],
+     "problem_count": 0,
+     "clean": true,
+     "arrivals": {
+      "offered": 116884,
+      "admitted": 116884,
+      "dropped": 0,
+      "measure": {
+       "offered": 114606,
+       "admitted": 114606,
+       "dropped": 0
+      }
+     },
+     "drop_reasons": {},
+     "active_max": 6413,
+     "phases": {
+      "warmup": {
+       "requests": 12282,
+       "intervals": 25,
+       "duration_s": 120.119888,
+       "ok": 12089,
+       "http_error": 193,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "measure": {
+       "requests": 1168306,
+       "intervals": 721,
+       "duration_s": 3600.479939,
+       "ok": 1144938,
+       "http_error": 23368,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "post": {
+       "requests": 9776,
+       "intervals": 61,
+       "duration_s": 300.208864,
+       "ok": 9572,
+       "http_error": 204,
+       "timeout": 0,
+       "transport_error": 0
+      }
+     },
+     "measure": {
+      "requests": 1168306,
+      "ok": 1144938,
+      "errors": 23368,
+      "phase_duration_s": 3600.479939,
+      "phase_request_rate_rps": 324.486,
+      "latency_ms": {
+       "n": 1168306,
+       "p50": 4.521,
+       "p90": 29.038,
+       "p95": 49.767,
+       "p99": 135.966,
+       "max": 3697.611
+      },
+      "max_ok_completion_gap_s": 2.193885
+     }
+    },
+    "realism": {
+     "requirements": [
+      {
+       "name": "arrival_cv",
+       "value": 1.001793,
+       "bound": [
+        0.8,
+        1.2
+       ],
+       "ok": true,
+       "note": "114605 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+      },
+      {
+       "name": "think_time",
+       "value": {
+        "mean": 6.993095,
+        "max": 70.017709,
+        "n": 1053700
+       },
+       "bound": {
+        "mean": 7,
+        "tolerance": 0.027254,
+        "max": 70,
+        "lag_s": 1.0
+       },
+       "ok": true,
+       "note": "1053700 think times of the measure phase, each from the end of the request before it in its user session to its own start; the mean within 4 standard errors of the profile's mean, the maximum at most its max plus 1 s of the generator's own delay"
+      },
+      {
+       "name": "order_share",
+       "value": 0.198279,
+       "bound": {
+        "share": 0.2,
+        "tolerance": 0.004726
+       },
+       "ok": true,
+       "note": "22724 of 114606 user sessions ordered (intensity high); 0 starting in a window or less than D_max 242 s before one, and 0 more starting less than D_max before the generator's stop (the request log's end record), left out"
+      },
+      {
+       "name": "object_concentration",
+       "value": 0.884627,
+       "bound": 0.5,
+       "ok": true,
+       "note": "the 915 most requested of 9144 objects got this share of 683410 requests (top 0.1 of the objects)"
+      },
+      {
+       "name": "success_rate",
+       "value": 0.979998,
+       "bound": {
+        "min": 0.88,
+        "below": 1
+       },
+       "ok": true,
+       "note": "1168306 requests of the measure phase outside every window"
+      },
+      {
+       "name": "response_sizes",
+       "value": 4.502086,
+       "bound": 2,
+       "ok": true,
+       "note": "1144938 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+      },
+      {
+       "name": "peak_to_mean",
+       "value": 3.217243,
+       "bound": 2,
+       "ok": true,
+       "note": "planned envelope over the measure phase [120.12, 3720] s"
+      }
+     ],
+     "offered_load": {
+      "offered": 114606,
+      "planned": 114578.772666,
+      "ratio": 1.000238,
+      "ok": true
+     }
+    },
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {
+      "GET /api/cart": {
+       "requests": 30381,
+       "p99_ms": 852.633,
+       "max_ms": 3548.754,
+       "over_2000_ms": 21,
+       "over_5000_ms": 0
+      },
+      "POST /api/cart": {
+       "requests": 45260,
+       "p99_ms": 1499.502,
+       "max_ms": 3581.114,
+       "over_2000_ms": 144,
+       "over_5000_ms": 0
+      },
+      "POST /api/orders": {
+       "requests": 22655,
+       "p99_ms": 1546.897,
+       "max_ms": 3697.611,
+       "over_2000_ms": 94,
+       "over_5000_ms": 0
+      }
+     },
+     "all": {
+      "requests": 98296,
+      "p99_ms": 1409.13,
+      "max_ms": 3697.611,
+      "over_2000_ms": 259,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "nginx_errors": {
+     "lines": 0,
+     "in_event_windows": 0,
+     "outside_count": 0,
+     "outside": []
+    },
+    "journal_errors": {
+     "loss": [],
+     "errors_in_event_windows": 0,
+     "errors_outside_count": 0,
+     "errors_outside": []
+    },
+    "periods": [
+     {
+      "name": "hyptcn-lab@ restart loop",
+      "source": "lab/hyptcn-lab@.service:16",
+      "kind": "restart",
+      "period_s": 3.25,
+      "random_s": 0,
+      "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+      "lines": 0,
+      "spacings": null,
+      "why": "no restart loop in this journal: only zla_konfiguracia_sluzby or a crash starts one"
+     },
+     {
+      "name": "nginx access log flush",
+      "source": "lab/nginx.conf:26",
+      "kind": "timer",
+      "period_s": 2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+     },
+     {
+      "name": "hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer:7",
+      "kind": "timer",
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ],
+      "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+      "lines": 7,
+      "spacings": {
+       "n": 6,
+       "min": 315.967998,
+       "median": 482.002492,
+       "mean": 572.284578,
+       "max": 871.029542
+      },
+      "why": null
+     },
+     {
+      "name": "worker loop",
+      "source": "lab/services.py:631",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": [
+       -0.2,
+       0.2
+      ],
+      "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+      "lines": 3476,
+      "spacings": {
+       "n": 3475,
+       "min": 0.338697,
+       "median": 1.038641,
+       "mean": 1.114865,
+       "max": 22.337924
+      },
+      "why": null
+     },
+     {
+      "name": "HTTP server poll",
+      "source": "lab/services.py:707",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "socketserver's poll timeout runs inside the services and logs nothing"
+     },
+     {
+      "name": "event stop health wait",
+      "source": "lab/udalosti.py:1075",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+     },
+     {
+      "name": "control start and stop wait",
+      "source": "lab/udalosti.py:861",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+     },
+     {
+      "name": "control memory writer loop",
+      "source": "lab/udalosti.py:116",
+      "kind": "loop",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+     },
+     {
+      "name": "control process batch loop",
+      "source": "lab/udalosti.py:133",
+      "kind": "loop",
+      "period_s": 0.02,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+     },
+     {
+      "name": "log segment reopen wait",
+      "source": "lab/guest_state.py:155",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl segment between runs; its output goes back to the host"
+     },
+     {
+      "name": "deployment nginx workers wait",
+      "source": "lab/install.sh:114",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "deployment health wait",
+      "source": "lab/install.sh:123",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "PostgreSQL autovacuum launcher",
+      "source": "lab/hyptcn-lab-postgresql.conf:13",
+      "kind": "system",
+      "period_s": 22.333333,
+      "random_s": 0,
+      "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+      "lines": 0,
+      "spacings": null,
+      "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+     },
+     {
+      "name": "PostgreSQL checkpointer",
+      "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+     },
+     {
+      "name": "PostgreSQL background and WAL writers",
+      "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+      "kind": "system",
+      "period_s": 0.2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "they log nothing when they wake"
+     },
+     {
+      "name": "systemd-journald sync",
+      "source": "system: journald.conf SyncIntervalSec (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "journald logs no line for its sync"
+     },
+     {
+      "name": "kernel writeback",
+      "source": "system: vm.dirty_writeback_centisecs (default 500)",
+      "kind": "system",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the kernel's flusher threads log nothing"
+     },
+     {
+      "name": "systemd-timesyncd poll",
+      "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+      "kind": "system",
+      "period_s": 32,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "timesyncd logs a change of its synchronization, not every poll"
+     }
+    ],
+    "autovacuum_property": {
+     "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+     "interval_s": 5,
+     "bounds_s": [
+      1,
+      4
+     ],
+     "median_s": null,
+     "remainder_s": null,
+     "ok": null,
+     "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+    },
+    "ended_unix": 1795943077.341956,
+    "qemu_after": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   },
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "long",
+    "command": "scripts/lab_trial.py long --protocol config/collection-v5.json --vm b --scenario eshop_high --minutes 60 --events 0 --levels-every 60 --out /mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high",
+    "protocol": "/home/eh/hyptcn3-g2/config/collection-v5.json",
+    "protocol_sha256": "0c707811e1fa7d4a8f536bba537447096bf0041a849bf3f2d99df191f9d709ee",
+    "protocol_name": "server-normal-v5",
+    "vm": "b",
+    "domain": "hyptcn-lab-b",
+    "target": "http://127.0.0.1:18081",
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1795943078.2153313,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "rate": 102.4,
+    "minutes": 60.0,
+    "events_planned": [],
+    "pre_segment": {
+     "closed_unix": 1795943081.5324843,
+     "files": [
+      {
+       "bytes": 1033387902,
+       "file": "49-long-b-eshop_high-pre-nginx-access.jsonl.gz",
+       "file_sha256": "0d495893571914a9c9ee091ba56a78dbbb2e0cb363ecc5287d0000a9168944c5",
+       "first_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-28T20:02:49+00:00\",\"msec\":1795896169.423,\"rid\":\"health20261128200249-0001\",\"forwarded_rid\":\"health20261128200249-0001\",\"nginx_rid\":\"0320a7e9c5148b07fce2918203e81bf4\",\"method\":\"GET\",\"uri\":\"/healthz\",\"status\":200,\"bytes\":55,\"bytes_sent\":204,\"request_length\":167,\"request_time\":0.065,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.064\",\"upstream_response_time\":\"0.064\",\"connection\":1,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"Python-urllib/3.13\"}\n",
+       "gz_bytes": 132862299,
+       "gz_sha256": "0d495893571914a9c9ee091ba56a78dbbb2e0cb363ecc5287d0000a9168944c5",
+       "last_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T05:11:32+00:00\",\"msec\":1795929092.796,\"rid\":\"e4ec7447c71d-u4444-0005\",\"forwarded_rid\":\"e4ec7447c71d-u4444-0005\",\"nginx_rid\":\"2ec63a15a3d1a2322b6ec8cd0d363bba\",\"method\":\"POST\",\"uri\":\"/api/docs\",\"status\":201,\"bytes\":150,\"bytes_sent\":305,\"request_length\":11729,\"request_time\":2.959,\"upstream_status\":\"201\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"2.957\",\"upstream_response_time\":\"2.957\",\"connection\":1528008,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"hyptcn-host-traffic/4\"}\n",
+       "lines": 1899733,
+       "name": "49-long-b-eshop_high-pre-nginx-access.jsonl",
+       "sha256": "7025ee2ede48c71a3bf53134a00df507bcc8948e1cf650ea89fad200abb63ce2",
+       "terminated": true
+      },
+      {
+       "bytes": 15832640,
+       "file": "49-long-b-eshop_high-pre-nginx-error.log.gz",
+       "file_sha256": "2740f5940660489aace17502828525f9f3f496da9a1106cbac03f92d98d07ac6",
+       "first_line": "2026/11/29 04:25:03 [error] 1416#1416: *898536 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"POST /api/orders HTTP/1.1\", upstream: \"http://127.0.0.1:8083/api/orders\", host: \"127.0.0.1:18081\"\n",
+       "gz_bytes": 699049,
+       "gz_sha256": "2740f5940660489aace17502828525f9f3f496da9a1106cbac03f92d98d07ac6",
+       "last_line": "2026/11/29 04:45:49 [error] 1417#1417: *1355526 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"GET /api/docs/161 HTTP/1.1\", upstream: \"http://127.0.0.1:8084/api/docs/161\", host: \"127.0.0.1:18081\"\n",
+       "lines": 53617,
+       "name": "49-long-b-eshop_high-pre-nginx-error.log",
+       "sha256": "257d1592e1daac1249059ddaaa69246608158958447c90be563ba67714e45e4d",
+       "terminated": true
+      }
+     ],
+     "label": "49-long-b-eshop_high-pre",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "run": {
+     "traffic": {
+      "generator": "scripts/host_traffic.py",
+      "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+      "profile": "eshop",
+      "scenario": "eshop_high",
+      "intensity": "high",
+      "rate": 102.4,
+      "rate_source": "protocol",
+      "seed_group": "skuska/long/eshop_high",
+      "seeds": {
+       "traffic": 11083196479149145586,
+       "traffic_arrivals": 5813425816133541513,
+       "traffic_choices": 5317306084777874785,
+       "traffic_sizes": 10327289602009475208
+      },
+      "target": "http://127.0.0.1:18081",
+      "dur_s": 3720,
+      "warmup_s": 120,
+      "summary_interval_s": 5,
+      "initial_phase": "warmup"
+     },
+     "error": null,
+     "health_attempts": 1,
+     "generator_command": [
+      "/home/eh/projects/hyptcn3/.venv/bin/python",
+      "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+      "--profile",
+      "eshop",
+      "--protocol",
+      "/mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high/protocol.json",
+      "--scenario",
+      "eshop_high",
+      "--seeds",
+      "{\"traffic\": 11083196479149145586, \"traffic_arrivals\": 5813425816133541513, \"traffic_choices\": 5317306084777874785, \"traffic_sizes\": 10327289602009475208}",
+      "--target",
+      "http://127.0.0.1:18081",
+      "--dur",
+      "3720",
+      "--warmup-s",
+      "120",
+      "--session-id",
+      "49-long-b-eshop_high",
+      "--requests-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high/traffic_requests.jsonl",
+      "--intervals-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high/traffic_intervals.jsonl",
+      "--summary-interval-s",
+      "5",
+      "--initial-phase",
+      "warmup",
+      "--out",
+      "/mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high/traffic.json"
+     ],
+     "run_id": "ca2c89fa80a8",
+     "start_unix": 1795943145.312982,
+     "signals": [
+      {
+       "signal": "SIGUSR1",
+       "unix": 1795943265.3843353
+      },
+      {
+       "signal": "SIGUSR2",
+       "unix": 1795946865.8624701
+      }
+     ],
+     "stop": {
+      "pid": 1270642,
+      "stopped_by": "SIGTERM",
+      "rc": 0
+     },
+     "status": {
+      "final": true,
+      "phase": "post",
+      "requests": 1190364,
+      "ok": 1166599,
+      "errors": 23765,
+      "intended_errors": 23765,
+      "intended_errors_matched": 23765,
+      "unexpected_results": 0,
+      "arrivals": 116884,
+      "admitted": 116884,
+      "dropped": 0,
+      "user_sessions_completed": 116884,
+      "logging_error": null,
+      "worker_errors": 0
+     }
+    },
+    "levels": {
+     "every_s": 60.0,
+     "file": "levels.jsonl",
+     "errors": [],
+     "samples": 68,
+     "band": {
+      "processes": [
+       -3.0,
+       0.0
+      ],
+      "MemAvailable_kb": [
+       -47810.8,
+       -13905.599999999999
+      ]
+     }
+    },
+    "events": [],
+    "segment": {
+     "closed_unix": 1795947170.4710922,
+     "files": [
+      {
+       "bytes": 650134365,
+       "file": "49-long-b-eshop_high-nginx-access.jsonl.gz",
+       "file_sha256": "8ee7115050b8fa0be7b431de326008c4abf27079591ef0ae537be92bfec63d2e",
+       "first_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T09:05:45+00:00\",\"msec\":1795943145.051,\"rid\":\"health20261129090544-0001\",\"forwarded_rid\":\"health20261129090544-0001\",\"nginx_rid\":\"2271bc9e90042b42ea83ab83a20d2d7d\",\"method\":\"GET\",\"uri\":\"/healthz\",\"status\":200,\"bytes\":55,\"bytes_sent\":204,\"request_length\":167,\"request_time\":0.080,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.080\",\"upstream_response_time\":\"0.080\",\"connection\":1528162,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"Python-urllib/3.13\"}\n",
+       "gz_bytes": 85158198,
+       "gz_sha256": "8ee7115050b8fa0be7b431de326008c4abf27079591ef0ae537be92bfec63d2e",
+       "last_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T10:11:22+00:00\",\"msec\":1795947082.324,\"rid\":\"ca2c89fa80a8-u116823-0026\",\"forwarded_rid\":\"ca2c89fa80a8-u116823-0026\",\"nginx_rid\":\"4d8f4b60bbdc8ab83f9d0f3fdba96a9e\",\"method\":\"POST\",\"uri\":\"/api/orders\",\"status\":201,\"bytes\":67,\"bytes_sent\":221,\"request_length\":413,\"request_time\":0.095,\"upstream_status\":\"201\",\"upstream_connect_time\":\"0.001\",\"upstream_header_time\":\"0.094\",\"upstream_response_time\":\"0.094\",\"connection\":3441631,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"hyptcn-host-traffic/4\"}\n",
+       "lines": 1190365,
+       "name": "49-long-b-eshop_high-nginx-access.jsonl",
+       "sha256": "a662530ec426b062661fcb1b3d798ad142c0a064f87e8dd289bd1f9dbfc8128a",
+       "terminated": true
+      },
+      {
+       "bytes": 0,
+       "file": "49-long-b-eshop_high-nginx-error.log.gz",
+       "file_sha256": "bc5ce32789fb348a1137ca08ff09e3c3185acf706ce50799fba9d8aa3fda7412",
+       "first_line": null,
+       "gz_bytes": 57,
+       "gz_sha256": "bc5ce32789fb348a1137ca08ff09e3c3185acf706ce50799fba9d8aa3fda7412",
+       "last_line": null,
+       "lines": 0,
+       "name": "49-long-b-eshop_high-nginx-error.log",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      }
+     ],
+     "label": "49-long-b-eshop_high",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "journal": {
+     "files": [
+      {
+       "bytes": 149125151,
+       "file": "49-long-b-eshop_high-journal-journal.txt.gz",
+       "file_sha256": "5ab3e6ad65d9313f32daff356bd7a5ec16d25c4f6248eda9f65d267388e2c2f4",
+       "first_line": "2026-11-29T09:05:42.299680+0000 hyptcn-lab-b qemu-ga[374]: info: guest-exec called: \"/bin/bash -lc python3 /opt/hyptcn-lab/guest_state.py levels\"\n",
+       "gz_bytes": 13767672,
+       "gz_sha256": "5ab3e6ad65d9313f32daff356bd7a5ec16d25c4f6248eda9f65d267388e2c2f4",
+       "last_line": "2026-11-29T10:13:08.198480+0000 hyptcn-lab-b qemu-ga[374]: info: guest-exec-status called, pid: 1674824\n",
+       "lines": 850582,
+       "name": "49-long-b-eshop_high-journal-journal.txt",
+       "sha256": "76c957199819dbba9890471e7a6f039dd5aa5ccfa265d19c4edd3c5b1368ab43",
+       "terminated": true
+      }
+     ],
+     "label": "49-long-b-eshop_high-journal",
+     "schema": "hyptcn3/guest-journal-segment/1",
+     "since_unix": 1795943142.108501,
+     "until_unix": 1795947188.544648
+    },
+    "windows": [],
+    "summary": {
+     "problems": [],
+     "problem_count": 0,
+     "clean": true,
+     "arrivals": {
+      "offered": 116884,
+      "admitted": 116884,
+      "dropped": 0,
+      "measure": {
+       "offered": 114606,
+       "admitted": 114606,
+       "dropped": 0
+      }
+     },
+     "drop_reasons": {},
+     "active_max": 6397,
+     "phases": {
+      "warmup": {
+       "requests": 12274,
+       "intervals": 25,
+       "duration_s": 120.123568,
+       "ok": 12081,
+       "http_error": 193,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "measure": {
+       "requests": 1168314,
+       "intervals": 721,
+       "duration_s": 3600.491279,
+       "ok": 1144946,
+       "http_error": 23368,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "post": {
+       "requests": 9776,
+       "intervals": 61,
+       "duration_s": 300.230759,
+       "ok": 9572,
+       "http_error": 204,
+       "timeout": 0,
+       "transport_error": 0
+      }
+     },
+     "measure": {
+      "requests": 1168314,
+      "ok": 1144946,
+      "errors": 23368,
+      "phase_duration_s": 3600.491279,
+      "phase_request_rate_rps": 324.487,
+      "latency_ms": {
+       "n": 1168314,
+       "p50": 4.957,
+       "p90": 30.732,
+       "p95": 50.713,
+       "p99": 114.753,
+       "max": 2296.949
+      },
+      "max_ok_completion_gap_s": 0.838841
+     }
+    },
+    "realism": {
+     "requirements": [
+      {
+       "name": "arrival_cv",
+       "value": 1.002197,
+       "bound": [
+        0.8,
+        1.2
+       ],
+       "ok": true,
+       "note": "114605 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+      },
+      {
+       "name": "think_time",
+       "value": {
+        "mean": 6.993162,
+        "max": 70.005203,
+        "n": 1053708
+       },
+       "bound": {
+        "mean": 7,
+        "tolerance": 0.027255,
+        "max": 70,
+        "lag_s": 1.0
+       },
+       "ok": true,
+       "note": "1053708 think times of the measure phase, each from the end of the request before it in its user session to its own start; the mean within 4 standard errors of the profile's mean, the maximum at most its max plus 1 s of the generator's own delay"
+      },
+      {
+       "name": "order_share",
+       "value": 0.198279,
+       "bound": {
+        "share": 0.2,
+        "tolerance": 0.004726
+       },
+       "ok": true,
+       "note": "22724 of 114606 user sessions ordered (intensity high); 0 starting in a window or less than D_max 242 s before one, and 0 more starting less than D_max before the generator's stop (the request log's end record), left out"
+      },
+      {
+       "name": "object_concentration",
+       "value": 0.88463,
+       "bound": 0.5,
+       "ok": true,
+       "note": "the 915 most requested of 9144 objects got this share of 683418 requests (top 0.1 of the objects)"
+      },
+      {
+       "name": "success_rate",
+       "value": 0.979999,
+       "bound": {
+        "min": 0.88,
+        "below": 1
+       },
+       "ok": true,
+       "note": "1168314 requests of the measure phase outside every window"
+      },
+      {
+       "name": "response_sizes",
+       "value": 4.508717,
+       "bound": 2,
+       "ok": true,
+       "note": "1144946 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+      },
+      {
+       "name": "peak_to_mean",
+       "value": 3.217243,
+       "bound": 2,
+       "ok": true,
+       "note": "planned envelope over the measure phase [120.124, 3720] s"
+      }
+     ],
+     "offered_load": {
+      "offered": 114606,
+      "planned": 114578.631087,
+      "ratio": 1.000239,
+      "ok": true
+     }
+    },
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {
+      "GET /api/cart": {
+       "requests": 30379,
+       "p99_ms": 291.834,
+       "max_ms": 1608.106,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      },
+      "POST /api/cart": {
+       "requests": 45259,
+       "p99_ms": 917.703,
+       "max_ms": 2296.949,
+       "over_2000_ms": 5,
+       "over_5000_ms": 0
+      },
+      "POST /api/orders": {
+       "requests": 22655,
+       "p99_ms": 933.434,
+       "max_ms": 2279.186,
+       "over_2000_ms": 3,
+       "over_5000_ms": 0
+      }
+     },
+     "all": {
+      "requests": 98293,
+      "p99_ms": 833.294,
+      "max_ms": 2296.949,
+      "over_2000_ms": 8,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "nginx_errors": {
+     "lines": 0,
+     "in_event_windows": 0,
+     "outside_count": 0,
+     "outside": []
+    },
+    "journal_errors": {
+     "loss": [],
+     "errors_in_event_windows": 0,
+     "errors_outside_count": 0,
+     "errors_outside": []
+    },
+    "periods": [
+     {
+      "name": "hyptcn-lab@ restart loop",
+      "source": "lab/hyptcn-lab@.service:16",
+      "kind": "restart",
+      "period_s": 3.25,
+      "random_s": 0,
+      "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+      "lines": 0,
+      "spacings": null,
+      "why": "no restart loop in this journal: only zla_konfiguracia_sluzby or a crash starts one"
+     },
+     {
+      "name": "nginx access log flush",
+      "source": "lab/nginx.conf:26",
+      "kind": "timer",
+      "period_s": 2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+     },
+     {
+      "name": "hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer:7",
+      "kind": "timer",
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ],
+      "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+      "lines": 6,
+      "spacings": {
+       "n": 5,
+       "min": 523.016797,
+       "median": 644.002325,
+       "mean": 620.349251,
+       "max": 688.007353
+      },
+      "why": null
+     },
+     {
+      "name": "worker loop",
+      "source": "lab/services.py:631",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": [
+       -0.2,
+       0.2
+      ],
+      "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+      "lines": 3514,
+      "spacings": {
+       "n": 3513,
+       "min": 0.810216,
+       "median": 1.039377,
+       "mean": 1.102388,
+       "max": 21.225759
+      },
+      "why": null
+     },
+     {
+      "name": "HTTP server poll",
+      "source": "lab/services.py:707",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "socketserver's poll timeout runs inside the services and logs nothing"
+     },
+     {
+      "name": "event stop health wait",
+      "source": "lab/udalosti.py:1075",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+     },
+     {
+      "name": "control start and stop wait",
+      "source": "lab/udalosti.py:861",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+     },
+     {
+      "name": "control memory writer loop",
+      "source": "lab/udalosti.py:116",
+      "kind": "loop",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+     },
+     {
+      "name": "control process batch loop",
+      "source": "lab/udalosti.py:133",
+      "kind": "loop",
+      "period_s": 0.02,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+     },
+     {
+      "name": "log segment reopen wait",
+      "source": "lab/guest_state.py:155",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl segment between runs; its output goes back to the host"
+     },
+     {
+      "name": "deployment nginx workers wait",
+      "source": "lab/install.sh:114",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "deployment health wait",
+      "source": "lab/install.sh:123",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "PostgreSQL autovacuum launcher",
+      "source": "lab/hyptcn-lab-postgresql.conf:13",
+      "kind": "system",
+      "period_s": 22.333333,
+      "random_s": 0,
+      "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+      "lines": 0,
+      "spacings": null,
+      "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+     },
+     {
+      "name": "PostgreSQL checkpointer",
+      "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+     },
+     {
+      "name": "PostgreSQL background and WAL writers",
+      "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+      "kind": "system",
+      "period_s": 0.2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "they log nothing when they wake"
+     },
+     {
+      "name": "systemd-journald sync",
+      "source": "system: journald.conf SyncIntervalSec (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "journald logs no line for its sync"
+     },
+     {
+      "name": "kernel writeback",
+      "source": "system: vm.dirty_writeback_centisecs (default 500)",
+      "kind": "system",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the kernel's flusher threads log nothing"
+     },
+     {
+      "name": "systemd-timesyncd poll",
+      "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+      "kind": "system",
+      "period_s": 32,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "timesyncd logs a change of its synchronization, not every poll"
+     }
+    ],
+    "autovacuum_property": {
+     "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+     "interval_s": 5,
+     "bounds_s": [
+      1,
+      4
+     ],
+     "median_s": null,
+     "remainder_s": null,
+     "ok": null,
+     "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+    },
+    "ended_unix": 1795947277.816816,
+    "qemu_after": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   },
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "long",
+    "command": "scripts/lab_trial.py long --protocol config/collection-v5.json --vm a --scenario corp_high --minutes 60 --events 0 --levels-every 60 --out /mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high",
+    "protocol": "/home/eh/hyptcn3-g2/config/collection-v5.json",
+    "protocol_sha256": "0c707811e1fa7d4a8f536bba537447096bf0041a849bf3f2d99df191f9d709ee",
+    "protocol_name": "server-normal-v5",
+    "vm": "a",
+    "domain": "hyptcn-lab-a",
+    "target": "http://127.0.0.1:18080",
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1795947278.9345975,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "rate": 18.1016,
+    "minutes": 60.0,
+    "events_planned": [],
+    "pre_segment": {
+     "closed_unix": 1795947282.0934882,
+     "files": [
+      {
+       "bytes": 0,
+       "file": "50-long-a-corp_high-pre-nginx-access.jsonl.gz",
+       "file_sha256": "4074b8fc9bb84a55825b0c178a27dc6de1beeac1baea5cef71dfb06bfe71d9b7",
+       "first_line": null,
+       "gz_bytes": 63,
+       "gz_sha256": "4074b8fc9bb84a55825b0c178a27dc6de1beeac1baea5cef71dfb06bfe71d9b7",
+       "last_line": null,
+       "lines": 0,
+       "name": "50-long-a-corp_high-pre-nginx-access.jsonl",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      },
+      {
+       "bytes": 0,
+       "file": "50-long-a-corp_high-pre-nginx-error.log.gz",
+       "file_sha256": "fbf4422f8a4accbc7cd79257db991ec043172ad51f6e55334d803c1a4d02547e",
+       "first_line": null,
+       "gz_bytes": 60,
+       "gz_sha256": "fbf4422f8a4accbc7cd79257db991ec043172ad51f6e55334d803c1a4d02547e",
+       "last_line": null,
+       "lines": 0,
+       "name": "50-long-a-corp_high-pre-nginx-error.log",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      }
+     ],
+     "label": "50-long-a-corp_high-pre",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "run": {
+     "traffic": {
+      "generator": "scripts/host_traffic.py",
+      "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+      "profile": "corp",
+      "scenario": "corp_high",
+      "intensity": "high",
+      "rate": 18.1016,
+      "rate_source": "protocol",
+      "seed_group": "skuska/long/corp_high",
+      "seeds": {
+       "traffic": 18188046723916428333,
+       "traffic_arrivals": 16046864521316886805,
+       "traffic_choices": 10157992157642307234,
+       "traffic_sizes": 2174377278941783001
+      },
+      "target": "http://127.0.0.1:18080",
+      "dur_s": 3720,
+      "warmup_s": 120,
+      "summary_interval_s": 5,
+      "initial_phase": "warmup"
+     },
+     "error": null,
+     "health_attempts": 1,
+     "generator_command": [
+      "/home/eh/projects/hyptcn3/.venv/bin/python",
+      "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+      "--profile",
+      "corp",
+      "--protocol",
+      "/mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high/protocol.json",
+      "--scenario",
+      "corp_high",
+      "--seeds",
+      "{\"traffic\": 18188046723916428333, \"traffic_arrivals\": 16046864521316886805, \"traffic_choices\": 10157992157642307234, \"traffic_sizes\": 2174377278941783001}",
+      "--target",
+      "http://127.0.0.1:18080",
+      "--dur",
+      "3720",
+      "--warmup-s",
+      "120",
+      "--session-id",
+      "50-long-a-corp_high",
+      "--requests-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high/traffic_requests.jsonl",
+      "--intervals-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high/traffic_intervals.jsonl",
+      "--summary-interval-s",
+      "5",
+      "--initial-phase",
+      "warmup",
+      "--out",
+      "/mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high/traffic.json"
+     ],
+     "run_id": "2d55e611fd33",
+     "start_unix": 1795947283.3495145,
+     "signals": [
+      {
+       "signal": "SIGUSR1",
+       "unix": 1795947403.3728821
+      },
+      {
+       "signal": "SIGUSR2",
+       "unix": 1795951003.8496752
+      }
+     ],
+     "stop": {
+      "pid": 1292537,
+      "stopped_by": "SIGTERM",
+      "rc": 0
+     },
+     "status": {
+      "final": true,
+      "phase": "post",
+      "requests": 145709,
+      "ok": 142801,
+      "errors": 2908,
+      "intended_errors": 2908,
+      "intended_errors_matched": 2908,
+      "unexpected_results": 0,
+      "arrivals": 21962,
+      "admitted": 21962,
+      "dropped": 0,
+      "user_sessions_completed": 21962,
+      "logging_error": null,
+      "worker_errors": 0
+     }
+    },
+    "levels": {
+     "every_s": 60.0,
+     "file": "levels.jsonl",
+     "errors": [],
+     "samples": 68,
+     "band": {
+      "processes": [
+       0.0,
+       5.0
+      ],
+      "MemAvailable_kb": [
+       -11096.4,
+       21207.120000000003
+      ]
+     }
+    },
+    "events": [],
+    "segment": {
+     "closed_unix": 1795951307.9292567,
+     "files": [
+      {
+       "bytes": 80804089,
+       "file": "50-long-a-corp_high-nginx-access.jsonl.gz",
+       "file_sha256": "40976f0d8901987828caa5716aa2fbc30623781dd7139e48b7dea8f929c56e1d",
+       "first_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T10:14:43+00:00\",\"msec\":1795947283.269,\"rid\":\"health20261129101443-0001\",\"forwarded_rid\":\"health20261129101443-0001\",\"nginx_rid\":\"a49cd1aaeaca698017a70a982628885a\",\"method\":\"GET\",\"uri\":\"/healthz\",\"status\":200,\"bytes\":55,\"bytes_sent\":204,\"request_length\":167,\"request_time\":0.006,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.006\",\"upstream_response_time\":\"0.006\",\"connection\":3440778,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"Python-urllib/3.13\"}\n",
+       "gz_bytes": 10769201,
+       "gz_sha256": "40976f0d8901987828caa5716aa2fbc30623781dd7139e48b7dea8f929c56e1d",
+       "last_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T11:19:22+00:00\",\"msec\":1795951162.751,\"rid\":\"2d55e611fd33-u21806-0009\",\"forwarded_rid\":\"2d55e611fd33-u21806-0009\",\"nginx_rid\":\"18f7eb57bb23ec2ab24319bf7c81b223\",\"method\":\"GET\",\"uri\":\"/api/reports/20261129T111909507093Z-f56c7fc6\",\"status\":200,\"bytes\":65,\"bytes_sent\":214,\"request_length\":382,\"request_time\":0.009,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.001\",\"upstream_header_time\":\"0.009\",\"upstream_response_time\":\"0.009\",\"connection\":3732196,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"hyptcn-host-traffic/4\"}\n",
+       "lines": 145710,
+       "name": "50-long-a-corp_high-nginx-access.jsonl",
+       "sha256": "f9e85e4af495dc02819dd73366eccae416a5926cee66af4345efbb5d964e08f0",
+       "terminated": true
+      },
+      {
+       "bytes": 0,
+       "file": "50-long-a-corp_high-nginx-error.log.gz",
+       "file_sha256": "f5c96137593db3fcd4cb36f09a060d30ad0c4400fcb8d28d630b87936d60cf39",
+       "first_line": null,
+       "gz_bytes": 56,
+       "gz_sha256": "f5c96137593db3fcd4cb36f09a060d30ad0c4400fcb8d28d630b87936d60cf39",
+       "last_line": null,
+       "lines": 0,
+       "name": "50-long-a-corp_high-nginx-error.log",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      }
+     ],
+     "label": "50-long-a-corp_high",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "journal": {
+     "files": [
+      {
+       "bytes": 47838868,
+       "file": "50-long-a-corp_high-journal-journal.txt.gz",
+       "file_sha256": "48fe20c48b6fce25a8e79082bf147a8667919b2dd0d0dae79e1d73ef1dd5004c",
+       "first_line": "2026-11-29T10:14:42.813673+0000 hyptcn-lab-a qemu-ga[373]: info: guest-exec-status called, pid: 1650622\n",
+       "gz_bytes": 4198288,
+       "gz_sha256": "48fe20c48b6fce25a8e79082bf147a8667919b2dd0d0dae79e1d73ef1dd5004c",
+       "last_line": "2026-11-29T11:21:50.809667+0000 hyptcn-lab-a qemu-ga[373]: info: guest-exec-status called, pid: 1937345\n",
+       "lines": 271832,
+       "name": "50-long-a-corp_high-journal-journal.txt",
+       "sha256": "8da7c82bd70a5dcdf772f7562e2b76cf4c0caa252b8cb854d0b7260f7db6857c",
+       "terminated": true
+      }
+     ],
+     "label": "50-long-a-corp_high-journal",
+     "schema": "hyptcn3/guest-journal-segment/1",
+     "since_unix": 1795947282.804548,
+     "until_unix": 1795951310.810776
+    },
+    "windows": [],
+    "summary": {
+     "problems": [],
+     "problem_count": 0,
+     "clean": true,
+     "arrivals": {
+      "offered": 21962,
+      "admitted": 21962,
+      "dropped": 0,
+      "measure": {
+       "offered": 21592,
+       "admitted": 21592,
+       "dropped": 0
+      }
+     },
+     "drop_reasons": {},
+     "active_max": 1073,
+     "phases": {
+      "warmup": {
+       "requests": 1401,
+       "intervals": 25,
+       "duration_s": 120.041656,
+       "ok": 1376,
+       "http_error": 25,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "measure": {
+       "requests": 143494,
+       "intervals": 721,
+       "duration_s": 3600.469977,
+       "ok": 140638,
+       "http_error": 2856,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "post": {
+       "requests": 814,
+       "intervals": 61,
+       "duration_s": 300.07688,
+       "ok": 787,
+       "http_error": 27,
+       "timeout": 0,
+       "transport_error": 0
+      }
+     },
+     "measure": {
+      "requests": 143494,
+      "ok": 140638,
+      "errors": 2856,
+      "phase_duration_s": 3600.469977,
+      "phase_request_rate_rps": 39.854,
+      "latency_ms": {
+       "n": 143494,
+       "p50": 12.653,
+       "p90": 76.241,
+       "p95": 97.876,
+       "p99": 168.23,
+       "max": 2805.0
+      },
+      "max_ok_completion_gap_s": 0.398804
+     }
+    },
+    "realism": {
+     "requirements": [
+      {
+       "name": "arrival_cv",
+       "value": 1.005479,
+       "bound": [
+        0.8,
+        1.2
+       ],
+       "ok": true,
+       "note": "21591 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+      },
+      {
+       "name": "object_concentration",
+       "value": 0.832688,
+       "bound": 0.5,
+       "ok": true,
+       "note": "the 1225 most requested of 12244 objects got this share of 65859 requests (top 0.1 of the objects)"
+      },
+      {
+       "name": "success_rate",
+       "value": 0.980097,
+       "bound": {
+        "min": 0.88,
+        "below": 1
+       },
+       "ok": true,
+       "note": "143494 requests of the measure phase outside every window"
+      },
+      {
+       "name": "response_sizes",
+       "value": 5.110777,
+       "bound": 2,
+       "ok": true,
+       "note": "140638 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+      },
+      {
+       "name": "peak_to_mean",
+       "value": 3.016225,
+       "bound": 2,
+       "ok": true,
+       "note": "planned envelope over the measure phase [120.042, 3720] s"
+      },
+      {
+       "name": "background",
+       "value": {
+        "logins": 21592,
+        "reports": 10794,
+        "document_max_to_median": 74.768109
+       },
+       "bound": {
+        "logins_min": 1,
+        "reports_min": 1,
+        "document_max_to_median": 10
+       },
+       "ok": true,
+       "note": "outside every window: 54115 document downloads; the maintenance timer runs in the guest and is not in this log"
+      }
+     ],
+     "offered_load": {
+      "offered": 21592,
+      "planned": 21604.819656,
+      "ratio": 0.999407,
+      "ok": true
+     }
+    },
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {},
+     "all": {
+      "requests": 0,
+      "p99_ms": null,
+      "max_ms": null,
+      "over_2000_ms": 0,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "nginx_errors": {
+     "lines": 0,
+     "in_event_windows": 0,
+     "outside_count": 0,
+     "outside": []
+    },
+    "journal_errors": {
+     "loss": [],
+     "errors_in_event_windows": 0,
+     "errors_outside_count": 0,
+     "errors_outside": []
+    },
+    "periods": [
+     {
+      "name": "hyptcn-lab@ restart loop",
+      "source": "lab/hyptcn-lab@.service:16",
+      "kind": "restart",
+      "period_s": 3.25,
+      "random_s": 0,
+      "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+      "lines": 0,
+      "spacings": null,
+      "why": "no restart loop in this journal: only zla_konfiguracia_sluzby or a crash starts one"
+     },
+     {
+      "name": "nginx access log flush",
+      "source": "lab/nginx.conf:26",
+      "kind": "timer",
+      "period_s": 2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+     },
+     {
+      "name": "hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer:7",
+      "kind": "timer",
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ],
+      "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+      "lines": 6,
+      "spacings": {
+       "n": 5,
+       "min": 382.574651,
+       "median": 572.000265,
+       "mean": 588.201742,
+       "max": 742.029482
+      },
+      "why": null
+     },
+     {
+      "name": "worker loop",
+      "source": "lab/services.py:631",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": [
+       -0.2,
+       0.2
+      ],
+      "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+      "lines": 0,
+      "spacings": null,
+      "why": "fewer than two rounds of the worker completed orders"
+     },
+     {
+      "name": "HTTP server poll",
+      "source": "lab/services.py:707",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "socketserver's poll timeout runs inside the services and logs nothing"
+     },
+     {
+      "name": "event stop health wait",
+      "source": "lab/udalosti.py:1075",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+     },
+     {
+      "name": "control start and stop wait",
+      "source": "lab/udalosti.py:861",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+     },
+     {
+      "name": "control memory writer loop",
+      "source": "lab/udalosti.py:116",
+      "kind": "loop",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+     },
+     {
+      "name": "control process batch loop",
+      "source": "lab/udalosti.py:133",
+      "kind": "loop",
+      "period_s": 0.02,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+     },
+     {
+      "name": "log segment reopen wait",
+      "source": "lab/guest_state.py:155",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl segment between runs; its output goes back to the host"
+     },
+     {
+      "name": "deployment nginx workers wait",
+      "source": "lab/install.sh:114",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "deployment health wait",
+      "source": "lab/install.sh:123",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "PostgreSQL autovacuum launcher",
+      "source": "lab/hyptcn-lab-postgresql.conf:13",
+      "kind": "system",
+      "period_s": 22.333333,
+      "random_s": 0,
+      "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+      "lines": 0,
+      "spacings": null,
+      "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+     },
+     {
+      "name": "PostgreSQL checkpointer",
+      "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+     },
+     {
+      "name": "PostgreSQL background and WAL writers",
+      "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+      "kind": "system",
+      "period_s": 0.2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "they log nothing when they wake"
+     },
+     {
+      "name": "systemd-journald sync",
+      "source": "system: journald.conf SyncIntervalSec (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "journald logs no line for its sync"
+     },
+     {
+      "name": "kernel writeback",
+      "source": "system: vm.dirty_writeback_centisecs (default 500)",
+      "kind": "system",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the kernel's flusher threads log nothing"
+     },
+     {
+      "name": "systemd-timesyncd poll",
+      "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+      "kind": "system",
+      "period_s": 32,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "timesyncd logs a change of its synchronization, not every poll"
+     }
+    ],
+    "autovacuum_property": {
+     "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+     "interval_s": 5,
+     "bounds_s": [
+      1,
+      4
+     ],
+     "median_s": null,
+     "remainder_s": null,
+     "ok": null,
+     "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+    },
+    "ended_unix": 1795951326.4551072,
+    "qemu_after": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   },
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "long",
+    "command": "scripts/lab_trial.py long --protocol config/collection-v5.json --vm b --scenario corp_high --minutes 60 --events 0 --levels-every 60 --out /mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high",
+    "protocol": "/home/eh/hyptcn3-g2/config/collection-v5.json",
+    "protocol_sha256": "0c707811e1fa7d4a8f536bba537447096bf0041a849bf3f2d99df191f9d709ee",
+    "protocol_name": "server-normal-v5",
+    "vm": "b",
+    "domain": "hyptcn-lab-b",
+    "target": "http://127.0.0.1:18081",
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1795951327.2633638,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "rate": 18.1016,
+    "minutes": 60.0,
+    "events_planned": [],
+    "pre_segment": {
+     "closed_unix": 1795951330.4151554,
+     "files": [
+      {
+       "bytes": 0,
+       "file": "51-long-b-corp_high-pre-nginx-access.jsonl.gz",
+       "file_sha256": "6b6388e41cbd289cff3ebccdc2768051d34a26464c6a5b710a35148fe94b6824",
+       "first_line": null,
+       "gz_bytes": 63,
+       "gz_sha256": "6b6388e41cbd289cff3ebccdc2768051d34a26464c6a5b710a35148fe94b6824",
+       "last_line": null,
+       "lines": 0,
+       "name": "51-long-b-corp_high-pre-nginx-access.jsonl",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      },
+      {
+       "bytes": 0,
+       "file": "51-long-b-corp_high-pre-nginx-error.log.gz",
+       "file_sha256": "dfad1769e7b391f59168e0b8d97cad4ed320e25750042b2f7c3a79e5657a28cf",
+       "first_line": null,
+       "gz_bytes": 60,
+       "gz_sha256": "dfad1769e7b391f59168e0b8d97cad4ed320e25750042b2f7c3a79e5657a28cf",
+       "last_line": null,
+       "lines": 0,
+       "name": "51-long-b-corp_high-pre-nginx-error.log",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      }
+     ],
+     "label": "51-long-b-corp_high-pre",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "run": {
+     "traffic": {
+      "generator": "scripts/host_traffic.py",
+      "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+      "profile": "corp",
+      "scenario": "corp_high",
+      "intensity": "high",
+      "rate": 18.1016,
+      "rate_source": "protocol",
+      "seed_group": "skuska/long/corp_high",
+      "seeds": {
+       "traffic": 18188046723916428333,
+       "traffic_arrivals": 16046864521316886805,
+       "traffic_choices": 10157992157642307234,
+       "traffic_sizes": 2174377278941783001
+      },
+      "target": "http://127.0.0.1:18081",
+      "dur_s": 3720,
+      "warmup_s": 120,
+      "summary_interval_s": 5,
+      "initial_phase": "warmup"
+     },
+     "error": null,
+     "health_attempts": 1,
+     "generator_command": [
+      "/home/eh/projects/hyptcn3/.venv/bin/python",
+      "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+      "--profile",
+      "corp",
+      "--protocol",
+      "/mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high/protocol.json",
+      "--scenario",
+      "corp_high",
+      "--seeds",
+      "{\"traffic\": 18188046723916428333, \"traffic_arrivals\": 16046864521316886805, \"traffic_choices\": 10157992157642307234, \"traffic_sizes\": 2174377278941783001}",
+      "--target",
+      "http://127.0.0.1:18081",
+      "--dur",
+      "3720",
+      "--warmup-s",
+      "120",
+      "--session-id",
+      "51-long-b-corp_high",
+      "--requests-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high/traffic_requests.jsonl",
+      "--intervals-log",
+      "/mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high/traffic_intervals.jsonl",
+      "--summary-interval-s",
+      "5",
+      "--initial-phase",
+      "warmup",
+      "--out",
+      "/mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high/traffic.json"
+     ],
+     "run_id": "4763ac2aa374",
+     "start_unix": 1795951333.9237096,
+     "signals": [
+      {
+       "signal": "SIGUSR1",
+       "unix": 1795951453.9451854
+      },
+      {
+       "signal": "SIGUSR2",
+       "unix": 1795955054.4011753
+      }
+     ],
+     "stop": {
+      "pid": 1313408,
+      "stopped_by": "SIGTERM",
+      "rc": 0
+     },
+     "status": {
+      "final": true,
+      "phase": "post",
+      "requests": 145709,
+      "ok": 142801,
+      "errors": 2908,
+      "intended_errors": 2908,
+      "intended_errors_matched": 2908,
+      "unexpected_results": 0,
+      "arrivals": 21962,
+      "admitted": 21962,
+      "dropped": 0,
+      "user_sessions_completed": 21962,
+      "logging_error": null,
+      "worker_errors": 0
+     }
+    },
+    "levels": {
+     "every_s": 60.0,
+     "file": "levels.jsonl",
+     "errors": [],
+     "samples": 68,
+     "band": {
+      "processes": [
+       0.0,
+       4.340000000000003
+      ],
+      "MemAvailable_kb": [
+       -19746.72,
+       13005.36000000001
+      ]
+     }
+    },
+    "events": [],
+    "segment": {
+     "closed_unix": 1795955358.628939,
+     "files": [
+      {
+       "bytes": 80804089,
+       "file": "51-long-b-corp_high-nginx-access.jsonl.gz",
+       "file_sha256": "4e92e30421659eadd5acf59cb300e49f628d8db85af770f81a05695b55706d0a",
+       "first_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T11:22:13+00:00\",\"msec\":1795951333.841,\"rid\":\"health20261129112213-0001\",\"forwarded_rid\":\"health20261129112213-0001\",\"nginx_rid\":\"24284872267885d8293a0c608e6d1714\",\"method\":\"GET\",\"uri\":\"/healthz\",\"status\":200,\"bytes\":55,\"bytes_sent\":204,\"request_length\":167,\"request_time\":0.005,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.004\",\"upstream_response_time\":\"0.005\",\"connection\":3441633,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"Python-urllib/3.13\"}\n",
+       "gz_bytes": 10752159,
+       "gz_sha256": "4e92e30421659eadd5acf59cb300e49f628d8db85af770f81a05695b55706d0a",
+       "last_line": "{\"schema\":\"hyptcn3/nginx-access/1\",\"ts\":\"2026-11-29T12:26:53+00:00\",\"msec\":1795955213.324,\"rid\":\"4763ac2aa374-u21806-0009\",\"forwarded_rid\":\"4763ac2aa374-u21806-0009\",\"nginx_rid\":\"59acc8cf56f5df9f4e43acf93b60f7eb\",\"method\":\"GET\",\"uri\":\"/api/reports/20261129T122640088915Z-c09b51ff\",\"status\":200,\"bytes\":65,\"bytes_sent\":214,\"request_length\":382,\"request_time\":0.003,\"upstream_status\":\"200\",\"upstream_connect_time\":\"0.000\",\"upstream_header_time\":\"0.002\",\"upstream_response_time\":\"0.003\",\"connection\":3733051,\"connection_requests\":1,\"remote\":\"192.168.1.1\",\"ua\":\"hyptcn-host-traffic/4\"}\n",
+       "lines": 145710,
+       "name": "51-long-b-corp_high-nginx-access.jsonl",
+       "sha256": "23e8177c6f54a381dee423514ebd44442689d62acddd61f99e7e7054e3a56710",
+       "terminated": true
+      },
+      {
+       "bytes": 0,
+       "file": "51-long-b-corp_high-nginx-error.log.gz",
+       "file_sha256": "4b3b56e9c3c5de7540781f7f609f1f04f13aba2b9bea98c906d88e3d24715bc7",
+       "first_line": null,
+       "gz_bytes": 56,
+       "gz_sha256": "4b3b56e9c3c5de7540781f7f609f1f04f13aba2b9bea98c906d88e3d24715bc7",
+       "last_line": null,
+       "lines": 0,
+       "name": "51-long-b-corp_high-nginx-error.log",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "terminated": true
+      }
+     ],
+     "label": "51-long-b-corp_high",
+     "schema": "hyptcn3/guest-log-segment/1"
+    },
+    "journal": {
+     "files": [
+      {
+       "bytes": 47817938,
+       "file": "51-long-b-corp_high-journal-journal.txt.gz",
+       "file_sha256": "75906c13e8d8fdc0c5a7821af6f288ae23e0755918d27f4d4d431c24cec21919",
+       "first_line": "2026-11-29T11:22:11.119422+0000 hyptcn-lab-b qemu-ga[374]: info: guest-exec-status called, pid: 1675117\n",
+       "gz_bytes": 4213934,
+       "gz_sha256": "75906c13e8d8fdc0c5a7821af6f288ae23e0755918d27f4d4d431c24cec21919",
+       "last_line": "2026-11-29T12:29:21.112608+0000 hyptcn-lab-b qemu-ga[374]: info: guest-exec-status called, pid: 1961005\n",
+       "lines": 271723,
+       "name": "51-long-b-corp_high-journal-journal.txt",
+       "sha256": "20a9f4c9c7f815571dcba17ca972890845b0c9de368137b818f377b803408090",
+       "terminated": true
+      }
+     ],
+     "label": "51-long-b-corp_high-journal",
+     "schema": "hyptcn3/guest-journal-segment/1",
+     "since_unix": 1795951331.111562,
+     "until_unix": 1795955361.416059
+    },
+    "windows": [],
+    "summary": {
+     "problems": [],
+     "problem_count": 0,
+     "clean": true,
+     "arrivals": {
+      "offered": 21962,
+      "admitted": 21962,
+      "dropped": 0,
+      "measure": {
+       "offered": 21592,
+       "admitted": 21592,
+       "dropped": 0
+      }
+     },
+     "drop_reasons": {},
+     "active_max": 1075,
+     "phases": {
+      "warmup": {
+       "requests": 1401,
+       "intervals": 25,
+       "duration_s": 120.042706,
+       "ok": 1376,
+       "http_error": 25,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "measure": {
+       "requests": 143500,
+       "intervals": 721,
+       "duration_s": 3600.571057,
+       "ok": 140644,
+       "http_error": 2856,
+       "timeout": 0,
+       "transport_error": 0
+      },
+      "post": {
+       "requests": 808,
+       "intervals": 61,
+       "duration_s": 300.041319,
+       "ok": 781,
+       "http_error": 27,
+       "timeout": 0,
+       "transport_error": 0
+      }
+     },
+     "measure": {
+      "requests": 143500,
+      "ok": 140644,
+      "errors": 2856,
+      "phase_duration_s": 3600.571057,
+      "phase_request_rate_rps": 39.855,
+      "latency_ms": {
+       "n": 143500,
+       "p50": 11.604,
+       "p90": 73.776,
+       "p95": 97.39,
+       "p99": 241.385,
+       "max": 3017.476
+      },
+      "max_ok_completion_gap_s": 0.765315
+     }
+    },
+    "realism": {
+     "requirements": [
+      {
+       "name": "arrival_cv",
+       "value": 1.005398,
+       "bound": [
+        0.8,
+        1.2
+       ],
+       "ok": true,
+       "note": "21591 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+      },
+      {
+       "name": "object_concentration",
+       "value": 0.832686,
+       "bound": 0.5,
+       "ok": true,
+       "note": "the 1225 most requested of 12245 objects got this share of 65864 requests (top 0.1 of the objects)"
+      },
+      {
+       "name": "success_rate",
+       "value": 0.980098,
+       "bound": {
+        "min": 0.88,
+        "below": 1
+       },
+       "ok": true,
+       "note": "143500 requests of the measure phase outside every window"
+      },
+      {
+       "name": "response_sizes",
+       "value": 5.110777,
+       "bound": 2,
+       "ok": true,
+       "note": "140644 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+      },
+      {
+       "name": "peak_to_mean",
+       "value": 3.016225,
+       "bound": 2,
+       "ok": true,
+       "note": "planned envelope over the measure phase [120.043, 3720] s"
+      },
+      {
+       "name": "background",
+       "value": {
+        "logins": 21592,
+        "reports": 10794,
+        "document_max_to_median": 74.768109
+       },
+       "bound": {
+        "logins_min": 1,
+        "reports_min": 1,
+        "document_max_to_median": 10
+       },
+       "ok": true,
+       "note": "outside every window: 54119 document downloads; the maintenance timer runs in the guest and is not in this log"
+      }
+     ],
+     "offered_load": {
+      "offered": 21592,
+      "planned": 21604.813364,
+      "ratio": 0.999407,
+      "ok": true
+     }
+    },
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {},
+     "all": {
+      "requests": 0,
+      "p99_ms": null,
+      "max_ms": null,
+      "over_2000_ms": 0,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "nginx_errors": {
+     "lines": 0,
+     "in_event_windows": 0,
+     "outside_count": 0,
+     "outside": []
+    },
+    "journal_errors": {
+     "loss": [],
+     "errors_in_event_windows": 0,
+     "errors_outside_count": 0,
+     "errors_outside": []
+    },
+    "periods": [
+     {
+      "name": "hyptcn-lab@ restart loop",
+      "source": "lab/hyptcn-lab@.service:16",
+      "kind": "restart",
+      "period_s": 3.25,
+      "random_s": 0,
+      "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+      "lines": 0,
+      "spacings": null,
+      "why": "no restart loop in this journal: only zla_konfiguracia_sluzby or a crash starts one"
+     },
+     {
+      "name": "nginx access log flush",
+      "source": "lab/nginx.conf:26",
+      "kind": "timer",
+      "period_s": 2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+     },
+     {
+      "name": "hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer:7",
+      "kind": "timer",
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ],
+      "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+      "lines": 7,
+      "spacings": {
+       "n": 6,
+       "min": 379.978534,
+       "median": 548.073977,
+       "mean": 576.838116,
+       "max": 731.057518
+      },
+      "why": null
+     },
+     {
+      "name": "worker loop",
+      "source": "lab/services.py:631",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": [
+       -0.2,
+       0.2
+      ],
+      "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+      "lines": 0,
+      "spacings": null,
+      "why": "fewer than two rounds of the worker completed orders"
+     },
+     {
+      "name": "HTTP server poll",
+      "source": "lab/services.py:707",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "socketserver's poll timeout runs inside the services and logs nothing"
+     },
+     {
+      "name": "event stop health wait",
+      "source": "lab/udalosti.py:1075",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+     },
+     {
+      "name": "control start and stop wait",
+      "source": "lab/udalosti.py:861",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+     },
+     {
+      "name": "control memory writer loop",
+      "source": "lab/udalosti.py:116",
+      "kind": "loop",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+     },
+     {
+      "name": "control process batch loop",
+      "source": "lab/udalosti.py:133",
+      "kind": "loop",
+      "period_s": 0.02,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+     },
+     {
+      "name": "log segment reopen wait",
+      "source": "lab/guest_state.py:155",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl segment between runs; its output goes back to the host"
+     },
+     {
+      "name": "deployment nginx workers wait",
+      "source": "lab/install.sh:114",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "deployment health wait",
+      "source": "lab/install.sh:123",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "PostgreSQL autovacuum launcher",
+      "source": "lab/hyptcn-lab-postgresql.conf:13",
+      "kind": "system",
+      "period_s": 22.333333,
+      "random_s": 0,
+      "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+      "lines": 0,
+      "spacings": null,
+      "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+     },
+     {
+      "name": "PostgreSQL checkpointer",
+      "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+     },
+     {
+      "name": "PostgreSQL background and WAL writers",
+      "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+      "kind": "system",
+      "period_s": 0.2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "they log nothing when they wake"
+     },
+     {
+      "name": "systemd-journald sync",
+      "source": "system: journald.conf SyncIntervalSec (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "journald logs no line for its sync"
+     },
+     {
+      "name": "kernel writeback",
+      "source": "system: vm.dirty_writeback_centisecs (default 500)",
+      "kind": "system",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the kernel's flusher threads log nothing"
+     },
+     {
+      "name": "systemd-timesyncd poll",
+      "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+      "kind": "system",
+      "period_s": 32,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "timesyncd logs a change of its synchronization, not every poll"
+     }
+    ],
+    "autovacuum_property": {
+     "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+     "interval_s": 5,
+     "bounds_s": [
+      1,
+      4
+     ],
+     "median_s": null,
+     "remainder_s": null,
+     "ok": null,
+     "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+    },
+    "ended_unix": 1795955377.496153,
+    "qemu_after": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   }
+  ],
+  "saturation": {},
+  "proposed_rate": {
+   "eshop_low": null,
+   "eshop_high": null,
+   "corp_low": null,
+   "corp_high": null
+  },
+  "proposed_max_concurrent": {
+   "rule": "per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only",
+   "by_vm": {
+    "a": {
+     "rule": "per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only",
+     "profiles": {
+      "eshop": {
+       "scenarios": [
+        "eshop_high"
+       ],
+       "run": "48-long-a-eshop_high",
+       "rate": 102.4,
+       "active_max": 6413,
+       "max_concurrent": 12826,
+       "protocol_max_concurrent": 24576
+      },
+      "corp": {
+       "scenarios": [
+        "corp_high"
+       ],
+       "run": "50-long-a-corp_high",
+       "rate": 18.1016,
+       "active_max": 1073,
+       "max_concurrent": 2146,
+       "protocol_max_concurrent": 4345
+      }
+     }
+    },
+    "b": {
+     "rule": "per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only",
+     "profiles": {
+      "eshop": {
+       "scenarios": [
+        "eshop_high"
+       ],
+       "run": "49-long-b-eshop_high",
+       "rate": 102.4,
+       "active_max": 6397,
+       "max_concurrent": 12794,
+       "protocol_max_concurrent": 24576
+      },
+      "corp": {
+       "scenarios": [
+        "corp_high"
+       ],
+       "run": "51-long-b-corp_high",
+       "rate": 18.1016,
+       "active_max": 1075,
+       "max_concurrent": 2150,
+       "protocol_max_concurrent": 4345
+      }
+     }
+    }
+   },
+   "profiles": {
+    "eshop": {
+     "max_concurrent": 12826,
+     "by_vm": {
+      "a": 12826,
+      "b": 12794
+     }
+    },
+    "corp": {
+     "max_concurrent": 2150,
+     "by_vm": {
+      "a": 2146,
+      "b": 2150
+     }
+    }
+   }
+  },
+  "proposed_baseline": {
+   "rule": "controls.note: the band [low, high] of the change of processes and of MemAvailable_kb since the start of the session, the 1st to the 99th percentile in a long lab trial without events; the changes of every long run of the record that sampled labctl levels (long --levels-every), pooled",
+   "runs": [
+    "48-long-a-eshop_high",
+    "49-long-b-eshop_high",
+    "50-long-a-corp_high",
+    "51-long-b-corp_high"
+   ],
+   "changes": {
+    "processes": 268,
+    "MemAvailable_kb": 268
+   },
+   "band": {
+    "processes": [
+     -3.0,
+     5.0
+    ],
+    "MemAvailable_kb": [
+     -78497.84,
+     19769.679999999997
+    ]
+   }
+  },
+  "periods": {
+   "a": [
+    {
+     "name": "hyptcn-lab@ restart loop",
+     "source": "lab/hyptcn-lab@.service:16",
+     "kind": "restart",
+     "period_s": 3.25,
+     "random_s": 0,
+     "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+     "lines": 0,
+     "spacings": null,
+     "why": "no restart loop in this journal: only zla_konfiguracia_sluzby or a crash starts one"
+    },
+    {
+     "name": "nginx access log flush",
+     "source": "lab/nginx.conf:26",
+     "kind": "timer",
+     "period_s": 2,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+    },
+    {
+     "name": "hyptcn-lab-udrzba.timer",
+     "source": "lab/hyptcn-lab-udrzba.timer:7",
+     "kind": "timer",
+     "period_s": 600,
+     "random_s": [
+      0,
+      300
+     ],
+     "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+     "lines": 13,
+     "spacings": {
+      "n": 11,
+      "min": 315.967998,
+      "median": 572.000265,
+      "mean": 579.519652,
+      "max": 871.029542
+     },
+     "why": null
+    },
+    {
+     "name": "worker loop",
+     "source": "lab/services.py:631",
+     "kind": "loop",
+     "period_s": 1.0,
+     "random_s": [
+      -0.2,
+      0.2
+     ],
+     "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+     "lines": 3476,
+     "spacings": {
+      "n": 3475,
+      "min": 0.338697,
+      "median": 1.038641,
+      "mean": 1.114865,
+      "max": 22.337924
+     },
+     "why": null
+    },
+    {
+     "name": "HTTP server poll",
+     "source": "lab/services.py:707",
+     "kind": "loop",
+     "period_s": 0.5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "socketserver's poll timeout runs inside the services and logs nothing"
+    },
+    {
+     "name": "event stop health wait",
+     "source": "lab/udalosti.py:1075",
+     "kind": "loop",
+     "period_s": 1.0,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+    },
+    {
+     "name": "control start and stop wait",
+     "source": "lab/udalosti.py:861",
+     "kind": "loop",
+     "period_s": 0.1,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+    },
+    {
+     "name": "control memory writer loop",
+     "source": "lab/udalosti.py:116",
+     "kind": "loop",
+     "period_s": 5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+    },
+    {
+     "name": "control process batch loop",
+     "source": "lab/udalosti.py:133",
+     "kind": "loop",
+     "period_s": 0.02,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+    },
+    {
+     "name": "log segment reopen wait",
+     "source": "lab/guest_state.py:155",
+     "kind": "loop",
+     "period_s": 0.1,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in labctl segment between runs; its output goes back to the host"
+    },
+    {
+     "name": "deployment nginx workers wait",
+     "source": "lab/install.sh:114",
+     "kind": "loop",
+     "period_s": 0.5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+    },
+    {
+     "name": "deployment health wait",
+     "source": "lab/install.sh:123",
+     "kind": "loop",
+     "period_s": 1.0,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+    },
+    {
+     "name": "PostgreSQL autovacuum launcher",
+     "source": "lab/hyptcn-lab-postgresql.conf:13",
+     "kind": "system",
+     "period_s": 22.333333,
+     "random_s": 0,
+     "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+     "lines": 0,
+     "spacings": null,
+     "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+    },
+    {
+     "name": "PostgreSQL checkpointer",
+     "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+     "kind": "system",
+     "period_s": 300,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+    },
+    {
+     "name": "PostgreSQL background and WAL writers",
+     "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+     "kind": "system",
+     "period_s": 0.2,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "they log nothing when they wake"
+    },
+    {
+     "name": "systemd-journald sync",
+     "source": "system: journald.conf SyncIntervalSec (default 5min)",
+     "kind": "system",
+     "period_s": 300,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "journald logs no line for its sync"
+    },
+    {
+     "name": "kernel writeback",
+     "source": "system: vm.dirty_writeback_centisecs (default 500)",
+     "kind": "system",
+     "period_s": 5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "the kernel's flusher threads log nothing"
+    },
+    {
+     "name": "systemd-timesyncd poll",
+     "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+     "kind": "system",
+     "period_s": 32,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "timesyncd logs a change of its synchronization, not every poll"
+    }
+   ],
+   "b": [
+    {
+     "name": "hyptcn-lab@ restart loop",
+     "source": "lab/hyptcn-lab@.service:16",
+     "kind": "restart",
+     "period_s": 3.25,
+     "random_s": 0,
+     "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+     "lines": 0,
+     "spacings": null,
+     "why": "no restart loop in this journal: only zla_konfiguracia_sluzby or a crash starts one"
+    },
+    {
+     "name": "nginx access log flush",
+     "source": "lab/nginx.conf:26",
+     "kind": "timer",
+     "period_s": 2,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+    },
+    {
+     "name": "hyptcn-lab-udrzba.timer",
+     "source": "lab/hyptcn-lab-udrzba.timer:7",
+     "kind": "timer",
+     "period_s": 600,
+     "random_s": [
+      0,
+      300
+     ],
+     "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+     "lines": 13,
+     "spacings": {
+      "n": 11,
+      "min": 379.978534,
+      "median": 582.012781,
+      "mean": 596.615905,
+      "max": 731.057518
+     },
+     "why": null
+    },
+    {
+     "name": "worker loop",
+     "source": "lab/services.py:631",
+     "kind": "loop",
+     "period_s": 1.0,
+     "random_s": [
+      -0.2,
+      0.2
+     ],
+     "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+     "lines": 3514,
+     "spacings": {
+      "n": 3513,
+      "min": 0.810216,
+      "median": 1.039377,
+      "mean": 1.102388,
+      "max": 21.225759
+     },
+     "why": null
+    },
+    {
+     "name": "HTTP server poll",
+     "source": "lab/services.py:707",
+     "kind": "loop",
+     "period_s": 0.5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "socketserver's poll timeout runs inside the services and logs nothing"
+    },
+    {
+     "name": "event stop health wait",
+     "source": "lab/udalosti.py:1075",
+     "kind": "loop",
+     "period_s": 1.0,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+    },
+    {
+     "name": "control start and stop wait",
+     "source": "lab/udalosti.py:861",
+     "kind": "loop",
+     "period_s": 0.1,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+    },
+    {
+     "name": "control memory writer loop",
+     "source": "lab/udalosti.py:116",
+     "kind": "loop",
+     "period_s": 5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+    },
+    {
+     "name": "control process batch loop",
+     "source": "lab/udalosti.py:133",
+     "kind": "loop",
+     "period_s": 0.02,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+    },
+    {
+     "name": "log segment reopen wait",
+     "source": "lab/guest_state.py:155",
+     "kind": "loop",
+     "period_s": 0.1,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in labctl segment between runs; its output goes back to the host"
+    },
+    {
+     "name": "deployment nginx workers wait",
+     "source": "lab/install.sh:114",
+     "kind": "loop",
+     "period_s": 0.5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+    },
+    {
+     "name": "deployment health wait",
+     "source": "lab/install.sh:123",
+     "kind": "loop",
+     "period_s": 1.0,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+    },
+    {
+     "name": "PostgreSQL autovacuum launcher",
+     "source": "lab/hyptcn-lab-postgresql.conf:13",
+     "kind": "system",
+     "period_s": 22.333333,
+     "random_s": 0,
+     "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+     "lines": 0,
+     "spacings": null,
+     "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+    },
+    {
+     "name": "PostgreSQL checkpointer",
+     "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+     "kind": "system",
+     "period_s": 300,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+    },
+    {
+     "name": "PostgreSQL background and WAL writers",
+     "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+     "kind": "system",
+     "period_s": 0.2,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "they log nothing when they wake"
+    },
+    {
+     "name": "systemd-journald sync",
+     "source": "system: journald.conf SyncIntervalSec (default 5min)",
+     "kind": "system",
+     "period_s": 300,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "journald logs no line for its sync"
+    },
+    {
+     "name": "kernel writeback",
+     "source": "system: vm.dirty_writeback_centisecs (default 500)",
+     "kind": "system",
+     "period_s": 5,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "the kernel's flusher threads log nothing"
+    },
+    {
+     "name": "systemd-timesyncd poll",
+     "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+     "kind": "system",
+     "period_s": 32,
+     "random_s": 0,
+     "journal_line": null,
+     "lines": null,
+     "spacings": null,
+     "why": "timesyncd logs a change of its synchronization, not every poll"
+    }
+   ]
+  },
+  "autovacuum_property": {
+   "a": {
+    "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+    "interval_s": 5,
+    "bounds_s": [
+     1,
+     4
+    ],
+    "median_s": null,
+    "remainder_s": null,
+    "ok": null,
+    "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+   },
+   "b": {
+    "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+    "interval_s": 5,
+    "bounds_s": [
+     1,
+     4
+    ],
+    "median_s": null,
+    "remainder_s": null,
+    "ok": null,
+    "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+   }
+  },
+  "judgment": {
+   "deploy_timeout_s": 1800,
+   "header_timeout_s": 60,
+   "tick_s": 1,
+   "drain_s": 300,
+   "stop_grace_s": 60,
+   "saturation_measure_s": 360,
+   "saturation_drain_s": 30,
+   "latency_p95_bound_ms": 1000,
+   "charged_share": 0.9,
+   "holder_share": 0.5,
+   "restart_window_s": 60,
+   "midpoint_decimals": 3,
+   "guest_sql_timeout_s": 180,
+   "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+  },
+  "lead": {
+   "step_ratio_max": 1.15,
+   "cap_factor_s": 240,
+   "proposed_cap_factor": 2,
+   "autovacuum_remainder_s": [
+    1,
+    4
+   ],
+   "write_routes": [
+    "/api/cart",
+    "/api/orders"
+   ],
+   "write_tail_over_ms": [
+    2000,
+    5000
+   ],
+   "write_tail_finding_ms": 8000,
+   "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+  }
+ },
+ "problems": [
+  "no saturation run of profile eshop: no rate proposed for eshop_low",
+  "no scenario run of scenario eshop_low on VM a",
+  "no long run of scenario eshop_low on VM a",
+  "no scenario run of scenario eshop_low on VM b",
+  "no long run of scenario eshop_low on VM b",
+  "no saturation run of profile eshop: no rate proposed for eshop_high",
+  "no scenario run of scenario eshop_high on VM a",
+  "no scenario run of scenario eshop_high on VM b",
+  "no saturation run of profile corp: no rate proposed for corp_low",
+  "no scenario run of scenario corp_low on VM a",
+  "no long run of scenario corp_low on VM a",
+  "no scenario run of scenario corp_low on VM b",
+  "no long run of scenario corp_low on VM b",
+  "no saturation run of profile corp: no rate proposed for corp_high",
+  "no scenario run of scenario corp_high on VM a",
+  "no scenario run of scenario corp_high on VM b",
+  "no deploy run on VM a",
+  "no deploy run on VM b",
+  "PostgreSQL autovacuum launcher (VM a): spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start",
+  "PostgreSQL autovacuum launcher (VM b): spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+ ],
+ "findings": [],
+ "note": "Lab test on one VM after package B5 (docs/HARNESS_V5.sk.md chapter 5 point 11, RIADENIE point 4), stage skuska: evidence of no criterion of G0 or G2. No collector, no sudo, no session, nothing in data/collections. The proposed rates are proposals: G2 determines scenarios.*.rate."
+}

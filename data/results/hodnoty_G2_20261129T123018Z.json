@@ -1,0 +1,165 @@
+{
+ "schema": "hyptcn3/stage-values/1",
+ "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+ "commit_dirty": true,
+ "date": "2026-11-29T12:31:34+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python -m tcn.hodnoty zapis G2 --protocol config/collection-v5.json --values /home/eh/hyptcn3-logs/v5/dokazy/G2/zapis2_20261129T123018Z/hodnoty_zapis2.json --record data/results/hodnoty_G2_20261129T123018Z.json --partial",
+ "n": 3,
+ "values": {
+  "stage": "G2",
+  "partial": true,
+  "protocol": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+  "protocol_sha256_before": "0c707811e1fa7d4a8f536bba537447096bf0041a849bf3f2d99df191f9d709ee",
+  "protocol_sha256_after": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d",
+  "earlier_bindings": {
+   "G0": {
+    "sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G0"
+   },
+   "G1": {
+    "sha256": "deda881de4eb1e417ca66e1801b31504649554056759a935d143c4f904ff311a",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G1"
+   }
+  },
+  "stage_binding_after": {
+   "sha256": "6a1a87b288a11749d456540127eac0f8e5d32cdb1ac0ae2340b7561ea7a7f966",
+   "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G2"
+  },
+  "paths": [
+   {
+    "path": "controls.baseline",
+    "pattern": "controls.baseline",
+    "old": null,
+    "new": {
+     "processes": [
+      -3.0,
+      5.0
+     ],
+     "MemAvailable_kb": [
+      -78497.84,
+      19769.679999999997
+     ]
+    },
+    "rule": [
+     {
+      "source": "protocol:controls.note",
+      "text": "Controls on the VM, classes A (edge) and B (volume), proposal 7.4: 7 controls and 7 paired negatives per kind, at least 60 s each, horizon 180 s from the start (skeleton B8 section 1, the lead's number), only in role test_controls with three slots per session; 70 controls fill 70 of the 72 slots and the plan records the two empty ones (skeleton section 6). Durations as the events (B8 skeleton). Package B8: every kind states its class, its doses and its occurrences per dose (per_dose; null for class A, which has no dose), the feature columns it should move (features/snapshot.py MENA) with the expected shift of each over the occurrence against the mean of the 12 rows before its start (skeleton section 4; a number, or for class B one per dose), and the module kind its candidates. baseline is the tolerance of the level part of the return predicate (skeleton section 3): null until G2, then for processes and MemAvailable_kb the band [low, high] of their change since the start of the session, the 1st to the 99th percentile in a long lab trial without events. The numbers are the author's judgment by proposal 10.9. The expected shifts (controls.kinds.*.expect) are values of G0 (the lead's answer to question Q20, 2026-11-24; finding S6 of the B8 verification): judgment by proposal 10.9, which the owner may change only before G1, and not in determined_at; G2 checks them on the lab with controls.baseline, and a kind that misses its expected shift is a finding for the lead and a change of the protocol before G3, not a new value set in silence."
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/results/skuska_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/skuska_20261129T123018Z.json",
+      "size": 115144,
+      "sha256": "ea6f76b26a330ce783e4e8497f670fd9350e1e2c3921ef7ab26e0381ce9698ca"
+     },
+     {
+      "path": "data/results/zataz_H2_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/zataz_H2_20261129T123018Z.json",
+      "size": 6803,
+      "sha256": "b781a6fb12da07853f5e97b036dfd8b36cc2f1a49ee54a11d38d5de50cbf3ea1"
+     }
+    ],
+    "derivation": "BASELINE_RULE of scripts/lab_trial.py (controls.note: the band [low, high] of the change of processes and of MemAvailable_kb since the start of the session, the 1st to the 99th percentile in a long lab trial without events; the changes of every long run of the record that sampled labctl levels (long --levels-every), pooled), the lead's answer to Q48: labctl levels every 60 s in the long runs of H2 without events, 48-long-a-eshop_high, 49-long-b-eshop_high, 50-long-a-corp_high, 51-long-b-corp_high; changes pooled: processes 268, MemAvailable_kb 268"
+   },
+   {
+    "path": "profiles.corp.max_concurrent",
+    "pattern": "profiles.*.max_concurrent",
+    "old": 4345,
+    "new": 2150,
+    "rule": [
+     {
+      "source": "protocol:profiles.corp.note",
+      "text": "Profile corp (proposal 5.2): an employee logs in with a password (lab/seed.py employee_password), then takes a number of document actions drawn uniformly from actions, each drawn by shares: a document list page (drawn Zipf over the pages of page_size documents), a download (drawn Zipf over the seeded documents), an upload (document_sizes) or a report request, which the worker runs as three subprocesses and whose status the employee checks once. Zipf has the exponent zipf_s. The login wave is arrivals.peak_at wave_start. actions, shares, page_size and zipf_s are the author's judgment. max_concurrent 250 is preliminary until G2 (determined_at G2; the lead's answer to Q5, 2026-11-24): G2 sets it to twice the largest number of user sessions in progress at rate high in its long run, after a cap that does not bind for that run; 250 is the author's judgment of the first value, and the lab test on the VM measured that it binds at 8 user sessions per second. The saturation series of G2 runs on a copy whose max_concurrent is at least 4 x 60 x its highest rate (scenario_rule.basis)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop súbežnosti profilov (`profiles.*.max_concurrent`) | G2 | dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5) |",
+      "cells": {
+       "value": "strop súbežnosti profilov (`profiles.*.max_concurrent`)",
+       "stage": "G2",
+       "rule": "dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/results/skuska_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/skuska_20261129T123018Z.json",
+      "size": 115144,
+      "sha256": "ea6f76b26a330ce783e4e8497f670fd9350e1e2c3921ef7ab26e0381ce9698ca"
+     },
+     {
+      "path": "data/results/zataz_H2_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/zataz_H2_20261129T123018Z.json",
+      "size": 6803,
+      "sha256": "b781a6fb12da07853f5e97b036dfd8b36cc2f1a49ee54a11d38d5de50cbf3ea1"
+     }
+    ],
+    "derivation": "MAX_CONCURRENT_RULE of scripts/lab_trial.py (per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only); one cap for both VMs, the largest: VM a ran 50-long-a-corp_high at rate 18.1016 with active_max 1073, so 2146 (load beside it quiet, Q70); VM b ran 51-long-b-corp_high at rate 18.1016 with active_max 1075, so 2150 (load beside it quiet, Q70); the cap 2150 replaces the preliminary one of Zápis 1"
+   },
+   {
+    "path": "profiles.eshop.max_concurrent",
+    "pattern": "profiles.*.max_concurrent",
+    "old": 24576,
+    "new": 12826,
+    "rule": [
+     {
+      "source": "protocol:profiles.eshop.note",
+      "text": "Profile eshop (proposal 5.2): customers' user sessions as a funnel against the catalog, the cart, the orders and the static files of the lab (lab/services.py, lab/nginx.conf; objects of lab/seed.py). order_share is proposal 5.7, zipf_s skeleton section 2. max_concurrent 500 is preliminary until G2 (determined_at G2; the lead's answer to Q5, 2026-11-24): G2 sets it to twice the largest number of user sessions in progress at rate high in its long run, after a cap that does not bind for that run; 500 is the author's judgment of the first value (a user session of about 9 requests lasts about a minute, so about 60 x rate are in progress at the peak), and the lab test on the VM measured that it binds at 8 user sessions per second. The saturation series of G2 runs on a copy whose max_concurrent is at least 4 x 60 x its highest rate (scenario_rule.basis)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop súbežnosti profilov (`profiles.*.max_concurrent`) | G2 | dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5) |",
+      "cells": {
+       "value": "strop súbežnosti profilov (`profiles.*.max_concurrent`)",
+       "stage": "G2",
+       "rule": "dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/results/skuska_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/skuska_20261129T123018Z.json",
+      "size": 115144,
+      "sha256": "ea6f76b26a330ce783e4e8497f670fd9350e1e2c3921ef7ab26e0381ce9698ca"
+     },
+     {
+      "path": "data/results/zataz_H2_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/zataz_H2_20261129T123018Z.json",
+      "size": 6803,
+      "sha256": "b781a6fb12da07853f5e97b036dfd8b36cc2f1a49ee54a11d38d5de50cbf3ea1"
+     }
+    ],
+    "derivation": "MAX_CONCURRENT_RULE of scripts/lab_trial.py (per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only); one cap for both VMs, the largest: VM a ran 48-long-a-eshop_high at rate 102.4 with active_max 6413, so 12826 (load beside it quiet, Q70); VM b ran 49-long-b-eshop_high at rate 102.4 with active_max 6397, so 12794 (load beside it quiet, Q70); the cap 12826 replaces the preliminary one of Zápis 1"
+   }
+  ],
+  "values_file": {
+   "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zapis2_20261129T123018Z/hodnoty_zapis2.json",
+   "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zapis2_20261129T123018Z/hodnoty_zapis2.json",
+   "sha256": "68d699b99ad22eaf21836871d56ce740e5e31dc35a72eba350cbf2c25d70f0f2",
+   "note": "Zápis 2 of G2 (map H0 point C): the caps and controls.baseline, a partial write; made by dokazy/G2/zapis2.py from the records named in the sources."
+  },
+  "checks": {
+   "loader": "collection.protocol accepted the new file",
+   "selfcheck": {
+    "stage": "G0",
+    "modes": [
+     "campaign",
+     "rehearsal"
+    ],
+    "passed": true
+   },
+   "form": "json.dumps(doc, indent=2) + newline, the form of config/collection-v5.json and scripts/lab_trial.py copies",
+   "earlier_bindings": "equal before and after"
+  },
+  "selftest_due": "the bytes of the protocol file changed: before the next capture a new record of the audit self-test is due (python3 scripts/audit_selftest.py --protocol P; scripts/audit_selftest.py require_selftest binds the file's sha256 and scripts/collection.py run refuses a capture without a passed record for it)",
+  "rule": "the lead's answer to Q66 (one writer for every stage): only the concrete paths of determined_at.<stage> are written, a wildcard expanded to the keys of the file; any other path is refused by name before anything is written, and a final write names every path of the stage; gates.stage_binding of every earlier stage is equal before and after; the loader and protocol_v5.selfcheck in both plan modes pass on the new file, at stage G0 for a partial write and at the stage for a final one; the bytes keep FORM_RULE; the protocol and the record go to temporary files, the record is linked to its name (refused when it exists) and the protocol renamed over the file; no value has a default"
+ },
+ "note": "Provenance of values a stage after G0 determines (proposal 10.9), written by python -m tcn.hodnoty zapis; not a measurement, the sources hold the measurements."
+}

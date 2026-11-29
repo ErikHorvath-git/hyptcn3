@@ -119,7 +119,7 @@
         "step_s": 30,
         "note": "The envelope of the open loop (proposal 5.3, skeleton B5 section 2; scripts/host_traffic.py draw_envelope), drawn from the session's traffic seed over [0, dur]: a linear ramp from level 0 over [0, ramp_s], inside the warmup; one slow wave mean * (1 - amplitude * cos(2 pi (t - start) / period)) with the period in wave_period_s (20 to 40 minutes, skeleton section 2), the mean in wave_mean, the amplitude in wave_amplitude and the start of a cycle in [warmup, warmup + period); one short peak of level 1 lasting peak_s (2 to 4 minutes, skeleton section 2), a trapezoid whose two flanks take peak_edge_share of it each, inside [warmup, dur]. An envelope whose peak-to-mean over [warmup, dur] is below scenario_rule.min_peak_to_mean is drawn again. The envelope is piecewise linear with knots every step_s. ramp_s 120 is warmup_s; wave_mean, wave_amplitude, peak_edge_share and step_s are the author's judgment. peak_at uniform: the peak lies anywhere in [warmup, dur] (a sale)."
       },
-      "max_concurrent": 24576,
+      "max_concurrent": 12826,
       "client_errors": {
         "share": 0.02,
         "statuses": [
@@ -183,7 +183,7 @@
         "step_s": 30,
         "note": "The envelope of the open loop (proposal 5.3, skeleton B5 section 2; scripts/host_traffic.py draw_envelope), drawn from the session's traffic seed over [0, dur]: a linear ramp from level 0 over [0, ramp_s], inside the warmup; one slow wave mean * (1 - amplitude * cos(2 pi (t - start) / period)) with the period in wave_period_s (20 to 40 minutes, skeleton section 2), the mean in wave_mean, the amplitude in wave_amplitude and the start of a cycle in [warmup, warmup + period); one short peak of level 1 lasting peak_s (2 to 4 minutes, skeleton section 2), a trapezoid whose two flanks take peak_edge_share of it each, inside [warmup, dur]. An envelope whose peak-to-mean over [warmup, dur] is below scenario_rule.min_peak_to_mean is drawn again. The envelope is piecewise linear with knots every step_s. ramp_s 120 is warmup_s; wave_mean, wave_amplitude, peak_edge_share and step_s are the author's judgment. peak_at wave_start: the peak begins where a cycle of the slow wave begins (its lowest level), the login wave at the beginning of the slow wave (skeleton section 2): every corp user session begins with a login."
       },
-      "max_concurrent": 4345,
+      "max_concurrent": 2150,
       "client_errors": {
         "share": 0.02,
         "statuses": [
@@ -413,7 +413,16 @@
       360
     ],
     "horizon_s": 180,
-    "baseline": null,
+    "baseline": {
+      "processes": [
+        -3.0,
+        5.0
+      ],
+      "MemAvailable_kb": [
+        -78497.84,
+        19769.679999999997
+      ]
+    },
     "note": "Controls on the VM, classes A (edge) and B (volume), proposal 7.4: 7 controls and 7 paired negatives per kind, at least 60 s each, horizon 180 s from the start (skeleton B8 section 1, the lead's number), only in role test_controls with three slots per session; 70 controls fill 70 of the 72 slots and the plan records the two empty ones (skeleton section 6). Durations as the events (B8 skeleton). Package B8: every kind states its class, its doses and its occurrences per dose (per_dose; null for class A, which has no dose), the feature columns it should move (features/snapshot.py MENA) with the expected shift of each over the occurrence against the mean of the 12 rows before its start (skeleton section 4; a number, or for class B one per dose), and the module kind its candidates. baseline is the tolerance of the level part of the return predicate (skeleton section 3): null until G2, then for processes and MemAvailable_kb the band [low, high] of their change since the start of the session, the 1st to the 99th percentile in a long lab trial without events. The numbers are the author's judgment by proposal 10.9. The expected shifts (controls.kinds.*.expect) are values of G0 (the lead's answer to question Q20, 2026-11-24; finding S6 of the B8 verification): judgment by proposal 10.9, which the owner may change only before G1, and not in determined_at; G2 checks them on the lab with controls.baseline, and a kind that misses its expected shift is a finding for the lead and a change of the protocol before G3, not a new value set in silence."
   },
   "streams": {

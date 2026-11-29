@@ -1,0 +1,192 @@
+{
+ "schema": "hyptcn3/g2-reserve/1",
+ "stage": "skuska",
+ "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+ "commit_dirty": true,
+ "date": "2026-11-29T12:30:48+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python3 -I /home/eh/hyptcn3-logs/v5/dokazy/G2/rezerva_suhrn.py /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/cpu.jsonl data/results/rezerva_H2_20261129T123018Z.json /mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high /mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high /mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high /mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high",
+ "n": 4,
+ "values": {
+  "rule": "Per step of a series, and per long or scenario run, in its measure phase (the request log's header start_unix plus the\nmono bounds of the interval log's measure intervals):\n- cpu: the QEMU of the run's VM (the sampler's qemu-<vm>, the pid of result.json), its utime + stime of one sampling\n  interval (sleep 5 plus the sampler's own time; 1000 ticks is both vCPUs busy, CLK_TCK 100), over the pairs of\n  consecutive samples inside the phase at most MAX_GAP_S apart: n, p50, p90 and p99 (nearest rank) and the share at\n  or above FULL_TICKS. The lead's check of Q90 and Q91: a long run at rate high passes it with that share below\n  SHARE_BOUND; a check, not a criterion.\n- busiest_second: the most requests that started within one second (sliding, t_start_mono), every route and phase of\n  the log, and within the measure phase. For a served step the rule of B19 (Q91, Q92: LISTEN_BACKLOG 16384 holds while\n  the busiest second times the client's timeout of 10 s stays within it) is judged: ok, or over.\nA series also gets its cpu over every step's measure phase.",
+  "full_ticks": 950,
+  "share_bound": 0.05,
+  "max_gap_s": 6,
+  "listen_backlog": 16384,
+  "timeout_s": 10,
+  "sampler": {
+   "script": "/home/eh/hyptcn3-logs/v5/dokazy/G2/cpu.sh",
+   "script_sha256": "f8aa712300f2a5c3f23cf4017c0533dcbbf24e7414c8cc4991296e8bc3fed4f8",
+   "file": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/cpu.jsonl",
+   "file_sha256": "7d508b0977a080bcbb09b2f6906ca809262c450cd04fb684212c1e8f38402638",
+   "samples": 30153,
+   "first": "2026-11-27T07:05:02Z",
+   "last": "2026-11-29T12:30:27Z"
+  },
+  "summarizer_sha256": "f67109c1b58fbcaa7dfdb56a328f545c86a95b2a3b495139f25bc208350c4b95",
+  "runs": [
+   {
+    "run": "48-long-a-eshop_high",
+    "step": "long",
+    "vm": "a",
+    "profile": "eshop",
+    "scenario": "eshop_high",
+    "qemu": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-a",
+    "rate": 102.4,
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high",
+    "window": [
+     1795939063.96,
+     1795942664.44
+    ],
+    "cpu": {
+     "n": 712,
+     "p50": 683,
+     "p90": 948,
+     "p99": 1089,
+     "share_full": 0.0997
+    },
+    "busiest_second": {
+     "all_phases": {
+      "requests": 1096,
+      "from_mono": 3282.589124
+     },
+     "measure": {
+      "requests": 1096,
+      "from_mono": 3282.589124
+     }
+    },
+    "cpu_check": {
+     "share_bound": 0.05,
+     "ok": false
+    }
+   },
+   {
+    "run": "49-long-b-eshop_high",
+    "step": "long",
+    "vm": "b",
+    "profile": "eshop",
+    "scenario": "eshop_high",
+    "qemu": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-b",
+    "rate": 102.4,
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high",
+    "window": [
+     1795943265.437,
+     1795946865.928
+    ],
+    "cpu": {
+     "n": 712,
+     "p50": 716,
+     "p90": 959,
+     "p99": 1084,
+     "share_full": 0.1096
+    },
+    "busiest_second": {
+     "all_phases": {
+      "requests": 1093,
+      "from_mono": 3272.319927
+     },
+     "measure": {
+      "requests": 1093,
+      "from_mono": 3272.319927
+     }
+    },
+    "cpu_check": {
+     "share_bound": 0.05,
+     "ok": false
+    }
+   },
+   {
+    "run": "50-long-a-corp_high",
+    "step": "long",
+    "vm": "a",
+    "profile": "corp",
+    "scenario": "corp_high",
+    "qemu": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-a",
+    "rate": 18.1016,
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high",
+    "window": [
+     1795947403.391,
+     1795951003.861
+    ],
+    "cpu": {
+     "n": 713,
+     "p50": 479,
+     "p90": 555,
+     "p99": 885,
+     "share_full": 0.0014
+    },
+    "busiest_second": {
+     "all_phases": {
+      "requests": 151,
+      "from_mono": 1666.349411
+     },
+     "measure": {
+      "requests": 151,
+      "from_mono": 1666.349411
+     }
+    },
+    "cpu_check": {
+     "share_bound": 0.05,
+     "ok": true
+    }
+   },
+   {
+    "run": "51-long-b-corp_high",
+    "step": "long",
+    "vm": "b",
+    "profile": "corp",
+    "scenario": "corp_high",
+    "qemu": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-b",
+    "rate": 18.1016,
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high",
+    "window": [
+     1795951453.966,
+     1795955054.537
+    ],
+    "cpu": {
+     "n": 714,
+     "p50": 475,
+     "p90": 553,
+     "p99": 891,
+     "share_full": 0.0028
+    },
+    "busiest_second": {
+     "all_phases": {
+      "requests": 148,
+      "from_mono": 1666.959112
+     },
+     "measure": {
+      "requests": 148,
+      "from_mono": 1666.959112
+     }
+    },
+    "cpu_check": {
+     "share_bound": 0.05,
+     "ok": true
+    }
+   }
+  ]
+ },
+ "note": "The CPU of the lab VMs and the busiest second of the runs of H2, for the lead's checks of Q90 and Q91 and the rule of B19; not a measurement of a guest."
+}

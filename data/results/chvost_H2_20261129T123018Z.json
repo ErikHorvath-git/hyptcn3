@@ -1,0 +1,411 @@
+{
+ "schema": "hyptcn3/g2-write-tail/1",
+ "stage": "skuska",
+ "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+ "commit_dirty": true,
+ "date": "2026-11-29T12:31:15+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": ".venv/bin/python -B /home/eh/hyptcn3-logs/v5/dokazy/G2/chvost_suhrn.py data/results/chvost_H2_20261129T123018Z.json /mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high /mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high /mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high /mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/27-long-a-eshop_high /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/33-long-a-eshop_high /mnt/ssd/hyptcn3-work/h2behy/35-long-a-eshop_high",
+ "n": 7,
+ "values": {
+  "rule": "The tail of the cart and order requests of long runs of H2 side by side, never typed by hand (the lead's answers to Q89, addition 1: \"vedľa behu 27 a 33, nech je vidno, že B19 chvost skrátil\", and to Q91: p99, max and the counts over 2 s and over 5 s in every long run, a max over 8 s a finding).",
+  "lead": {
+   "step_ratio_max": 1.15,
+   "cap_factor_s": 240,
+   "proposed_cap_factor": 2,
+   "autovacuum_remainder_s": [
+    1,
+    4
+   ],
+   "write_routes": [
+    "/api/cart",
+    "/api/orders"
+   ],
+   "write_tail_over_ms": [
+    2000,
+    5000
+   ],
+   "write_tail_finding_ms": 8000,
+   "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+  },
+  "summarizer_sha256": "d2a0b0cb007a892efa56f11f1e0ef129e50f5d7c02891310eb67f28d94ed6512",
+  "runs": [
+   {
+    "run": "48-long-a-eshop_high",
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/48-long-a-eshop_high",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "rate": 102.4,
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "tail_from": "result.json",
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {
+      "GET /api/cart": {
+       "requests": 30381,
+       "p99_ms": 852.633,
+       "max_ms": 3548.754,
+       "over_2000_ms": 21,
+       "over_5000_ms": 0
+      },
+      "POST /api/cart": {
+       "requests": 45260,
+       "p99_ms": 1499.502,
+       "max_ms": 3581.114,
+       "over_2000_ms": 144,
+       "over_5000_ms": 0
+      },
+      "POST /api/orders": {
+       "requests": 22655,
+       "p99_ms": 1546.897,
+       "max_ms": 3697.611,
+       "over_2000_ms": 94,
+       "over_5000_ms": 0
+      }
+     },
+     "all": {
+      "requests": 98296,
+      "p99_ms": 1409.13,
+      "max_ms": 3697.611,
+      "over_2000_ms": 259,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "findings": [],
+    "problems": []
+   },
+   {
+    "run": "49-long-b-eshop_high",
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/49-long-b-eshop_high",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "rate": 102.4,
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "tail_from": "result.json",
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {
+      "GET /api/cart": {
+       "requests": 30379,
+       "p99_ms": 291.834,
+       "max_ms": 1608.106,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      },
+      "POST /api/cart": {
+       "requests": 45259,
+       "p99_ms": 917.703,
+       "max_ms": 2296.949,
+       "over_2000_ms": 5,
+       "over_5000_ms": 0
+      },
+      "POST /api/orders": {
+       "requests": 22655,
+       "p99_ms": 933.434,
+       "max_ms": 2279.186,
+       "over_2000_ms": 3,
+       "over_5000_ms": 0
+      }
+     },
+     "all": {
+      "requests": 98293,
+      "p99_ms": 833.294,
+      "max_ms": 2296.949,
+      "over_2000_ms": 8,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "findings": [],
+    "problems": []
+   },
+   {
+    "run": "50-long-a-corp_high",
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/50-long-a-corp_high",
+    "vm": "a",
+    "scenario": "corp_high",
+    "rate": 18.1016,
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "tail_from": "result.json",
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {},
+     "all": {
+      "requests": 0,
+      "p99_ms": null,
+      "max_ms": null,
+      "over_2000_ms": 0,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "findings": [],
+    "problems": []
+   },
+   {
+    "run": "51-long-b-corp_high",
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/51-long-b-corp_high",
+    "vm": "b",
+    "scenario": "corp_high",
+    "rate": 18.1016,
+    "commit": "1372caba44c6070d2313448b9fb8311149272f1c",
+    "tail_from": "result.json",
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {},
+     "all": {
+      "requests": 0,
+      "p99_ms": null,
+      "max_ms": null,
+      "over_2000_ms": 0,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "findings": [],
+    "problems": []
+   },
+   {
+    "run": "27-long-a-eshop_high",
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/27-long-a-eshop_high",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "rate": 93.9016,
+    "commit": "3cdba19d4ed243475cb21554db4364602c05c713",
+    "tail_from": "computed now",
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {
+      "GET /api/cart": {
+       "requests": 27831,
+       "p99_ms": 683.727,
+       "max_ms": 2167.9,
+       "over_2000_ms": 3,
+       "over_5000_ms": 0
+      },
+      "POST /api/cart": {
+       "requests": 41463,
+       "p99_ms": 1383.878,
+       "max_ms": 2675.064,
+       "over_2000_ms": 60,
+       "over_5000_ms": 0
+      },
+      "POST /api/orders": {
+       "requests": 20733,
+       "p99_ms": 1390.943,
+       "max_ms": 2694.119,
+       "over_2000_ms": 32,
+       "over_5000_ms": 0
+      }
+     },
+     "all": {
+      "requests": 90027,
+      "p99_ms": 1266.432,
+      "max_ms": 2694.119,
+      "over_2000_ms": 95,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "findings": [],
+    "problems": []
+   },
+   {
+    "run": "33-long-a-eshop_high",
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/33-long-a-eshop_high",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "rate": 93.9016,
+    "commit": "58d9b70bc3332aa229f4c392f358b64601b979b6",
+    "tail_from": "computed now",
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {
+      "GET /api/cart": {
+       "requests": 27831,
+       "p99_ms": 777.91,
+       "max_ms": 3024.03,
+       "over_2000_ms": 6,
+       "over_5000_ms": 0
+      },
+      "POST /api/cart": {
+       "requests": 41463,
+       "p99_ms": 1591.493,
+       "max_ms": 3371.289,
+       "over_2000_ms": 108,
+       "over_5000_ms": 0
+      },
+      "POST /api/orders": {
+       "requests": 20734,
+       "p99_ms": 1562.601,
+       "max_ms": 3023.642,
+       "over_2000_ms": 60,
+       "over_5000_ms": 0
+      }
+     },
+     "all": {
+      "requests": 90028,
+      "p99_ms": 1448.753,
+      "max_ms": 3371.289,
+      "over_2000_ms": 174,
+      "over_5000_ms": 0
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "findings": [],
+    "problems": []
+   },
+   {
+    "run": "35-long-a-eshop_high",
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/35-long-a-eshop_high",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "rate": 93.9016,
+    "commit": "58d9b70bc3332aa229f4c392f358b64601b979b6",
+    "tail_from": "computed now",
+    "write_tail": {
+     "routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "phase": "measure",
+     "event_windows": [],
+     "by_request": {
+      "GET /api/cart": {
+       "requests": 27831,
+       "p99_ms": 649.009,
+       "max_ms": 10057.364,
+       "over_2000_ms": 30,
+       "over_5000_ms": 1
+      },
+      "POST /api/cart": {
+       "requests": 41462,
+       "p99_ms": 1361.485,
+       "max_ms": 10015.196,
+       "over_2000_ms": 103,
+       "over_5000_ms": 3
+      },
+      "POST /api/orders": {
+       "requests": 20735,
+       "p99_ms": 1450.619,
+       "max_ms": 10061.045,
+       "over_2000_ms": 64,
+       "over_5000_ms": 1
+      }
+     },
+     "all": {
+      "requests": 90028,
+      "p99_ms": 1255.296,
+      "max_ms": 10061.045,
+      "over_2000_ms": 197,
+      "over_5000_ms": 5
+     },
+     "in_events": {
+      "by_request": {},
+      "all": {
+       "requests": 0,
+       "p99_ms": null,
+       "max_ms": null,
+       "over_2000_ms": 0,
+       "over_5000_ms": 0
+      }
+     }
+    },
+    "findings": [
+     "the longest cart or order request of the measure phase lasted 10061.045 ms, over 8000 ms: a finding for the lead (Q91), not a problem of the run"
+    ],
+    "problems": []
+   }
+  ]
+ },
+ "findings": [
+  "35-long-a-eshop_high: the longest cart or order request of the measure phase lasted 10061.045 ms, over 8000 ms: a finding for the lead (Q91), not a problem of the run"
+ ],
+ "note": "The tail of the cart and order requests of long runs of H2, for the lead (Q89, Q91); not a measurement of a guest."
+}
