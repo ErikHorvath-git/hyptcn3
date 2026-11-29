@@ -1,0 +1,63 @@
+{
+ "schema": "hyptcn3/gate-record/1",
+ "date": "2026-11-29T02:29:17+00:00",
+ "commit": "2c558b7201dc8f202eeaab10e571672ef83410bc",
+ "host": "debian",
+ "guest": "pozri dokazy jednotlivych kriterii",
+ "command": "bash data/results/g0_20261128T224513Z/g0_dokazy.sh (on 2c558b7); criteria and verification from dokazy/G0/kriteria8.py and dokazy/G0/overenie.py",
+ "n": 7,
+ "values": {
+  "stage": "G0",
+  "protocol": "config/collection-v5.json",
+  "protocol_sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+  "protocol_hash_rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G0",
+  "measurement_sha256": "c041f5a2540a1a880c9a038e1993295cb5785cb9d7d1fc4c10ac856163990a8f",
+  "harness_sha256": "569d6d329f72bed83f41fdabfc0934be76a9029dd6411c091cc229f21ea57bcb",
+  "criteria": {
+   "tests": {
+    "passed": true,
+    "evidence": "data/results/g0_20261128T224513Z/pytest.log; data/results/g0_20261128T224513Z/check_claims.log"
+   },
+   "protocol_selfcheck": {
+    "passed": true,
+    "evidence": "data/results/g0_20261128T224513Z/selfcheck_campaign.log; data/results/g0_20261128T224513Z/selfcheck_rehearsal.log; data/results/g0_20261128T224513Z/selfcheck_errors.log"
+   },
+   "audit_selftest": {
+    "passed": true,
+    "evidence": "data/results/g0_20261128T224513Z/audit_selftest_require.log; data/results/audit_selftest_20261128T213149Z.json"
+   },
+   "corpus_to_training": {
+    "passed": true,
+    "evidence": "data/results/g0_20261128T224513Z/corpus_to_training_row.log; data/results/g0_20261128T224513Z/corpus_to_training_file.log; data/results/g0_20261128T224513Z/corpus_to_training_row.txt"
+   },
+   "analysis_plan_bound": {
+    "passed": true,
+    "evidence": "data/results/g0_20261128T224513Z/analysis_plan_bound_row.log; data/results/g0_20261128T224513Z/analysis_plan_bound_all.log; data/results/g0_20261128T224513Z/selfcheck_campaign.log; data/results/g0_20261128T224513Z/selfcheck_rehearsal.log; data/results/g0_20261128T224513Z/analysis_plan_bound_row.txt"
+   },
+   "test_sealed": {
+    "passed": true,
+    "evidence": "data/results/g0_20261128T224513Z/test_sealed_row.log; data/results/g0_20261128T224513Z/test_sealed_pecat.log; data/results/g0_20261128T224513Z/test_sealed_finalne.log; data/results/g0_20261128T224513Z/test_sealed_row.txt"
+   },
+   "audit_probes_reproduced": {
+    "passed": true,
+    "evidence": "data/results/g0_20261128T224513Z/audit_probes.log; data/results/g0_20261128T224513Z/b10_pred_po/MANIFEST.log; data/results/g0_20261128T224513Z/b10_pred_po/SUHRN.md; data/results/g0_20261128T224513Z/b10_pred_po/pred.xml; data/results/g0_20261128T224513Z/b10_pred_po/po.xml; data/results/g0_20261128T224513Z/b10_pred_po/pred.log; data/results/g0_20261128T224513Z/b10_pred_po/po.log; data/results/g0_20261128T224513Z/b10_pred_po/ids.json; data/results/g0_20261128T224513Z/b10_pred_po/pred_runs.json; data/results/g0_20261128T224513Z/b10_pred_po/pred_later.json; data/results/g0_20261128T224513Z/b10_pred_po/sondy"
+   }
+  },
+  "verification": {
+   "independent": true,
+   "by": "claude-opus-5-5, a new agent without the executor's context (docs/HARNESS_V5.sk.md, chapter 1); its answer is in data/results/overenie_G0_20261129T022912Z.json (values; the answer's sha256 01b0b8abc4457a825ddb1747bff6f698aa7dba5422a99b955e462034834f92d2)",
+   "verdicts": {
+    "tests": "confirmed",
+    "protocol_selfcheck": "confirmed",
+    "audit_selftest": "confirmed",
+    "corpus_to_training": "confirmed",
+    "analysis_plan_bound": "confirmed",
+    "test_sealed": "confirmed",
+    "audit_probes_reproduced": "confirmed"
+   }
+  },
+  "passed": true,
+  "problems": []
+ },
+ "note": "Zaznam stupna pripravenosti protokolu v5; nie je to meranie. Platnost pocita scripts/gates.py status."
+}

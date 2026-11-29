@@ -1,0 +1,10 @@
+# commit 2c558b7201dc8f202eeaab10e571672ef83410bc
+# date 2026-11-29T01:12:56Z
+# host debian
+# git status --porcelain (only this evidence directory, when clean):
+#   ?? data/results/g0_20261128T224513Z/
+# command nice -n 19 .venv/bin/python -B -m pytest -q -p no:cacheprovider tcn/tests/test_pecat.py
+........................................................................ [ 79%]
+...................                                                      [100%]
+91 passed in 5.71s
+exit 0
