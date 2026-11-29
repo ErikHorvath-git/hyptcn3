@@ -1,0 +1,672 @@
+{
+ "schema": "hyptcn3/g2-reserve/1",
+ "stage": "skuska",
+ "commit": "e647b37ee9ac76815a03eb5129c2240e6a9e261c",
+ "commit_dirty": true,
+ "date": "2026-11-29T06:51:06+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python3 -I /home/eh/hyptcn3-logs/v5/dokazy/G2/rezerva_suhrn.py /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/cpu.jsonl data/results/rezerva_H2_20261129T065044Z.json /mnt/ssd/hyptcn3-work/h2behy/44-saturation-a-eshop /mnt/ssd/hyptcn3-work/h2behy/45-saturation-a-corp /mnt/ssd/hyptcn3-work/h2behy/46-saturation-b-eshop /mnt/ssd/hyptcn3-work/h2behy/47-saturation-b-corp",
+ "n": 4,
+ "values": {
+  "rule": "Per step of a series, and per long or scenario run, in its measure phase (the request log's header start_unix plus the\nmono bounds of the interval log's measure intervals):\n- cpu: the QEMU of the run's VM (the sampler's qemu-<vm>, the pid of result.json), its utime + stime of one sampling\n  interval (sleep 5 plus the sampler's own time; 1000 ticks is both vCPUs busy, CLK_TCK 100), over the pairs of\n  consecutive samples inside the phase at most MAX_GAP_S apart: n, p50, p90 and p99 (nearest rank) and the share at\n  or above FULL_TICKS. The lead's check of Q90 and Q91: a long run at rate high passes it with that share below\n  SHARE_BOUND; a check, not a criterion.\n- busiest_second: the most requests that started within one second (sliding, t_start_mono), every route and phase of\n  the log, and within the measure phase. For a served step the rule of B19 (Q91, Q92: LISTEN_BACKLOG 16384 holds while\n  the busiest second times the client's timeout of 10 s stays within it) is judged: ok, or over.\nA series also gets its cpu over every step's measure phase.",
+  "full_ticks": 950,
+  "share_bound": 0.05,
+  "max_gap_s": 6,
+  "listen_backlog": 16384,
+  "timeout_s": 10,
+  "sampler": {
+   "script": "/home/eh/hyptcn3-logs/v5/dokazy/G2/cpu.sh",
+   "script_sha256": "f8aa712300f2a5c3f23cf4017c0533dcbbf24e7414c8cc4991296e8bc3fed4f8",
+   "file": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/cpu.jsonl",
+   "file_sha256": "13831a0267fadce5c55c64b3c24ab4faf57bad8b614262845ecfb1260a57eb36",
+   "samples": 26120,
+   "first": "2026-11-27T07:05:02Z",
+   "last": "2026-11-29T06:50:50Z"
+  },
+  "summarizer_sha256": "f67109c1b58fbcaa7dfdb56a328f545c86a95b2a3b495139f25bc208350c4b95",
+  "runs": [
+   {
+    "run": "44-saturation-a-eshop",
+    "step": "saturation",
+    "vm": "a",
+    "profile": "eshop",
+    "scenario": "eshop_high",
+    "qemu": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-a",
+    "steps": [
+     {
+      "step": "step-01",
+      "rate": 32.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/44-saturation-a-eshop/step-01",
+      "window": [
+       1795919777.822,
+       1795920137.796
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 489,
+       "p90": 679,
+       "p99": 707,
+       "share_full": 0.0
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 356,
+        "from_mono": 344.347319
+       },
+       "measure": {
+        "requests": 356,
+        "from_mono": 344.347319
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 3560,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-02",
+      "rate": 64.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/44-saturation-a-eshop/step-02",
+      "window": [
+       1795920291.189,
+       1795920651.296
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 536,
+       "p90": 922,
+       "p99": 1011,
+       "share_full": 0.0429
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 661,
+        "from_mono": 405.214889
+       },
+       "measure": {
+        "requests": 661,
+        "from_mono": 405.214889
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 6610,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-03",
+      "rate": 128.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/44-saturation-a-eshop/step-03",
+      "window": [
+       1795920807.512,
+       1795921167.548
+      ],
+      "cpu": {
+       "n": 71,
+       "p50": 823,
+       "p90": 1135,
+       "p99": 1174,
+       "share_full": 0.3944
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 1259,
+        "from_mono": 408.080045
+       },
+       "measure": {
+        "requests": 1259,
+        "from_mono": 408.080045
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 12590,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-04",
+      "rate": 256.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/44-saturation-a-eshop/step-04",
+      "window": [
+       1795921330.682,
+       1795921690.713
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 1165,
+       "p90": 1203,
+       "p99": 1216,
+       "share_full": 0.6571
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 1656,
+        "from_mono": 305.854701
+       },
+       "measure": {
+        "requests": 1656,
+        "from_mono": 305.854701
+       }
+      }
+     }
+    ],
+    "cpu": {
+     "n": 281,
+     "p50": 758,
+     "p90": 1172,
+     "p99": 1210,
+     "share_full": 0.274
+    }
+   },
+   {
+    "run": "45-saturation-a-corp",
+    "step": "saturation",
+    "vm": "a",
+    "profile": "corp",
+    "scenario": "corp_high",
+    "qemu": {
+     "pid": 1091656,
+     "start_ticks": 343047456,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-a",
+    "steps": [
+     {
+      "step": "step-01",
+      "rate": 16.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/45-saturation-a-corp/step-01",
+      "window": [
+       1795921986.654,
+       1795922346.839
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 435,
+       "p90": 800,
+       "p99": 881,
+       "share_full": 0.0
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 130,
+        "from_mono": 259.591323
+       },
+       "measure": {
+        "requests": 130,
+        "from_mono": 259.591323
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1300,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-02",
+      "rate": 32.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/45-saturation-a-corp/step-02",
+      "window": [
+       1795922498.089,
+       1795922858.001
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 642,
+       "p90": 1043,
+       "p99": 1050,
+       "share_full": 0.4286
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 189,
+        "from_mono": 456.336343
+       },
+       "measure": {
+        "requests": 189,
+        "from_mono": 456.336343
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-03",
+      "rate": 22.627,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/45-saturation-a-corp/step-03",
+      "window": [
+       1795923012.79,
+       1795923372.798
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 479,
+       "p90": 1013,
+       "p99": 1053,
+       "share_full": 0.1571
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 171,
+        "from_mono": 258.932986
+       },
+       "measure": {
+        "requests": 171,
+        "from_mono": 258.932986
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1710,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-04",
+      "rate": 26.908,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/45-saturation-a-corp/step-04",
+      "window": [
+       1795923525.0,
+       1795923884.973
+      ],
+      "cpu": {
+       "n": 71,
+       "p50": 635,
+       "p90": 1049,
+       "p99": 1066,
+       "share_full": 0.3239
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 199,
+        "from_mono": 350.981773
+       },
+       "measure": {
+        "requests": 199,
+        "from_mono": 350.981773
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-05",
+      "rate": 24.675,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/45-saturation-a-corp/step-05",
+      "window": [
+       1795924037.044,
+       1795924396.978
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 543,
+       "p90": 1048,
+       "p99": 1060,
+       "share_full": 0.2571
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 191,
+        "from_mono": 407.572627
+       },
+       "measure": {
+        "requests": 191,
+        "from_mono": 407.572627
+       }
+      },
+      "served": false
+     }
+    ],
+    "cpu": {
+     "n": 351,
+     "p50": 544,
+     "p90": 1045,
+     "p99": 1058,
+     "share_full": 0.2336
+    }
+   },
+   {
+    "run": "46-saturation-b-eshop",
+    "step": "saturation",
+    "vm": "b",
+    "profile": "eshop",
+    "scenario": "eshop_high",
+    "qemu": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-b",
+    "steps": [
+     {
+      "step": "step-01",
+      "rate": 32.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/46-saturation-b-eshop/step-01",
+      "window": [
+       1795924549.56,
+       1795924909.585
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 437,
+       "p90": 630,
+       "p99": 673,
+       "share_full": 0.0
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 340,
+        "from_mono": 344.357402
+       },
+       "measure": {
+        "requests": 340,
+        "from_mono": 344.357402
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 3400,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-02",
+      "rate": 64.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/46-saturation-b-eshop/step-02",
+      "window": [
+       1795925062.794,
+       1795925422.952
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 474,
+       "p90": 894,
+       "p99": 932,
+       "share_full": 0.0
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 649,
+        "from_mono": 405.995533
+       },
+       "measure": {
+        "requests": 649,
+        "from_mono": 405.995533
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 6490,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-03",
+      "rate": 128.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/46-saturation-b-eshop/step-03",
+      "window": [
+       1795925578.417,
+       1795925938.539
+      ],
+      "cpu": {
+       "n": 71,
+       "p50": 823,
+       "p90": 1123,
+       "p99": 1165,
+       "share_full": 0.3521
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 1255,
+        "from_mono": 408.2106
+       },
+       "measure": {
+        "requests": 1255,
+        "from_mono": 408.2106
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 12550,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-04",
+      "rate": 256.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/46-saturation-b-eshop/step-04",
+      "window": [
+       1795926101.383,
+       1795926461.305
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 1148,
+       "p90": 1195,
+       "p99": 1208,
+       "share_full": 0.6857
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 1703,
+        "from_mono": 332.816377
+       },
+       "measure": {
+        "requests": 1703,
+        "from_mono": 332.816377
+       }
+      }
+     }
+    ],
+    "cpu": {
+     "n": 281,
+     "p50": 719,
+     "p90": 1165,
+     "p99": 1198,
+     "share_full": 0.2598
+    }
+   },
+   {
+    "run": "47-saturation-b-corp",
+    "step": "saturation",
+    "vm": "b",
+    "profile": "corp",
+    "scenario": "corp_high",
+    "qemu": {
+     "pid": 1091805,
+     "start_ticks": 343049415,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-b",
+    "steps": [
+     {
+      "step": "step-01",
+      "rate": 16.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/47-saturation-b-corp/step-01",
+      "window": [
+       1795926654.651,
+       1795927014.698
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 417,
+       "p90": 757,
+       "p99": 819,
+       "share_full": 0.0
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 130,
+        "from_mono": 259.417882
+       },
+       "measure": {
+        "requests": 130,
+        "from_mono": 259.417882
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1300,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-02",
+      "rate": 32.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/47-saturation-b-corp/step-02",
+      "window": [
+       1795927165.975,
+       1795927525.916
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 542,
+       "p90": 1046,
+       "p99": 1078,
+       "share_full": 0.4286
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 191,
+        "from_mono": 504.275577
+       },
+       "measure": {
+        "requests": 189,
+        "from_mono": 413.67488
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-03",
+      "rate": 22.627,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/47-saturation-b-corp/step-03",
+      "window": [
+       1795927678.377,
+       1795928038.435
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 432,
+       "p90": 988,
+       "p99": 1050,
+       "share_full": 0.1571
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 174,
+        "from_mono": 258.230348
+       },
+       "measure": {
+        "requests": 174,
+        "from_mono": 258.230348
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1740,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-04",
+      "rate": 26.908,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/47-saturation-b-corp/step-04",
+      "window": [
+       1795928189.993,
+       1795928549.982
+      ],
+      "cpu": {
+       "n": 71,
+       "p50": 604,
+       "p90": 1049,
+       "p99": 1071,
+       "share_full": 0.3239
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 196,
+        "from_mono": 346.3138
+       },
+       "measure": {
+        "requests": 196,
+        "from_mono": 346.3138
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-05",
+      "rate": 24.675,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/47-saturation-b-corp/step-05",
+      "window": [
+       1795928702.038,
+       1795929061.986
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 502,
+       "p90": 1034,
+       "p99": 1060,
+       "share_full": 0.2429
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 191,
+        "from_mono": 407.76739
+       },
+       "measure": {
+        "requests": 191,
+        "from_mono": 407.76739
+       }
+      },
+      "served": false
+     }
+    ],
+    "cpu": {
+     "n": 351,
+     "p50": 501,
+     "p90": 1045,
+     "p99": 1056,
+     "share_full": 0.2308
+    }
+   }
+  ]
+ },
+ "note": "The CPU of the lab VMs and the busiest second of the runs of H2, for the lead's checks of Q90 and Q91 and the rule of B19; not a measurement of a guest."
+}
