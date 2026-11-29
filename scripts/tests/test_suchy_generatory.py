@@ -441,11 +441,12 @@ def test_controls_json_passes_the_log_audit_and_bounds_the_rows_of_the_effects(t
     from scripts.tests import audit_cases_logs as acl
     from scripts.tests.test_collection_logs import SCRIPT_SHA256
     start = 1e9  # Judgment: any measurement start; the audit reads differences of times only.
+    tolerance = real()["controls"]["baseline"]  # Package B20 (Q96): the real file's, measured by G2's Zápis 2.
     for n, index in enumerate(rows_of(mode, "test_controls")):
         row = plan(mode)["sessions"][index]
         items = [c for c in row["controls"] if c.get("kind") is not None]
-        doc = sg.controls_json(row, start)
-        assert doc == {"schema": protocol_v5.CONTROLS_SCHEMA, "controls": acl.control_records(items, start)}
+        doc = sg.controls_json(row, start, tolerance)
+        assert doc == {"schema": protocol_v5.CONTROLS_SCHEMA, "controls": acl.control_records(items, start, tolerance)}
         d = tmp_path / f"s{n}"
         d.mkdir()
         evidence.write(d / "session.json", {"role": "test_controls", "controls": items,
@@ -739,17 +740,20 @@ def test_a_wrong_input_is_refused_by_name(change, reason):
         sg.riadky(args["row"], args["rezim"], args["seed"], args["protokol"])
 
 
-@pytest.mark.parametrize("row, start, reason", [
-    (lambda: plan("campaign")["sessions"][rows_of("campaign", "test_benign")[0]], 1e9,
+@pytest.mark.parametrize("row, start, tolerance, reason", [
+    (lambda: plan("campaign")["sessions"][rows_of("campaign", "test_benign")[0]], 1e9, None,
      r"^controls\.json belongs to a session of role test_controls only$"),
-    (lambda: plan("campaign")["sessions"][rows_of("campaign", "test_controls")[0]], math.nan,
+    (lambda: plan("campaign")["sessions"][rows_of("campaign", "test_controls")[0]], math.nan, None,
      r"^measure_start_unix is a finite number of seconds$"),
-    (lambda: plan("campaign")["sessions"][rows_of("campaign", "test_controls")[0]], True,
+    (lambda: plan("campaign")["sessions"][rows_of("campaign", "test_controls")[0]], True, None,
      r"^measure_start_unix is a finite number of seconds$"),
+    # Package B20 (Q96): the tolerance is the protocol's controls.baseline, null or the bands of both levels.
+    (lambda: plan("campaign")["sessions"][rows_of("campaign", "test_controls")[0]], 1e9, {"processes": [-3, 5]},
+     r"^the tolerance is null or controls\.baseline of both levels, not \{'processes': \[-3, 5\]\}$"),
 ])
-def test_controls_json_refuses_by_name(row, start, reason):
+def test_controls_json_refuses_by_name(row, start, tolerance, reason):
     with pytest.raises(ValueError, match=reason):
-        sg.controls_json(row(), start)
+        sg.controls_json(row(), start, tolerance)
 
 
 def test_invalid_rows_that_would_leave_an_occurrence_evaluable_are_refused_by_name():

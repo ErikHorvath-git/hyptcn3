@@ -230,7 +230,8 @@ class Lab:
 
 def test_the_runner_starts_and_stops_each_control_with_the_sessions_levels(tmp_path, monkeypatch):
     """Like the events: one at a time, at start_s and start_s + duration_s after the measurement starts; the start
-    with the session's starting levels and the protocol's tolerance (null until G2), a dose for class B only. The
+    with the session's starting levels and the protocol's tolerance (controls.baseline: null until G2's Zápis 2, then
+    the bands it measured; package B20), a dose for class B only. The
     record of controls.json (design B8 1.4): the plan's item with its class A or B as kind_class, the occurrence's
     class, executed, the host times, labctl's replies and the guest's baseline, effect and cleanup at its top."""
     p = collection.for_vm(collection.protocol(V5), "a")
@@ -238,12 +239,12 @@ def test_the_runner_starts_and_stops_each_control_with_the_sessions_levels(tmp_p
     controls = collection.Controls(p, ITEMS, lambda name, **values: steps.append((name, values)), levels=LEVELS)
     lab.run(controls, 1005, 1010, 1012, 1013, 1014, 1020, 1023)
     controls.close(tmp_path / "controls.json")
-    levels = json.dumps(LEVELS, sort_keys=True)
+    levels, tolerance = json.dumps(LEVELS, sort_keys=True), json.dumps(p["controls"]["baseline"])
     assert lab.calls == [
-        ["event", "--event", "start", WX, "--polarity", "control", "--levels", levels, "--tolerance", "null"],
+        ["event", "--event", "start", WX, "--polarity", "control", "--levels", levels, "--tolerance", tolerance],
         ["event", "--event", "stop", WX, "--polarity", "control"],
         ["event", "--event", "start", WRITER, "--polarity", "negative", "--dose", "64", "--levels", levels,
-         "--tolerance", "null"],
+         "--tolerance", tolerance],
         ["event", "--event", "stop", WRITER, "--polarity", "negative", "--dose", "64"]]
     doc = json.loads((tmp_path / "controls.json").read_text())
     assert doc["schema"] == "hyptcn3/session-controls/1"
@@ -383,24 +384,31 @@ def test_a_session_of_test_controls_is_refused_with_its_exact_reason(v5, tmp_pat
 
 
 @pytest.mark.parametrize("judged", [False, True], ids=["level_not_judged", "level_judged"])
-def test_with_a_measured_tolerance_the_level_part_must_have_been_judged(tmp_path, judged):
+def test_with_a_measured_tolerance_the_level_part_must_have_been_judged(tmp_path, monkeypatch, judged):
     """Design B8 1.3: once controls.baseline holds the bands G2 measured, an occurrence whose return predicate did not
-    judge the level part is refused as one without the return predicate."""
-    from scripts.tests.audit_cases_logs import controls_session
+    judge the level part is refused as one without the return predicate. The clean session's records carry the level
+    part exactly as lab/guest_state.py level_part judges it with that tolerance for a faultless occurrence, every level
+    back at its start (package B20, Q96: the synthetic records had left it unjudged)."""
+    from lab import guest_state
+    from scripts.tests.audit_cases_logs import LEVEL_START, controls_session
     doc = json.loads(V5.read_text())
-    doc["controls"]["baseline"] = {"processes": [-50, 50], "MemAvailable_kb": [-500000, 500000]}
+    tolerance = {"processes": [-50, 50], "MemAvailable_kb": [-500000, 500000]}
+    doc["controls"]["baseline"] = tolerance
     path = tmp_path / "protocol.json"
     path.write_text(json.dumps(doc, indent=2))
     p = collection.protocol(path)
     session = controls_session(tmp_path / "s", p, path, "controls")
     d = session.directory
-    if judged:
-        part = {"start": 101, "now": 102, "change": 1, "tolerance": [-50, 50], "ok": True}
-        level = {"judged": True, "processes": part, "MemAvailable_kb": dict(part, tolerance=[-500000, 500000]),
-                 "ok": True}
-        records = json.loads((d / "controls.json").read_text())
+    records = json.loads((d / "controls.json").read_text())
+    monkeypatch.setattr(guest_state, "tasks", lambda: (LEVEL_START["processes"], 0))
+    monkeypatch.setattr(guest_state, "meminfo", lambda: {"MemAvailable": LEVEL_START["MemAvailable_kb"]})
+    levels = {"processes": LEVEL_START["processes"], "meminfo_kb": {"MemAvailable": LEVEL_START["MemAvailable_kb"]}}
+    guest = guest_state.level_part(levels, tolerance)
+    assert guest["judged"] is True and all(
+        record["baseline"]["level"] == record["start"]["baseline"]["level"] == guest for record in records["controls"])
+    if not judged:
         for record in records["controls"]:
-            record["baseline"]["level"] = record["start"]["baseline"]["level"] = level
+            record["baseline"]["level"] = record["start"]["baseline"]["level"] = dict(UNJUDGED)
         evidence.write(d / "controls.json", records)
         evidence.seal(d)
     audit = bs.audit(session, p)

@@ -906,9 +906,11 @@ _V5_CASES = [
 CONTROLS = (("kontrola_wx_memfd", "control"), ("kontrola_zapisovac_pamate", "negative"))
 CONTROL_KIND, NEGATIVE_KIND = (kind for kind, _ in CONTROLS)
 # The guest's predicates of a faultless occurrence (lab/udalosti.py, design B8 1.3); the level part is not judged
-# while controls.baseline is null.
+# while controls.baseline is null (BASELINE). Once G2 measured it (Zápis 2), the guest judges the level part with it as
+# tolerance (faultless_baseline; package B20, Q96).
 BASELINE = {"ok": True, "exact": {"ok": True, "residues": []},
             "level": {"judged": False, "why": "controls.baseline null until G2"}, "evidence": []}
+LEVEL_START = {"processes": 101, "MemAvailable_kb": 1600000}  # Judgment: any start level of the session.
 EFFECT = {"ok": True, "predicate": "synthetic", "evidence": {"members": [4321, 4322]}}
 CLEANUP = {"ok": True, "residues": [], "evidence": []}
 
@@ -926,10 +928,31 @@ def control_items(p):
     return items
 
 
-def control_records(items, measure_start):
+def faultless_baseline(tolerance):
+    """The guest's return predicate of a faultless occurrence under the protocol's controls.baseline `tolerance`, as
+    lab/guest_state.py baseline and level_part report it: BASELINE while the tolerance is null; else the level part
+    judged, each of processes and MemAvailable_kb back at its start of LEVEL_START (a change of 0, or the middle of
+    its band if the band left 0 out) with its band and ok (package B20, Q96). The tolerance is null or an object of
+    both bands."""
+    if tolerance is None:
+        return copy.deepcopy(BASELINE)
+    if type(tolerance) is not dict or set(tolerance) != set(LEVEL_START):
+        raise ValueError(f"the tolerance is null or controls.baseline of both levels, not {tolerance!r}")
+    level = {"judged": True}
+    for name, start in LEVEL_START.items():
+        low, high = tolerance[name]
+        change = 0 if low <= 0 <= high else (low + high) / 2
+        level[name] = {"start": start, "now": start + change, "change": change, "tolerance": [low, high], "ok": True}
+    level["ok"] = True
+    return dict(copy.deepcopy(BASELINE), level=level)
+
+
+def control_records(items, measure_start, tolerance):
     """The records of controls.json as scripts/collection.py Controls leaves them after a faultless run of `items`
     (design B8 1.4): the item with its class under kind_class, the occurrence's class, executed, the host times
-    of both calls, the replies of labctl and at the top the guest's baseline, effect and cleanup."""
+    of both calls, the replies of labctl and at the top the guest's baseline under the protocol's controls.baseline
+    `tolerance` (faultless_baseline), effect and cleanup."""
+    baseline = faultless_baseline(tolerance)
     records = []
     for item in items:
         start = measure_start + item["start_s"]
@@ -940,9 +963,9 @@ def control_records(items, measure_start):
         record = {key: value for key, value in item.items() if key != "class"}
         record.update(kind_class=item["class"], executed=True, host_start_unix=start, host_started_unix=start + .2,
                       host_stop_unix=stop, host_stopped_unix=stop + .3,
-                      start=dict(reply, action="start", started=True, baseline=copy.deepcopy(BASELINE)),
+                      start=dict(reply, action="start", started=True, baseline=copy.deepcopy(baseline)),
                       stop=dict(reply, action="stop", effect=copy.deepcopy(EFFECT), cleanup=copy.deepcopy(CLEANUP)),
-                      baseline=copy.deepcopy(BASELINE), effect=copy.deepcopy(EFFECT), cleanup=copy.deepcopy(CLEANUP),
+                      baseline=copy.deepcopy(baseline), effect=copy.deepcopy(EFFECT), cleanup=copy.deepcopy(CLEANUP),
                       **{"class": CONTROL_RECORD_CLASS[item["polarity"]]})
         records.append(record)
     return records
@@ -973,7 +996,7 @@ def controls_session(root, p, protocol_path, name):
                                meta={"events": [], "event_grace_s": p["events"]["grace_s"],
                                      "source_sha256": {"lab/udalosti.py": evidence.SCRIPT_SHA256}, "controls": items})
     d = session.directory
-    records = control_records(items, _read(d, "end.json")["measure_start_unix"])
+    records = control_records(items, _read(d, "end.json")["measure_start_unix"], p["controls"]["baseline"])
     _write(d, "events.json", {"schema": "hyptcn3/session-events/1", "events": []})
     _write(d, "controls.json", {"schema": CONTROLS_SCHEMA, "controls": records})
     _set_segment(d, "session", "nginx-access.jsonl", lambda lines: [*lines, *health_polls(records)])
@@ -1001,7 +1024,7 @@ def _refused_start(record):
     """mutate: the start of the negative refused by the return predicate (lab/udalosti.py control_start: nothing
     started), then the stop of nothing, as scripts/collection.py Controls records it: not executed, the baseline false,
     and the effect and the cleanup of that stop false with the residue that refused the start (finding S1 of B8)."""
-    refused = dict(BASELINE, ok=False, exact={"ok": False, "residues": [{"residue": "process", "pid": 77}]})
+    refused = dict(record["baseline"], ok=False, exact={"ok": False, "residues": [{"residue": "process", "pid": 77}]})
     record["start"].update(ok=False, error="the return predicate does not hold", started=False,
                            baseline=copy.deepcopy(refused))
     record.update(executed=False, baseline=copy.deepcopy(refused))
@@ -1021,6 +1044,21 @@ def _started_nothing(record):
         record[key] = dict(record[key], ok=False)
         record["stop"][key] = dict(record[key])
     record["effect"]["evidence"] = dict(record["effect"]["evidence"], failed=["the process tree runs"])
+
+
+def _level_outside(record):
+    """mutate: the return predicate false on its level part alone, as lab/guest_state.py baseline reports a level
+    outside its band (package B20, Q96): MemAvailable_kb fell one kB below the low end of its band, at the start call
+    and in the record."""
+    for baseline in (record["start"]["baseline"], record["baseline"]):
+        level = baseline["level"]
+        judged = level.get("judged") is True
+        band = level["MemAvailable_kb"]["tolerance"] if judged else [-1000, 1000]
+        start = level["MemAvailable_kb"]["start"] if judged else LEVEL_START["MemAvailable_kb"]
+        change = band[0] - 1
+        baseline.update(ok=False, level=dict(level, judged=True, ok=False, MemAvailable_kb={
+            "start": start, "now": start + change, "change": change, "tolerance": band, "ok": False}),
+            evidence=[f"level MemAvailable_kb changed by {change} since the start, outside {band}"])
 
 
 def _without_controls_json(d, p, result):
@@ -1051,6 +1089,8 @@ _CONTROL_CASES = [
     ("controls_differ_from_plan:kind_class", _control(0, lambda r: r.update(kind_class="B")),
      logs("controls_differ_from_plan")),
     ("control_without_baseline", _control(0, _failed("baseline")), logs("control_without_baseline:" + CONTROL_KIND)),
+    # Package B20 (Q96): a level outside its band alone makes the return predicate false.
+    ("control_without_baseline:level", _control(0, _level_outside), logs("control_without_baseline:" + CONTROL_KIND)),
     # S2: the counterpart of a positive control not detected, from the guest's effect predicate (no feature is read).
     ("control_without_effect", _control(0, _failed("effect")), logs("control_without_effect:" + CONTROL_KIND)),
     # S1 of B8: the property seen (the negative's own condition failed) and a negative not in place (another one).

@@ -70,7 +70,8 @@ def recorded(root, s, number, *, refused=(), still=(), name=None):
     for row in matrix:
         for column, level in LEVEL.items():
             row[MENA.index(column)] = level
-    records = cases.control_records(s["controls"], t0)
+    # The protocol's own bands (package B20, Q96): the records carry the level part as the guest judges it under them.
+    records = cases.control_records(s["controls"], t0, P["controls"]["baseline"])
     for i, (item, record) in enumerate(zip(s["controls"], records)):
         if i in refused:
             cases._refused_start(record)

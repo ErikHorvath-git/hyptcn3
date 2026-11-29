@@ -804,7 +804,7 @@ def postav_session(root, p, protocol_path, row, rezim, seed, protokol, *, sessio
                                                                  kernel=guest["kernel"]))
     evidence.write(d / "events.json", {"schema": "hyptcn3/session-events/1", "events": _udalosti(row, start)})
     if row["role"] == pv.CONTROL_ROLE:
-        evidence.write(d / "controls.json", sg.controls_json(row, start))
+        evidence.write(d / "controls.json", sg.controls_json(row, start, p["controls"]["baseline"]))
     result = sg.riadky(row, rezim, seed, protokol)
     result["casy"] = [start + t for t in result["casy"]]
     if prevadzka:

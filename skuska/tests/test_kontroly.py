@@ -2,8 +2,10 @@
 
 Fakes of every lab and root step: no test touches a VM, runs as root, uses the network or writes outside tmp_path
 (checked after every test for data/results, data/diagnostics, data/collections and docs/MERANIA.md). The protocol is
-config/collection-v5.json as it stands (the rates of Zápis 1, controls.baseline null until Zápis 2): neither the draw
-nor a test needs the baseline's value; the block that runs sessions gets a synthetic band. The lead's test of equality
+config/collection-v5.json as it stands (the rates of Zápis 1 and the band controls.baseline of Zápis 2): neither the
+draw nor a test needs the baseline's value; the block that runs sessions gets a synthetic band, and the refusal of a
+null baseline runs on a copy whose controls.baseline is null again (protocol_with_null_baseline, package B20). The
+lead's test of equality
 (his condition on Q46) builds the campaign's arguments through the campaign's own code path: the real
 scripts/campaign.py on the fakes of scripts/tests/kampan_v5.py, its command line parsed by collection.py's own parser
 and planned by collection.v5_run.
@@ -57,6 +59,15 @@ def draw():
 def draw_file(tmp_path):
     path = tmp_path / "kontroly.json"
     kontroly.write_draw(REAL, path, "python -m skuska.kontroly draw --protocol config/collection-v5.json --out x")
+    return path
+
+
+def protocol_with_null_baseline(tmp_path):
+    """config/collection-v5.json with controls.baseline null, as it stood until Zápis 2 wrote the band (package B20)."""
+    doc = json.loads(REAL.read_text())
+    doc["controls"]["baseline"] = None
+    path = tmp_path / "collection-v5-null.json"
+    path.write_text(json.dumps(doc, indent=2) + "\n")
     return path
 
 
@@ -351,7 +362,8 @@ def test_the_audit_compares_controls_json_with_session_json_on_a_fake_session(tm
                                      "source_sha256": {"lab/udalosti.py": evidence.SCRIPT_SHA256},
                                      "controls": s["controls"]})
     d = session.directory
-    records = cases.control_records(s["controls"], json.loads((d / "end.json").read_text())["measure_start_unix"])
+    records = cases.control_records(s["controls"], json.loads((d / "end.json").read_text())["measure_start_unix"],
+                                    P["controls"]["baseline"])
     cases._write(d, "events.json", {"schema": "hyptcn3/session-events/1", "events": []})
     cases._write(d, "controls.json", {"schema": protocol_v5.CONTROLS_SCHEMA, "controls": records})
     cases._set_segment(d, "session", "nginx-access.jsonl", lambda lines: [*lines, *cases.health_polls(records)])
@@ -464,7 +476,8 @@ def test_a_block_runs_the_draw_sessions_of_its_vm_through_the_wrapper(tmp_path, 
 
 def test_the_command_lines_of_the_draw_and_of_the_block(tmp_path, monkeypatch, capsys):
     """python -m skuska.kontroly draw writes the draw once (exit 2 the second time); block --dry-run prints the
-    sessions of the VM with the wrapper's command lines and the refusals (the lab a fake), and starts nothing."""
+    sessions of the VM with the wrapper's command lines and the refusals (the lab a fake), and starts nothing: under
+    controls.baseline null it refuses (exit 2), under the band of Zápis 2 it does not (package B20)."""
     out = tmp_path / "kontroly.json"
     argv = ["draw", "--protocol", str(REAL), "--out", str(out)]
     assert kontroly.main(argv) == 0
@@ -475,25 +488,28 @@ def test_the_command_lines_of_the_draw_and_of_the_block(tmp_path, monkeypatch, c
     deck = tmp_path / "balicek.json"
     g2.write_deck(REAL, deck, "deck")
     monkeypatch.setattr(g2, "Lab", lambda protocol_path, p: FakeLab(protocol_path))
-    assert kontroly.main(["block", "--protocol", str(REAL), "--deck", str(deck), "--draw", str(out), "--vm", "b",
-                          "--sessions", "2", "--other-vm", "idle", "--g2-dir", str(tmp_path / "G2"),
-                          "--dry-run"]) == 2
-    plan = json.loads(capsys.readouterr().out)
-    assert plan["refusals"] == [kontroly.BASELINE_NULL] and [row["deck"] for row in plan["sessions"]] == ["k02", "k04"]
-    assert all(row["command"][1:3] == [str(kontroly.WRAPPER), "wrap"] for row in plan["sessions"])
+    for protocol, code, refusals in ((protocol_with_null_baseline(tmp_path), 2, [kontroly.BASELINE_NULL]),
+                                     (REAL, 0, [])):
+        assert kontroly.main(["block", "--protocol", str(protocol), "--deck", str(deck), "--draw", str(out), "--vm",
+                              "b", "--sessions", "2", "--other-vm", "idle", "--g2-dir", str(tmp_path / "G2"),
+                              "--dry-run"]) == code
+        plan = json.loads(capsys.readouterr().out)
+        assert plan["refusals"] == refusals and [row["deck"] for row in plan["sessions"]] == ["k02", "k04"]
+        assert all(row["command"][1:3] == [str(kontroly.WRAPPER), "wrap"] for row in plan["sessions"])
     assert not (tmp_path / "G2").exists()
     with pytest.raises(ValueError, match="the controls wrapper runs"):
         kontroly.wrapper_command([sys.executable, str(ROOT / "scripts/labctl.py")], [], tmp_path / "x.json")
 
 
 def test_a_block_with_controls_refuses_a_null_baseline_and_a_changed_draw(tmp_path, draw_file):
-    """controls.baseline null (until Zápis 2): the dry run names the refusal and the block does not start; a draw
-    that differs from its rule is refused before anything is checked."""
+    """controls.baseline null (as until Zápis 2, on a copy; package B20): the dry run names the refusal and the block
+    does not start; a draw that differs from its rule is refused before anything is checked."""
     deck = tmp_path / "balicek.json"
     g2.write_deck(REAL, deck, "deck")
-    lab = FakeLab(REAL)
+    null = protocol_with_null_baseline(tmp_path)
+    lab = FakeLab(null)
     places = g2.Places(tmp_path / "G2", diagnostics=tmp_path / "diag")
-    b = kontroly.ControlsBlock(REAL, deck, draw_file, "a", other_vm="g2", sessions=5, places=places, lab=lab,
+    b = kontroly.ControlsBlock(null, deck, draw_file, "a", other_vm="g2", sessions=5, places=places, lab=lab,
                                command="test")
     plan = b.plan()
     assert plan["refusals"] == [kontroly.BASELINE_NULL]
@@ -506,7 +522,7 @@ def test_a_block_with_controls_refuses_a_null_baseline_and_a_changed_draw(tmp_pa
     doc["values"]["sessions"][1]["controls"][0]["start_s"] += 1
     changed = tmp_path / "changed.json"
     changed.write_text(json.dumps(doc))
-    b = kontroly.ControlsBlock(REAL, deck, changed, "a", other_vm="g2", sessions=1, places=places, lab=lab,
+    b = kontroly.ControlsBlock(null, deck, changed, "a", other_vm="g2", sessions=1, places=places, lab=lab,
                                command="test")
     with pytest.raises(g2.Refused, match=r"differs from the draw its rule draws from this protocol \(sessions\)"):
         b.run()

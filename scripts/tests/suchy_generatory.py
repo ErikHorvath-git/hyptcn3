@@ -16,9 +16,10 @@ executor's judgment, G1 preparation, unless its comment names another origin.
     generator_json(riadky_planu, rezim, seed, protokol)
                                 generator.json of a run: the rule, the parameters, the classes and every session's
                                 record
-    controls_json(riadok_planu, measure_start_unix)
-                                controls.json of a session of test_controls after a faultless run of its controls, as
-                                scripts/tests/audit_cases_logs.py controls_session writes it (CONTROLS_JSON_RULE)
+    controls_json(riadok_planu, measure_start_unix, tolerance)
+                                controls.json of a session of test_controls after a faultless run of its controls under
+                                the protocol's controls.baseline, as scripts/tests/audit_cases_logs.py controls_session
+                                writes it (CONTROLS_JSON_RULE)
     ponukana_zataz(riadok_planu, protokol)
                                 the planned offered load of every row (the user sessions the envelope plans in the
                                 row's interval), which the counts depend on
@@ -210,11 +211,14 @@ CHANGE_RULE = (
 CONTROLS_JSON_RULE = (
     "controls.json of a session of role test_controls after a faultless run of its planned controls, as "
     "scripts/tests/audit_cases_logs.py controls_session writes it: {schema: scripts/protocol_v5.py CONTROLS_SCHEMA, "
-    "controls: audit_cases_logs.control_records(items, measure_start_unix)}, items the row's controls with a kind in "
+    "controls: audit_cases_logs.control_records(items, measure_start_unix, tolerance)}, tolerance the protocol's "
+    "controls.baseline (null until G2's Zápis 2), items the row's controls with a kind in "
     "the plan's order (as scripts/collection.py v5_planned puts them into session.json); a record holds its item but "
     "the class A or B, which it keeps as kind_class, the class of the occurrence by its polarity, executed true, "
     "host_start_unix = measure_start_unix + start_s and host_started_unix 0.2 s later, host_stop_unix = "
-    "host_start_unix + duration_s and host_stopped_unix 0.3 s later, the guest's baseline, effect (its evidence names "
+    "host_start_unix + duration_s and host_stopped_unix 0.3 s later, the guest's baseline (its level part judged with "
+    "the tolerance as lab/guest_state.py level_part judges it, unjudged while the tolerance is null; "
+    "audit_cases_logs.faultless_baseline), effect (its evidence names "
     "WX_PID first) and cleanup true and the replies of lab/udalosti.py with test_collection_logs.SCRIPT_SHA256, which "
     "the session.json of the session names as source_sha256 lab/udalosti.py (as controls_session); the rows of an "
     "occurrence in riadky are those with host_start_unix < measure_start_unix + t <= host_stop_unix")
@@ -758,13 +762,15 @@ def generator_json(riadky_planu, rezim, seed, protokol):
             "wx_pid": WX_PID, "rezim": rezim, "seed": seed, "sessions": sessions}
 
 
-def controls_json(riadok_planu, measure_start_unix):
+def controls_json(riadok_planu, measure_start_unix, tolerance):
     """CONTROLS_JSON_RULE: controls.json of the session of role test_controls of `riadok_planu` (a row of the plan or of
-    a replacement) whose measurement started at `measure_start_unix` (a finite number of seconds); a row of another
-    role and a start that is no finite number are refused by name."""
+    a replacement) whose measurement started at `measure_start_unix` (a finite number of seconds), under the protocol's
+    controls.baseline `tolerance` (null until G2's Zápis 2, else the bands of both levels); a row of another role, a
+    start that is no finite number and a tolerance of another form are refused by name."""
     if type(riadok_planu) is not dict or riadok_planu.get("role") != CONTROL_ROLE:
         raise ValueError(f"controls.json belongs to a session of role {CONTROL_ROLE} only")
     if type(measure_start_unix) not in (int, float) or not math.isfinite(measure_start_unix):
         raise ValueError("measure_start_unix is a finite number of seconds")
     items = copy.deepcopy(_occurrences(riadok_planu))
-    return {"schema": CONTROLS_SCHEMA, "controls": audit_cases_logs.control_records(items, measure_start_unix)}
+    return {"schema": CONTROLS_SCHEMA,
+            "controls": audit_cases_logs.control_records(items, measure_start_unix, tolerance)}
