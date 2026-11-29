@@ -802,7 +802,9 @@ def test_the_deployment_ends_unless_the_running_lab_units_hold_the_limits_of_the
     """lab/install.sh (package B19, Q93): once the restarted units answer the health wait (systemd sets a unit's limits
     in its process before it runs), each unit's main process must run with the unit's LimitNOFILE and the unit with its
     TasksMax; the worker is the case's. The block runs here in bash with systemctl as a shell function that only records
-    and /proc as a directory of this test."""
+    and /proc as a directory of this test. Every unit's hard limit of open files is 65536, so in the case of the
+    descriptors not applied the worker's soft limit 1024 lies below it, and only a check of the soft limit, the one the
+    process meets, ends the deployment (Q94, should_fix 3 of the eighth verification of G0)."""
     s = load_services(monkeypatch)
     script = (LAB / "install.sh").read_text().splitlines()
     first = script.index(UNITS_CHECK)
@@ -820,7 +822,7 @@ def test_the_deployment_ends_unless_the_running_lab_units_hold_the_limits_of_the
         (proc / str(pid) / "limits").write_text(
             "Limit                     Soft Limit           Hard Limit           Units     \n"
             "Max processes             7829                 7829                 processes \n"
-            f"Max open files            {soft:<20} {soft:<20} files     \n")
+            f"Max open files            {soft:<20} {'65536':<20} files     \n")
     fakes = ('systemctl() { echo "systemctl $*" >> "$CALLS"; case "$*" in '
              + " ".join(f"*MainPID*{unit}) echo {pid};;" for pid, unit in enumerate(UNITS, 100))
              + ' *TasksMax*worker) echo "$TASKS";; *TasksMax*) echo 32768;; esac; }\n')
