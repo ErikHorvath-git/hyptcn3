@@ -1122,6 +1122,10 @@ class PassiveCloseResponse(http.client.HTTPResponse):
     held = None  # The socket's file once the body is read, until close().
     closing = False
 
+    def __init__(self, sock, *args, **kwargs):
+        super().__init__(sock, *args, **kwargs)
+        self.sock = sock  # close() gives each read of the wait for the FIN only the time left of TIMEOUT_S.
+
     def _close_conn(self):
         if self.closing or not isinstance(self.status, int):  # Closed before its end, or no status line read.
             return super()._close_conn()
@@ -1136,8 +1140,10 @@ class PassiveCloseResponse(http.client.HTTPResponse):
             if held is not None:
                 deadline = time.monotonic() + TIMEOUT_S
                 try:
-                    while held.read1(65536) and time.monotonic() < deadline:
-                        pass
+                    while (left := deadline - time.monotonic()) > 0:
+                        self.sock.settimeout(left)
+                        if not held.read1(65536):
+                            break
                 except (OSError, ValueError):
                     pass  # No FIN within TIMEOUT_S, or a reset: the client closes first, as before package B22.
                 finally:
@@ -1200,19 +1206,21 @@ class UserClient:
         except (OSError, ValueError, http.client.HTTPException) as exc:
             outcome, error = classify(exc)
         end_mono, end_wall = rec.clock.mono(), rec.clock.wall()
-        if response is not None:
-            response.close()  # After the request's end: since package B22 it waits for the server's FIN.
-        elapsed, route = end_mono - start[0], step.path.split("?")[0]
-        self.metrics.record(step.method, STATUS_ROUTES.get(step.step, route), status, outcome, error, elapsed,
-                            step.intended_status)
-        rec.end(start, {"type": "request", "session_id": rec.args.session_id, "run_id": rec.run_id, "rid": rid,
-                        "worker": n, "worker_seq": seq, "interval": start[3].index, "phase": start[4],
-                        "method": step.method, "route": route, "status": status, "outcome": outcome, "error": error,
-                        "t_start_utc": utc(start[1]), "t_end_utc": utc(end_wall),
-                        "t_start_mono": round(start[2], 6), "t_end_mono": round(end_mono - rec.origin, 6),
-                        "duration_ms": round(elapsed * 1000, 3), "response_bytes": nbytes,
-                        "user_session": user_session, "step": step.step, "object": step.object,
-                        "intended_status": step.intended_status, "think_s": step.think_s})
+        try:
+            elapsed, route = end_mono - start[0], step.path.split("?")[0]
+            self.metrics.record(step.method, STATUS_ROUTES.get(step.step, route), status, outcome, error, elapsed,
+                                step.intended_status)
+            rec.end(start, {"type": "request", "session_id": rec.args.session_id, "run_id": rec.run_id, "rid": rid,
+                            "worker": n, "worker_seq": seq, "interval": start[3].index, "phase": start[4],
+                            "method": step.method, "route": route, "status": status, "outcome": outcome,
+                            "error": error, "t_start_utc": utc(start[1]), "t_end_utc": utc(end_wall),
+                            "t_start_mono": round(start[2], 6), "t_end_mono": round(end_mono - rec.origin, 6),
+                            "duration_ms": round(elapsed * 1000, 3), "response_bytes": nbytes,
+                            "user_session": user_session, "step": step.step, "object": step.object,
+                            "intended_status": step.intended_status, "think_s": step.think_s})
+        finally:
+            if response is not None:
+                response.close()  # After the request's record: since package B22 it waits for the server's FIN.
         return Reply(status, outcome, payload, round(end_mono - rec.origin, ROUND))
 
 

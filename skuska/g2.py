@@ -26,7 +26,7 @@ a deployed guest that differs from lab/ of the commit, and another capture that 
 the block then holds as the campaign's runner does. Before every session the measurement code must still be the
 block's (else it stops) and the driver waits while a heavy process runs. Then for every session:
   0. the start of a group as the campaign starts one (scripts/campaign.py start_steps: labctl stop, start, reset to
-     the seeded level of the protocol, pretouch): a new group for every boot of the VM, group_sessions sessions to a
+     the seeded level of the protocol, pretouch, the step clock of package B22): a new group for every boot of the VM, group_sessions sessions to a
      group as in the campaign, and a new group whenever the boot or the QEMU process of the group is gone; a new
      group's first run waits until the guest's clock is synchronized and within CLOCK_TARGET_S of the host's
      (CLOCK_RULE, package B24);
@@ -982,6 +982,7 @@ class Block:
             write_new(path, {"schema": GROUP_FAILURE_SCHEMA, "group": name, "date": utc(), "step": failure.step,
                              "error": str(failure), "steps": steps,
                              "log": None if failure.log is None else str(failure.log),
+                             **({} if failure.output is None else {"step_output": failure.output}),
                              "rule": campaign.GROUP_START_RULE})
             self.chown([path, *(self.block_dir / "logs").glob("group-*")])
             kind = "qemu_swap" if refusal_in(str(failure)) == "qemu_swap" else "group_start"

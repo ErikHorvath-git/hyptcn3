@@ -2322,8 +2322,8 @@ def stage_category(event):
         return "after_complete"
     if status == "closed":
         return "after_close"
-    # Package B9a (scripts/campaign.py, protocol schema 3): group-start (labctl stop, start, reset and pretouch of a
-    # group), seal (the ledger write of an accepted session of a sealed role) and rejected (a rejection not replaced).
+    # Package B9a (scripts/campaign.py, protocol schema 3): group-start (labctl stop, start, reset, pretouch and, since
+    # package B22, the step clock of a group), seal (the ledger write of an accepted session of a sealed role) and rejected (a rejection not replaced).
     return {"preflight": "preflight", "session-preflight": "preflight", "reboot": "reboot",
             "capture": "capture_stage", "audit": "audit", "archive": "archive",
             "session-complete": "between_sessions", "index": "index", "replacement": "between_sessions",
