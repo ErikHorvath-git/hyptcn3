@@ -1007,10 +1007,11 @@ class HeldServer:
     `hold_s` and notes whether the client's FIN came before it (`client_first`) and, if not, whether the client closed
     after it (`client_after`)."""
 
-    def __init__(self, status=200, body=b"abc", length=None, hold_s=.3, head=None):
+    def __init__(self, status=200, body=b"abc", length=None, hold_s=.3, head=None, later=None):
         self.head = head or (f"HTTP/1.1 {status} X\r\nContent-Type: text/css\r\nContent-Length: "
                              f"{len(body) if length is None else length}\r\nConnection: close\r\n\r\n").encode()
         self.body, self.hold_s, self.client_first, self.client_after = body, hold_s, None, None
+        self.later = later  # (seconds, bytes): sent that long after the body, before the hold.
         self.listener = socket.create_server(("127.0.0.1", 0))
         self.listener.settimeout(10)
         self.target = f"http://127.0.0.1:{self.listener.getsockname()[1]}"
@@ -1025,6 +1026,9 @@ class HeldServer:
             while b"\r\n\r\n" not in request:
                 request += conn.recv(65536)
             conn.sendall(self.head + self.body)
+            if self.later:
+                time.sleep(self.later[0])
+                conn.sendall(self.later[1])
             conn.settimeout(self.hold_s)
             try:
                 self.client_first = conn.recv(1) == b""
@@ -1101,6 +1105,27 @@ def test_a_body_cut_by_the_timeout_closes_at_once_without_waiting_for_a_fin(monk
 def test_a_response_without_a_status_line_closes_at_once():
     """http.client closes a connection whose status line it cannot read before it raises; that close stays."""
     server = HeldServer(head=b"garbage\r\n\r\n", body=b"", hold_s=3)
+    reply, record, took = held_request(server)
+    assert (reply.outcome, record["outcome"]) == ("transport_error", "transport_error")
+    assert server.client_first is True and took < 1.5
+
+
+def test_the_wait_for_the_fin_lasts_at_most_the_timeout_in_all(monkeypatch):
+    """A server that sends a byte after the body and then no FIN: the wait ends TIMEOUT_S after it began, not one
+    read's timeout later; the request still ends at its body."""
+    from scripts import host_traffic as ht
+    monkeypatch.setattr(ht, "TIMEOUT_S", .5)
+    server = HeldServer(later=(.3, b"x"), hold_s=3)
+    reply, record, took = held_request(server)
+    assert reply.outcome == "ok" and server.client_first is True and .45 <= took < .7
+    assert took - record["duration_ms"] / 1000 >= .4
+
+
+def test_a_response_whose_head_breaks_after_its_status_line_closes_at_once():
+    """A head of more than 100 header lines: http.client reads the status line and then raises; that response closes
+    at once (PassiveCloseResponse.closing), it does not wait for the server's FIN."""
+    head = b"HTTP/1.1 200 X\r\n" + b"".join(b"X-%d: y\r\n" % i for i in range(101)) + b"Content-Length: 3\r\n\r\n"
+    server = HeldServer(head=head, body=b"abc", hold_s=3)
     reply, record, took = held_request(server)
     assert (reply.outcome, record["outcome"]) == ("transport_error", "transport_error")
     assert server.client_first is True and took < 1.5

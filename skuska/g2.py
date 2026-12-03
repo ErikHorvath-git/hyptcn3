@@ -26,10 +26,10 @@ a deployed guest that differs from lab/ of the commit, and another capture that 
 the block then holds as the campaign's runner does. Before every session the measurement code must still be the
 block's (else it stops) and the driver waits while a heavy process runs. Then for every session:
   0. the start of a group as the campaign starts one (scripts/campaign.py start_steps: labctl stop, start, reset to
-     the seeded level of the protocol, pretouch, the step clock of package B22): a new group for every boot of the VM, group_sessions sessions to a
-     group as in the campaign, and a new group whenever the boot or the QEMU process of the group is gone; a new
-     group's first run waits until the guest's clock is synchronized and within CLOCK_TARGET_S of the host's
-     (CLOCK_RULE, package B24);
+     the seeded level of the protocol, pretouch, the step clock of package B22): a new group for every boot of the
+     VM, group_sessions sessions to a group as in the campaign, and a new group whenever the boot or the QEMU process
+     of the group is gone; a new group's first run waits until the guest's clock is synchronized and within
+     CLOCK_TARGET_S of the host's (CLOCK_RULE, package B24);
   1. scripts/collection.py run as map point A writes it (RUN_RULE), a child as the campaign starts its captures
      (campaign.run_child, the VM's collection lock passed to it), the load sampler beside it;
   2. labctl levels as the VM's owner;

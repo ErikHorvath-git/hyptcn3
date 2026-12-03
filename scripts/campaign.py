@@ -159,10 +159,10 @@ GROUP_START_RULE = (
     "pretouch must be those after the start. Then the step clock (package B22, the executor's answer to Q107): labctl "
     "exec asks whether the guest's clock is synchronized (CLOCK_COMMAND: systemd-timesyncd of the guest, NTP through "
     "passt) and, once it is, labctl clock whether it lies within CLOCK_TARGET_S of the host's (the offset's size plus "
-    "its uncertainty), with a pause of CLOCK_POLL_S between polls (each labctl through run_child, so a poll comes every "
-    "7 to 9 s), at most CLOCK_WAIT_S; a failed labctl exec or labctl clock counts as an answer of not yet, a stop "
-    "signal during one ends the start as at every other step, and every poll is recorded, in the group's record or, "
-    "when the step fails, in its start failure. After a boot the guest's clock is off by up to a second until its "
+    "its uncertainty), with a pause of CLOCK_POLL_S between polls (each labctl through run_child, so a poll comes "
+    "every 7 to 9 s), at most CLOCK_WAIT_S; a failed labctl exec or labctl clock counts as an answer of not yet, a "
+    "stop signal during one ends the start as at every other step, and every poll is recorded, in the group's record "
+    "or, when the step fails, in its start failure. After a boot the guest's clock is off by up to a second until its "
     "first synchronization (37 to 41 s after the boot on 2026-12-03), which steps an offset above 0.4 s and slews a "
     "smaller one, while the rescue of scripts/collection.py run (labctl sync-clock: virsh domtime --sync) sets it from "
     "the RTC to a whole second, so the first session of a group that starts before it can fail its check of "
@@ -394,9 +394,10 @@ START_STAGES = {"campaign": ("G5", "G0 to G4"), "rehearsal": ("G3a", "G0 to G2")
 # timeouts collection.guest_identity (150 s) and collection.py run (60 s) give them.
 GROUP_START_STEPS = {"stop": 300, "start": 300, "reset": 900, "pretouch": 600, "exec": 150, "clock": 60}
 # GROUP_START_RULE, the step clock (package B22, the executor's answer to Q107, as skuska/g2.py CLOCK_RULE of package
-# B24): polls with a pause of CLOCK_POLL_S, at most CLOCK_WAIT_S, until the guest's clock is synchronized (CLOCK_COMMAND prints
-# timedatectl's answer, yes or no, as one JSON line) and labctl clock puts it within CLOCK_TARGET_S of the host's (the
-# offset's size plus its uncertainty: a fifth of collection.CLOCK_SYNC_S; e01 to e09 of G2 started within 0.033 s).
+# B24): polls with a pause of CLOCK_POLL_S, at most CLOCK_WAIT_S, until the guest's clock is synchronized
+# (CLOCK_COMMAND prints timedatectl's answer, yes or no, as one JSON line) and labctl clock puts it within
+# CLOCK_TARGET_S of the host's (the offset's size plus its uncertainty: a fifth of collection.CLOCK_SYNC_S; e01 to e09
+# of G2 started within 0.033 s).
 CLOCK_POLL_S = 5
 CLOCK_WAIT_S = 300
 CLOCK_TARGET_S = .05
@@ -1524,7 +1525,8 @@ class GroupStartFailed(ValueError):
     """A step of the start of a group of protocol schema 3 failed (GROUP_START_RULE): no session is measured; the
     failure is recorded as the group's start failure (Q22), with `step`, the outputs of the steps before it (`steps`),
     the log of the failed command (`log`, None where none ran) and what the failed step gave until then (`output`:
-    the polls of the step clock, package B22). `interrupted`: a stop signal (collection.Interrupts) ended its command."""
+    the polls of the step clock, package B22). `interrupted`: a stop signal (collection.Interrupts) ended its
+    command."""
 
     interrupted = False
     output = None

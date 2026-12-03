@@ -596,7 +596,7 @@ def v5(tmp_path, monkeypatch):
              "way": ("unit", False),
              "reject": set(), "corrupt": {}, "finished": [], "ledger": results / "kniha_pecati.json",
              "free": {"working": 10**15, "archive": 10**15}, "clock": Clock(), "captured": {},
-             "ntp": [], "ntp_offset": None}
+             "ntp": [], "ntp_offset": None, "interrupt": None}
     owner = pwd.getpwuid(os.getuid()).pw_name
     for name in ("RETRY_PAUSE_S", "WAIT_POLL_S", "START_GRACE_S"):
         monkeypatch.setattr(c, name, 0)
@@ -639,6 +639,8 @@ def v5(tmp_path, monkeypatch):
                 pytest.fail(f"runaway starts of VM {vm}: {stopped} stops for {groups} planned groups and "
                             f"V5_RUNAWAY {V5_RUNAWAY}")
         state["calls"].append(("lab", vm, verb))
+        if state["interrupt"] == verb:  # A stop signal while labctl runs, as collection.Interrupts raises it.
+            raise InterruptedError("interrupted by signal 15")
         if state["fail"] == verb:
             log.write_text(f"labctl: synthetic failure of {verb}\n")
             return 1
@@ -1145,8 +1147,29 @@ def test_v5_a_guest_clock_that_does_not_synchronize_fails_the_group_start_at_the
     assert record["reason"].startswith("clock: the guest's clock was not synchronized to within 0.05 s of the "
                                        "host's in 0 s (1 polls, the last ")
     assert last in record["reason"]
+    poll, = record["output"]["step_output"]["polls"]  # The failed step's polls stand in its start failure.
+    assert last in json.dumps(poll) and record["output"]["step_output"]["waited_s"] >= 0
     assert not any(call[0] == "capture" for call in v5["calls"])
     assert not (directory / "groups" / (first["group"] + ".json")).exists()
+
+
+def test_v5_a_stop_signal_during_the_step_clock_ends_the_group_start(v5):
+    """GROUP_START_RULE, the step clock (package B22): a stop signal while a poll's labctl runs (collection.Interrupts
+    raises InterruptedError, an OSError, which lab_step turns into GroupStartFailed) is no answer of not yet: the start
+    fails at the step clock at once, as at any other step of the start, the poll in its record; nothing is captured."""
+    directory = v5_init(v5)
+    v5["interrupt"] = "exec"
+    reason = "clock: exec: InterruptedError: interrupted by signal 15"
+    with pytest.raises(ValueError, match="^" + re.escape(c.STOP_MESSAGE["group_start"] + ": " + reason)):
+        c.execute(directory, vm="a")
+    first = first_of(directory)
+    path, = (directory / "groups").glob(first["group"] + ".start-failed-*.json")
+    record = read_json(path)
+    assert (record["step"], record["reason"]) == ("clock", reason)
+    poll, = record["output"]["step_output"]["polls"]
+    assert poll["error"] == "exec: InterruptedError: interrupted by signal 15"
+    assert [call[2] for call in v5["calls"] if call[0] == "lab"] == ["stop", "start", "reset", "pretouch", "exec"]
+    assert not any(call[0] == "capture" for call in v5["calls"])
 
 
 def test_v5_accepted_sessions_of_the_sealed_roles_are_sealed_at_once(v5):
