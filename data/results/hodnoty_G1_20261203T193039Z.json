@@ -1,0 +1,864 @@
+{
+ "schema": "hyptcn3/stage-values/1",
+ "commit": "a02d4f9f60756679a5ce58c137ac1f1097720a32",
+ "commit_dirty": true,
+ "date": "2026-12-03T19:30:42+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python -m tcn.hodnoty zapis G1 --protocol config/collection-v5.json --values /home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hodnoty_G1.vstup --record data/results/hodnoty_G1_20261203T193039Z.json",
+ "n": 3,
+ "values": {
+  "stage": "G1",
+  "partial": false,
+  "protocol": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+  "protocol_sha256_before": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d",
+  "protocol_sha256_after": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55",
+  "earlier_bindings": {
+   "G0": {
+    "sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G0"
+   }
+  },
+  "stage_binding_after": {
+   "sha256": "51d131ee22db77a1ad5599ed84924828ae03bb56efb8e3785c072d6153d3e82c",
+   "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G1"
+  },
+  "paths": [
+   {
+    "path": "analysis.k1.m",
+    "pattern": "analysis.k1.m",
+    "old": null,
+    "new": 0.030188054858001488,
+    "rule": [
+     {
+      "source": "protocol:analysis.k1.rule",
+      "text": "95th percentile on >= 20 structure-free seeds (G1)"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| hranice m pre K1 a K2 | G1 | 95. percentil na dátach bez štruktúry, aspoň 20 seedov |",
+      "cells": {
+       "value": "hranice m pre K1 a K2",
+       "stage": "G1",
+       "rule": "95. percentil na dátach bez štruktúry, aspoň 20 seedov"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "size": 42223,
+      "sha256": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "size": 117846,
+      "sha256": "8eaf5d5d6d90bebdae7bb28991171157af042262b9e881dceabab412cbc286b5"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "size": 11638195,
+      "sha256": "244dd9b445e3d151c3f2b0c89fab853f0e5d7d641c5c7b4733a812bb33d5c824"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "size": 86426,
+      "sha256": "5606e0b9a8778986604aeae9930fe46424f696532eea7c5992a6af8cff7f82e8"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "size": 9619586,
+      "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "size": 86432,
+      "sha256": "9eb5fa8382049e8ccdba412b66b81e7f604deee62ee6f39c12ab99a4f7ccc4f1"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "size": 9606727,
+      "sha256": "a5b2dad4184983ceb646933867959d2137fefc4084426fddea04ca1c021076c0"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "size": 86930,
+      "sha256": "92581b198fe5d6be62e8126cc7b570939cc8f0ba6b4dcf8e8f2cdd5c483c0413"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "size": 9606284,
+      "sha256": "6ba1ade955bb15343b464e1cfbb3de761a4005d51e294eefcdf78c1552cb9f47"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "size": 86719,
+      "sha256": "dd974f4d3202284eb865f36a05856dcff52f5464e0b247ecfdda08a60abc8120"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "size": 9613922,
+      "sha256": "cadc1391f2787fa995374002e89f6ef5560541d25958021d7d6c23d70946f6a2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "size": 86404,
+      "sha256": "dd3d719ed43531da0eb9b0be3b19e8fe0c7514eb5c404cee26175f093bf4395d"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "size": 9607601,
+      "sha256": "af771102c966d6a67041d0b347f71bde4dd14586a29acb6efb11241d9a5fdcab"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "size": 86567,
+      "sha256": "2ce2406b847be3274b2a4ec0e536754dae54dae0e95293a51bb9c49eda9d0758"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "size": 9610091,
+      "sha256": "b80f4a7354662868e168ee0713d8532db3f2f17368b6d9e30959f11fb8bb29c2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "size": 86403,
+      "sha256": "5be1611ca5624db3b3c098beb988469a37c8c74c9327c53111fb462a72bda869"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "size": 9612693,
+      "sha256": "201ea3bc07fb5cd3034d2328b6859caf9433d29d9c15b200c0059bf6af4610f8"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "size": 86468,
+      "sha256": "679af7e9b32f72b502b24c594ab5d863bc70ff4dc5c6e01e7cddc6a4bd55b9a9"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "size": 9610394,
+      "sha256": "88480778615d444b7226e10fe5aa5cbb22861dc81af591c4a3f7d8e6a7ea4afe"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "size": 86426,
+      "sha256": "a1e96b354432ac7c7b231e6c7a1e26851e9195e9305585e63d249839aa3d03d2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "size": 9606878,
+      "sha256": "26a6cf663d846b6c6e11d73569a5ad2079eddae2d9db0e861a74e498dcc7fcbc"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "size": 86522,
+      "sha256": "9aa3c8f9f08c71643ac922af11494290c5ed7ed70b4b40b837116482d5f6978a"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "size": 9602620,
+      "sha256": "5628c5626d80e0c01f865f783897c16d4bcd4386d07cd7f6c243eed670b71d67"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "size": 86483,
+      "sha256": "3aa518c17235bec215305bf6d3bea9fad31bed843d0716f3a3e473c85812abbf"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "size": 9614254,
+      "sha256": "21bc0cc3a490900f42910383f4e421965e26fe948cbcd4891b73bfb96befc444"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "size": 86454,
+      "sha256": "9796c24e63fce28d3e626e76fd698daac3b11ed0074c42138bcf21e5bf473eaa"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "size": 9613396,
+      "sha256": "2c1a40853f27c1866a806e10848d9a1202b8da3e6bb22c2f6c4a1dee21dcc753"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "size": 86448,
+      "sha256": "694fd914c789c4bd064f3fc0f57df756356eb086d54b82946d4bf755a325b523"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "size": 9609449,
+      "sha256": "502d6e1816b8ac87d93a1ada959052974817bb2375f6bf8873ae282e3d9a370c"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "size": 86653,
+      "sha256": "438bd347de0ed7dc7bff3de8ce04a1a5f90af2fb669b89ffa31027ba5c5f0240"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "size": 9619273,
+      "sha256": "138aa93c55ef365238f9effcba0d2de39f60c3989edfd18beb588036d3015d11"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "size": 86817,
+      "sha256": "e8c6d8ffbbb873932067c469d172ed278325179d808d7055d6bc7b0c505f952f"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "size": 9621714,
+      "sha256": "35cffce64931066642d7d33bda6dde4488b525dbae595edc43dcd15d8288fb27"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "size": 86516,
+      "sha256": "002445821a4c55be39341ba7cbb0027e3cc64f816c5b7ecf8c1d3a3b73073596"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "size": 9614083,
+      "sha256": "c14b720ed795ad98ad08b046baa1c875ecf885c41b1e438fbf48dad5a8d3b923"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "size": 86649,
+      "sha256": "5b4b345fd47ddd17c81912e27428bdf84919ae0b53063bff5835bc66393ca528"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "size": 9611117,
+      "sha256": "b0c02080dedd1b262c6218aff157416b66db84cf577f514f04af5555904019fb"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "size": 86708,
+      "sha256": "d570b06064793da1008f71bfba5bb17e8e07b108ad5db70905f09cceee84fe35"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "size": 9619029,
+      "sha256": "91f37a03e4b330d10d50fa55d6ad6feee6314ab23c51b0359036b525467f47b4"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "size": 86488,
+      "sha256": "2ef3a9985fcb3b4a7ce5d9dbc6ea070edfe39de80efe00a4731ba243494833a7"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "size": 9609835,
+      "sha256": "e88aeee55e93ec5e83a9c34988544ab791724baa7b5328ce11173d4f1da23ca6"
+     }
+    ],
+    "derivation": "proposal 8.4 and 10.9 as the lead's answer to Q33 (2026-11-24T21:25Z) reads them: for every method of analysis.k1.compare (Z3, Z5) the 95th percentile (numpy 2.3.5 quantile 0.95, method linear) of its 20 point estimates, one per null run (the mean over the run's boots of its values per boot of I = 1 - loss(M)/loss(Z) per boot, final.json values.claims.k1.methods.<method>.mean): Z3 0.030188054858001488; Z5 -0.0003192927847707018; m the maximum over the methods, 0.030188054858001488, set by Z3; hranice_m.json values.bounds.claims.k1 (sha256 f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474)"
+   },
+   {
+    "path": "analysis.k2a.m",
+    "pattern": "analysis.k2a.m",
+    "old": null,
+    "new": 0.004166666666666667,
+    "rule": [
+     {
+      "source": "protocol:analysis.k2a.rule",
+      "text": "95th percentile on >= 20 structure-free seeds (G1)"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| hranice m pre K1 a K2 | G1 | 95. percentil na dátach bez štruktúry, aspoň 20 seedov |",
+      "cells": {
+       "value": "hranice m pre K1 a K2",
+       "stage": "G1",
+       "rule": "95. percentil na dátach bez štruktúry, aspoň 20 seedov"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "size": 42223,
+      "sha256": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "size": 117846,
+      "sha256": "8eaf5d5d6d90bebdae7bb28991171157af042262b9e881dceabab412cbc286b5"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "size": 11638195,
+      "sha256": "244dd9b445e3d151c3f2b0c89fab853f0e5d7d641c5c7b4733a812bb33d5c824"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "size": 86426,
+      "sha256": "5606e0b9a8778986604aeae9930fe46424f696532eea7c5992a6af8cff7f82e8"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "size": 9619586,
+      "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "size": 86432,
+      "sha256": "9eb5fa8382049e8ccdba412b66b81e7f604deee62ee6f39c12ab99a4f7ccc4f1"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "size": 9606727,
+      "sha256": "a5b2dad4184983ceb646933867959d2137fefc4084426fddea04ca1c021076c0"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "size": 86930,
+      "sha256": "92581b198fe5d6be62e8126cc7b570939cc8f0ba6b4dcf8e8f2cdd5c483c0413"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "size": 9606284,
+      "sha256": "6ba1ade955bb15343b464e1cfbb3de761a4005d51e294eefcdf78c1552cb9f47"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "size": 86719,
+      "sha256": "dd974f4d3202284eb865f36a05856dcff52f5464e0b247ecfdda08a60abc8120"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "size": 9613922,
+      "sha256": "cadc1391f2787fa995374002e89f6ef5560541d25958021d7d6c23d70946f6a2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "size": 86404,
+      "sha256": "dd3d719ed43531da0eb9b0be3b19e8fe0c7514eb5c404cee26175f093bf4395d"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "size": 9607601,
+      "sha256": "af771102c966d6a67041d0b347f71bde4dd14586a29acb6efb11241d9a5fdcab"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "size": 86567,
+      "sha256": "2ce2406b847be3274b2a4ec0e536754dae54dae0e95293a51bb9c49eda9d0758"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "size": 9610091,
+      "sha256": "b80f4a7354662868e168ee0713d8532db3f2f17368b6d9e30959f11fb8bb29c2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "size": 86403,
+      "sha256": "5be1611ca5624db3b3c098beb988469a37c8c74c9327c53111fb462a72bda869"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "size": 9612693,
+      "sha256": "201ea3bc07fb5cd3034d2328b6859caf9433d29d9c15b200c0059bf6af4610f8"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "size": 86468,
+      "sha256": "679af7e9b32f72b502b24c594ab5d863bc70ff4dc5c6e01e7cddc6a4bd55b9a9"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "size": 9610394,
+      "sha256": "88480778615d444b7226e10fe5aa5cbb22861dc81af591c4a3f7d8e6a7ea4afe"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "size": 86426,
+      "sha256": "a1e96b354432ac7c7b231e6c7a1e26851e9195e9305585e63d249839aa3d03d2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "size": 9606878,
+      "sha256": "26a6cf663d846b6c6e11d73569a5ad2079eddae2d9db0e861a74e498dcc7fcbc"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "size": 86522,
+      "sha256": "9aa3c8f9f08c71643ac922af11494290c5ed7ed70b4b40b837116482d5f6978a"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "size": 9602620,
+      "sha256": "5628c5626d80e0c01f865f783897c16d4bcd4386d07cd7f6c243eed670b71d67"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "size": 86483,
+      "sha256": "3aa518c17235bec215305bf6d3bea9fad31bed843d0716f3a3e473c85812abbf"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "size": 9614254,
+      "sha256": "21bc0cc3a490900f42910383f4e421965e26fe948cbcd4891b73bfb96befc444"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "size": 86454,
+      "sha256": "9796c24e63fce28d3e626e76fd698daac3b11ed0074c42138bcf21e5bf473eaa"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "size": 9613396,
+      "sha256": "2c1a40853f27c1866a806e10848d9a1202b8da3e6bb22c2f6c4a1dee21dcc753"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "size": 86448,
+      "sha256": "694fd914c789c4bd064f3fc0f57df756356eb086d54b82946d4bf755a325b523"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "size": 9609449,
+      "sha256": "502d6e1816b8ac87d93a1ada959052974817bb2375f6bf8873ae282e3d9a370c"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "size": 86653,
+      "sha256": "438bd347de0ed7dc7bff3de8ce04a1a5f90af2fb669b89ffa31027ba5c5f0240"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "size": 9619273,
+      "sha256": "138aa93c55ef365238f9effcba0d2de39f60c3989edfd18beb588036d3015d11"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "size": 86817,
+      "sha256": "e8c6d8ffbbb873932067c469d172ed278325179d808d7055d6bc7b0c505f952f"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "size": 9621714,
+      "sha256": "35cffce64931066642d7d33bda6dde4488b525dbae595edc43dcd15d8288fb27"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "size": 86516,
+      "sha256": "002445821a4c55be39341ba7cbb0027e3cc64f816c5b7ecf8c1d3a3b73073596"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "size": 9614083,
+      "sha256": "c14b720ed795ad98ad08b046baa1c875ecf885c41b1e438fbf48dad5a8d3b923"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "size": 86649,
+      "sha256": "5b4b345fd47ddd17c81912e27428bdf84919ae0b53063bff5835bc66393ca528"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "size": 9611117,
+      "sha256": "b0c02080dedd1b262c6218aff157416b66db84cf577f514f04af5555904019fb"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "size": 86708,
+      "sha256": "d570b06064793da1008f71bfba5bb17e8e07b108ad5db70905f09cceee84fe35"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "size": 9619029,
+      "sha256": "91f37a03e4b330d10d50fa55d6ad6feee6314ab23c51b0359036b525467f47b4"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "size": 86488,
+      "sha256": "2ef3a9985fcb3b4a7ce5d9dbc6ea070edfe39de80efe00a4731ba243494833a7"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "size": 9609835,
+      "sha256": "e88aeee55e93ec5e83a9c34988544ab791724baa7b5328ce11173d4f1da23ca6"
+     }
+    ],
+    "derivation": "proposal 8.4 and 10.9 as the lead's answer to Q33 (2026-11-24T21:25Z) reads them: for every method of analysis.k2a.compare (Z1, Z2, Z4:load, Z4:residual) the 95th percentile (numpy 2.3.5 quantile 0.95, method linear) of its 20 point estimates, one per null run (the mean over the run's boots of its values per boot of D = share of detected interventions of M minus that of Z per boot, final.json values.claims.k2a.methods.<method>.mean): Z1 0.0002083333333333363; Z2 0.004166666666666667; Z4:load 0.004166666666666667; Z4:residual 0.004166666666666667; m the maximum over the methods, 0.004166666666666667, set by Z2, Z4:load, Z4:residual; hranice_m.json values.bounds.claims.k2a (sha256 f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474)"
+   },
+   {
+    "path": "analysis.k2b.m",
+    "pattern": "analysis.k2b.m",
+    "old": null,
+    "new": 0.004166666666666667,
+    "rule": [
+     {
+      "source": "protocol:analysis.k2b.rule",
+      "text": "95th percentile on >= 20 structure-free seeds (G1)"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| hranice m pre K1 a K2 | G1 | 95. percentil na dátach bez štruktúry, aspoň 20 seedov |",
+      "cells": {
+       "value": "hranice m pre K1 a K2",
+       "stage": "G1",
+       "rule": "95. percentil na dátach bez štruktúry, aspoň 20 seedov"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "size": 42223,
+      "sha256": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "size": 117846,
+      "sha256": "8eaf5d5d6d90bebdae7bb28991171157af042262b9e881dceabab412cbc286b5"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "size": 11638195,
+      "sha256": "244dd9b445e3d151c3f2b0c89fab853f0e5d7d641c5c7b4733a812bb33d5c824"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "size": 86426,
+      "sha256": "5606e0b9a8778986604aeae9930fe46424f696532eea7c5992a6af8cff7f82e8"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "size": 9619586,
+      "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "size": 86432,
+      "sha256": "9eb5fa8382049e8ccdba412b66b81e7f604deee62ee6f39c12ab99a4f7ccc4f1"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "size": 9606727,
+      "sha256": "a5b2dad4184983ceb646933867959d2137fefc4084426fddea04ca1c021076c0"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "size": 86930,
+      "sha256": "92581b198fe5d6be62e8126cc7b570939cc8f0ba6b4dcf8e8f2cdd5c483c0413"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "size": 9606284,
+      "sha256": "6ba1ade955bb15343b464e1cfbb3de761a4005d51e294eefcdf78c1552cb9f47"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "size": 86719,
+      "sha256": "dd974f4d3202284eb865f36a05856dcff52f5464e0b247ecfdda08a60abc8120"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "size": 9613922,
+      "sha256": "cadc1391f2787fa995374002e89f6ef5560541d25958021d7d6c23d70946f6a2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "size": 86404,
+      "sha256": "dd3d719ed43531da0eb9b0be3b19e8fe0c7514eb5c404cee26175f093bf4395d"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "size": 9607601,
+      "sha256": "af771102c966d6a67041d0b347f71bde4dd14586a29acb6efb11241d9a5fdcab"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "size": 86567,
+      "sha256": "2ce2406b847be3274b2a4ec0e536754dae54dae0e95293a51bb9c49eda9d0758"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "size": 9610091,
+      "sha256": "b80f4a7354662868e168ee0713d8532db3f2f17368b6d9e30959f11fb8bb29c2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "size": 86403,
+      "sha256": "5be1611ca5624db3b3c098beb988469a37c8c74c9327c53111fb462a72bda869"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "size": 9612693,
+      "sha256": "201ea3bc07fb5cd3034d2328b6859caf9433d29d9c15b200c0059bf6af4610f8"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "size": 86468,
+      "sha256": "679af7e9b32f72b502b24c594ab5d863bc70ff4dc5c6e01e7cddc6a4bd55b9a9"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "size": 9610394,
+      "sha256": "88480778615d444b7226e10fe5aa5cbb22861dc81af591c4a3f7d8e6a7ea4afe"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "size": 86426,
+      "sha256": "a1e96b354432ac7c7b231e6c7a1e26851e9195e9305585e63d249839aa3d03d2"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "size": 9606878,
+      "sha256": "26a6cf663d846b6c6e11d73569a5ad2079eddae2d9db0e861a74e498dcc7fcbc"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "size": 86522,
+      "sha256": "9aa3c8f9f08c71643ac922af11494290c5ed7ed70b4b40b837116482d5f6978a"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "size": 9602620,
+      "sha256": "5628c5626d80e0c01f865f783897c16d4bcd4386d07cd7f6c243eed670b71d67"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "size": 86483,
+      "sha256": "3aa518c17235bec215305bf6d3bea9fad31bed843d0716f3a3e473c85812abbf"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "size": 9614254,
+      "sha256": "21bc0cc3a490900f42910383f4e421965e26fe948cbcd4891b73bfb96befc444"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "size": 86454,
+      "sha256": "9796c24e63fce28d3e626e76fd698daac3b11ed0074c42138bcf21e5bf473eaa"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "size": 9613396,
+      "sha256": "2c1a40853f27c1866a806e10848d9a1202b8da3e6bb22c2f6c4a1dee21dcc753"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "size": 86448,
+      "sha256": "694fd914c789c4bd064f3fc0f57df756356eb086d54b82946d4bf755a325b523"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "size": 9609449,
+      "sha256": "502d6e1816b8ac87d93a1ada959052974817bb2375f6bf8873ae282e3d9a370c"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "size": 86653,
+      "sha256": "438bd347de0ed7dc7bff3de8ce04a1a5f90af2fb669b89ffa31027ba5c5f0240"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "size": 9619273,
+      "sha256": "138aa93c55ef365238f9effcba0d2de39f60c3989edfd18beb588036d3015d11"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "size": 86817,
+      "sha256": "e8c6d8ffbbb873932067c469d172ed278325179d808d7055d6bc7b0c505f952f"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "size": 9621714,
+      "sha256": "35cffce64931066642d7d33bda6dde4488b525dbae595edc43dcd15d8288fb27"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "size": 86516,
+      "sha256": "002445821a4c55be39341ba7cbb0027e3cc64f816c5b7ecf8c1d3a3b73073596"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "size": 9614083,
+      "sha256": "c14b720ed795ad98ad08b046baa1c875ecf885c41b1e438fbf48dad5a8d3b923"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "size": 86649,
+      "sha256": "5b4b345fd47ddd17c81912e27428bdf84919ae0b53063bff5835bc66393ca528"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "size": 9611117,
+      "sha256": "b0c02080dedd1b262c6218aff157416b66db84cf577f514f04af5555904019fb"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "size": 86708,
+      "sha256": "d570b06064793da1008f71bfba5bb17e8e07b108ad5db70905f09cceee84fe35"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "size": 9619029,
+      "sha256": "91f37a03e4b330d10d50fa55d6ad6feee6314ab23c51b0359036b525467f47b4"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "size": 86488,
+      "sha256": "2ef3a9985fcb3b4a7ce5d9dbc6ea070edfe39de80efe00a4731ba243494833a7"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "size": 9609835,
+      "sha256": "e88aeee55e93ec5e83a9c34988544ab791724baa7b5328ce11173d4f1da23ca6"
+     }
+    ],
+    "derivation": "proposal 8.4 and 10.9 as the lead's answer to Q33 (2026-11-24T21:25Z) reads them: for every method of analysis.k2b.compare (Z3, Z5) the 95th percentile (numpy 2.3.5 quantile 0.95, method linear) of its 20 point estimates, one per null run (the mean over the run's boots of its values per boot of D = share of detected interventions of M minus that of Z per boot, final.json values.claims.k2b.methods.<method>.mean): Z3 0.004166666666666667; Z5 0.0002083333333333363; m the maximum over the methods, 0.004166666666666667, set by Z3; hranice_m.json values.bounds.claims.k2b (sha256 f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474)"
+   }
+  ],
+  "values_file": {
+   "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hodnoty_G1.vstup",
+   "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hodnoty_G1.vstup",
+   "sha256": "e97c5bbff6a29952fe1e0dfbe1271151fac863d2a5471de08f388b1f376f966c",
+   "note": "the bounds m of G1 from the 20 null runs of the dry run, written by python -m tcn.suchy_beh hranice into /home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json (sha256 f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474); the values file hodnoty_G1.vstup is the input of the one writer of the values of a stage (python -m tcn.hodnoty zapis G1; the lead's answer to Q66): exactly {stage, values, note} as tcn/hodnoty.py read_values takes it, for each of analysis.k1.m, analysis.k2a.m and analysis.k2b.m its value (hranice_m.json values.m), its sources (hranice_m.json and the zaznam.json and final.json of every null run, by their absolute paths) and its derivation; it holds no header of check E, which read_values refuses, and so it is not named *.json, the files check E reads as results (its provenance is the record of tcn.hodnoty, which names its sha256, and hranice_m.json, which names it); the command never writes the protocol"
+  },
+  "checks": {
+   "loader": "collection.protocol accepted the new file",
+   "selfcheck": {
+    "stage": "G1",
+    "modes": [
+     "campaign",
+     "rehearsal"
+    ],
+    "passed": true
+   },
+   "form": "json.dumps(doc, indent=2) + newline, the form of config/collection-v5.json and scripts/lab_trial.py copies",
+   "earlier_bindings": "equal before and after"
+  },
+  "selftest_due": "the bytes of the protocol file changed: before the next capture a new record of the audit self-test is due (python3 scripts/audit_selftest.py --protocol P; scripts/audit_selftest.py require_selftest binds the file's sha256 and scripts/collection.py run refuses a capture without a passed record for it)",
+  "rule": "the lead's answer to Q66 (one writer for every stage): only the concrete paths of determined_at.<stage> are written, a wildcard expanded to the keys of the file; any other path is refused by name before anything is written, and a final write names every path of the stage; gates.stage_binding of every earlier stage is equal before and after; the loader and protocol_v5.selfcheck in both plan modes pass on the new file, at stage G0 for a partial write and at the stage for a final one; the bytes keep FORM_RULE; the protocol and the record go to temporary files, the record is linked to its name (refused when it exists) and the protocol renamed over the file; no value has a default"
+ },
+ "note": "Provenance of values a stage after G0 determines (proposal 10.9), written by python -m tcn.hodnoty zapis; not a measurement, the sources hold the measurements."
+}
