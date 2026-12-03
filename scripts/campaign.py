@@ -160,14 +160,14 @@ GROUP_START_RULE = (
     "exec asks whether the guest's clock is synchronized (CLOCK_COMMAND: systemd-timesyncd of the guest, NTP through "
     "passt) and, once it is, labctl clock whether it lies within CLOCK_TARGET_S of the host's (the offset's size plus "
     "its uncertainty), with a pause of CLOCK_POLL_S between polls (each labctl through run_child, so a poll comes "
-    "every 7 to 9 s), at most CLOCK_WAIT_S; a failed labctl exec or labctl clock counts as an answer of not yet, a "
-    "stop signal during one ends the start as at every other step, and every poll is recorded, in the group's record "
-    "or, when the step fails, in its start failure. After a boot the guest's clock is off by up to a second until its "
-    "first synchronization (37 to 41 s after the boot on 2026-12-03), which steps an offset above 0.4 s and slews a "
-    "smaller one, while the rescue of scripts/collection.py run (labctl sync-clock: virsh domtime --sync) sets it from "
-    "the RTC to a whole second, so the first session of a group that starts before it can fail its check of "
-    "collection.CLOCK_SYNC_S; the check and the rescue are unchanged. A failed start of a group is no rejection of a "
-    "session (question Q22, "
+    "every 7 to 9 s), at most CLOCK_WAIT_S; a failed labctl exec or labctl clock counts as an answer of not yet. The "
+    "polls stand in the group's record or, if the step fails (by a stop signal during a labctl too), in its start "
+    "failure; a stop signal between polls ends the campaign as interrupted, as outside labctl in every step, the polls "
+    "then only in logs/. After a boot the guest's clock is off by up to a second until its first synchronization (37 "
+    "to 41 s after the boot on 2026-12-03), which steps an offset above 0.4 s and slews a smaller one, while the "
+    "rescue of scripts/collection.py run (labctl sync-clock: virsh domtime --sync) sets it from the RTC to a whole "
+    "second, so the first session of a group that starts before it can fail its check of collection.CLOCK_SYNC_S; the "
+    "check and the rescue are unchanged. A failed start of a group is no rejection of a session (question Q22, "
     "accepted by the lead 2026-11-24: a failed start of a group is no session and does not charge the limit of "
     "replacements; before it, B9a's rejection with the cause group_start): "
     "no session was measured, so it is recorded as groups/<group>.start-failed-<UTC>.json with the step, the output "
@@ -1603,7 +1603,7 @@ def group_clock(directory, p):
     """GROUP_START_RULE, the step clock (package B22): polls until the guest's clock is synchronized and within
     CLOCK_TARGET_S of the host's; returns the step's output (the seconds waited and every poll). A failed labctl exec
     or labctl clock is an answer of not yet; GroupStartFailed names the step clock after CLOCK_WAIT_S or when a stop
-    signal ended a labctl command of a poll, with the polls as its output."""
+    signal ended a labctl command of a poll, with the polls as its output; a stop signal between polls propagates."""
     polls, start = [], time.monotonic()
 
     def failed(detail, log=None):

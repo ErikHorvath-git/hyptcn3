@@ -1053,11 +1053,26 @@ class OneRequest:
         self.record = record
 
 
-def held_request(server, **client):
-    """One GET of a static file through UserClient against `server`: (its reply, its record, the seconds request()
-    took)."""
+class TimedRequest(OneRequest):
+    """A OneRequest that notes when the record is written (`written`, time.monotonic) and raises `fail` instead of
+    keeping it, when given."""
+    written = None
+
+    def __init__(self, fail=None):
+        self.fail = fail
+
+    def end(self, start, record):
+        self.written = time.monotonic()
+        if self.fail:
+            raise self.fail
+        self.record = record
+
+
+def held_request(server, recorder=None, **client):
+    """One GET of a static file through UserClient against `server` (`recorder`, else a OneRequest): (its reply, its
+    record, the seconds request() took)."""
     from scripts import host_traffic as ht
-    recorder = OneRequest()
+    recorder = OneRequest() if recorder is None else recorder
     began = time.monotonic()
     reply = ht.UserClient(server.target, ht.SessionMetrics(0.0, "t0"), recorder, **client).request(
         0, 0, ht.Step("static", "GET", "/static/000.css", None, "/static/000.css", None, None, ""))
@@ -1111,13 +1126,13 @@ def test_a_response_without_a_status_line_closes_at_once():
 
 
 def test_the_wait_for_the_fin_lasts_at_most_the_timeout_in_all(monkeypatch):
-    """A server that sends a byte after the body and then no FIN: the wait ends TIMEOUT_S after it began, not one
-    read's timeout later; the request still ends at its body."""
+    """A server that sends a byte after the body and then no FIN: the wait ends TIMEOUT_S after it began (0.5 s), not
+    one read's timeout after the byte (0.4 + 0.5 s); the request still ends at its body."""
     from scripts import host_traffic as ht
     monkeypatch.setattr(ht, "TIMEOUT_S", .5)
-    server = HeldServer(later=(.3, b"x"), hold_s=3)
+    server = HeldServer(later=(.4, b"x"), hold_s=3)
     reply, record, took = held_request(server)
-    assert reply.outcome == "ok" and server.client_first is True and .45 <= took < .7
+    assert reply.outcome == "ok" and server.client_first is True and .45 <= took < .8
     assert took - record["duration_ms"] / 1000 >= .4
 
 
@@ -1129,3 +1144,23 @@ def test_a_response_whose_head_breaks_after_its_status_line_closes_at_once():
     reply, record, took = held_request(server)
     assert (reply.outcome, record["outcome"]) == ("transport_error", "transport_error")
     assert server.client_first is True and took < 1.5
+
+
+def test_the_record_of_a_request_is_written_before_the_wait_for_the_fin():
+    """UserClient.request writes the request's record as soon as the response is read and only then waits for the
+    server's FIN (held 0.4 s here)."""
+    server, recorder = HeldServer(hold_s=.4), TimedRequest()
+    began = time.monotonic()
+    reply, record, took = held_request(server, recorder=recorder)
+    assert record["outcome"] == "ok" and (server.client_first, server.client_after) == (False, True)
+    assert recorder.written - began < .3 and took - (recorder.written - began) >= .3
+
+
+def test_a_record_that_cannot_be_written_still_closes_the_connection_after_the_fin():
+    """The close is in a finally: when writing the request's record raises, request() still waits for the server's FIN
+    and closes before the error goes on (the error is kept here, so the garbage collector cannot close instead)."""
+    server = HeldServer(hold_s=.3)
+    with pytest.raises(OSError, match="disk full") as failure:
+        held_request(server, recorder=TimedRequest(fail=OSError("disk full")))
+    server.thread.join(10)
+    assert (server.client_first, server.client_after) == (False, True) and failure.value.__traceback__ is not None

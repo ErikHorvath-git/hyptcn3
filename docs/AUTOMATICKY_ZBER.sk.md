@@ -362,9 +362,9 @@ session, lebo žiadna session sa nemerala. Zapíše sa ako
 `groups/<skupina>.start-failed-<čas UTC>.json` s krokom, výstupom a príčinou
 `group_start` a kampaň skončí ako zastavená s touto príčinou. Nič sa
 nenahrádza a limit náhrad sa nezaťaží. Obnovený `run` začne skupinu znova od
-začiatku (stop, start, reset, pretouch) a zachytí jej session podľa plánu,
-ako pokus 1. Každý zlyhaný začiatok uvedie každý ďalší záznam ukončenia
-(`group_start_failures`) aj v odchýlkach.
+začiatku (stop, start, reset, pretouch a od balíka B22 krok clock) a zachytí
+jej session podľa plánu, ako pokus 1. Každý zlyhaný začiatok uvedie každý
+ďalší záznam ukončenia (`group_start_failures`) aj v odchýlkach.
 
 Vyčerpaný limit náhrad v režime `campaign` kampaň pozastaví na rozbor: oba
 bežce skončia so stavom `paused` a `run` ani `launch` ju už nespustia.

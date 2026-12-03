@@ -596,7 +596,7 @@ def v5(tmp_path, monkeypatch):
              "way": ("unit", False),
              "reject": set(), "corrupt": {}, "finished": [], "ledger": results / "kniha_pecati.json",
              "free": {"working": 10**15, "archive": 10**15}, "clock": Clock(), "captured": {},
-             "ntp": [], "ntp_offset": None, "interrupt": None}
+             "ntp": [], "ntp_offset": None, "interrupt": None, "raise": {}}
     owner = pwd.getpwuid(os.getuid()).pw_name
     for name in ("RETRY_PAUSE_S", "WAIT_POLL_S", "START_GRACE_S"):
         monkeypatch.setattr(c, name, 0)
@@ -641,6 +641,8 @@ def v5(tmp_path, monkeypatch):
         state["calls"].append(("lab", vm, verb))
         if state["interrupt"] == verb:  # A stop signal while labctl runs, as collection.Interrupts raises it.
             raise InterruptedError("interrupted by signal 15")
+        if state["raise"].get(verb):  # A labctl that times out or cannot start (run_child raises), once per error.
+            raise state["raise"][verb].pop(0)
         if state["fail"] == verb:
             log.write_text(f"labctl: synthetic failure of {verb}\n")
             return 1
@@ -670,8 +672,9 @@ def v5(tmp_path, monkeypatch):
             answer, state["ntp_offset"] = state["ntp"].pop(0) if state["ntp"] else ("yes", .0005)
             printed.append({"NTPSynchronized": answer})
         elif verb == "clock":
-            printed.append({"host_before_unix": 1.0, "host_after_unix": 1.002, "guest_unix": 1.001 + state["ntp_offset"],
-                            "offset_s": state["ntp_offset"], "uncertainty_s": .001})
+            printed.append({"host_before_unix": 1.0, "host_after_unix": 1.002,
+                            "guest_unix": 1.001 + state["ntp_offset"], "offset_s": state["ntp_offset"],
+                            "uncertainty_s": .001})
         else:
             pytest.fail("a group of protocol schema 3 starts without " + verb)
         log.write_text("".join(json.dumps(value) + "\n" for value in printed))
@@ -1153,13 +1156,15 @@ def test_v5_a_guest_clock_that_does_not_synchronize_fails_the_group_start_at_the
     assert not (directory / "groups" / (first["group"] + ".json")).exists()
 
 
-def test_v5_a_stop_signal_during_the_step_clock_ends_the_group_start(v5):
-    """GROUP_START_RULE, the step clock (package B22): a stop signal while a poll's labctl runs (collection.Interrupts
-    raises InterruptedError, an OSError, which lab_step turns into GroupStartFailed) is no answer of not yet: the start
-    fails at the step clock at once, as at any other step of the start, the poll in its record; nothing is captured."""
+@pytest.mark.parametrize("verb", ["exec", "clock"])
+def test_v5_a_stop_signal_during_the_step_clock_ends_the_group_start(v5, verb):
+    """GROUP_START_RULE, the step clock (package B22): a stop signal while a poll's labctl exec or labctl clock runs
+    (collection.Interrupts raises InterruptedError, an OSError, which lab_step turns into GroupStartFailed) is no
+    answer of not yet: the start fails at the step clock at once, as at any other step of the start, the poll in its
+    record; nothing is captured."""
     directory = v5_init(v5)
-    v5["interrupt"] = "exec"
-    reason = "clock: exec: InterruptedError: interrupted by signal 15"
+    v5["interrupt"] = verb
+    reason = f"clock: {verb}: InterruptedError: interrupted by signal 15"
     with pytest.raises(ValueError, match="^" + re.escape(c.STOP_MESSAGE["group_start"] + ": " + reason)):
         c.execute(directory, vm="a")
     first = first_of(directory)
@@ -1167,9 +1172,27 @@ def test_v5_a_stop_signal_during_the_step_clock_ends_the_group_start(v5):
     record = read_json(path)
     assert (record["step"], record["reason"]) == ("clock", reason)
     poll, = record["output"]["step_output"]["polls"]
-    assert poll["error"] == "exec: InterruptedError: interrupted by signal 15"
-    assert [call[2] for call in v5["calls"] if call[0] == "lab"] == ["stop", "start", "reset", "pretouch", "exec"]
+    assert poll["error"] == f"{verb}: InterruptedError: interrupted by signal 15"
+    assert [call[2] for call in v5["calls"] if call[0] == "lab"] == [
+        "stop", "start", "reset", "pretouch", *{"exec": ["exec"], "clock": ["exec", "clock"]}[verb]]
     assert not any(call[0] == "capture" for call in v5["calls"])
+
+
+def test_v5_a_labctl_of_the_step_clock_that_times_out_or_cannot_start_is_an_answer_of_not_yet(v5):
+    """GROUP_START_RULE, the step clock (package B22): a labctl exec or labctl clock that times out (TimeoutError) or
+    cannot start (an OSError other than InterruptedError) is an answer of not yet, no failure of the start: the next
+    poll asks again, every poll with its error stands in the group's record and the group's first session is captured
+    after the last one."""
+    directory = v5_init(v5)
+    v5["raise"] = {"exec": [TimeoutError("timed out after 150 s"), FileNotFoundError("no labctl")],
+                   "clock": [TimeoutError("timed out after 60 s")]}
+    c.execute(directory, vm="a", stop_after=1)
+    first = first_of(directory)
+    step = read_json(directory / "groups" / (first["group"] + ".json"))["start"]["steps"][-1]
+    assert [(x["synchronized"], x.get("error"), x.get("offset_s")) for x in step["output"]["polls"]] == [
+        (None, "exec: TimeoutError: timed out after 150 s", None), (None, "exec: FileNotFoundError: no labctl", None),
+        ("yes", "clock: TimeoutError: timed out after 60 s", None), ("yes", None, .0005)]
+    assert any(call[0] == "capture" for call in v5["calls"])
 
 
 def test_v5_accepted_sessions_of_the_sealed_roles_are_sealed_at_once(v5):
