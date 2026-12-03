@@ -382,6 +382,20 @@ def test_a_guest_clock_that_does_not_synchronize_stops_the_block_and_names_its_g
     assert labs["a"].runs == labs["b"].runs == {}
 
 
+def test_a_stop_signal_during_the_clock_wait_stops_the_block_and_names_its_group(tmp_path):
+    """g2 CLOCK_RULE in cas.Session.prepare: a stop signal during the first session's clock wait stops the block; the
+    record of that session names the group it started."""
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas1"], a={"clock_interrupt": True},
+                                          b={"clock_interrupt": True})
+    result = driver.run()
+    assert result["stopped"] == "InterruptedError: interrupted by signal 15"  # At once, not a clock stop at 300 s.
+    records = [r["values"] for r in cas_fakes.session_records(driver).values()]
+    assert all(v["error"] == "not started: " + result["stopped"] for v in records) and len(records) == 2
+    named = [v["group"] for v in records if v["group"] is not None]
+    assert len(named) == 1 and named[0]["name"].startswith("g2-a-")
+    assert labs["a"].runs == labs["b"].runs == {}
+
+
 def test_a_run_that_exits_non_zero_stops_the_block_after_the_records(tmp_path):
     """RESTART_RULE (4): a failed run is a finding, never a restart: both sessions recorded, the block stops."""
     driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas1", "cas2"], a={"rc": {"g2-a-cas1-1": 1}})

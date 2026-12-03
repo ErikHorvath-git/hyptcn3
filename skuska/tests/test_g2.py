@@ -166,7 +166,7 @@ class FakeLab:
 
     def __init__(self, protocol_path, *, rc=None, output=None, no_directory=(), procs=None, extra=(), accepted=True,
                  start_failure=None, root=True, dirty=(), readiness=None, unsynced=0, guest_offsets=(.0125,),
-                 clock_errors=0):
+                 clock_errors=0, clock_interrupt=False):
         self.protocol_path, self.events, self.boot, self.window = Path(protocol_path), [], 0, (0, 0)
         self.rc, self.output, self.no_directory = rc or {}, output or {}, set(no_directory)
         self.procs, self.extra, self.accepted = list(procs or []), list(extra), accepted
@@ -174,9 +174,9 @@ class FakeLab:
         self.clock, self.archives, self.sessions, self.code = 0.0, [], 0, "m" * 64
         # CLOCK_RULE: the guest answers "no" this many times after each group start (None: always), then "yes"; labctl
         # clock fails this many times after each group start (None: always), then gives the offsets in turn, the last
-        # one from then on.
+        # one from then on; with clock_interrupt a stop signal arrives during the first labctl clock.
         self.unsynced, self.guest_offsets, self.clock_answers, self.clock_reads = unsynced, list(guest_offsets), [], []
-        self.clock_errors = clock_errors
+        self.clock_errors, self.clock_interrupt = clock_errors, clock_interrupt
 
     def readiness(self):
         self.events.append(("readiness",))
@@ -222,6 +222,8 @@ class FakeLab:
 
     def guest_clock(self):
         self.clock_reads[-1] += 1
+        if self.clock_interrupt:
+            raise InterruptedError("interrupted by signal 15")  # As collection.Interrupts raises it.
         if self.clock_errors is None or self.clock_reads[-1] <= self.clock_errors:
             raise subprocess.CalledProcessError(1, ["labctl", "clock"])
         read = self.clock_reads[-1] - self.clock_errors
@@ -610,6 +612,30 @@ def test_the_guests_clock_answer_through_labctl_exec(monkeypatch, returncode, st
     assert command == [g2.sys.executable, str(ROOT / "scripts/labctl.py"), "exec", "--domain", "hyptcn-lab-a", "--vm",
                        "a", "--port", "18080", "--guest-command", g2.CLOCK_COMMAND]
     assert (options["cwd"], options["timeout"], options["capture_output"]) == (g2.ROOT, 150, True)
+
+
+def test_a_stop_signal_during_the_guests_clock_answer_is_no_answer(monkeypatch):
+    """CLOCK_RULE: a stop signal of the block during labctl exec (collection.Interrupts raises InterruptedError, an
+    OSError) is no answer of not yet: it leaves Lab.guest_clock_synchronized."""
+    def run(command, **options):
+        raise InterruptedError("interrupted by signal 15")
+    monkeypatch.setattr(g2.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(g2.subprocess, "run", run)
+    with pytest.raises(InterruptedError, match="signal 15"):
+        g2.Lab(V5, collection.for_vm(P, "a")).guest_clock_synchronized()
+
+
+def test_a_stop_signal_during_the_clock_wait_stops_the_block_and_names_the_group(tmp_path, deck_file):
+    """CLOCK_RULE: a stop signal during labctl clock stops the block at once, not after CLOCK_WAIT_S; the session is
+    recorded without a run, with the group that was started; the block keeps no group."""
+    b, lab = block(tmp_path, deck_file, lab=FakeLab(V5, clock_interrupt=True))
+    result = b.run()
+    group = f"g2-a-{b.block_id}-1"
+    assert result["stopped"] == "InterruptedError: interrupted by signal 15"
+    assert steps_of(lab) == [("start_group", group)] and lab.clock_answers == [1] and lab.clock_reads == [1]
+    v = records(b)["g2-a-e01-1"]["values"]
+    assert (v["steps"], v["done"], v["counted"]) == ([], False, False) and v["group"]["name"] == group
+    assert b.group is None
 
 
 def test_an_audit_of_other_measurement_code_stops_the_block(tmp_path, deck_file):

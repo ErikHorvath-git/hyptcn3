@@ -187,7 +187,9 @@ CLOCK_RULE = (
     "0.4 s and slews a smaller one over some seconds, and the run's rescue (labctl sync-clock: virsh domtime --sync) "
     "sets it from the RTC to a whole second, so a run that starts before it can fail its check of 0.25 s "
     "(scripts/collection.py CLOCK_SYNC_S); the run's check and rescue are unchanged; a failed labctl exec or labctl "
-    "clock counts as an answer of not yet; a clock stop names the group it started in the session's record")
+    "clock counts as an answer of not yet, but a stop signal of the block (collection.Interrupts raises "
+    "InterruptedError, an OSError) is no answer and stops the block; a clock stop or such a signal names the group it "
+    "started in the session's record")
 DONE_RULE = ("a deck session is done when a record of it has the run's exit code 0, an audit verdict (accepted or "
              "rejected) with its provenance checked, and the archive; --sessions N takes the first N deck sessions of "
              "the VM that are not done, each as its next attempt")
@@ -619,6 +621,8 @@ class Lab:
         try:
             out = subprocess.run(collection.user_command(command), cwd=ROOT, capture_output=True, text=True,
                                  timeout=150)
+        except InterruptedError:
+            raise  # A stop signal of the block (collection.Interrupts) is no answer: it stops the block.
         except (subprocess.SubprocessError, OSError) as exc:
             return False, "labctl exec: " + one_line(f"{exc}")
         answer = (out.stdout.strip().splitlines() or [""])[-1].strip()
@@ -989,7 +993,7 @@ class Block:
                       "qemu": record["qemu"], "sessions": 0}
         try:
             self.wait_clock(name)
-        except Stop as stop:  # The record names the group; no later session runs in it.
+        except (Stop, InterruptedError) as stop:  # The record names the group; no later session runs in it.
             stop.group, self.group = self.group, None
             raise
         return self.group
@@ -1005,6 +1009,8 @@ class Block:
                 try:
                     clock = self.lab.guest_clock()
                     offset, uncertainty = float(clock["offset_s"]), float(clock["uncertainty_s"])
+                except InterruptedError:
+                    raise  # A stop signal of the block is no answer of labctl clock.
                 except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError) as exc:
                     answer += ", labctl clock: " + one_line(f"{type(exc).__name__}: {exc}")
                 else:

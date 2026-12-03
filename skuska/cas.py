@@ -505,11 +505,11 @@ class Session:
 
     def prepare(self, environment):
         """Step 0 of skuska/g2.py: the group (campaign.start_steps when a new one is needed) and the run's command; a
-        stop of g2 CLOCK_RULE keeps the group it started for the record."""
+        stop of g2 CLOCK_RULE, or a stop signal during its wait, keeps the group it started for the record."""
         try:
             self.group = self.block.ensure_group(environment)
-        except g2.Stop as stop:
-            self.group = stop.group
+        except (g2.Stop, InterruptedError) as stop:
+            self.group = getattr(stop, "group", None)
             raise
         self.command = self.block.run_command(self.spec, self.group)
 
