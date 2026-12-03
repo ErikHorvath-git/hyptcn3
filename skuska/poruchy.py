@@ -207,7 +207,8 @@ PLAN_RULE = (
 FAULT_BLOCK_RULE = (
     "a block of the fault plan on one VM: skuska/g2.py Block (BLOCK_RULE) with the plan's sessions of the VM, of the "
     "block's cycles, and the injector beside each run (INJECT_RULE); every session starts a new group "
-    "(campaign.start_steps: labctl stop, start, reset, pretouch), so no fault reaches the next session (a QEMU that "
+    "(campaign.start_steps: labctl stop, start, reset, pretouch, the step clock), so no fault reaches the next "
+    "session (a QEMU that "
     "swapped, a guest that rebooted, the lab after the burst of the stopped generator) and every fault and the clean "
     "session start from the same state; refused before it, beside the refusals of Block: the memory fault with "
     "--other-vm g2 (both VMs' QEMU share the unit whose ban it lifts, Q26), --cycles above pilot_cycles, a session "

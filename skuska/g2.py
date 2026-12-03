@@ -974,7 +974,7 @@ class Block:
         self.groups += 1
         name = f"g2-{self.vm}-{self.block_id}-{self.groups}"
         steps, before = [], self.lab.qemu()
-        self.log(f"group {name}: start (labctl stop, start, reset, pretouch)")
+        self.log(f"group {name}: start (labctl stop, start, reset, pretouch, the step clock)")
         try:
             record = self.lab.start_group(self.block_dir, name, before, environment, steps)
         except campaign.GroupStartFailed as failure:

@@ -14,12 +14,15 @@ dokazy/B5/kostra/KOSTRA.md section 5 items 1 and 2, against the design dokazy/B5
   tenth of objects, the deliberate client errors, the corp actions and upload sizes;
 - the profiles section the generator reads (each malformed value has its named reason) and the command line of 1.3
   (each refusal exits 2 with its named reason);
-- one real run against a local fake lab whose logs are exactly 1.4 (every field, both schemas).
+- one real run against a local fake lab whose logs are exactly 1.4 (every field, both schemas);
+- the passive close of package B22 (Q105) against a local server that holds its FIN back: the client closes
+  only after the server's FIN and the request still ends at its body; urllib's own close comes first.
 
 Expected values are counted here from the parameters (Poisson, binomial and Zipf laws), never by the product code.
 Names package B5b adds are imported inside the tests and helpers, so this file collects on the code before B5b.
 """
 from collections import Counter
+import contextlib
 import hashlib
 import io
 import json
@@ -27,6 +30,7 @@ import math
 from pathlib import Path
 import random
 import signal
+import socket
 import subprocess
 import sys
 import threading
@@ -185,14 +189,11 @@ class FakeResponse:
     def __init__(self, status, content_type, body):
         self.status, self.headers, self.body = status, {"Content-Type": content_type}, body
 
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_):
-        return False
-
     def read(self, _limit=-1):
         return self.body
+
+    def close(self):
+        pass
 
 
 class FakeClock:
@@ -996,3 +997,110 @@ def test_real_run_writes_exactly_the_logs_of_design_1_4(tmp_path, lab_server, pr
     assert status["requests"] == len(rows) and status["intended_errors"] == status["intended_errors_matched"] == \
         sum(r["intended_status"] is not None for r in rows)
     assert (status["arrivals"], status["dropped"]) == (len(arrivals), len(arrivals) - len(admitted))
+
+
+# ------------------------------------------------------------------ package B22: the passive close (Q105)
+
+class HeldServer:
+    """One connection on 127.0.0.1 (package B22): reads a request, sends its head and body at once with Connection:
+    close (a Content-Length of `length`, else the body's; `head` instead of the head), then holds its FIN back for
+    `hold_s` and notes whether the client's FIN came before it (`client_first`) and, if not, whether the client closed
+    after it (`client_after`)."""
+
+    def __init__(self, status=200, body=b"abc", length=None, hold_s=.3, head=None):
+        self.head = head or (f"HTTP/1.1 {status} X\r\nContent-Type: text/css\r\nContent-Length: "
+                             f"{len(body) if length is None else length}\r\nConnection: close\r\n\r\n").encode()
+        self.body, self.hold_s, self.client_first, self.client_after = body, hold_s, None, None
+        self.listener = socket.create_server(("127.0.0.1", 0))
+        self.listener.settimeout(10)
+        self.target = f"http://127.0.0.1:{self.listener.getsockname()[1]}"
+        self.thread = threading.Thread(target=self.serve)
+        self.thread.start()
+
+    def serve(self):
+        conn = self.listener.accept()[0]
+        with conn, self.listener:
+            conn.settimeout(10)
+            request = b""
+            while b"\r\n\r\n" not in request:
+                request += conn.recv(65536)
+            conn.sendall(self.head + self.body)
+            conn.settimeout(self.hold_s)
+            try:
+                self.client_first = conn.recv(1) == b""
+            except TimeoutError:
+                self.client_first = False
+            conn.settimeout(10)
+            with contextlib.suppress(OSError):  # A client that closed first may have reset the connection.
+                conn.shutdown(socket.SHUT_WR)
+                if not self.client_first:
+                    self.client_after = conn.recv(1) == b""
+
+
+class OneRequest:
+    """What UserClient.request reads of SessionRecorder, for one request on the real clocks; `record` its record."""
+    run_id, origin, args, record = "r", 0.0, SimpleNamespace(session_id="S-b22"), None
+    clock = SimpleNamespace(mono=time.monotonic, wall=time.time)
+
+    def begin(self):
+        return time.monotonic(), time.time(), time.monotonic(), SimpleNamespace(index=0), "measure"
+
+    def end(self, start, record):
+        self.record = record
+
+
+def held_request(server, **client):
+    """One GET of a static file through UserClient against `server`: (its reply, its record, the seconds request()
+    took)."""
+    from scripts import host_traffic as ht
+    recorder = OneRequest()
+    began = time.monotonic()
+    reply = ht.UserClient(server.target, ht.SessionMetrics(0.0, "t0"), recorder, **client).request(
+        0, 0, ht.Step("static", "GET", "/static/000.css", None, "/static/000.css", None, None, ""))
+    took = time.monotonic() - began
+    server.thread.join(10)
+    return reply, recorder.record, took
+
+
+@pytest.mark.parametrize("status, outcome", [(200, "ok"), (404, "http_error")])
+def test_the_client_closes_only_after_the_servers_fin_and_the_request_ends_at_its_body(status, outcome):
+    server = HeldServer(status, b"abcdef", hold_s=.4)
+    reply, record, took = held_request(server)
+    assert (reply.status, reply.outcome, record["status"], record["response_bytes"]) == (status, outcome, status, 6)
+    assert (server.client_first, server.client_after) == (False, True)
+    # The request ends at its body; the wait for the FIN (hold_s) is no part of it, but of request().
+    assert took >= .4 and took - record["duration_ms"] / 1000 >= .3
+
+
+def test_urllibs_own_close_comes_before_the_servers_fin():
+    """Without package B22 (urllib.request.urlopen) the client closes first: what the test above tells apart."""
+    import urllib.request
+    server = HeldServer(hold_s=2)
+    reply, record, took = held_request(server, opener=urllib.request.urlopen)
+    assert reply.outcome == "ok" and server.client_first is True and took < 1.5
+
+
+def test_a_fin_that_does_not_come_within_the_timeout_lets_the_client_close_first(monkeypatch):
+    from scripts import host_traffic as ht
+    monkeypatch.setattr(ht, "TIMEOUT_S", .5)
+    server = HeldServer(hold_s=3)
+    reply, record, took = held_request(server)
+    assert reply.outcome == "ok" and server.client_first is True and .45 <= took < 2.5
+
+
+def test_a_body_cut_by_the_timeout_closes_at_once_without_waiting_for_a_fin(monkeypatch):
+    from scripts import host_traffic as ht
+    monkeypatch.setattr(ht, "TIMEOUT_S", .5)
+    server = HeldServer(body=b"abc", length=10, hold_s=3)
+    reply, record, took = held_request(server)
+    # One timeout of the read (0.5 s); a wait for the FIN after it would add another.
+    assert (reply.outcome, record["outcome"]) == ("timeout", "timeout") and server.client_first is True
+    assert took < .9
+
+
+def test_a_response_without_a_status_line_closes_at_once():
+    """http.client closes a connection whose status line it cannot read before it raises; that close stays."""
+    server = HeldServer(head=b"garbage\r\n\r\n", body=b"", hold_s=3)
+    reply, record, took = held_request(server)
+    assert (reply.outcome, record["outcome"]) == ("transport_error", "transport_error")
+    assert server.client_first is True and took < 1.5

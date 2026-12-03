@@ -35,7 +35,9 @@ interval). No user session arrives after D; the run ends on SIGTERM or SIGINT
 only (the runner stops it after the measured phase). Exit code 1 means a request whose
 result was not the expected one (a 2xx, or the status a deliberate error intends)
 or no successful request; a v5 option with a legacy profile, or a legacy option
-with a v5 profile, is refused with exit code 2.
+with a v5 profile, is refused with exit code 2. Since package B22 (Q105) the
+client of a v5 run closes a connection only after the server's FIN
+(PassiveCloseResponse); a request still ends when its response is read.
 """
 import argparse
 import bisect
@@ -1107,10 +1109,59 @@ class SessionRecorder(Recorder):
             self.active = active
 
 
-class UserClient:
-    """The HTTP side of a v5 run: sends one step, measures it and logs its request record (design B5b 1.4)."""
+class PassiveCloseResponse(http.client.HTTPResponse):
+    """Package B22 (the executor's answer to Q105): a response whose connection the client closes only after the
+    server's FIN. http.client closes the socket as soon as it has read the body (Content-Length bytes or the last
+    chunk), often before the server's FIN, so the client's port can return to passt while passt still ends the old
+    connection, and passt resets the new one (dokazy/G2/q105_rychle.py on 2026-12-03: 42 of 50 second connections
+    from the same port at once, 0 of 1900 when the client read up to the server's FIN; the audit counts such a reset as
+    a transport error without a line of nginx). Here the socket of a body read to its end stays open until close(),
+    which reads up to the server's FIN, at most TIMEOUT_S in all, and then closes it. A response closed before its end
+    (a timeout, a broken connection) or without a status line closes at once, as before."""
 
-    def __init__(self, target, metrics, recorder, opener=urllib.request.urlopen):
+    held = None  # The socket's file once the body is read, until close().
+    closing = False
+
+    def _close_conn(self):
+        if self.closing or not isinstance(self.status, int):  # Closed before its end, or no status line read.
+            return super()._close_conn()
+        self.held, self.fp = self.fp, None
+
+    def close(self):
+        self.closing = True
+        try:
+            super().close()
+        finally:
+            held, self.held = self.held, None
+            if held is not None:
+                deadline = time.monotonic() + TIMEOUT_S
+                try:
+                    while held.read1(65536) and time.monotonic() < deadline:
+                        pass
+                except (OSError, ValueError):
+                    pass  # No FIN within TIMEOUT_S, or a reset: the client closes first, as before package B22.
+                finally:
+                    held.close()
+
+
+class PassiveCloseConnection(http.client.HTTPConnection):
+    response_class = PassiveCloseResponse
+
+
+class PassiveCloseHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(PassiveCloseConnection, req)
+
+
+PASSIVE_CLOSE = urllib.request.build_opener(PassiveCloseHandler).open  # urlopen with PassiveCloseResponse (B22).
+
+
+class UserClient:
+    """The HTTP side of a v5 run: sends one step, measures it and logs its request record (design B5b 1.4). The
+    request ends when its response is read; then its connection closes, since package B22 after the server's FIN
+    (PassiveCloseResponse)."""
+
+    def __init__(self, target, metrics, recorder, opener=PASSIVE_CLOSE):
         self.target, self.metrics, self.recorder, self.opener = target.rstrip("/"), metrics, recorder, opener
 
     def request(self, n, seq, step):
@@ -1129,17 +1180,18 @@ class UserClient:
             headers["Authorization"] = f"Bearer {step.token}"
         req = urllib.request.Request(self.target + step.path, data=data, headers=headers, method=step.method)
         start = rec.begin()
-        status, outcome, error, payload, nbytes = None, "ok", None, None, 0
+        status, outcome, error, payload, nbytes, response = None, "ok", None, None, 0, None
         try:
-            with self.opener(req, timeout=TIMEOUT_S) as response:
-                status = response.status
-                raw = response.read()  # Whole bodies: documents reach 8 MiB, static files 2 MiB.
-                nbytes = len(raw)
-                if "application/json" in response.headers.get("Content-Type", ""):
-                    payload = json.loads(raw)
-                if not 200 <= status < 300:
-                    outcome = "http_error"
+            response = self.opener(req, timeout=TIMEOUT_S)
+            status = response.status
+            raw = response.read()  # Whole bodies: documents reach 8 MiB, static files 2 MiB.
+            nbytes = len(raw)
+            if "application/json" in response.headers.get("Content-Type", ""):
+                payload = json.loads(raw)
+            if not 200 <= status < 300:
+                outcome = "http_error"
         except urllib.error.HTTPError as exc:
+            response = exc  # Its body is the response's (urllib.error.HTTPError closes it with close()).
             status, outcome, error = exc.code, "http_error", f"HTTPError: {exc}"
             try:
                 nbytes = len(exc.read())
@@ -1148,6 +1200,8 @@ class UserClient:
         except (OSError, ValueError, http.client.HTTPException) as exc:
             outcome, error = classify(exc)
         end_mono, end_wall = rec.clock.mono(), rec.clock.wall()
+        if response is not None:
+            response.close()  # After the request's end: since package B22 it waits for the server's FIN.
         elapsed, route = end_mono - start[0], step.path.split("?")[0]
         self.metrics.record(step.method, STATUS_ROUTES.get(step.step, route), status, outcome, error, elapsed,
                             step.intended_status)

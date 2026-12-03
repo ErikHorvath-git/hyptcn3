@@ -156,7 +156,16 @@ GROUP_START_RULE = (
     "(protocol_v5.reset_seed(p), the same for every group of both modes: proposal 5.4, the table of chapter 12, Q18; "
     "the guest must echo it) and labctl pretouch, each as the VM's owner and each output recorded in "
     "groups/<group>.json (start.steps, in this order); the guest identity and the QEMU process read again after the "
-    "pretouch must be those after the start. A failed start of a group is no rejection of a session (question Q22, "
+    "pretouch must be those after the start. Then the step clock (package B22, the executor's answer to Q107): every "
+    "CLOCK_POLL_S labctl exec asks whether the guest's clock is synchronized (CLOCK_COMMAND: systemd-timesyncd of the "
+    "guest, NTP through passt) and, once it is, labctl clock whether it lies within CLOCK_TARGET_S of the host's (the "
+    "offset's size plus its uncertainty), at most CLOCK_WAIT_S; a failed labctl exec or labctl clock counts as an "
+    "answer of not yet, and every poll is recorded. After a boot the guest's clock is off by up to a second until its "
+    "first synchronization (37 to 41 s after the boot on 2026-12-03), which steps an offset above 0.4 s and slews a "
+    "smaller one, while the rescue of scripts/collection.py run (labctl sync-clock: virsh domtime --sync) sets it from "
+    "the RTC to a whole second, so the first session of a group that starts before it can fail its check of "
+    "collection.CLOCK_SYNC_S; the check and the rescue are unchanged. A failed start of a group is no rejection of a "
+    "session (question Q22, "
     "accepted by the lead 2026-11-24: a failed start of a group is no session and does not charge the limit of "
     "replacements; before it, B9a's rejection with the cause group_start): "
     "no session was measured, so it is recorded as groups/<group>.start-failed-<UTC>.json with the step, the output "
@@ -164,9 +173,9 @@ GROUP_START_RULE = (
     "with the cause group_start (ENDING_RULE); nothing is replaced and nothing is charged to the limit, and no "
     "protocol may cover group_start, because collection.check_replacement admits in replacement.covers only "
     "REPLACEMENT_CAUSES (audit_rejected, capture_incomplete); a resumed run starts the group again from its "
-    "beginning (stop, start, reset, pretouch) and captures its sessions as planned, as attempt 1; every failed start "
-    "is listed in every later ending record (group_start_failures) and among its deviations. The levels at the start "
-    "of each session are taken by scripts/collection.py run")
+    "beginning (stop, start, reset, pretouch, clock) and captures its sessions as planned, as attempt 1; every failed "
+    "start is listed in every later ending record (group_start_failures) and among its deviations. The levels at the "
+    "start of each session are taken by scripts/collection.py run")
 SEAL_RULE = (
     "skeleton row pečať, B7c PRE_B9, design B9a 1.3 item 7: right after the audit accepts a session of a sealed role "
     "(test_benign, test_controls: features/dataset.py ROLES without FIT_ROLES, which tcn/pecat.py SEALED_ROLES equals) "
@@ -379,8 +388,17 @@ START_STAGES = {"campaign": ("G5", "G0 to G4"), "rehearsal": ("G3a", "G0 to G2")
 # executor's judgment: an outer bound above the bounds scripts/labctl.py and lab/guest_state.py set for the step, so
 # that labctl ends a stuck step with its own reason first: the wait for the domain shut off, STOP_TIMEOUT_S 180 s; the
 # guest agent after a start, 120 s, with the daemon unit, 30 s; the guest helper of reset and pretouch, 600 s, the
-# process of the pretouch, 300 s).
-GROUP_START_STEPS = {"stop": 300, "start": 300, "reset": 900, "pretouch": 600}
+# process of the pretouch, 300 s). The step clock (package B22) runs labctl exec and labctl clock, each poll with the
+# timeouts collection.guest_identity (150 s) and collection.py run (60 s) give them.
+GROUP_START_STEPS = {"stop": 300, "start": 300, "reset": 900, "pretouch": 600, "exec": 150, "clock": 60}
+# GROUP_START_RULE, the step clock (package B22, the executor's answer to Q107, as skuska/g2.py CLOCK_RULE of package
+# B24): a poll every CLOCK_POLL_S, at most CLOCK_WAIT_S, until the guest's clock is synchronized (CLOCK_COMMAND prints
+# timedatectl's answer, yes or no, as one JSON line) and labctl clock puts it within CLOCK_TARGET_S of the host's (the
+# offset's size plus its uncertainty: a fifth of collection.CLOCK_SYNC_S; e01 to e09 of G2 started within 0.033 s).
+CLOCK_POLL_S = 5
+CLOCK_WAIT_S = 300
+CLOCK_TARGET_S = .05
+CLOCK_COMMAND = "printf '{\"NTPSynchronized\": \"%s\"}\\n' \"$(timedatectl show --property=NTPSynchronized --value)\""
 SEAL_TIMEOUT_S = 120  # SEAL_RULE: one write of the ledger (the executor's judgment: the archive is hashed again).
 CHILD_ERROR_CHARS = 800  # The child's error text kept in a refusal (the executor's judgment: its last lines).
 
@@ -1571,9 +1589,36 @@ def start_group(directory, manifest, p, row):
     return group
 
 
+def group_clock(directory, p):
+    """GROUP_START_RULE, the step clock (package B22): polls until the guest's clock is synchronized and within
+    CLOCK_TARGET_S of the host's; returns the step's output (the seconds waited and every poll). A failed labctl exec
+    or labctl clock is an answer of not yet; GroupStartFailed names the step clock after CLOCK_WAIT_S."""
+    polls, start = [], time.monotonic()
+    while True:
+        poll = {"date": now(), "synchronized": None}
+        try:
+            answers = lab_step(directory, p, "exec", "--guest-command", CLOCK_COMMAND)
+            poll["synchronized"] = answers[-1].get("NTPSynchronized") if answers else None
+            if poll["synchronized"] == "yes":
+                clock = lab_step(directory, p, "clock")[-1]
+                poll.update(offset_s=float(clock["offset_s"]), uncertainty_s=float(clock["uncertainty_s"]))
+        except GroupStartFailed as failure:
+            poll["error"] = str(failure)
+        except (IndexError, KeyError, TypeError, ValueError) as error:  # labctl clock printed no offset
+            poll["error"] = f"clock: {type(error).__name__}: {error}"
+        polls.append(poll)
+        if "offset_s" in poll and abs(poll["offset_s"]) + poll["uncertainty_s"] <= CLOCK_TARGET_S:
+            return {"waited_s": round(time.monotonic() - start, 3), "polls": polls}
+        if time.monotonic() - start >= CLOCK_WAIT_S:
+            raise GroupStartFailed("clock", f"the guest's clock was not synchronized to within {CLOCK_TARGET_S} s of "
+                                            f"the host's in {CLOCK_WAIT_S} s ({len(polls)} polls, the last "
+                                            f"{json.dumps(poll)})")
+        time.sleep(CLOCK_POLL_S)
+
+
 def start_steps(directory, manifest, p, row, before, steps):
-    """GROUP_START_RULE: the steps of the start of a group (stop, start, reset, pretouch), each output appended to
-    `steps` as it is done; returns the group's record. GroupStartFailed names the step that failed."""
+    """GROUP_START_RULE: the steps of the start of a group (stop, start, reset, pretouch, clock), each output appended
+    to `steps` as it is done; returns the group's record. GroupStartFailed names the step that failed."""
 
     def identity(step):
         try:
@@ -1621,6 +1666,7 @@ def start_steps(directory, manifest, p, row, before, steps):
         raise GroupStartFailed("pretouch", "the guest identity changed during the reset or the pretouch")
     if collection.qemu_process(p["domain"]) != qemu:
         raise GroupStartFailed("pretouch", "the QEMU process changed during the reset or the pretouch")
+    steps.append({"step": "clock", "date": now(), "output": group_clock(directory, p)})
     group = {"schema": "hyptcn3/campaign-group/1", "date": now(), "group": row["group"],
              **({"vm": row["vm"], "domain": p["domain"]} if "vm" in row else {}),
              "role": row["role"], "identity": current, "qemu": qemu, "previous_qemu": before,
