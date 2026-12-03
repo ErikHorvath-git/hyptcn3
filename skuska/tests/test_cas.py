@@ -297,6 +297,48 @@ def test_the_archive_is_the_target_however_long_the_first_s_audit(tmp_path, audi
     assert order == [("run", "g2-b-cas4-1", None), ("levels",), ("audit", "g2-b-cas4-1"), ("archive", "g2-b-cas4-1")]
 
 
+def test_the_archive_pair_starts_no_second_run_after_the_first_failed(tmp_path):
+    """Package B21: cas4's first run (VM b) exits 1; it is still audited and archived, the second run never starts
+    and its record says why, and the block stops by RESTART_RULE (4)."""
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas4"], b={"rc": {"g2-b-cas4-1": 1}})
+    result = driver.run()
+    assert "the run of g2-b-cas4-1 exited 1" in result["stopped"]
+    assert labs["a"].runs == {} and ("audit", "g2-b-cas4-1") in labs["b"].events
+    v = cas_fakes.session_records(driver)["g2-a-cas4-1"]["values"]
+    assert v["error"] == "not started: the first session's run failed" and v["done"] is False
+
+
+@pytest.mark.parametrize("pid, second", [("cas3", "b"), ("cas4", "a")])
+def test_a_second_run_that_fails_ends_the_wait_for_its_target(tmp_path, pid, second):
+    """Package B21: the second run exits 1 after its seq 0; the first's audit (cas3) or archive (cas4) starts without
+    waiting for a target that cannot count, and the block stops by RESTART_RULE (4) after both records."""
+    sid = f"g2-{second}-{pid}-1"
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=[pid], **{second: {"rc": {sid: 1}}})
+    result = driver.run()
+    assert f"the run of {sid} exited 1" in result["stopped"]
+    v = cas_fakes.pair_records(driver)[f"{pid}-1"]["values"]
+    first = next(vm for vm in v["order"] if vm != second)
+    steps = {s["step"]: s for s in json.loads(Path(v["sessions"][first]["record"]).read_text())["values"]["steps"]}
+    assert steps[v["timing"]["work"]]["started_unix"] < v["timing"]["work_unix"] - 60
+    assert ("audit", sid) in labs[second].events
+
+
+def test_a_second_session_kept_from_starting_by_an_error_names_it(tmp_path):
+    """Package B21: cas4's first audit raises; the second run never starts, both records name the error, and the
+    block stops by it."""
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas4"])
+
+    def audit(command, log):
+        raise OSError("the audit's report cannot be written")
+    labs["b"].audit = audit
+    result = driver.run()
+    assert result["stopped"] == "OSError: the audit's report cannot be written"
+    records = cas_fakes.session_records(driver)
+    assert records["g2-a-cas4-1"]["values"]["error"] == "not started: OSError: the audit's report cannot be written"
+    assert records["g2-b-cas4-1"]["values"]["error"] == "OSError: the audit's report cannot be written"
+    assert labs["a"].runs == {}
+
+
 def test_an_attempt_that_misses_its_plan_at_the_end_starts_again_in_full(tmp_path):
     """RESTART_RULE (2): the seq-0 cycles overlap, but b's target cycle starts 3 s late (beyond a's): the attempt is
     judged, missed and run again; attempt 2 meets."""
@@ -334,6 +376,53 @@ def test_a_run_that_exits_non_zero_stops_the_block_after_the_records(tmp_path):
     v = cas_fakes.pair_records(driver)["cas1-1"]["values"]
     assert v["judgment"] is None and v["done"] is False and v["stop"] == result["stopped"]
     assert sorted(cas_fakes.session_records(driver)) == ["g2-a-cas1-1", "g2-b-cas1-1"]
+
+
+class Broken:
+    """A hook beside a run whose stop raises (as in test_g2.py)."""
+
+    def stop(self):
+        raise OSError("the hook's record cannot be written")
+
+
+def test_a_hook_whose_stop_raises_stops_the_block_after_the_records(tmp_path):
+    """Package B21: beside a timing run too every started hook is stopped when the stop of one before it raises; the
+    session records the error without an audit, and the block stops by name (RESTART_RULE (4))."""
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas1"])
+    stopped = []
+
+    class Last:
+        def stop(self):
+            stopped.append("last")
+            return {"hook": "last", "error": None}
+    block = driver.blocks["a"]
+    block.beside = [*block.beside, lambda block, spec, paths: Broken(), lambda block, spec, paths: Last()]
+    result = driver.run()
+    assert result["stopped"] == "session g2-a-cas1-1: error: OSError: the hook's record cannot be written"
+    assert stopped == ["last"] and [x["attempt"] for x in result["attempts"]] == [1]
+    v = cas_fakes.session_records(driver)["g2-a-cas1-1"]["values"]
+    assert [x["hook"] for x in v["beside"]] == ["load", "Broken", "last"]
+    assert v["beside"][1]["error"] == "stop: OSError: the hook's record cannot be written"
+    assert v["audit"] is None and v["done"] is False
+
+
+def test_a_hook_error_beside_a_restart_stops_the_block(tmp_path):
+    """Package B21: the seq-0 cycles of attempt 1 do not overlap (RESTART_RULE (1)) and a hook's stop raised beside
+    VM a's run; both runs are archived without an audit, and the error stops the block by name instead of starting
+    attempt 2 (RESTART_RULE (4))."""
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas1"], b={"pre": 153.5})
+    block = driver.blocks["a"]
+    block.beside = [*block.beside, lambda block, spec, paths: Broken()]
+    result = driver.run()
+    assert result["stopped"] == "session g2-a-cas1-1: error: OSError: the hook's record cannot be written"
+    assert [x["attempt"] for x in result["attempts"]] == [1]
+    v = cas_fakes.pair_records(driver)["cas1-1"]["values"]
+    assert v["restart"].startswith("RESTART_RULE (1)") and v["stop"] == result["stopped"]
+    for vm, lab in labs.items():
+        assert lab.unaudited == [f"g2-{vm}-cas1-1"]
+    a = cas_fakes.session_records(driver)["g2-a-cas1-1"]["values"]
+    assert a["error"].startswith("Restart: RESTART_RULE (1)")
+    assert a["stop"] == "error: OSError: the hook's record cannot be written"
 
 
 def test_refusals_before_the_block(tmp_path):

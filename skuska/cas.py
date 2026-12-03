@@ -129,11 +129,13 @@ TIMING_RULE = (
     "ended, then the second run starts and the first's archive waits until due0(second) + full_every x interval_s - "
     "LEAD_S, so the target falls into the archive however long the audit took (package B21, Q104: the driver runs "
     "one step at a time, so the second run could not start during the first's audit, and the start from an estimate "
-    "of the audit, AUDIT_EST_S 1800 until B21, put the target into every audit G2 measured, 1795 to 3894 s); the "
-    "rest as the campaign runs it (the audit and the archive one after the other under campaign.audit_lock); the "
-    "second session's levels, audit and archive as soon as its run ended. POST_MAX_S 300 (the run's end after its "
-    "last cycle: the drain, capture.json, the guest's evidence), LEVELS_MAX_S 60, LEAD_S 60 and SETTLE_S 5 are the "
-    "executor's judgment")
+    "of the audit, AUDIT_EST_S 1800 until B21, put the target into every audit G2 measured, 1795 to 3894 s); either "
+    "wait ends sooner when the second run failed (the attempt stops by RESTART_RULE (4)); the rest as the campaign "
+    "runs it (the audit and the archive one after the other under campaign.audit_lock); the second session's levels, "
+    "audit and archive as soon as both its run and the first's archive ended, so with the audit as the target its "
+    "levels can come long after its run (after the first's audit, as above, and its archive, 833 to 1569 s in the "
+    "records of G2), as at once those of the run that ended second. POST_MAX_S 300 (the run's end after its last cycle: the drain, capture.json, "
+    "the guest's evidence), LEVELS_MAX_S 60, LEAD_S 60 and SETTLE_S 5 are the executor's judgment")
 RESTART_RULE = (
     "written before the runs: (1) at once: as soon as both seq-0 sidecars are there the driver judges their full "
     "cycles: they overlap by at least GO_SHARE (0.5) of the shorter cycle, so the target cycles, on the same grids "
@@ -495,7 +497,7 @@ class Session:
         self.paths = {"session": self.dir, "load": block.places.load / f"{spec['session_id']}.jsonl"}
         self.steps, self.besides, self.text = [], [], ""
         self.group = self.command = self.levels = self.audit = self.archived = None
-        self.stop = self.error = self.failure = None
+        self.stop = self.error = self.failure = self.hook_error = None
         # The reason the guard stops the run (RESTART_RULE (1), or the other run of an at-once attempt that ended
         # without its seq-0 sidecar), and whether it is a restart of RESTART_RULE (1).
         self.halt, self.restart, self.finished = None, False, False
@@ -533,8 +535,8 @@ class Session:
         except BaseException as exc:  # noqa: BLE001 - the main thread reads it: Restart, an interrupt or an error
             self.failure = exc
         finally:
-            self.besides, failed = g2.stop_all(started)
-            self.failure = self.failure or failed
+            self.besides, self.hook_error = g2.stop_all(started)
+            self.failure = self.failure or self.hook_error
             self.ended = self.driver.clock.now()
 
     def ran(self):
@@ -568,6 +570,9 @@ class Session:
                 with self.block.lab.audit_lock(self.block.log):
                     self.archived = self.block.archive_unaudited(self.dir, self.steps)
             self.error = ("Restart: " if self.restart else "Stopped: ") + self.halt
+            other = self.hook_error or (None if isinstance(self.failure, Restart) else self.failure)
+            if other is not None:  # RESTART_RULE (4): an error beside the halt stops the block by name (package B21).
+                self.stop = f"error: {type(other).__name__}: {other}"
             self.finished = True
             return
         if isinstance(self.failure, InterruptedError):
@@ -876,8 +881,10 @@ class Driver:
         except BaseException as exc:  # noqa: BLE001 - recorded below; an interrupt or an error stops the block
             error = exc
             self.settle(sessions)
-        for s in sessions:  # A session the error left unfinished names it in its record.
-            if error is not None and s.ran() and not s.finished and s.error is None:
+        for s in sessions:  # A session the error left unfinished, or kept from starting, names it in its record.
+            if error is not None and s.error is None and not s.ran():
+                s.error = f"not started: {type(error).__name__}: {error}"
+            elif error is not None and s.ran() and not s.finished and s.error is None:
                 cause = s.failure or error
                 s.error = f"{type(cause).__name__}: {cause}"
         records = [s.record() for s in sessions]
@@ -979,7 +986,7 @@ class Driver:
         y.start()
         work = self.second_target(y, "audit", timing)
         self.join([x])
-        x.finish(before_audit=(lambda: self.sleep_until(work)) if work is not None else None)
+        x.finish(before_audit=(lambda: self.wait(y.failed, until=work)) if work is not None else None)
         self.join([y])
         y.finish()
 
@@ -989,7 +996,7 @@ class Driver:
         before the second's target full snapshot."""
         self.join([x])
         if x.failed():
-            y.error = "not started: the first session's run ended before its audit"
+            y.error = "not started: the first session's run failed"
             x.finish()
             return
 
@@ -998,7 +1005,7 @@ class Driver:
             timing.update(second_start_unix=round(y.started, 3))
             work = self.second_target(y, "archive", timing)
             if work is not None:
-                self.sleep_until(work)
+                self.wait(y.failed, until=work)
         x.finish(before_archive=second)
         if not y.ran():
             y.error = "not started: the first session ended without its audit"
