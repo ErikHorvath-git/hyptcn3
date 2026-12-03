@@ -833,13 +833,14 @@ def test_as_root_watch_reads_raw_through_a_read_only_bind_of_itself(tmp_path, mo
 
 
 def test_the_read_only_bind_shows_new_files_and_refuses_a_hold(tmp_path):
-    """READ_ONLY_RAW as root sees it, in an unprivileged user namespace (skipped where the host has none): the command
-    it execs reads a file the collector writes after the bind, its hold fails as on a read-only file system, and
-    nothing of the bind is left outside the namespace."""
+    """READ_ONLY_RAW as root sees it, in an unprivileged user namespace (skipped where the host has none or forbids a
+    bind in it): the command it execs reads a file the collector writes after the bind, its hold fails as on a
+    read-only file system, and nothing of the bind is left outside the namespace."""
     import subprocess
     probe = ["unshare", "--user", "--map-root-user", "--mount", "--propagation", "private", "--"]
-    if shutil.which("unshare") is None or subprocess.run([*probe, "true"], capture_output=True).returncode != 0:
-        pytest.skip("no unprivileged user and mount namespace on this host")
+    bind = [*probe, "sh", "-c", 'mount --bind -o ro -- "$1" "$1"', "sh", str(tmp_path)]
+    if shutil.which("unshare") is None or subprocess.run(bind, capture_output=True).returncode != 0:
+        pytest.skip("no unprivileged user and mount namespace with a bind on this host")
     raw = tmp_path / "raw"
     raw.mkdir()
     script = ('echo ready; while [ ! -e "$0/late.json" ]; do sleep 0.02; done; cat "$0/late.json"; '

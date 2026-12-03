@@ -25,7 +25,8 @@ def sha(path):
 
 def rows(n=12):
     """The rows of one path: seq 0 a full snapshot, 1 to 3 warming up, 4 on scored; the rule channel's alarm up from
-    seq 6 (its event at 6), its hold failed (the user cannot write the collector's raw/)."""
+    seq 6 (its event at 6), its hold failed (watch sees raw/ only through a read-only bind, skuska/parita.py
+    WATCH_RULE)."""
     out = []
     for seq in range(n):
         scored = seq >= 4
@@ -37,7 +38,7 @@ def rows(n=12):
                     "score": 0.1 + seq / 100 if scored else None, "alarm": alarm, "alarm_event": seq == 6,
                     "alarm_sources": ["rule_anomaly"] if seq == 6 else [], "model_alarm": False, "rule_alarm": alarm,
                     "integrity_alarm": False, "channel": ["rule"] if alarm else [],
-                    "evidence": {"status": "error", "error": "Permission denied"} if alarm else
+                    "evidence": {"status": "error", "error": "hold: raw/HOLD: Read-only file system"} if alarm else
                     {"status": "not_requested"}, "snapshot_age_ms": 900.0 + seq})
     return out
 
