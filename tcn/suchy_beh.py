@@ -7,13 +7,14 @@ and the column mask, Q34 m null at stage suchy, Q36 the marginal change in the s
 Q38 the mask of one qualification pass per generator, Q41 the diagnostics where they are evaluated), point 5 of his
 POKYNY_TEMPO_2026-11-25 (the shortened path), proposal 6.4, 7.5, 8.3, 8.4, 8.5, 10.2 and 10.9.
 
-THE COMMANDS (package C3: beh; package C4a: hranice and tabulka; package C4b: zhoda):
+THE COMMANDS (package C3: beh; package C4a: hranice and tabulka; package C4b: zhoda; package B22: zhoda-kodu):
 
     python -m tcn.suchy_beh beh --generator G --seed S --out DIR --praca WORK --cesta plna|skratena
                                 [--protocol P] [--vysledky R] [--chyby]
     python -m tcn.suchy_beh hranice --behy DIR... --out OUT
     python -m tcn.suchy_beh tabulka --behy DIR... --hranice OUT/hranice_m.json --out TABLE
     python -m tcn.suchy_beh zhoda --plna DIR --skratena DIR
+    python -m tcn.suchy_beh zhoda-kodu --stary DIR --novy DIR
 
 One run from the plan to the report (Beh.run): scripts/gates.py require of G1 on the protocol file P (default
 config/collection-v5.json; R, default data/results, holds its gate records) and on the working copy (COPY_RULE: the
@@ -51,6 +52,11 @@ reading (READINGS), its verdict and the paths of its files. Exit codes: EXIT_TAB
 zhoda (package C4b) reads the --out of two runs of one generator and seed, by the full path and by the shortened one,
 and compares the alarms of Z4 by both its variants and I and D (K1, K2a, K2b) of their final.json (ZHODA_RULE), the
 lead's test of seed 0 (his answer to Q73 point 2); it writes nothing. Exit codes: EXIT_ZHODA_RULE.
+
+zhoda-kodu (package B22) reads the --out of one run of one generator, seed and path on two measurement codes and
+compares every item of ZHODA_RULE but the commit (ZHODA_KODU_RULE): the proof of match of the lead's exception from
+FAMILY_RULE and CODE_RULE (his answer to Q109), which scripts/gates.py addendum runs; it writes nothing. Exit
+codes: EXIT_ZHODA_KODU_RULE.
 
 THE PURE PART (package C2):
 
@@ -2665,10 +2671,17 @@ def _zhoda_tvrdenia(full, short, claim):
 def porovnaj_cesty(full, short):
     """ZHODA_RULE over two runs read by nacitaj_beh (the full path, the shortened one): {equal, first_difference
     {item, detail} or None, compared [the items compared, in order, up to the first difference]}."""
+    return _porovnaj(full, short, commit=True)
+
+
+def _porovnaj(full, short, commit):
+    """The items of ZHODA_RULE over two runs read by nacitaj_beh, in its order up to the first difference; the commit
+    is the first item only when `commit` (zhoda; zhoda-kodu compares two commits on purpose, ZHODA_KODU_RULE)."""
     ia, ib = _identita(full), _identita(short)
     gen = [(run.get("generator_values") or {}).get("corpus_sessions") for run in (full, short)]
     items = [
-        ("commit", lambda: None if ia["commit"] == ib["commit"] else f"{ia['commit']} and {ib['commit']}"),
+        *((("commit", lambda: None if ia["commit"] == ib["commit"] else f"{ia['commit']} and {ib['commit']}"),)
+          if commit else ()),
         ("protocol file", lambda: None if ia["protocol"] == ib["protocol"] else _rozdiel(ia["protocol"],
                                                                                          ib["protocol"])),
         ("working copy", lambda: None if ia["copy"]["values"] == ib["copy"]["values"] else _rozdiel(
@@ -2710,10 +2723,58 @@ def zhoda(plna, skratena, command=None):
                   "rule": ZHODA_RULE, "exit": code}
 
 
+# ---------------------------------------- the command zhoda-kodu (package B22, the lead's answer to Q109)
+
+SCHEMA_ZHODA_KODU = "hyptcn3/g1-code-match/1"  # The summary zhoda-kodu prints.
+ZHODA_KODU_RULE = (
+    "the match of one run on two measurement codes (the lead's answer to Q109, 2026-12-03T20:05Z: the exception from "
+    "FAMILY_RULE and CODE_RULE only with a proof of match, 'rovnakým testom ako C4b (equal true)'; package B22): "
+    "python -m tcn.suchy_beh zhoda-kodu --stary A --novy B reads the --out of two runs of beh as RUN_RULE reads them "
+    "(nacitaj_beh, never changed, so the measurement code of each is that of its commit, CODE_RULE), of one generator, "
+    "seed and path and both with or both without --chyby, each complete (else refused, exit 2), A on one measurement "
+    "code and B on another (scripts/gates.py measurement_sha256_at of each run's commit; runs of one measurement code "
+    "need no exception and are refused), and compares every item of ZHODA_RULE but the commit, in its order and "
+    "stopping at the first difference, which it names: the protocol file, the working copy, the corpus, the alarms of "
+    "Z4 by both its variants and I and D, every value exactly; the commits and their measurement hashes are reported "
+    "beside, with what the runs' records say of their end and of check E now")
+EXIT_ZHODA_KODU_RULE = (
+    "zhoda-kodu exits 0 when every item of ZHODA_KODU_RULE is equal in both runs, 1 at the first difference (named on "
+    "stderr and in the summary), and 2 for a refusal: a run that cannot be read or did not complete (RUN_RULE), runs "
+    "of two generators, seeds or paths or one with --chyby and one without, and runs of one measurement code")
+
+
+def zhoda_kodu(stary, novy, command=None):
+    """The command zhoda-kodu (package B22; ZHODA_KODU_RULE, EXIT_ZHODA_KODU_RULE): (exit code, summary) of the --out
+    of a run on the old measurement code `stary` and of the same run on the new code `novy`."""
+    from scripts import gates
+    runs = {"stary": nacitaj_beh(stary), "novy": nacitaj_beh(novy)}
+    old, new = runs["stary"], runs["novy"]
+    which = [(run["generator"], run["seed"], run["cesta"], run["chyby"]) for run in (old, new)]
+    if which[0] != which[1]:
+        raise ValueError(f"the runs are {old['name']} (path {old['cesta']}, --chyby {old['chyby']}) and {new['name']} "
+                         f"(path {new['cesta']}, --chyby {new['chyby']}): zhoda-kodu compares one run of one "
+                         "generator, seed and path on two measurement codes (ZHODA_KODU_RULE)")
+    codes = {key: {"commit": run["code"]["commit"],
+                   "measurement_sha256": gates.measurement_sha256_at(run["code"]["commit"])}
+             for key, run in runs.items()}
+    if codes["stary"]["measurement_sha256"] == codes["novy"]["measurement_sha256"]:
+        raise ValueError(f"both runs are of the measurement code {codes['stary']['measurement_sha256']} (commits "
+                         f"{codes['stary']['commit']} and {codes['novy']['commit']}): runs of one code need no "
+                         "exception, zhoda compares them (ZHODA_KODU_RULE)")
+    found = _porovnaj(old, new, commit=False)
+    code = 0 if found["equal"] else 1
+    return code, {"schema": SCHEMA_ZHODA_KODU, "command": command, "run": old["name"], "generator": old["generator"],
+                  "seed": old["seed"], "cesta": old["cesta"], "chyby": old["chyby"], **found,
+                  "runs": {key: {"dir": run["dir"], **codes[key], "files": run["files"],
+                                 "exit_reasons": run["exit_reasons"], "check_E_now": run["check_E_now"]["exit"]}
+                           for key, run in runs.items()},
+                  "rule": ZHODA_KODU_RULE, "exit": code}
+
+
 def main(argv=None):
-    """python -m tcn.suchy_beh beh|hranice|tabulka|zhoda ...: one run of the G1 dry run (Beh), the bounds m from the
-    null runs (hranice), the table of known answers (tabulka) and the match of the two paths of one run (zhoda); --help
-    prints the module docstring."""
+    """python -m tcn.suchy_beh beh|hranice|tabulka|zhoda|zhoda-kodu ...: one run of the G1 dry run (Beh), the bounds m
+    from the null runs (hranice), the table of known answers (tabulka), the match of the two paths of one run (zhoda)
+    and of one run on two measurement codes (zhoda-kodu); --help prints the module docstring."""
     import argparse
     import shlex
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -2749,20 +2810,26 @@ def main(argv=None):
     match = sub.add_parser("zhoda", help="the alarms of Z4 and I and D of the two paths of one run (package C4b)")
     match.add_argument("--plna", required=True, type=Path, help="the --out of the run by the full path")
     match.add_argument("--skratena", required=True, type=Path, help="the --out of the run by the shortened path")
+    code_match = sub.add_parser("zhoda-kodu", help="I, D and the alarms of Z4 of one run on two measurement codes "
+                                                   "(package B22, the lead's answer to Q109)")
+    code_match.add_argument("--stary", required=True, type=Path, help="the --out of the run on the old code")
+    code_match.add_argument("--novy", required=True, type=Path, help="the --out of the same run on the new code")
     try:
         a = parser.parse_args(argv)
     except SystemExit as exit_:
         return exit_.code if type(exit_.code) is int else 2
     command = shlex.join(["python", "-m", "tcn.suchy_beh", *argv])
-    if a.command == "zhoda":
+    if a.command in ("zhoda", "zhoda-kodu"):
+        rule = "ZHODA_RULE" if a.command == "zhoda" else "ZHODA_KODU_RULE"
         try:
-            code, summary = zhoda(a.plna, a.skratena, command)
+            code, summary = (zhoda(a.plna, a.skratena, command) if a.command == "zhoda" else
+                             zhoda_kodu(a.stary, a.novy, command))
         except (OSError, ValueError) as error:
-            print(f"tcn.suchy_beh zhoda: {error}", file=sys.stderr)
+            print(f"tcn.suchy_beh {a.command}: {error}", file=sys.stderr)
             return 2
         if summary["first_difference"] is not None:
-            print(f"tcn.suchy_beh zhoda: the first difference: {summary['first_difference']['item']}: "
-                  f"{summary['first_difference']['detail']} (ZHODA_RULE)", file=sys.stderr)
+            print(f"tcn.suchy_beh {a.command}: the first difference: {summary['first_difference']['item']}: "
+                  f"{summary['first_difference']['detail']} ({rule})", file=sys.stderr)
         print(json.dumps(summary, ensure_ascii=False))
         return code
     if a.command in ("hranice", "tabulka"):

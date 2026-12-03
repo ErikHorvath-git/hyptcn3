@@ -4,6 +4,7 @@
   python3 scripts/gates.py status  --protocol P
   python3 scripts/gates.py require G2 --protocol P     exit 2 unless G0 and G1 have valid records
   python3 scripts/gates.py record  G1 --protocol P --criteria C.json --verification V.json --command "..."
+  python3 scripts/gates.py addendum G1 --protocol P --record R --pair OLD NEW --pair OLD NEW --command "..."
 
 A stage has passed when its newest record
   - names this protocol file and the current measurement code by sha256 (a documentation
@@ -23,6 +24,9 @@ criterion (OWNER_INFORMATION). The owner sees them before deciding: write_record
 all pass (it is recorded with passed false and its problems, and the stage stays open), so the first G3b record is
 written with owner_decision not yet passed and carries the numbers; the owner decides on it, and the record with
 owner_decision passed follows as the newest.
+An addendum (package B22, the lead's answer to Q109) carries a record of G1 over to new measurement code only with a
+proof of match (ADDENDUM_RULE): the command runs tcn/suchy_beh.py zhoda-kodu on the pairs of runs itself and writes
+addendum_G1_<UTC>.json; status then reads the record as valid on the new code, and on no other.
 The tool keeps the chain honest. What a criterion means is written in
 docs/NAVRH_PROTOKOL_V5.sk.md (chapter 10) and docs/HARNESS_V5.sk.md; the evidence is produced
 by the commands named there, never typed in by hand.
@@ -156,6 +160,29 @@ def measurement_sha256():
     return hashlib.sha256(json.dumps(collection.measurement_sources(), sort_keys=True).encode()).hexdigest()
 
 
+_AT = {}  # measurement_sha256_at by the full sha of a commit: a commit's tree never changes.
+
+
+def measurement_sha256_at(commit):
+    """measurement_sha256 of the tree of `commit` (its git objects, not the working tree): the same sources
+    (collection.is_measurement under collection.MEASUREMENT_DIRS) hashed the same way, so that the code of a run or a
+    record on another commit can be named (ADDENDUM_RULE; tcn/suchy_beh.py ZHODA_KODU_RULE)."""
+    git = ["git", "-C", str(ROOT)]
+    full = subprocess.run([*git, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"], capture_output=True,
+                          text=True).stdout.strip()
+    if not full:
+        raise ValueError(f"no commit {commit!r} in {ROOT}")
+    if full not in _AT:
+        names = subprocess.run([*git, "ls-tree", "-r", "-z", "--name-only", full, "--", *collection.MEASUREMENT_DIRS],
+                               capture_output=True, check=True).stdout.decode().split("\0")
+        sources = {}
+        for name in sorted(n for n in names if n and collection.is_measurement(n)):
+            blob = subprocess.run([*git, "cat-file", "blob", f"{full}:{name}"], capture_output=True, check=True).stdout
+            sources[name] = hashlib.sha256(blob).hexdigest()
+        _AT[full] = hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest()
+    return _AT[full]
+
+
 def commit():
     return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 
@@ -172,7 +199,7 @@ def problems(record, stage, protocol_sha, measurement):
     if v.get("protocol_sha256") != protocol_sha:
         out.append("protocol file changed since the record")
     if v.get("measurement_sha256") != measurement:
-        out.append("measurement code changed since the record")
+        out.append(MEASUREMENT_PROBLEM)
     criteria = v.get("criteria")
     if type(criteria) is not dict or set(criteria) != set(CRITERIA[stage]):
         return out + ["criteria differ from the stage definition"]
@@ -206,11 +233,137 @@ def status(results, protocol):
     for stage in STAGES:
         path, record = newest(results, stage)
         why = ["no record"] if record is None else problems(record, stage, stage_sha256(protocol, stage), measurement)
+        carried = carried_over(results, stage, path, record, measurement) if why == [MEASUREMENT_PROBLEM] else None
+        if carried is not None:  # ADDENDUM_RULE: the record holds on this code by the proof of match.
+            why = []
         if open_before and not why:
             why = ["an earlier stage is not valid"]
-        rows.append({"stage": stage, "passed": not why, "record": str(path) if path else None, "problems": why})
+        rows.append({"stage": stage, "passed": not why, "record": str(path) if path else None, "problems": why,
+                     **({"addendum": str(carried)} if carried is not None else {})})
         open_before = open_before or bool(why)
     return rows
+
+
+# ---------------------------------------------------------- the addendum (package B22, the lead's answer to Q109)
+
+MEASUREMENT_PROBLEM = "measurement code changed since the record"
+ADDENDUM_SCHEMA = "hyptcn3/gate-addendum/1"
+ADDENDUM_STAGES = ("G1",)  # The exception is one of tcn/suchy_beh.py FAMILY_RULE and CODE_RULE, the rules of G1's runs.
+ADDENDUM_RUNS = {"nulovy": "seed 0 of the null generator", "strukturovany": "a structured run"}
+ADDENDUM_RULE = (
+    "the lead's answer to Q109 (2026-12-03T20:05Z): the exception from tcn/suchy_beh.py FAMILY_RULE and CODE_RULE only "
+    "with a proof of match, so that the runs of G1 are not repeated after package B22 changes the measurement code; a "
+    "record of stage G1 whose one problem is its measurement code holds on the current code when an addendum "
+    "(addendum_G1_<UTC>.json in the results, written by gates.py addendum G1 and never by hand) names that record by "
+    "its file name and sha256, its measurement hash as `from` and the current one as `to`, and holds the summaries of "
+    "tcn.suchy_beh zhoda-kodu, which the command runs itself on the pairs of --out it is given (the old run, the same "
+    "run on the new code), of seed 0 of the null generator and of a structured run, each by the shortened path without "
+    "--chyby, each equal (exit 0), its old run on a commit of the code `from` and its new run on one of the code `to` "
+    "(measurement_sha256_at, read again whenever the addendum is read); a change of the record, of the code or of any "
+    "other problem of the record ends it (a changed protocol, a criterion not passed, a verification not confirmed "
+    "stay), and no stage but G1 takes an addendum")
+
+
+def _matches_problems(matches, old, new):
+    """Why the summaries of zhoda-kodu in an addendum do not prove the match of ADDENDUM_RULE; [] when they do."""
+    out, covered = [], set()
+    for match in matches:
+        match = match if type(match) is dict else {}
+        name = match.get("run")
+        if (match.get("schema"), match.get("equal"), match.get("exit")) != ("hyptcn3/g1-code-match/1", True, 0):
+            out.append(f"run {name}: no equal match of zhoda-kodu")
+            continue
+        if match.get("cesta") != "skratena" or match.get("chyby") is not False:
+            out.append(f"run {name}: not by the shortened path without --chyby")
+            continue
+        runs = match.get("runs") if type(match.get("runs")) is dict else {}
+        wrong = []
+        for key, code in (("stary", old), ("novy", new)):
+            run = runs.get(key) if type(runs.get(key)) is dict else {}
+            try:
+                found = measurement_sha256_at(run.get("commit")) if type(run.get("commit")) is str else None
+            except (ValueError, OSError, subprocess.CalledProcessError):
+                found = None
+            if found != code or run.get("measurement_sha256") != code:
+                wrong.append(f"its {key} run's commit {run.get('commit')} is not of the measurement code {code}")
+        if wrong:
+            out += [f"run {name}: {text}" for text in wrong]
+            continue
+        if match.get("generator") == "nulovy" and match.get("seed") == 0:
+            covered.add("nulovy")
+        elif match.get("generator") == "strukturovany":
+            covered.add("strukturovany")
+    return out + [f"no match of {what}" for key, what in ADDENDUM_RUNS.items() if key not in covered]
+
+
+def addendum_problems(addendum, stage, record_path, record, measurement):
+    """Why `addendum` does not carry the record of `stage` at `record_path` over to the measurement code `measurement`
+    (ADDENDUM_RULE); [] when it does."""
+    v = addendum.get("values") if type(addendum) is dict and type(addendum.get("values")) is dict else {}
+    if stage not in ADDENDUM_STAGES or addendum.get("schema") != ADDENDUM_SCHEMA or v.get("stage") != stage:
+        return ["not an addendum of stage " + stage]
+    named = v.get("record") if type(v.get("record")) is dict else {}
+    old = (record.get("values") or {}).get("measurement_sha256")
+    out = []
+    if named.get("path") != Path(record_path).name or named.get("sha256") != sha256(record_path):
+        out.append("it names another record")
+    if v.get("from") != old or named.get("measurement_sha256") != old:
+        out.append("it starts from another measurement code than the record's")
+    if v.get("to") != measurement:
+        out.append("it leads to another measurement code than the current one")
+    return out + _matches_problems(v.get("matches") if type(v.get("matches")) is list else [], old, measurement)
+
+
+def carried_over(results, stage, path, record, measurement):
+    """The newest addendum in `results` that carries the record of `stage` at `path` over to `measurement`
+    (ADDENDUM_RULE), else None."""
+    if stage not in ADDENDUM_STAGES or record is None:
+        return None
+    for candidate in sorted(Path(results).glob(f"addendum_{stage}_*.json"), reverse=True):
+        try:
+            addendum = json.loads(candidate.read_text())
+        except ValueError:
+            continue
+        if not addendum_problems(addendum, stage, path, record, measurement):
+            return candidate
+    return None
+
+
+def write_addendum(results, protocol, stage, record_path, pairs, command, now=None):
+    """Write an addendum (ADDENDUM_RULE) for the record of `stage` at `record_path`: tcn/suchy_beh.py zhoda_kodu runs
+    on every pair (the --out of a run on the record's code, the --out of the same run on the current code). Refuses,
+    writing nothing, another stage, a record of predecessors not valid now or with any problem but its measurement
+    code, and an addendum that would not carry the record over (addendum_problems); never overwrites."""
+    if stage not in ADDENDUM_STAGES:
+        raise ValueError(f"stage {stage} takes no addendum (ADDENDUM_RULE)")
+    require(results, protocol, stage)
+    record_path = Path(record_path)
+    record = json.loads(record_path.read_text())
+    measurement = measurement_sha256()
+    why = problems(record, stage, stage_sha256(protocol, stage), measurement)
+    if why != [MEASUREMENT_PROBLEM]:
+        raise ValueError(f"the record {record_path.name} has the problems {why}; an addendum carries over only a "
+                         f"record whose one problem is '{MEASUREMENT_PROBLEM}' (ADDENDUM_RULE), nothing written")
+    from tcn import suchy_beh
+    matches = [suchy_beh.zhoda_kodu(Path(old), Path(new), command)[1] for old, new in pairs]
+    now = now or datetime.now(timezone.utc)
+    old = record["values"]["measurement_sha256"]
+    addendum = {"schema": ADDENDUM_SCHEMA, "date": now.isoformat(timespec="seconds"), "commit": commit(),
+                "host": socket.gethostname(), "guest": "pozri dokazy jednotlivych behov", "command": command,
+                "n": len(matches),
+                "values": {"stage": stage, "record": {"path": record_path.name, "sha256": sha256(record_path),
+                                                      "measurement_sha256": old},
+                           "from": old, "to": measurement, "matches": matches, "rule": ADDENDUM_RULE},
+                "note": "Doplnok zaznamu stupna podla vynimky veduceho (Q109); nie je to meranie. Platnost pocita "
+                        "scripts/gates.py status."}
+    why = addendum_problems(addendum, stage, record_path, record, measurement)
+    if why:
+        raise ValueError("the addendum would not carry the record over, nothing written: " + "; ".join(why))
+    path = Path(results) / f"addendum_{stage}_{now.strftime('%Y%m%dT%H%M%SZ')}.json"
+    with path.open("x") as stream:
+        json.dump(addendum, stream, indent=1, ensure_ascii=False)
+        stream.write("\n")
+    return path
 
 
 def require(results, protocol, stage):
@@ -269,7 +422,7 @@ def write_record(results, protocol, stage, criteria, verification, command, now=
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="action", required=True)
-    for name in ("status", "require", "record"):
+    for name in ("status", "require", "record", "addendum"):
         p = sub.add_parser(name)
         if name != "status":
             p.add_argument("stage", choices=STAGES)
@@ -279,6 +432,11 @@ def main(argv=None):
             p.add_argument("--criteria", type=Path, required=True, help="JSON {criterion: {passed, evidence}}")
             p.add_argument("--verification", type=Path, required=True, help="JSON {independent, by, verdicts}")
             p.add_argument("--command", required=True, help="the command that produced the evidence")
+        if name == "addendum":
+            p.add_argument("--record", type=Path, required=True, help="the record of the stage it carries over")
+            p.add_argument("--pair", nargs=2, action="append", required=True, metavar=("OLD", "NEW"),
+                           help="the --out of a run on the record's code and of the same run on the current code")
+            p.add_argument("--command", required=True, help="the command that made the runs")
     a = parser.parse_args(argv)
     try:
         if a.action == "status":
@@ -287,6 +445,10 @@ def main(argv=None):
             return 0 if all(row["passed"] for row in rows) else 2
         if a.action == "require":
             require(a.results, a.protocol, a.stage)
+            return 0
+        if a.action == "addendum":
+            path = write_addendum(a.results, a.protocol, a.stage, a.record, a.pair, a.command)
+            print(json.dumps({"addendum": str(path), "record": str(a.record)}, indent=1, ensure_ascii=False))
             return 0
         path, why = write_record(a.results, a.protocol, a.stage, json.loads(a.criteria.read_text()),
                                  json.loads(a.verification.read_text()), a.command)
