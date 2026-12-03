@@ -62,7 +62,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts import collection, protocol_v5
-from scripts.collection_archive import (archive_session, digest, guard_mount, mount_identity,
+from scripts.collection_archive import (ZSTD, ZSTD_COMPRESS, archive_session, digest, guard_mount, mount_identity,
                                         now, read_json, sync_dir, verify_archive, write_new)
 
 BASE = ROOT / "data/campaigns"
@@ -886,8 +886,10 @@ def pilot_reports(p, values):
 def archive_estimate(session_dir, p, compression):
     """Archive bytes per hourly session from the accepted pilot itself.
 
-    Raw images use the archive codec on every pilot image; all other session
-    files count uncompressed (upper bound). The 1.5 planning margin is kept.
+    Raw images use the archive codec (scripts/collection_archive.py CODEC_RULE,
+    given the file as the archive gives it) on every pilot image; all other
+    session files count uncompressed (upper bound). The 1.5 planning margin is
+    kept.
     """
     raw = Path(session_dir) / "raw"
     original = stored = 0
@@ -897,12 +899,12 @@ def archive_estimate(session_dir, p, compression):
         if compression is None:
             stored += size
             continue
-        with path.open("rb") as stream:
-            process = subprocess.Popen(["zstd", "-q", "-3", "-T1", "-c"], stdin=stream, stdout=subprocess.PIPE)
-            for chunk in iter(lambda: process.stdout.read(1 << 20), b""):
-                stored += len(chunk)
-            if process.wait():
-                raise ValueError("zstd failed while estimating the archive size")
+        process = subprocess.Popen([ZSTD, *ZSTD_COMPRESS, str(path)], stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE)
+        for chunk in iter(lambda: process.stdout.read(1 << 20), b""):
+            stored += len(chunk)
+        if process.wait():
+            raise ValueError("zstd failed while estimating the archive size")
     if not original:
         raise ValueError("pilot raw images are not available for the archive estimate")
     other = sum(f.stat().st_size for f in Path(session_dir).rglob("*")

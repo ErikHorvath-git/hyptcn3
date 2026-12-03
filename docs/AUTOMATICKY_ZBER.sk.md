@@ -80,7 +80,8 @@ sudo .venv/bin/python scripts/campaign.py launch data/campaigns/<kampaň>
 Systémový `python3` nemá NumPy, preto sa príkazy spúšťajú interpreterom z `.venv`.
 `init` zmrazí konfiguráciu, seed a poradie každého behu, hash pilotu, commit,
 profil, extraktor, binárku zberača, verzie Python balíkov a identitu stacku.
-Kompresný pomer archívu (zstd -3) zmeria na všetkých obrazoch pilotu a z neho
+Kompresný pomer archívu (jeho kodek, od balíka B22 `zstd -9 --long=31 -T1`)
+zmeria na všetkých obrazoch pilotu a z neho
 odhadne priestor; ostatné súbory session počíta nekomprimované. Kópie plánu
 a vstupov sú lokálne aj v archíve. Pilot zostáva mimo tréningu, vývoja,
 kalibrácie a testu. `launch` vytvorí systémovú službu
