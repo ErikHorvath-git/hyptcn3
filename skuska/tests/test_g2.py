@@ -165,15 +165,18 @@ class FakeLab:
     archive records its call."""
 
     def __init__(self, protocol_path, *, rc=None, output=None, no_directory=(), procs=None, extra=(), accepted=True,
-                 start_failure=None, root=True, dirty=(), readiness=None, unsynced=0, guest_offsets=(.0125,)):
+                 start_failure=None, root=True, dirty=(), readiness=None, unsynced=0, guest_offsets=(.0125,),
+                 clock_errors=0):
         self.protocol_path, self.events, self.boot, self.window = Path(protocol_path), [], 0, (0, 0)
         self.rc, self.output, self.no_directory = rc or {}, output or {}, set(no_directory)
         self.procs, self.extra, self.accepted = list(procs or []), list(extra), accepted
         self.start_failure, self.root, self.dirty, self.ready = start_failure, root, list(dirty), readiness
         self.clock, self.archives, self.sessions, self.code = 0.0, [], 0, "m" * 64
         # CLOCK_RULE: the guest answers "no" this many times after each group start (None: always), then "yes"; labctl
-        # clock gives the offsets in turn after each group start, the last one from then on.
+        # clock fails this many times after each group start (None: always), then gives the offsets in turn, the last
+        # one from then on.
         self.unsynced, self.guest_offsets, self.clock_answers, self.clock_reads = unsynced, list(guest_offsets), [], []
+        self.clock_errors = clock_errors
 
     def readiness(self):
         self.events.append(("readiness",))
@@ -219,8 +222,10 @@ class FakeLab:
 
     def guest_clock(self):
         self.clock_reads[-1] += 1
-        return {"offset_s": self.guest_offsets[min(self.clock_reads[-1], len(self.guest_offsets)) - 1],
-                "uncertainty_s": .0076}
+        if self.clock_errors is None or self.clock_reads[-1] <= self.clock_errors:
+            raise subprocess.CalledProcessError(1, ["labctl", "clock"])
+        read = self.clock_reads[-1] - self.clock_errors
+        return {"offset_s": self.guest_offsets[min(read, len(self.guest_offsets)) - 1], "uncertainty_s": .0076}
 
     def child(self, command, log, *, timeout, lock_fd=None):
         command = [str(x) for x in command]
@@ -529,17 +534,39 @@ def test_a_new_groups_first_run_waits_for_the_guests_clock(tmp_path, deck_file):
     assert lab.events[i + 1:i + 4] == [("sleep", g2.CLOCK_POLL_S)] * 3
     assert lab.events.index(("run", "g2-a-e01-1", 99)) > i + 3 and ("sleep", g2.CLOCK_POLL_S) not in lab.events[i + 4:]
     assert (lab.clock_answers, lab.clock_reads) == ([4], [3])
-    assert (f"group {group}: guest clock synchronized after {3 * g2.CLOCK_POLL_S} s (NTPSynchronized=yes, offset "
-            "+0.0300 s; CLOCK_RULE)" in b.log_path.read_text())
+    log = b.log_path.read_text()
+    waits = f"group {group}: waits for the guest's clock (CLOCK_RULE)"
+    synchronized = (f"group {group}: guest clock synchronized after {3 * g2.CLOCK_POLL_S} s (NTPSynchronized=yes, "
+                    "offset +0.0300 s; CLOCK_RULE)")
+    assert waits in log and synchronized in log and log.index(waits) < log.index(synchronized)
     assert [records(b)[s]["values"]["done"] for s in ("g2-a-e01-1", "g2-a-e03-1")] == [True, True]
+
+
+@pytest.mark.parametrize("lab_options, polls, answer", [
+    ({"guest_offsets": (.045, .03)}, 2, "NTPSynchronized=yes, offset +0.0300 s"),
+    ({"clock_errors": 1}, 2, "NTPSynchronized=yes, offset +0.0125 s"),
+    ({"unsynced": g2.CLOCK_WAIT_S // g2.CLOCK_POLL_S}, g2.CLOCK_WAIT_S // g2.CLOCK_POLL_S + 1,
+     "NTPSynchronized=yes, offset +0.0125 s")])
+def test_the_clock_wait_counts_the_uncertainty_polls_through_errors_and_takes_its_last_poll(
+        tmp_path, deck_file, lab_options, polls, answer):
+    """CLOCK_RULE: an offset within CLOCK_TARGET_S whose uncertainty takes it beyond waits on; a failed labctl clock
+    is an answer of not yet; an answer on the poll at CLOCK_WAIT_S still counts."""
+    b, lab = block(tmp_path, deck_file, lab=FakeLab(V5, **lab_options), sessions=1)
+    result = b.run()
+    assert result["stopped"] is None
+    assert lab.clock_answers == [polls]
+    assert f"after {(polls - 1) * g2.CLOCK_POLL_S} s ({answer}; CLOCK_RULE)" in b.log_path.read_text()
 
 
 @pytest.mark.parametrize("lab_options, answer", [
     ({"unsynced": None}, "NTPSynchronized=no"),
-    ({"guest_offsets": (-.2,)}, "NTPSynchronized=yes, offset -0.2000 s")])
+    ({"guest_offsets": (-.2,)}, "NTPSynchronized=yes, offset -0.2000 s"),
+    ({"clock_errors": None}, "NTPSynchronized=yes, labctl clock: CalledProcessError: Command '['labctl', 'clock']' "
+                             "returned non-zero exit status 1.")])
 def test_a_guest_clock_that_does_not_synchronize_stops_the_block_by_name(tmp_path, deck_file, lab_options, answer):
-    """CLOCK_RULE: a guest that reports no synchronized clock, or one off the host's by more than CLOCK_TARGET_S,
-    stops the block after CLOCK_WAIT_S; the session is recorded without a run and the group's record stays."""
+    """CLOCK_RULE: a guest that reports no synchronized clock, one off the host's by more than CLOCK_TARGET_S, or a
+    labctl clock that keeps failing stops the block after CLOCK_WAIT_S; the session is recorded without a run, with the
+    group that was started, whose record stays; the block keeps no group."""
     b, lab = block(tmp_path, deck_file, lab=FakeLab(V5, **lab_options))
     result = b.run()
     group = f"g2-a-{b.block_id}-1"
@@ -550,13 +577,19 @@ def test_a_guest_clock_that_does_not_synchronize_stops_the_block_by_name(tmp_pat
     assert (b.block_dir / "groups" / f"{group}.json").is_file()
     v = records(b)["g2-a-e01-1"]["values"]
     assert (v["steps"], v["done"], v["counted"]) == ([], False, False) and v["stop"].startswith("Stop: clock:")
+    assert v["group"]["name"] == group and v["group"]["record"] == str(b.block_dir / "groups" / f"{group}.json")
+    assert b.group is None
 
 
 @pytest.mark.parametrize("returncode, stdout, stderr, expected", [
     (0, "yes\n", "", (True, "NTPSynchronized=yes")),
     (0, "no\n", "", (False, "NTPSynchronized=no")),
+    (0, "a line of the login profile\nyes\n", "", (True, "NTPSynchronized=yes")),
     (1, "", "labctl: guest agent unavailable\n", (False, "labctl exec exit 1: labctl: guest agent unavailable")),
-    (None, "", "", (False, "labctl exec: Command 'labctl' timed out after 150 seconds"))])
+    (1, "", "Traceback\n  line two\nRuntimeError: x\n",
+     (False, "labctl exec exit 1: Traceback line two RuntimeError: x")),
+    (None, "", "", (False, "labctl exec: Command 'labctl' timed out after 150 seconds")),
+    (OSError, "", "", (False, "labctl exec: no such file"))])
 def test_the_guests_clock_answer_through_labctl_exec(monkeypatch, returncode, stdout, stderr, expected):
     """CLOCK_RULE: Lab.guest_clock_synchronized runs CLOCK_COMMAND through labctl exec on the block's VM (as the VM's
     owner through collection.user_command, here not root) and reads its last line."""
@@ -566,6 +599,8 @@ def test_the_guests_clock_answer_through_labctl_exec(monkeypatch, returncode, st
         calls.append((command, options))
         if returncode is None:
             raise subprocess.TimeoutExpired("labctl", options["timeout"])
+        if returncode is OSError:
+            raise OSError("no such file")
         return subprocess.CompletedProcess(command, returncode, stdout, stderr)
     monkeypatch.setattr(g2.os, "geteuid", lambda: 1000)
     monkeypatch.setattr(g2.subprocess, "run", run)

@@ -28,7 +28,8 @@ block's (else it stops) and the driver waits while a heavy process runs. Then fo
   0. the start of a group as the campaign starts one (scripts/campaign.py start_steps: labctl stop, start, reset to
      the seeded level of the protocol, pretouch): a new group for every boot of the VM, group_sessions sessions to a
      group as in the campaign, and a new group whenever the boot or the QEMU process of the group is gone; a new
-     group's first run waits until the guest's clock is synchronized (CLOCK_RULE, package B24);
+     group's first run waits until the guest's clock is synchronized and within CLOCK_TARGET_S of the host's
+     (CLOCK_RULE, package B24);
   1. scripts/collection.py run as map point A writes it (RUN_RULE), a child as the campaign starts its captures
      (campaign.run_child, the VM's collection lock passed to it), the load sampler beside it;
   2. labctl levels as the VM's owner;
@@ -166,7 +167,8 @@ BLOCK_RULE = (
     "deck as its rule draws it, the rates, no heavy process and no run outside the plan, the deployed guest equal to "
     "lab/; before every session the measurement code of the block's start (gates.measurement_sha256) and none that "
     "differs from the commit; per session the group start of campaign.start_steps when needed (a group per boot, "
-    "group_sessions sessions to a group) and the guest's synchronized clock after it (CLOCK_RULE), collection.py run "
+    "group_sessions sessions to a group) and the guest's clock synchronized and near the host's after it "
+    "(CLOCK_RULE), collection.py run "
     "(RUN_RULE) with the load sampler beside it, labctl levels, "
     "the audit as campaign.audit_capture runs it, the archive (zstd) bound to the audit and the reclaim with the "
     "campaign id g2, the record; a non-zero run is recorded and audited and the block goes on; a guest mismatch, a "
@@ -183,8 +185,9 @@ CLOCK_RULE = (
     "block by name; the block log records the wait and the offset. After a boot the guest's clock is off by up to a "
     "second until its first synchronization (37 to 41 s after the boot on 2026-12-03), which steps an offset above "
     "0.4 s and slews a smaller one over some seconds, and the run's rescue (labctl sync-clock: virsh domtime --sync) "
-    "sets it from the RTC to a whole second, so a run that starts before it fails its check of 0.25 s "
-    "(scripts/collection.py CLOCK_SYNC_S); the run's check and rescue are unchanged")
+    "sets it from the RTC to a whole second, so a run that starts before it can fail its check of 0.25 s "
+    "(scripts/collection.py CLOCK_SYNC_S); the run's check and rescue are unchanged; a failed labctl exec or labctl "
+    "clock counts as an answer of not yet; a clock stop names the group it started in the session's record")
 DONE_RULE = ("a deck session is done when a record of it has the run's exit code 0, an audit verdict (accepted or "
              "rejected) with its provenance checked, and the archive; --sessions N takes the first N deck sessions of "
              "the VM that are not done, each as its next attempt")
@@ -195,8 +198,16 @@ class Refused(ValueError):
     """A block or a deck the rules refuse before anything is done."""
 
 
+def one_line(text):
+    """A text on one line (a Stop or a log line of the block), its whitespace runs as one space."""
+    return " ".join(str(text).split())
+
+
 class Stop(Exception):
-    """A block stops by name (REFUSALS, an error of the driver's own steps); the sessions done stay recorded."""
+    """A block stops by name (REFUSALS, an error of the driver's own steps); the sessions done stay recorded. `group`:
+    the group a stop of CLOCK_RULE started, for the session's record."""
+
+    group = None
 
 
 # ------------------------------------------------------------------ helpers
@@ -608,12 +619,12 @@ class Lab:
         try:
             out = subprocess.run(collection.user_command(command), cwd=ROOT, capture_output=True, text=True,
                                  timeout=150)
-        except subprocess.TimeoutExpired as exc:
-            return False, f"labctl exec: {exc}"
-        answer = (out.stdout.strip().splitlines() or [""])[-1]
+        except (subprocess.SubprocessError, OSError) as exc:
+            return False, "labctl exec: " + one_line(f"{exc}")
+        answer = (out.stdout.strip().splitlines() or [""])[-1].strip()
         if out.returncode:
-            return False, f"labctl exec exit {out.returncode}: {(out.stderr.strip() or answer)[-200:]}"
-        return answer == "yes", f"NTPSynchronized={answer}"
+            return False, f"labctl exec exit {out.returncode}: " + one_line(out.stderr or answer)[-200:]
+        return answer == "yes", "NTPSynchronized=" + one_line(answer)[-200:]
 
     def guest_clock(self):
         """The host/guest offset of labctl clock (scripts/labctl.py Lab.clock)."""
@@ -976,20 +987,30 @@ class Block:
         self.chown([path, *(self.block_dir / "logs").glob("group-*")])
         self.group = {"name": name, "record": str(path), "sha256": digest(path), "identity": record["identity"],
                       "qemu": record["qemu"], "sessions": 0}
-        self.wait_clock(name)
+        try:
+            self.wait_clock(name)
+        except Stop as stop:  # The record names the group; no later session runs in it.
+            stop.group, self.group = self.group, None
+            raise
         return self.group
 
     def wait_clock(self, name):
         """CLOCK_RULE: the first run of a new group waits until the guest's clock is synchronized and near the
         host's."""
+        self.log(f"group {name}: waits for the guest's clock (CLOCK_RULE)")
         start = self.lab.monotonic()
         while True:
             synced, answer = self.lab.guest_clock_synchronized()
             if synced:
-                clock = self.lab.guest_clock()
-                answer += f", offset {clock['offset_s']:+.4f} s"
-                if abs(clock["offset_s"]) + clock["uncertainty_s"] <= CLOCK_TARGET_S:
-                    break
+                try:
+                    clock = self.lab.guest_clock()
+                    offset, uncertainty = float(clock["offset_s"]), float(clock["uncertainty_s"])
+                except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError) as exc:
+                    answer += ", labctl clock: " + one_line(f"{type(exc).__name__}: {exc}")
+                else:
+                    answer += f", offset {offset:+.4f} s"
+                    if abs(offset) + uncertainty <= CLOCK_TARGET_S:
+                        break
             if self.lab.monotonic() - start >= CLOCK_WAIT_S:
                 raise Stop(f"clock: the guest of group {name} did not synchronize its clock to within {CLOCK_TARGET_S} "
                            f"s of the host's in {CLOCK_WAIT_S} s ({answer}; CLOCK_RULE)")
@@ -1079,6 +1100,7 @@ class Block:
                         archived = self.archive(session_dir, audit, steps)
         except (Stop, InterruptedError) as exc:
             stop = error = f"{type(exc).__name__}: {exc}"
+            group = group or getattr(exc, "group", None)
         except Exception as exc:  # noqa: BLE001 - the record names every error of the driver's steps; the block stops
             error = f"{type(exc).__name__}: {exc}"
             stop = "error: " + error

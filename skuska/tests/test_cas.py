@@ -367,6 +367,21 @@ def test_the_attempts_of_a_pair_are_limited(tmp_path):
         again.run()
 
 
+def test_a_guest_clock_that_does_not_synchronize_stops_the_block_and_names_its_group(tmp_path):
+    """g2 CLOCK_RULE (package B24, Q107) in cas.Session.prepare: the first session's group started, but its guest's
+    clock never synchronized; its record names that group, both sessions are named not started, the block stops."""
+    never = {"unsynced": None}
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas1"], a=never, b=never)
+    result = driver.run()
+    assert result["stopped"].startswith("Stop: clock: the guest of group g2-")
+    records = [r["values"] for r in cas_fakes.session_records(driver).values()]
+    assert len(records) == 2
+    assert all(v["error"] == "not started: " + result["stopped"] for v in records)
+    named = [v["group"] for v in records if v["group"] is not None]
+    assert len(named) == 1 and f"group {named[0]['name']} did not" in result["stopped"]
+    assert labs["a"].runs == labs["b"].runs == {}
+
+
 def test_a_run_that_exits_non_zero_stops_the_block_after_the_records(tmp_path):
     """RESTART_RULE (4): a failed run is a finding, never a restart: both sessions recorded, the block stops."""
     driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas1", "cas2"], a={"rc": {"g2-a-cas1-1": 1}})

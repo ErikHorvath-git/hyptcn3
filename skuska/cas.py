@@ -504,8 +504,13 @@ class Session:
         self.thread = self.started = self.ended = None
 
     def prepare(self, environment):
-        """Step 0 of skuska/g2.py: the group (campaign.start_steps when a new one is needed) and the run's command."""
-        self.group = self.block.ensure_group(environment)
+        """Step 0 of skuska/g2.py: the group (campaign.start_steps when a new one is needed) and the run's command; a
+        stop of g2 CLOCK_RULE keeps the group it started for the record."""
+        try:
+            self.group = self.block.ensure_group(environment)
+        except g2.Stop as stop:
+            self.group = stop.group
+            raise
         self.command = self.block.run_command(self.spec, self.group)
 
     def start(self):
