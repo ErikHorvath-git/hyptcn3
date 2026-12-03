@@ -27,7 +27,8 @@ the block then holds as the campaign's runner does. Before every session the mea
 block's (else it stops) and the driver waits while a heavy process runs. Then for every session:
   0. the start of a group as the campaign starts one (scripts/campaign.py start_steps: labctl stop, start, reset to
      the seeded level of the protocol, pretouch): a new group for every boot of the VM, group_sessions sessions to a
-     group as in the campaign, and a new group whenever the boot or the QEMU process of the group is gone;
+     group as in the campaign, and a new group whenever the boot or the QEMU process of the group is gone; a new
+     group's first run waits until the guest's clock is synchronized (CLOCK_RULE, package B24);
   1. scripts/collection.py run as map point A writes it (RUN_RULE), a child as the campaign starts its captures
      (campaign.run_child, the VM's collection lock passed to it), the load sampler beside it;
   2. labctl levels as the VM's owner;
@@ -38,7 +39,8 @@ block's (else it stops) and the driver waits while a heavy process runs. Then fo
      audit, then the reclaim of the working raw/ with the campaign id g2 (Q55); nothing is deleted otherwise;
   and the session's record (SESSION_SCHEMA, check E's header) in <g2-dir>/zaznamy/ and a line of the block log.
 A run that exits non-zero is recorded, its audit still runs and the block goes on; a guest mismatch or a refusal of
-the QEMU swap stops the block (REFUSALS), and so does a failed group start, an audit whose provenance differs from the
+the QEMU swap stops the block (REFUSALS), and so does a failed group start, a guest clock not synchronized within
+CLOCK_WAIT_S of it (CLOCK_RULE), an audit whose provenance differs from the
 session (bound by the measurement code, not by the commit, which the main tree may move meanwhile), an interrupt or
 any other error of the driver's own steps, each after the session's record.
 
@@ -109,6 +111,10 @@ HEAVY_TEST = "test_prijatie_session.py"  # Q70: heavy although it is one named f
 TEST_FILE = re.compile(r"(^|/)(test_[^/\s]*|[^/\s]*_test)\.py(::\S*)?$")
 HEAVY_POLL_S = 30  # Before a session the driver waits while a heavy process runs (the executor's judgment)...
 HEAVY_WAIT_S = 4 * 3600  # ...at most this long, then the block stops by name.
+CLOCK_POLL_S = 5  # Package B24 (Q107): after a group's start the driver asks every 5 s whether the guest's clock...
+CLOCK_WAIT_S = 300  # ...is synchronized, at most this long, then the block stops by name (CLOCK_RULE).
+CLOCK_COMMAND = "timedatectl show --property=NTPSynchronized --value"  # The guest's answer: yes or no.
+CLOCK_TARGET_S = .05  # A fifth of collection.CLOCK_SYNC_S; e01 to e09 started within 0.033 s (the executor's judgment).
 OTHER_VM = ("idle", "g2")  # What the block's plan lets the other VM run: nothing, or its own G2 block.
 GUEST_MISMATCH = "deployed guest files differ from lab/ in this commit"  # scripts/collection.py run_session.
 QEMU_SWAP = ("QEMU swap was not disabled before start", "QEMU memory was swapped before start",
@@ -160,13 +166,25 @@ BLOCK_RULE = (
     "deck as its rule draws it, the rates, no heavy process and no run outside the plan, the deployed guest equal to "
     "lab/; before every session the measurement code of the block's start (gates.measurement_sha256) and none that "
     "differs from the commit; per session the group start of campaign.start_steps when needed (a group per boot, "
-    "group_sessions sessions to a group), collection.py run (RUN_RULE) with the load sampler beside it, labctl levels, "
+    "group_sessions sessions to a group) and the guest's synchronized clock after it (CLOCK_RULE), collection.py run "
+    "(RUN_RULE) with the load sampler beside it, labctl levels, "
     "the audit as campaign.audit_capture runs it, the archive (zstd) bound to the audit and the reclaim with the "
     "campaign id g2, the record; a non-zero run is recorded and audited and the block goes on; a guest mismatch, a "
-    "refusal of the QEMU swap, a failed group start, an audit whose provenance differs from the session (its paths, "
+    "refusal of the QEMU swap, a failed group start, a guest clock not synchronized within CLOCK_WAIT_S of it, an "
+    "audit whose provenance differs from the session (its paths, "
     "the session's sha256, the protocol's, the features', the measurement code it ran against the session's "
     "measurement_sha256, not the commit, which the main tree may move during a block), an interrupt and any other "
     "error of the driver's steps stop the block after the record")
+CLOCK_RULE = (
+    "package B24 (Q107): after the start of a new group (step 0) and before its first run the driver asks every "
+    "CLOCK_POLL_S whether the guest's clock is synchronized (CLOCK_COMMAND through labctl exec as the VM's owner: "
+    "systemd-timesyncd of the guest, NTP through passt) and, once it is, whether labctl clock puts it within "
+    "CLOCK_TARGET_S of the host's (the offset's size plus its uncertainty), at most CLOCK_WAIT_S, else it stops the "
+    "block by name; the block log records the wait and the offset. After a boot the guest's clock is off by up to a "
+    "second until its first synchronization (37 to 41 s after the boot on 2026-12-03), which steps an offset above "
+    "0.4 s and slews a smaller one over some seconds, and the run's rescue (labctl sync-clock: virsh domtime --sync) "
+    "sets it from the RTC to a whole second, so a run that starts before it fails its check of 0.25 s "
+    "(scripts/collection.py CLOCK_SYNC_S); the run's check and rescue are unchanged")
 DONE_RULE = ("a deck session is done when a record of it has the run's exit code 0, an audit verdict (accepted or "
              "rejected) with its provenance checked, and the archive; --sessions N takes the first N deck sessions of "
              "the VM that are not done, each as its next attempt")
@@ -583,6 +601,24 @@ class Lab:
         return campaign.start_steps(directory, {"guest_environment": environment}, self.p,
                                     {"group": name, "role": ROLE, "vm": self.p["vm"]}, before, steps)
 
+    def guest_clock_synchronized(self):
+        """CLOCK_RULE: (whether the guest's clock is synchronized, the guest's answer or the error)."""
+        command = [sys.executable, ROOT / "scripts/labctl.py", "exec", *collection.labctl_args(self.p),
+                   "--guest-command", CLOCK_COMMAND]
+        try:
+            out = subprocess.run(collection.user_command(command), cwd=ROOT, capture_output=True, text=True,
+                                 timeout=150)
+        except subprocess.TimeoutExpired as exc:
+            return False, f"labctl exec: {exc}"
+        answer = (out.stdout.strip().splitlines() or [""])[-1]
+        if out.returncode:
+            return False, f"labctl exec exit {out.returncode}: {(out.stderr.strip() or answer)[-200:]}"
+        return answer == "yes", f"NTPSynchronized={answer}"
+
+    def guest_clock(self):
+        """The host/guest offset of labctl clock (scripts/labctl.py Lab.clock)."""
+        return collection.lab_json(self.p, "clock", timeout=60)
+
     def child(self, command, log, *, timeout, lock_fd=None):
         return campaign.run_child(command, log, timeout=timeout, lock_fd=lock_fd)
 
@@ -808,7 +844,8 @@ class Block:
             rows.append({"session_id": spec["session_id"], "deck": spec["id"], "scenario": spec["scenario"],
                          "command": command})
         return {"vm": self.vm, "block": self.block_id, "refusals": problems, "sessions": rows,
-                "group_sessions": self.group_sessions, "rules": {"block": BLOCK_RULE, "run": RUN_RULE}}
+                "group_sessions": self.group_sessions,
+                "rules": {"block": BLOCK_RULE, "run": RUN_RULE, "clock": CLOCK_RULE}}
 
     # -------------------------------------------------- the block
 
@@ -939,7 +976,26 @@ class Block:
         self.chown([path, *(self.block_dir / "logs").glob("group-*")])
         self.group = {"name": name, "record": str(path), "sha256": digest(path), "identity": record["identity"],
                       "qemu": record["qemu"], "sessions": 0}
+        self.wait_clock(name)
         return self.group
+
+    def wait_clock(self, name):
+        """CLOCK_RULE: the first run of a new group waits until the guest's clock is synchronized and near the
+        host's."""
+        start = self.lab.monotonic()
+        while True:
+            synced, answer = self.lab.guest_clock_synchronized()
+            if synced:
+                clock = self.lab.guest_clock()
+                answer += f", offset {clock['offset_s']:+.4f} s"
+                if abs(clock["offset_s"]) + clock["uncertainty_s"] <= CLOCK_TARGET_S:
+                    break
+            if self.lab.monotonic() - start >= CLOCK_WAIT_S:
+                raise Stop(f"clock: the guest of group {name} did not synchronize its clock to within {CLOCK_TARGET_S} "
+                           f"s of the host's in {CLOCK_WAIT_S} s ({answer}; CLOCK_RULE)")
+            self.lab.sleep(CLOCK_POLL_S)
+        self.log(f"group {name}: guest clock synchronized after {self.lab.monotonic() - start:.0f} s ({answer}; "
+                 "CLOCK_RULE)")
 
     def run_command(self, spec, group):
         """The capture's command line (RUN_RULE); the hook the controls wrapper of H1b replaces: a spec with controls
