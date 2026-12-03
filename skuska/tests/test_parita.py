@@ -803,3 +803,52 @@ def test_the_logs_of_the_training_and_of_watch_begin_with_the_s2_header(tmp_path
     assert text.startswith("# commit ") and text.endswith("the child\n")
     with pytest.raises(FileExistsError):
         parita.run_logged(argv, tmp_path / "trening.log", 60)
+
+
+def test_as_root_watch_reads_raw_through_a_read_only_bind_of_itself(tmp_path, monkeypatch):
+    """WATCH_RULE (package B23): as root the command of watch enters its own mount namespace, binds the session's raw/
+    read-only onto itself and only then drops to the VM's owner, inside the scope and the priority of the audit; the
+    replay and the comparison do not change; without root nothing is added (a dry run as the owner)."""
+    import os
+    import sys
+    from types import SimpleNamespace
+    session, bundle, out = tmp_path / "s", tmp_path / "zvazok_a_b", tmp_path / "parita" / "watch"
+    assert "unshare" not in parita.watch_command(bundle, session, out)
+    monkeypatch.setattr(os, "geteuid", lambda: 0)
+    monkeypatch.setattr(collection.shutil, "which", lambda name: f"/usr/bin/{name}")
+    monkeypatch.setenv("SUDO_USER", "eh")
+    monkeypatch.setattr("pwd.getpwnam", lambda name: SimpleNamespace(pw_uid=1000))
+    command = parita.watch_command(bundle, session, out)
+    head = [*collection.BACKGROUND_SCOPE, *collection.BACKGROUND_NICE]
+    wrap = ["unshare", "--mount", "--propagation", "private", "--", "sh", "-c", parita.READ_ONLY_RAW, "sh",
+            str(session / "raw")]
+    owner = ["runuser", "-u", "eh", "--", "env", "XDG_RUNTIME_DIR=/run/user/1000", "LIBVIRT_AUTOSTART=0"]
+    assert command[:len(head) + len(wrap) + len(owner)] == [*head, *wrap, *owner]
+    assert command[len(head) + len(wrap) + len(owner):] == [
+        sys.executable, "-m", "safeguard", "--threads", "1", "watch", "--bundle", str(bundle), "--allow-diagnostic",
+        "--snapshots", str(session / "raw"), "--profile", str(session / "profile"), "--idle-timeout", "60", "--out",
+        str(out)]
+    for other in (parita.replay_command(bundle, tmp_path / "a.npz", out), parita.compare_command(out, out, out)):
+        assert "unshare" not in other and other[:len(head) + len(owner)] == [*head, *owner]
+
+
+def test_the_read_only_bind_shows_new_files_and_refuses_a_hold(tmp_path):
+    """READ_ONLY_RAW as root sees it, in an unprivileged user namespace (skipped where the host has none): the command
+    it execs reads a file the collector writes after the bind, its hold fails as on a read-only file system, and
+    nothing of the bind is left outside the namespace."""
+    import subprocess
+    probe = ["unshare", "--user", "--map-root-user", "--mount", "--propagation", "private", "--"]
+    if shutil.which("unshare") is None or subprocess.run([*probe, "true"], capture_output=True).returncode != 0:
+        pytest.skip("no unprivileged user and mount namespace on this host")
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    script = ('echo ready; while [ ! -e "$0/late.json" ]; do sleep 0.02; done; cat "$0/late.json"; '
+              'echo held > "$0/HOLD"')
+    child = subprocess.Popen([*probe, "sh", "-c", parita.READ_ONLY_RAW, "sh", str(raw), "sh", "-c", script, str(raw)],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    assert child.stdout.readline() == "ready\n"
+    (raw / "late.json").write_text("written after the bind\n")
+    out, err = child.communicate(timeout=60)
+    assert out == "written after the bind\n" and "Read-only file system" in err and child.returncode != 0
+    assert sorted(p.name for p in raw.iterdir()) == ["late.json"]
+    (raw / "after.json").write_text("the bind ended with its namespace\n")

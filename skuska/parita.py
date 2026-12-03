@@ -530,8 +530,9 @@ PARITY_GUEST = ("none: the mode parity reads the saved outputs of safeguard watc
                 "record beside the replayed archive and the session.json it names; no VM is contacted and no RAM image "
                 "is opened")
 FAILED_HOLD_NOTE = ("the lead's decision on map question 16 (Q61): a failed hold as the user is no parity error; watch "
-                    "runs as the VM's owner and the collector's raw/ belongs to root, so vmicollect hold fails there "
-                    "and the row's evidence names the error; the evidence of a row is never compared")
+                    "runs as the VM's owner and sees the session's raw/ only through a read-only bind of it "
+                    "(WATCH_RULE), so vmicollect hold fails there and the row's evidence names the error; the evidence "
+                    "of a row is never compared")
 COMPARE_RULE = (
     "the criterion live_archive_parity of stage G2 (the lead's G2 skeleton, map row 11, Q45, Q61): safeguard watch "
     "beside the collection gives on every row the same score and alarm as the replay of the same session's archive. "
@@ -753,6 +754,8 @@ POLL_S = 0.5  # The executor's judgment: how often the hook looks for raw/ and p
 # this long before it ends watch (a watch that lags more than half an hour behind the collector is a finding anyway).
 WATCH_WAIT_S = IDLE_TIMEOUT_S + 1800
 TERM_GRACE_S = 30  # As campaign.run_child: SIGTERM to the child's group, SIGKILL after this.
+# WATCH_RULE (package B23): sh -c of the mount namespace; $1 is raw/, the rest the command it execs as one process.
+READ_ONLY_RAW = 'mount --bind -o ro -- "$1" "$1" && shift && exec "$@"'
 REPLAY_TIMEOUT_S = 3600  # The executor's judgment: the replay of 720 rows takes seconds.
 COMPARE_TIMEOUT_S = 600
 PLAN_RULE = (
@@ -788,8 +791,11 @@ WATCH_RULE = (
     "no QEMU to swap), with the same --threads as the replay; its output goes to <G2 dir>/parita/<session>/watch.log "
     "after the S2 header. "
     "Nothing is written into the session's directory: the parity directory lies outside it (refused otherwise), and "
-    "watch holds evidence in raw/ only where it may write, which the owner may not in the collector's raw/ of root, "
-    "so the hold fails, by name in the row's evidence (Q61: no parity error). After the run the hook waits for watch "
+    "as root watch runs in its own mount namespace where the session's raw/ is a read-only bind of itself (unshare "
+    "--mount, mount --bind -o ro, then runuser: READ_ONLY_RAW), so a hold of watch fails there, by name in the row's "
+    "evidence (Q61: no parity error), also after scripts/lab_capture.sh gives raw/ to the VM's owner at the end of "
+    "the capture while watch still reads its backlog (package B23); the collector's new files show through the bind "
+    "and the mount ends with watch. After the run the hook waits for watch "
     "to end by its idle timeout, at most WATCH_WAIT_S, then ends it (SIGTERM to the exact process group of its own "
     "child, SIGKILL after TERM_GRACE_S, as campaign.run_child) and says so; its record <G2 dir>/parita/<session>/"
     "watch.json (check E's header) holds the command, when the hook began, raw/ appeared, watch started and ended, its "
@@ -853,12 +859,22 @@ def _as_owner(argv):
     return niced(collection.background_command(collection.user_command(argv)))
 
 
+def read_only_raw(raw, command):
+    """WATCH_RULE: as root, `command` in its own mount namespace where `raw` is a read-only bind of itself."""
+    if os.geteuid() != 0:
+        return [str(x) for x in command]
+    return ["unshare", "--mount", "--propagation", "private", "--", "sh", "-c", READ_ONLY_RAW, "sh", str(raw),
+            *map(str, command)]
+
+
 def watch_command(bundle, session_dir, out):
-    """WATCH_RULE: python -m safeguard --threads 1 watch beside the session, as the VM's owner, nice 19."""
+    """WATCH_RULE: python -m safeguard --threads 1 watch beside the session, as the VM's owner, nice 19, with raw/
+    read-only."""
     session_dir = Path(session_dir)
-    return _as_owner([sys.executable, "-m", "safeguard", "--threads", str(THREADS), "watch", "--bundle", str(bundle),
-                      "--allow-diagnostic", "--snapshots", str(session_dir / "raw"), "--profile",
-                      str(session_dir / "profile"), "--idle-timeout", str(IDLE_TIMEOUT_S), "--out", str(out)])
+    argv = [sys.executable, "-m", "safeguard", "--threads", str(THREADS), "watch", "--bundle", str(bundle),
+            "--allow-diagnostic", "--snapshots", str(session_dir / "raw"), "--profile", str(session_dir / "profile"),
+            "--idle-timeout", str(IDLE_TIMEOUT_S), "--out", str(out)]
+    return niced(collection.background_command(read_only_raw(session_dir / "raw", collection.user_command(argv))))
 
 
 def replay_command(bundle, archive, out):
