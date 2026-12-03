@@ -722,7 +722,7 @@
         "Z3",
         "Z5"
       ],
-      "m": null,
+      "m": 0.030188054858001488,
       "rule": "95th percentile on >= 20 structure-free seeds (G1)"
     },
     "k2a": {
@@ -733,7 +733,7 @@
         "Z4:load",
         "Z4:residual"
       ],
-      "m": null,
+      "m": 0.004166666666666667,
       "rule": "95th percentile on >= 20 structure-free seeds (G1)"
     },
     "k2b": {
@@ -742,7 +742,7 @@
         "Z3",
         "Z5"
       ],
-      "m": null,
+      "m": 0.004166666666666667,
       "rule": "95th percentile on >= 20 structure-free seeds (G1)"
     },
     "statistics": {
