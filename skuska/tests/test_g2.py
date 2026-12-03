@@ -345,7 +345,7 @@ def test_the_command_line_of_a_session_is_map_point_a(tmp_path, deck_file, monke
     collection.py's argparse and loader take it, v5_arguments gives the deck's events, the protocol's cycles and the
     rate of --rate while the protocol's is null, and the base lies under data/diagnostics/G2/<vm>."""
     b = g2.Block(V5, deck_file, "a", other_vm="g2", sessions=1, rates={"corp_high": 4.4}, lab=FakeLab(V5),
-                 command="test")
+                 places=g2.Places(tmp_path / "G2"), command="test")  # B21: never the real records of G2.
     b.deck, b.deck_sha256 = g2.load_deck(deck_file, P)
     [spec] = b.specs()
     group = {"name": "g2-a-20261125T120000Z-1", "identity": {"boot_id": "boot-1"},
@@ -354,8 +354,9 @@ def test_the_command_line_of_a_session_is_map_point_a(tmp_path, deck_file, monke
     assert command[:5] == [g2.sys.executable, str(ROOT / "scripts/collection.py"), "--protocol", str(V5), "run"]
     assert {x for x in command if x.startswith("--")} == MAP_A | ADDED
     a, p = parsed(command, monkeypatch)
+    # The attempt also counts the session directories under the real base data/diagnostics/G2/a, which G2 fills.
     assert (a.role, a.vm, a.group, a.scenario, a.seed, a.rate, a.cycles, a.session_id, a.campaign_id) == (
-        "diagnostic", "a", group["name"], "corp_high", spec["seed"], 4.4, 720, "g2-a-e01-1", "g2")
+        "diagnostic", "a", group["name"], "corp_high", spec["seed"], 4.4, 720, f"g2-a-e01-{spec['attempt']}", "g2")
     assert a.collections_dir == g2.DIAGNOSTICS / "a" and a.collections_dir.is_relative_to(collection.DIAGNOSTICS)
     assert (a.expected_boot_id, json.loads(a.expected_qemu)) == ("boot-1", group["qemu"])
     assert (a.mode, a.attempt, a.pilot_report) == (None, None, None)
@@ -371,7 +372,8 @@ def test_with_the_rate_in_the_protocol_the_command_has_no_rate(tmp_path, deck_fi
     doc["scenarios"]["corp_high"]["rate"] = 9.392
     protocol = tmp_path / "collection-v5.json"
     protocol.write_text(json.dumps(doc, indent=2) + "\n")
-    b = g2.Block(protocol, deck_file, "a", other_vm="g2", sessions=1, lab=FakeLab(protocol), command="test")
+    b = g2.Block(protocol, deck_file, "a", other_vm="g2", sessions=1, lab=FakeLab(protocol),
+                 places=g2.Places(tmp_path / "G2"), command="test")
     b.deck, b.deck_sha256 = g2.load_deck(deck_file, collection.protocol(protocol))
     [spec] = b.specs()
     command = b.run_command(spec, {"name": "g", "identity": {"boot_id": "x"}, "qemu": {"pid": 1}})
@@ -589,6 +591,46 @@ def test_an_interrupted_run_is_recorded_with_its_step_and_stops_the_block(tmp_pa
     [run] = v["steps"]
     assert (run["step"], run["exit_code"], run["error"]) == ("run", None, "interrupted: interrupted by signal 15")
     assert v["beside"][0]["hook"] == "load" and v["done"] is False
+
+
+def test_a_hook_that_fails_to_start_stops_the_hooks_started_before_it(tmp_path, deck_file):
+    """Package B21 (Q104): a hook beside the session that raises at its start (here a second hook after the load
+    sampler, as the samplers, watch or injector of the other drivers) leaves no hook running: the load sampler is
+    stopped and recorded, no run starts, and the block stops by the error."""
+    b, lab = block(tmp_path, deck_file)
+
+    def failing(block, spec, paths):
+        raise OSError("the hook's directory cannot be made")
+    b.beside = [*b.beside, failing]
+    result = b.run()
+    assert result["stopped"] == "error: OSError: the hook's directory cannot be made"
+    assert ("load-start", "g2-a-e01-1.jsonl") in lab.events and ("load-stop", "g2-a-e01-1.jsonl") in lab.events
+    assert [e for e in steps_of(lab) if e[0] != "start_group"] == []
+    v = records(b)["g2-a-e01-1"]["values"]
+    assert v["beside"][0]["hook"] == "load" and v["done"] is False
+
+
+def test_a_hook_whose_stop_raises_leaves_the_other_hooks_stopped(tmp_path, deck_file):
+    """Package B21 (Q104): every started hook is stopped also when the stop of one before it raises; that hook's
+    entry names the error, and the block stops by it."""
+    b, lab = block(tmp_path, deck_file)
+    stopped = []
+
+    class Broken:
+        def stop(self):
+            raise OSError("the hook's record cannot be written")
+
+    class Last:
+        def stop(self):
+            stopped.append("last")
+            return {"hook": "last", "error": None}
+    b.beside = [*b.beside, lambda block, spec, paths: Broken(), lambda block, spec, paths: Last()]
+    result = b.run()
+    assert result["stopped"] == "error: OSError: the hook's record cannot be written"
+    assert stopped == ["last"] and ("load-stop", "g2-a-e01-1.jsonl") in lab.events
+    v = records(b)["g2-a-e01-1"]["values"]
+    assert [x["hook"] for x in v["beside"]] == ["load", "Broken", "last"] and v["done"] is False
+    assert v["beside"][1]["error"] == "stop: OSError: the hook's record cannot be written"
 
 
 def test_a_deployed_guest_that_differs_from_lab_refuses_the_block(tmp_path, deck_file):

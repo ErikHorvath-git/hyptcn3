@@ -64,7 +64,6 @@ EXCLUDED = ("event_effects", "marked_rows_per_event", "invalid_rows.max")
 LEAD_S = 60.0
 POST_MAX_S = 300.0
 LEVELS_MAX_S = 60.0
-AUDIT_EST_S = 1800.0
 SETTLE_S = 5.0
 # RESTART_RULE.
 GO_SHARE = 0.5
@@ -121,17 +120,20 @@ TIMING_RULE = (
     "the campaign starts one); at once: both runs start at T0, SETTLE_S after both groups are ready, VM b's run "
     "delay_s after VM a's (before it when negative; RESTART_RULE sets delay_s), their levels, audits and archives "
     "follow in the order the runs ended, one audit or archive at a time (campaign.audit_lock); shifted: the first "
-    "run starts at once, the second at due0(first) + (cycles - full_every) x interval_s + POST_MAX_S + LEVELS_MAX_S "
-    "+ LEAD_S (+ AUDIT_EST_S when the archive is the target) - pre(first), where due0 is the due time of seq 0 "
+    "run starts at once; with the audit as the target the second at due0(first) + (cycles - full_every) x "
+    "interval_s + POST_MAX_S + LEVELS_MAX_S + LEAD_S - pre(first), where due0 is the due time of seq 0 "
     "(timestamp_unix - sched.lateness_s of its sidecar) and pre the time from the run's start to its due0, so the "
-    "second's target full snapshot falls about LEAD_S after the earliest moment the first's audit (or archive) can "
-    "start; the first session's levels as soon as its run ended, then its audit (or, after the audit, its archive) "
-    "not before due0(second) + full_every x interval_s - LEAD_S, the rest as the campaign runs it (the audit and "
-    "the archive one after the other under campaign.audit_lock); the second session's levels, audit and archive as "
-    "soon as its run ended. POST_MAX_S 300 (the run's end after its last cycle: the drain, capture.json, the guest's "
-    "evidence), LEVELS_MAX_S 60, LEAD_S 60, SETTLE_S 5 and AUDIT_EST_S 1800 are the executor's judgment; the audits "
-    "of campaign v6 took about 13 to 78 min, median about 20 min (docs/MERANIA.md, 2026-10-26), so a longer audit "
-    "puts the full snapshot into the audit, which the record says")
+    "second's target full snapshot falls about LEAD_S after the earliest moment the first's audit can start, and the "
+    "first session's levels as soon as its run ended, then its audit not before due0(second) + full_every x "
+    "interval_s - LEAD_S; with the archive as the target the first session's levels and audit as soon as its run "
+    "ended, then the second run starts and the first's archive waits until due0(second) + full_every x interval_s - "
+    "LEAD_S, so the target falls into the archive however long the audit took (package B21, Q104: the driver runs "
+    "one step at a time, so the second run could not start during the first's audit, and the start from an estimate "
+    "of the audit, AUDIT_EST_S 1800 until B21, put the target into every audit G2 measured, 1795 to 3894 s); the "
+    "rest as the campaign runs it (the audit and the archive one after the other under campaign.audit_lock); the "
+    "second session's levels, audit and archive as soon as its run ended. POST_MAX_S 300 (the run's end after its "
+    "last cycle: the drain, capture.json, the guest's evidence), LEVELS_MAX_S 60, LEAD_S 60 and SETTLE_S 5 are the "
+    "executor's judgment")
 RESTART_RULE = (
     "written before the runs: (1) at once: as soon as both seq-0 sidecars are there the driver judges their full "
     "cycles: they overlap by at least GO_SHARE (0.5) of the shorter cycle, so the target cycles, on the same grids "
@@ -256,8 +258,8 @@ def write_plan(protocol_path, out, command):
 
 
 def constants():
-    return {"lead_s": LEAD_S, "post_max_s": POST_MAX_S, "levels_max_s": LEVELS_MAX_S, "audit_est_s": AUDIT_EST_S,
-            "settle_s": SETTLE_S, "go_share": GO_SHARE, "max_attempts": MAX_ATTEMPTS, "load_margin_s": LOAD_MARGIN_S}
+    return {"lead_s": LEAD_S, "post_max_s": POST_MAX_S, "levels_max_s": LEVELS_MAX_S, "settle_s": SETTLE_S,
+            "go_share": GO_SHARE, "max_attempts": MAX_ATTEMPTS, "load_margin_s": LOAD_MARGIN_S}
 
 
 def load_plan(path, p):
@@ -406,9 +408,10 @@ def judge(pair, sessions, target_seq):
             "overlaps": overlaps, "windows": windows}
 
 
-def second_start(p, pair, first_due0, first_pre):
-    """TIMING_RULE: the start of the second run of a shifted pair."""
-    margin = POST_MAX_S + LEVELS_MAX_S + LEAD_S + (AUDIT_EST_S if pair["target"] == "archive" else 0.0)
+def second_start(p, first_due0, first_pre):
+    """TIMING_RULE: the start of the second run of a shifted pair with the audit as its target (with the archive as
+    the target the second run starts after the first's audit, Driver.after_audit)."""
+    margin = POST_MAX_S + LEVELS_MAX_S + LEAD_S
     return first_due0 + (p["cycles"] - p["full_every"]) * p["interval_s"] + margin - first_pre
 
 
@@ -530,7 +533,8 @@ class Session:
         except BaseException as exc:  # noqa: BLE001 - the main thread reads it: Restart, an interrupt or an error
             self.failure = exc
         finally:
-            self.besides = [hook.stop() for hook in started]
+            self.besides, failed = g2.stop_all(started)
+            self.failure = self.failure or failed
             self.ended = self.driver.clock.now()
 
     def ran(self):
@@ -951,8 +955,8 @@ class Driver:
         return seq0
 
     def shifted(self, pair, sessions, timing):
-        """TIMING_RULE shifted: the second run started after the first's seq 0, the first's audit or archive timed to
-        the second's target full snapshot."""
+        """TIMING_RULE shifted: the second run started after the first's seq 0 (the audit as the target) or after the
+        first's audit (the archive), the first's audit or archive timed to the second's target full snapshot."""
         x, y = sessions
         x.start()
         cx = self.await_full([x], 0)[x.vm]
@@ -962,23 +966,53 @@ class Driver:
             x.finish()
             return
         pre = cx["due"] - x.started
-        start = second_start(self.full, pair, cx["due"], pre)
-        timing.update(first_due0_unix=cx["due"], first_pre_s=round(pre, 3), second_start_unix=round(start, 3))
+        timing.update(first_due0_unix=cx["due"], first_pre_s=round(pre, 3))
+        if pair["target"] == "archive":
+            self.after_audit(x, y, timing)
+            return
+        start = second_start(self.full, cx["due"], pre)
+        timing.update(second_start_unix=round(start, 3))
         if self.wait(x.failed, until=start):
             y.error = "not started: the first session's run ended before the second's planned start"
             x.finish()
             return
         y.start()
-        cy = self.await_full([y], 0)[y.vm]
-        work = None if cy is None else work_start(self.full, cy["due"])
-        timing.update(second_due0_unix=None if cy is None else cy["due"],
-                      work_unix=None if work is None else round(work, 3), work=pair["target"])
+        work = self.second_target(y, "audit", timing)
         self.join([x])
-        hold = (lambda: self.sleep_until(work)) if work is not None else None
-        x.finish(before_audit=hold if pair["target"] == "audit" else None,
-                 before_archive=hold if pair["target"] == "archive" else None)
+        x.finish(before_audit=(lambda: self.sleep_until(work)) if work is not None else None)
         self.join([y])
         y.finish()
+
+    def after_audit(self, x, y, timing):
+        """TIMING_RULE shifted with the archive as the target (package B21): the first session's levels and audit as
+        soon as its run ended; then, before its archive, the second run starts and the archive waits until LEAD_S
+        before the second's target full snapshot."""
+        self.join([x])
+        if x.failed():
+            y.error = "not started: the first session's run ended before its audit"
+            x.finish()
+            return
+
+        def second():
+            y.start()
+            timing.update(second_start_unix=round(y.started, 3))
+            work = self.second_target(y, "archive", timing)
+            if work is not None:
+                self.sleep_until(work)
+        x.finish(before_archive=second)
+        if not y.ran():
+            y.error = "not started: the first session ended without its audit"
+            return
+        self.join([y])
+        y.finish()
+
+    def second_target(self, y, work, timing):
+        """The second's seq 0 and the moment the first's audit or archive starts (work_start); None without seq 0."""
+        cy = self.await_full([y], 0)[y.vm]
+        moment = None if cy is None else work_start(self.full, cy["due"])
+        timing.update(second_due0_unix=None if cy is None else cy["due"],
+                      work_unix=None if moment is None else round(moment, 3), work=work)
+        return moment
 
     def judged(self, pair, sessions):
         """MODES_RULE and WINDOWS_RULE on the files of an attempt that ran to its end, with the shift of the grids

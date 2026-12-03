@@ -664,6 +664,19 @@ def refusal_in(text):
     return None
 
 
+def stop_all(hooks):
+    """(the entries, the first error) of stopping every started hook, each also when one before it raised (package
+    B21): a hook whose stop raised has the entry {hook: its class, error}; the caller raises the first error."""
+    entries, first = [], None
+    for hook in hooks:
+        try:
+            entries.append(hook.stop())
+        except Exception as exc:  # noqa: BLE001 - recorded, the caller raises the first after every hook stopped
+            entries.append({"hook": type(hook).__name__, "error": f"stop: {type(exc).__name__}: {exc}"})
+            first = first or exc
+    return entries, first
+
+
 class Block:
     """One block of G2 sessions on one VM (BLOCK_RULE)."""
 
@@ -991,11 +1004,14 @@ class Block:
             group["sessions"] += 1
             started = []
             try:
-                started = [hook(self, spec, paths) for hook in self.beside]
+                for hook in self.beside:  # One by one, as cas.Session._run: the finally stops each one that started.
+                    started.append(hook(self, spec, paths))
                 _, text = self.child("run", command, steps, lock_fd=self.lock_fd,
                                      timeout=self.p["warmup_s"] + self.cycles * self.p["interval_s"] + 300)
             finally:
-                besides = [hook.stop() for hook in started]
+                besides, failed = stop_all(started)
+            if failed is not None:
+                raise failed
             stop = refusal_in(text)
             if stop is None:
                 step, text = self.child("levels", self.levels_command(), steps, timeout=LEVELS_TIMEOUT_S)

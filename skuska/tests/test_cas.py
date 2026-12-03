@@ -196,11 +196,9 @@ def test_the_sidecars_of_the_full_snapshots_are_read_from_raw(tmp_path):
 
 
 def test_the_timing_of_a_shifted_pair():
-    """TIMING_RULE: the second run starts so that its target falls LEAD_S after the earliest audit (+ AUDIT_EST_S
-    for the archive) of the first; the first's work starts LEAD_S before the second's target."""
-    audit, archive = (dict(SH, target=t) for t in ("audit", "archive"))
-    assert cas.second_start(P, audit, 1000.0, 150.0) == 1000.0 + 1800 + 300 + 60 + 60 - 150
-    assert cas.second_start(P, archive, 1000.0, 150.0) == 1000.0 + 1800 + 300 + 60 + 60 + 1800 - 150
+    """TIMING_RULE: with the audit as the target the second run starts so that its target falls LEAD_S after the
+    earliest audit of the first; the first's work starts LEAD_S before the second's target."""
+    assert cas.second_start(P, 1000.0, 150.0) == 1000.0 + 1800 + 300 + 60 + 60 - 150
     assert cas.work_start(P, 5000.0) == 5000.0 + 1800 - 60
 
 
@@ -278,6 +276,25 @@ def test_a_shifted_pair_with_the_archive_as_its_target(tmp_path):
     steps = json.loads(Path(v["sessions"]["b"]["record"]).read_text())["values"]["steps"]
     archive = next(s for s in steps if s["step"] == "archive")
     assert archive["started_unix"] == pytest.approx(v["timing"]["work_unix"], abs=1.0)
+
+
+@pytest.mark.parametrize("audit_s", [3300.0, 4500.0])
+def test_the_archive_is_the_target_however_long_the_first_s_audit(tmp_path, audit_s):
+    """Package B21 (Q104): the audits of G2 took 1795 to 3894 s. b's levels and audit run as soon as its run ended,
+    a's run starts after b's audit, and b's archive waits for a's target, which falls into the archive; before B21
+    the second run started first and the target fell into an audit this long."""
+    driver, labs, clock = cas_fakes.setup(tmp_path, only=["cas4"], b={"audit_s": audit_s})
+    driver.run()
+    v = cas_fakes.pair_records(driver)["cas4-1"]["values"]
+    j, t = v["judgment"], v["timing"]
+    assert (v["done"], j["collecting"], j["windows"]["audit"], j["windows"]["archive"]) == (True, "a", False, True)
+    steps = {s["step"]: s for s in json.loads(Path(v["sessions"]["b"]["record"]).read_text())["values"]["steps"]}
+    a = labs["a"].runs["g2-a-cas4-1"]
+    assert steps["audit"]["ended_unix"] <= a["start"] == pytest.approx(t["second_start_unix"], abs=1.0)
+    assert steps["archive"]["started_unix"] == pytest.approx(t["work_unix"], abs=1.0)
+    assert t["work_unix"] == pytest.approx(a["due0"] + 1800 - 60) and t["work"] == "archive"
+    order = [e for e in labs["b"].events if e[0] in ("run", "levels", "audit", "archive")]
+    assert order == [("run", "g2-b-cas4-1", None), ("levels",), ("audit", "g2-b-cas4-1"), ("archive", "g2-b-cas4-1")]
 
 
 def test_an_attempt_that_misses_its_plan_at_the_end_starts_again_in_full(tmp_path):

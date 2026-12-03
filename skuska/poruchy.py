@@ -49,9 +49,11 @@ from skuska import g2  # noqa: E402
 
 # The scenario of every fault session and of the clean session of each VM: one shape for all of them (Q57: a clean
 # session per VM of the same shape). The stopped generator runs at rate high (map row 9: the variation its stop leaves
-# grows with the rate); corp_high rather than eshop_high, since the burst of the arrivals the stop held back is then
-# at most about 16.6/s x 120 s = 2000 user sessions against the cap of 3984, not about 3650 against 7307, and the docs
-# service that the killed service fault kills serves corp's documents and reports.
+# grows with the rate); corp_high rather than eshop_high, chosen when the burst of the arrivals the stop held back was
+# at most about 16.6/s x 120 s = 2000 user sessions against the cap of 3984, not about 3650 against 7307, and since the
+# docs service that the killed service fault kills serves corp's documents and reports. Since Zapis 1 and 2 (rates
+# 18.1016/s and 102.4/s, caps 2150 and 12826) the burst is about 2172 against 2150 and 12288 against 12826, so the
+# burst alone fills corp's cap and arrivals are dropped (package B21, Q104: the lead decides; the forms are unchanged).
 SCENARIO = "corp_high"
 
 FAULTS = {
