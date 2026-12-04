@@ -80,7 +80,8 @@ sudo .venv/bin/python scripts/campaign.py launch data/campaigns/<kampaň>
 Systémový `python3` nemá NumPy, preto sa príkazy spúšťajú interpreterom z `.venv`.
 `init` zmrazí konfiguráciu, seed a poradie každého behu, hash pilotu, commit,
 profil, extraktor, binárku zberača, verzie Python balíkov a identitu stacku.
-Kompresný pomer archívu (zstd -3) zmeria na všetkých obrazoch pilotu a z neho
+Kompresný pomer archívu (jeho kodek, od balíka B22 `zstd -9 --long=31 -T1`)
+zmeria na všetkých obrazoch pilotu a z neho
 odhadne priestor; ostatné súbory session počíta nekomprimované. Kópie plánu
 a vstupov sú lokálne aj v archíve. Pilot zostáva mimo tréningu, vývoja,
 kalibrácie a testu. `launch` vytvorí systémovú službu
@@ -362,9 +363,9 @@ session, lebo žiadna session sa nemerala. Zapíše sa ako
 `groups/<skupina>.start-failed-<čas UTC>.json` s krokom, výstupom a príčinou
 `group_start` a kampaň skončí ako zastavená s touto príčinou. Nič sa
 nenahrádza a limit náhrad sa nezaťaží. Obnovený `run` začne skupinu znova od
-začiatku (stop, start, reset, pretouch) a zachytí jej session podľa plánu,
-ako pokus 1. Každý zlyhaný začiatok uvedie každý ďalší záznam ukončenia
-(`group_start_failures`) aj v odchýlkach.
+začiatku (stop, start, reset, pretouch a od balíka B22 krok clock) a zachytí
+jej session podľa plánu, ako pokus 1. Každý zlyhaný začiatok uvedie každý
+ďalší záznam ukončenia (`group_start_failures`) aj v odchýlkach.
 
 Vyčerpaný limit náhrad v režime `campaign` kampaň pozastaví na rozbor: oba
 bežce skončia so stavom `paused` a `run` ani `launch` ju už nespustia.

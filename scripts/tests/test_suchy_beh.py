@@ -955,6 +955,45 @@ def test_zhoda_names_the_first_difference_and_refuses_what_is_no_pair(nulovy, nu
     assert "zhoda compares the two paths of one generator and seed" in capsys.readouterr().err
 
 
+def test_zhoda_kodu_compares_one_run_on_two_measurement_codes_by_all_but_its_commit(nulovy_skratena,
+                                                                                    strukturovany_skratena, monkeypatch,
+                                                                                    capsys):
+    """ZHODA_KODU_RULE (package B22, the lead's answer to Q109): python -m tcn.suchy_beh zhoda-kodu --stary --novy
+    compares one run on two measurement codes by every item of ZHODA_RULE but the commit and exits 0 when they are
+    equal, printing both commits with their codes; a value per boot of I changed in the new run is the first difference
+    (exit 1); runs of one code, of two generators, or one with --chyby and one without are refused (exit 2)."""
+    import copy
+    from scripts import gates
+    from tcn import suchy_beh
+    old = suchy_beh.nacitaj_beh(nulovy_skratena.out)
+    structured = suchy_beh.nacitaj_beh(strukturovany_skratena.out)
+    new = copy.deepcopy(old)
+    new["code"]["commit"] = "b" * 40
+    runs = {"stary": old, "novy": new}
+    codes = {old["code"]["commit"]: "c" * 64, "b" * 40: "d" * 64}
+    monkeypatch.setattr(suchy_beh, "nacitaj_beh", lambda path: runs[Path(path).name])
+    monkeypatch.setattr(gates, "measurement_sha256_at", lambda commit: codes[commit])
+    argv = ["zhoda-kodu", "--stary", "stary", "--novy", "novy"]
+    assert suchy_beh.main(argv) == 0
+    printed = json.loads(capsys.readouterr().out)
+    assert (printed["schema"], printed["equal"], printed["run"]) == (suchy_beh.SCHEMA_ZHODA_KODU, True, old["name"])
+    assert printed["compared"][0] == "protocol file" and "commit" not in printed["compared"]
+    assert {key: (run["commit"], run["measurement_sha256"]) for key, run in printed["runs"].items()} == {
+        "stary": (old["code"]["commit"], "c" * 64), "novy": ("b" * 40, "d" * 64)}
+    method = new["record"]["values"]["claims"]["k1"]["compare"][0]
+    values = new["record"]["values"]["claims"]["k1"]["methods"][method]["values"]
+    values[sorted(values)[-1]] += 1e-9
+    assert suchy_beh.main(argv) == 1
+    assert f"the first difference: k1 (I): method {method}, boot" in capsys.readouterr().err
+    codes["b" * 40] = "c" * 64
+    assert suchy_beh.main(argv) == 2 and "runs of one code need no exception" in capsys.readouterr().err
+    codes["b" * 40] = "d" * 64
+    for other in (structured, dict(copy.deepcopy(old), chyby=True)):
+        runs["novy"] = other
+        assert suchy_beh.main(argv) == 2
+        assert "zhoda-kodu compares one run of one generator, seed and path" in capsys.readouterr().err
+
+
 # ------------------------------------------------------------------ the command line
 
 

@@ -7,7 +7,9 @@ An interrupted copy never authorizes deletion of its source.
 Large raw/log members may be stored zstd-compressed (manifest schema 2). A
 compressed member is published only after its decompressed stream reproduced
 the original size and SHA-256; `restore_raw` re-extracts raw/ later, with the
-marker RESTORED that names the archive's session (RESTORE_RULE).
+marker RESTORED that names the archive's session (RESTORE_RULE). The codec
+(CODEC_RULE) is zstd -9 --long=31 -T1 member by member; its window needs
+--long=31 on decompression, which the check and the restore pass.
 """
 import argparse
 from datetime import datetime, timezone
@@ -31,9 +33,19 @@ PENDING = ".raw.pending-reclaim"
 SCHEMA_PLAIN = "hyptcn3/collection-archive/1"
 SCHEMA_COMPRESSED = "hyptcn3/collection-archive/2"
 ZSTD = "zstd"  # Resolved through PATH; tests point it at a stand-in.
-ZSTD_LEVEL = 3
-ZSTD_COMPRESS = ["-q", f"-{ZSTD_LEVEL}", "-T1", "--check", "-c"]
-ZSTD_DECOMPRESS = ["-q", "-d", "-c"]
+ZSTD_LEVEL = 9
+ZSTD_WINDOW_LOG = 31
+ZSTD_COMPRESS = ["-q", f"-{ZSTD_LEVEL}", f"--long={ZSTD_WINDOW_LOG}", "-T1", "--check", "-c"]
+ZSTD_DECOMPRESS = ["-q", "-d", f"--long={ZSTD_WINDOW_LOG}", "-c"]
+CODEC_RULE = (
+    "the lead's answer to question Q110 (2026-12-03, package B22, after the offline measurement of the archive's "
+    "compression on two samples of G2 sessions): every member worth compressing is stored on its own by zstd -9 "
+    "--long=31 -T1, member by member as before (a third less space than -3 on both samples; 10 to 20 min of one core "
+    "per session, so the archive keeps up beside the other VM's capture; one stream per session is not taken); a "
+    "window of up to 2 GiB needs --long=31 on decompression too, so the check of every compressed member and "
+    "restore_raw pass it, and members of an earlier level decompress by the same command; the audit lock "
+    "(scripts/campaign.py audit_lock) keeps archives one at a time on the host, as before, for the archiver's peak "
+    "RSS of 2.1 to 2.3 GB")
 COMPRESS_SUFFIXES = (".vmicd", ".jsonl")
 COMPRESS_MIN_BYTES = 64 * 1024
 PLAIN_KEYS = {"size", "sha256"}
@@ -183,7 +195,8 @@ def codec_info(codec):
     match = re.search(r"\bv(\d+\.\d+\.\d+)", banner)
     if match is None:
         raise ValueError("unrecognized zstd version output: " + banner.strip())
-    return {"zstd": {"version": match.group(1), "level": ZSTD_LEVEL, "command": [ZSTD, *ZSTD_COMPRESS],
+    return {"zstd": {"version": match.group(1), "level": ZSTD_LEVEL, "window_log": ZSTD_WINDOW_LOG,
+                     "command": [ZSTD, *ZSTD_COMPRESS], "decompress": [ZSTD, *ZSTD_DECOMPRESS],
                      "min_size": COMPRESS_MIN_BYTES, "suffixes": list(COMPRESS_SUFFIXES)}}
 
 

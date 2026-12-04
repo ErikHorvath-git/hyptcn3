@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import re
 
 import pytest
 
@@ -333,3 +334,119 @@ def test_a_g3b_record_carries_the_numbers_of_the_early_stop_model_and_no_new_cri
     assert gates.main(["record", "G0", "--protocol", str(protocol), "--results", str(results), "--criteria",
                        str(criteria), "--verification", str(verification), "--command", "command"]) == 2
     assert "owner_information" not in json.loads(capsys.readouterr().out)
+
+
+# ---------------------------------------------------------- the addendum (package B22, the lead's answer to Q109)
+
+OLD, NEW, OTHER = "o" * 40, "n" * 40, "x" * 40  # Commits of the record's code m1, the current code m2 and a third.
+
+
+def match(generator="nulovy", seed=0, equal=True, cesta="skratena", chyby=False, old=OLD, new=NEW):
+    """A summary of tcn.suchy_beh zhoda-kodu (tcn/suchy_beh.py SCHEMA_ZHODA_KODU) of one pair of runs."""
+    codes = {OLD: "m1", NEW: "m2", OTHER: "m3"}
+    return {"schema": "hyptcn3/g1-code-match/1", "run": f"{generator}_{seed}", "generator": generator, "seed": seed,
+            "cesta": cesta, "chyby": chyby, "equal": equal, "exit": 0 if equal else 1,
+            "first_difference": None if equal else {"item": "k1 (I)", "detail": "x"},
+            "runs": {"stary": {"dir": "a", "commit": old, "measurement_sha256": codes[old]},
+                     "novy": {"dir": "b", "commit": new, "measurement_sha256": codes[new]}}}
+
+
+@pytest.fixture
+def carried(world, monkeypatch):
+    """G0 and G1 recorded on the code m1, the code changed to m2 and G0 recorded again on it: G1's one problem is its
+    measurement code. zhoda-kodu answers the pairs of `matches` (by the old run's --out) without reading runs."""
+    from tcn import suchy_beh
+    protocol, results, state = world
+    write(world, "G0")
+    g1, _ = write(world, "G1", 1)
+    state["measurement"] = "m2"
+    write(world, "G0", 2)
+    matches = {"null": match(), "structured": match("strukturovany", 1)}
+    monkeypatch.setattr(gates, "measurement_sha256_at", lambda commit: {OLD: "m1", NEW: "m2", OTHER: "m3"}[commit])
+    monkeypatch.setattr(suchy_beh, "zhoda_kodu", lambda old, new, command=None: (
+        matches[old.name]["exit"], matches[old.name]))
+    pairs = [("runs/null", "new/null"), ("runs/structured", "new/structured")]
+    return g1, matches, pairs
+
+
+def test_an_addendum_carries_a_g1_record_over_to_new_measurement_code_with_a_proof_of_match(world, carried):
+    """ADDENDUM_RULE (the lead's answer to Q109): a record of G1 whose one problem is its measurement code holds on the
+    current code when its addendum, written by gates.py from equal matches of zhoda-kodu of seed 0 of the null generator
+    and of a structured run (old run on the record's code, new run on the current one), names it; status says so."""
+    protocol, results, _ = world
+    g1, _, pairs = carried
+    rows = gates.status(results, protocol)
+    assert rows[1]["problems"] == [gates.MEASUREMENT_PROBLEM] and "addendum" not in rows[1]
+    path = gates.write_addendum(results, protocol, "G1", g1, pairs, "the runs", now=T0 + timedelta(minutes=3))
+    assert path.name == "addendum_G1_20260101T000300Z.json" and gates.newest(results, "G1")[0] == g1
+    doc = json.loads(path.read_text())
+    assert (doc["schema"], doc["values"]["from"], doc["values"]["to"]) == (gates.ADDENDUM_SCHEMA, "m1", "m2")
+    assert doc["values"]["record"] == {"path": g1.name, "sha256": gates.sha256(g1), "measurement_sha256": "m1"}
+    assert {"date", "commit", "host", "guest", "command", "n", "values", "note"} <= set(doc)
+    rows = gates.status(results, protocol)
+    assert (rows[1]["passed"], rows[1]["record"], rows[1]["addendum"]) == (True, str(g1), str(path))
+    gates.require(results, protocol, "G2")
+
+
+@pytest.mark.parametrize("change,error", [
+    ({"stage": "G0"}, "stage G0 takes no addendum"),
+    ({"null": match(equal=False)}, "run nulovy_0: no equal match of zhoda-kodu"),
+    ({"null": match(cesta="plna")}, "run nulovy_0: not by the shortened path without --chyby"),
+    ({"null": match(chyby=True)}, "run nulovy_0: not by the shortened path without --chyby"),
+    ({"null": match(seed=1)}, "no match of seed 0 of the null generator"),
+    ({"structured": match("nulovy", 0)}, "no match of a structured run"),
+    ({"null": match(old=OTHER)}, "its stary run's commit " + OTHER + " is not of the measurement code m1"),
+    ({"structured": match("strukturovany", 1, new=OLD)}, "its novy run's commit " + OLD + " is not of the measurement"),
+])
+def test_an_addendum_without_its_proof_is_refused_and_nothing_is_written(world, carried, change, error):
+    """ADDENDUM_RULE: another stage, a match that is not equal, a run by the full path or with --chyby, no match of
+    seed 0 of the null generator or of a structured run, and a run on a commit of another code are refused by name."""
+    protocol, results, _ = world
+    g1, matches, pairs = carried
+    stage = change.pop("stage", "G1")
+    matches.update(change)
+    with pytest.raises(ValueError, match=re.escape(error)):
+        gates.write_addendum(results, protocol, stage, g1, pairs, "the runs")
+    assert not list(results.glob("addendum_*")) and not gates.status(results, protocol)[1]["passed"]
+
+
+def test_an_addendum_carries_over_only_a_record_whose_one_problem_is_its_code(world, carried):
+    """ADDENDUM_RULE: the record of a changed protocol is not carried over, nothing is written; and an addendum written
+    ends when the record or the code changes again (status reads it again every time)."""
+    protocol, results, state = world
+    g1, _, pairs = carried
+    path = gates.write_addendum(results, protocol, "G1", g1, pairs, "the runs", now=T0 + timedelta(minutes=3))
+    state["measurement"] = "m3"
+    assert gates.status(results, protocol)[1]["problems"] == [gates.MEASUREMENT_PROBLEM]
+    state["measurement"] = "m2"
+    assert gates.status(results, protocol)[1]["addendum"] == str(path)
+    g1.write_text(g1.read_text().replace('"command"', '"command" ', 1))
+    assert gates.status(results, protocol)[1]["problems"] == [gates.MEASUREMENT_PROBLEM]
+    protocol.write_text('{"name": "other"}\n')
+    with pytest.raises(ValueError, match="stage G0 is not valid: protocol file changed since the record"):
+        gates.write_addendum(results, protocol, "G1", g1, pairs, "the runs", now=T0 + timedelta(minutes=4))
+    assert list(results.glob("addendum_*")) == [path]
+
+
+def test_the_cli_writes_an_addendum(world, carried, capsys):
+    protocol, results, _ = world
+    g1, _, pairs = carried
+    argv = ["addendum", "G1", "--protocol", str(protocol), "--results", str(results), "--record", str(g1),
+            *[x for pair in pairs for x in ("--pair", *pair)], "--command", "the runs"]
+    assert gates.main(argv) == 0
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["record"] == str(g1) and gates.status(results, protocol)[1]["addendum"] == printed["addendum"]
+    assert gates.main(["addendum", "G2", "--protocol", str(protocol), "--results", str(results), "--record", str(g1),
+                       "--pair", "a", "b", "--command", "x"]) == 2
+    assert "stage G2 takes no addendum (ADDENDUM_RULE)" in capsys.readouterr().err
+
+
+def test_the_measurement_code_of_a_commit_is_that_of_its_clean_tree():
+    """measurement_sha256_at reads the commit's git objects: at HEAD of a tree whose measurement code is clean it is
+    measurement_sha256 of the tree, and an unknown commit is refused."""
+    from scripts import collection
+    if collection.measurement_dirty():
+        pytest.skip("the measurement code of this tree is not that of its commit")
+    assert gates.measurement_sha256_at("HEAD") == gates.measurement_sha256()
+    with pytest.raises(ValueError, match="no commit"):
+        gates.measurement_sha256_at("0" * 40)

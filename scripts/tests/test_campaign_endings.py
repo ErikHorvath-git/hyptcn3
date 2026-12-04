@@ -606,7 +606,8 @@ def test_a_resumed_run_starts_the_failed_group_again_and_the_campaign_completes(
     does not charge the limit of replacements): a failed start of a group (labctl reset of VM a's first group fails
     once) is no rejection of a session: its record names the step and the
     cause group_start, the runner stops by name and the stopped record lists the failure. A resumed run starts the
-    group again from its beginning (stop, start, reset, pretouch) and captures its sessions as planned, as attempt 1:
+    group again from its beginning (stop, start, reset, pretouch, clock) and captures its sessions as planned, as
+    attempt 1:
     nothing is replaced and the limit (0) is not charged; the campaign completes, and its complete record lists the
     failure, started again, in group_start_failures and among its deviations."""
     h = harness(tmp_path, monkeypatch)

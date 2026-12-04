@@ -166,11 +166,12 @@ class FakeLab:
 
     def __init__(self, protocol_path, *, rc=None, output=None, no_directory=(), procs=None, extra=(), accepted=True,
                  start_failure=None, root=True, dirty=(), readiness=None, unsynced=0, guest_offsets=(.0125,),
-                 clock_errors=0, clock_interrupt=False):
+                 clock_errors=0, clock_interrupt=False, start_failure_step="start", start_failure_output=None):
         self.protocol_path, self.events, self.boot, self.window = Path(protocol_path), [], 0, (0, 0)
         self.rc, self.output, self.no_directory = rc or {}, output or {}, set(no_directory)
         self.procs, self.extra, self.accepted = list(procs or []), list(extra), accepted
         self.start_failure, self.root, self.dirty, self.ready = start_failure, root, list(dirty), readiness
+        self.start_failure_step, self.start_failure_output = start_failure_step, start_failure_output
         self.clock, self.archives, self.sessions, self.code = 0.0, [], 0, "m" * 64
         # CLOCK_RULE: the guest answers "no" this many times after each group start (None: always), then "yes"; labctl
         # clock fails this many times after each group start (None: always), then gives the offsets in turn, the last
@@ -205,7 +206,9 @@ class FakeLab:
     def start_group(self, directory, name, before, environment, steps):
         self.events.append(("start_group", name))
         if self.start_failure:
-            raise campaign.GroupStartFailed("start", self.start_failure)
+            failure = campaign.GroupStartFailed(self.start_failure_step, self.start_failure)
+            failure.output = self.start_failure_output
+            raise failure
         assert environment == campaign.guest_environment(self.identity())
         self.boot += 1
         self.clock_answers.append(0)
@@ -521,6 +524,18 @@ def test_a_failed_group_start_stops_the_block_by_name(tmp_path, deck_file):
     assert (failure["step"], failure["schema"]) == ("start", g2.GROUP_FAILURE_SCHEMA)
     v = records(b)["g2-a-e01-1"]["values"]
     assert (v["steps"], v["done"]) == ([], False) and v["stop"].startswith("Stop: qemu_swap")
+
+
+def test_a_failed_step_clock_keeps_its_polls_beside_the_group(tmp_path, deck_file):
+    """GROUP_START_RULE, the step clock of campaign.start_steps (package B22): its polls, the output of the failed
+    step, stand in G2's record of the failed start."""
+    polls = {"waited_s": 300.2, "polls": [{"date": "d", "synchronized": "no"}]}
+    lab = FakeLab(V5, start_failure="the guest's clock was not synchronized to within 0.05 s of the host's in 300 s",
+                  start_failure_step="clock", start_failure_output=polls)
+    b, lab = block(tmp_path, deck_file, lab=lab)
+    assert b.run()["stopped"].startswith("Stop: group_start: the start of group")
+    failure = json.loads((b.block_dir / "groups" / f"g2-a-{b.block_id}-1.start-failed.json").read_text())
+    assert (failure["step"], failure["step_output"]) == ("clock", polls)
 
 
 def test_a_new_groups_first_run_waits_for_the_guests_clock(tmp_path, deck_file):

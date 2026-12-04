@@ -26,10 +26,10 @@ a deployed guest that differs from lab/ of the commit, and another capture that 
 the block then holds as the campaign's runner does. Before every session the measurement code must still be the
 block's (else it stops) and the driver waits while a heavy process runs. Then for every session:
   0. the start of a group as the campaign starts one (scripts/campaign.py start_steps: labctl stop, start, reset to
-     the seeded level of the protocol, pretouch): a new group for every boot of the VM, group_sessions sessions to a
-     group as in the campaign, and a new group whenever the boot or the QEMU process of the group is gone; a new
-     group's first run waits until the guest's clock is synchronized and within CLOCK_TARGET_S of the host's
-     (CLOCK_RULE, package B24);
+     the seeded level of the protocol, pretouch, the step clock of package B22): a new group for every boot of the
+     VM, group_sessions sessions to a group as in the campaign, and a new group whenever the boot or the QEMU process
+     of the group is gone; a new group's first run waits until the guest's clock is synchronized and within
+     CLOCK_TARGET_S of the host's (CLOCK_RULE, package B24);
   1. scripts/collection.py run as map point A writes it (RUN_RULE), a child as the campaign starts its captures
      (campaign.run_child, the VM's collection lock passed to it), the load sampler beside it;
   2. labctl levels as the VM's owner;
@@ -974,7 +974,7 @@ class Block:
         self.groups += 1
         name = f"g2-{self.vm}-{self.block_id}-{self.groups}"
         steps, before = [], self.lab.qemu()
-        self.log(f"group {name}: start (labctl stop, start, reset, pretouch)")
+        self.log(f"group {name}: start (labctl stop, start, reset, pretouch, the step clock)")
         try:
             record = self.lab.start_group(self.block_dir, name, before, environment, steps)
         except campaign.GroupStartFailed as failure:
@@ -982,6 +982,7 @@ class Block:
             write_new(path, {"schema": GROUP_FAILURE_SCHEMA, "group": name, "date": utc(), "step": failure.step,
                              "error": str(failure), "steps": steps,
                              "log": None if failure.log is None else str(failure.log),
+                             **({} if failure.output is None else {"step_output": failure.output}),
                              "rule": campaign.GROUP_START_RULE})
             self.chown([path, *(self.block_dir / "logs").glob("group-*")])
             kind = "qemu_swap" if refusal_in(str(failure)) == "qemu_swap" else "group_start"

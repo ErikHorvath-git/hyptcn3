@@ -73,7 +73,8 @@ from scripts.tests import test_host_traffic_v5 as htv5
 # dry run writes its own directories beside the commit it runs on).
 FAKES = (
     {"fake": "lab", "what": "labctl stop, start, reset --seed, pretouch, levels and reboot of the two VMs of the "
-     "protocol, the guest identity they print (scripts/tests/kampan_v5.py Lab, with the stack manifest of "
+     "protocol, the labctl exec and clock of the step clock (package B22), the guest identity they print "
+     "(scripts/tests/kampan_v5.py Lab, with the stack manifest of "
      "boundary_sessions) and the VM's QEMU process", "why": "no VM in G1 (proposal 10.2)",
      "patches": ["scripts.collection.lab_json", "scripts.collection.guest_identity",
                  "scripts.collection.qemu_process"]},
@@ -122,8 +123,10 @@ FAKES = (
 INFRASTRUCTURE = (
     {"what": "the directories of the run: the collections, the campaigns and the records of the endings",
      "patches": ["scripts.campaign.COLLECTIONS", "scripts.campaign.BASE", "scripts.campaign.RESULTS"]},
-    {"what": "the waits of the runners, which the harness drives in turn (kampan_v5 Harness.run)",
-     "patches": ["scripts.campaign.RETRY_PAUSE_S", "scripts.campaign.WAIT_POLL_S", "scripts.campaign.START_GRACE_S"]},
+    {"what": "the waits of the runners, which the harness drives in turn (kampan_v5 Harness.run), and the poll of the "
+     "step clock of a group's start (package B22), whose fake guest is synchronized at once",
+     "patches": ["scripts.campaign.RETRY_PAUSE_S", "scripts.campaign.WAIT_POLL_S", "scripts.campaign.START_GRACE_S",
+                 "scripts.campaign.CLOCK_POLL_S"]},
     {"what": "the children of the campaign served in this process (kampan_v5 Harness.serve), a forbidden program "
      "refused", "patches": ["scripts.campaign.run_child", "subprocess.run", "subprocess.check_output",
                             "subprocess.Popen"]},

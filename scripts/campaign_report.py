@@ -326,7 +326,8 @@ DEFINITIONS = {
                "the campaign is a consistency problem (those two states always write one)."),
     "group_start_failures": ("Package B9b, question Q22 (accepted by the lead 2026-11-24: a failed start of a group "
                              "is no session and does not charge the limit of replacements): a failed "
-                             "start of a group (labctl stop, start, reset or pretouch) is no rejection of a session, "
+                             "start of a group (labctl stop, start, reset, pretouch or the step clock) is no "
+                             "rejection of a session, "
                              "since no session was measured, so it is counted apart from the rejections by cause: "
                              "nothing is replaced and the limit is not charged, and a resumed run starts the group "
                              "again from its beginning (scripts/campaign.py GROUP_START_RULE). The report lists the "
@@ -2321,8 +2322,8 @@ def stage_category(event):
         return "after_complete"
     if status == "closed":
         return "after_close"
-    # Package B9a (scripts/campaign.py, protocol schema 3): group-start (labctl stop, start, reset and pretouch of a
-    # group), seal (the ledger write of an accepted session of a sealed role) and rejected (a rejection not replaced).
+    # Package B9a (scripts/campaign.py, protocol schema 3): group-start (labctl stop, start, reset, pretouch and since
+    # B22 the step clock), seal (the ledger write of an accepted session of a sealed role), rejected (not replaced).
     return {"preflight": "preflight", "session-preflight": "preflight", "reboot": "reboot",
             "capture": "capture_stage", "audit": "audit", "archive": "archive",
             "session-complete": "between_sessions", "index": "index", "replacement": "between_sessions",

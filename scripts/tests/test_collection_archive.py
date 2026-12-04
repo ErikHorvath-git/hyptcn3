@@ -258,8 +258,11 @@ def test_compressed_archive_round_trip_reclaims_and_verifies(bulky):
     assert set(arc.files_in(dst)) == {arc.MANIFEST, "events.jsonl.zst", "features.npz", "raw/a.vmicd",
                                       "raw/b.vmicd", "raw/c.vmicd.zst", "session.json"}
     assert doc["bytes"] == sum(v["size"] for v in before.values()) > doc["stored_bytes"]
-    assert doc["codec_info"]["zstd"]["level"] == 3
-    assert re.fullmatch(r"\d+\.\d+\.\d+", doc["codec_info"]["zstd"]["version"])
+    codec = doc["codec_info"]["zstd"]  # CODEC_RULE (Q110): -9 --long=31 -T1, the window again on decompression.
+    assert (codec["level"], codec["window_log"]) == (9, 31)
+    assert codec["command"] == [arc.ZSTD, "-q", "-9", "--long=31", "-T1", "--check", "-c"]
+    assert codec["decompress"] == [arc.ZSTD, "-q", "-d", "--long=31", "-c"]
+    assert re.fullmatch(r"\d+\.\d+\.\d+", codec["version"])
     assert (src / "raw").is_symlink() and os.readlink(src / "raw") == str(dst / "raw")
     assert (src / "raw/c.vmicd.zst").is_file() and not (src / arc.PENDING).exists()
     assert arc.verify_archive(dst, src) == doc
@@ -411,6 +414,42 @@ def test_restore_raw_reproduces_compressed_members(bulky, tmp_path, capsys):
     assert arc.main(["restore", str(dst), str(tmp_path / "again")]) == 0
     assert json.loads(capsys.readouterr().out)["files"] == 3
     assert (tmp_path / "again/c.vmicd").read_bytes() == originals["c.vmicd"]
+
+
+@needs_zstd
+def test_codec_passes_its_window_to_compression_and_to_every_decompression(bulky, tmp_path, monkeypatch):
+    """CODEC_RULE: under a zstd that refuses every run without --long=31 the archive, its check and restore_raw
+    still pass, and a check that decompresses without the window (the command before Q110) is refused by name."""
+    src, dst = bulky
+    real = shutil.which(arc.ZSTD)
+    stand_in = tmp_path / "zstd"
+    stand_in.write_text(f'#!/bin/sh\n[ "$1" = --version ] && exec {real} --version\n'
+                        f'case " $* " in *" --long=31 "*) exec {real} "$@";; esac\nexit 7\n')
+    stand_in.chmod(0o755)
+    monkeypatch.setattr(arc, "ZSTD", str(stand_in))
+    originals = {p.name: p.read_bytes() for p in (src / "raw").iterdir()}
+    doc = move(src, dst, compress="zstd")
+    assert arc.verify_archive(dst, src) == doc
+    arc.restore_raw(dst, tmp_path / "restored")
+    assert restored_members(tmp_path / "restored", dst) == originals
+    monkeypatch.setattr(arc, "ZSTD_DECOMPRESS", ["-q", "-d", "-c"])
+    with pytest.raises(ValueError, match=r"zstd failed \(7\)"):
+        arc.verify_archive(dst, src)
+
+
+@needs_zstd
+def test_members_of_the_earlier_level_check_and_restore_by_the_current_command(bulky, tmp_path, monkeypatch):
+    """CODEC_RULE: an archive written before Q110 by zstd -3 (the archived G2 sessions e01 to e07) stays readable:
+    its check and restore_raw decompress it by the current command."""
+    src, dst = bulky
+    originals = {p.name: p.read_bytes() for p in (src / "raw").iterdir()}
+    monkeypatch.setattr(arc, "ZSTD_COMPRESS", ["-q", "-3", "-T1", "--check", "-c"])
+    doc = move(src, dst, compress="zstd")
+    monkeypatch.undo()
+    assert "--long=31" in arc.ZSTD_DECOMPRESS and "-3" not in arc.ZSTD_COMPRESS
+    assert arc.verify_archive(dst, src) == doc
+    arc.restore_raw(dst, tmp_path / "restored")
+    assert restored_members(tmp_path / "restored", dst) == originals
 
 
 def _member_named_like_the_marker(src, monkeypatch):

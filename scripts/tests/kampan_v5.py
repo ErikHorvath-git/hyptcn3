@@ -11,7 +11,9 @@ then calls the real function. Only what touches the lab VMs, the host or the ext
     the lab (Lab)        labctl stop, start, reset --seed, pretouch, levels and reboot of the two VMs of the protocol,
                          as package B9a's labctl prints them (agent L: stop {"stop": ...}; start {"libvirtd": ...} and
                          {"qemu_swap": ...} with the QEMU's pid and cgroup; reset and pretouch the JSON guest_state.py
-                         prints); collection.guest_identity, collection.qemu_process and collection.host_memory read it:
+                         prints), and labctl exec and clock of the step clock (package B22: a synchronized guest clock
+                         at once, 0.5 ms from the host's); collection.guest_identity, collection.qemu_process and
+                         collection.host_memory read it:
                          every start of a VM that is shut off is a new QEMU process with a new guest boot (way 1)
     the capture          collection.py run, parsed by collection.py's own command line (collection.main) and planned by
                          its own collection.v5_run (the attempt of the planned session in the plan of --mode, its seed,
@@ -410,6 +412,11 @@ class Lab:
             if failed:
                 return 1, line(record), "labctl: pretouch did not touch the memory of the largest event\n"
             return 0, line(record), ""
+        if verb == "exec" and args.guest_command == getattr(c, "CLOCK_COMMAND", None):  # The step clock (B22).
+            return 0, line({"NTPSynchronized": "yes"}), ""
+        if verb == "clock":
+            return 0, line({"host_before_unix": 1.0, "host_after_unix": 1.002, "guest_unix": 1.0015,
+                            "offset_s": .0005, "uncertainty_s": .001}), ""
         if verb == "levels":
             return 0, line({"schema": "hyptcn3/guest-levels/1", "processes": 120, "threads": 200,
                             "meminfo_kb": {"MemAvailable": 1000000}, "modules": []}), ""
@@ -762,6 +769,7 @@ class Harness:
         mp.setattr(c, "RESULTS", self.results, raising=False)
         for name in ("RETRY_PAUSE_S", "WAIT_POLL_S", "START_GRACE_S"):
             mp.setattr(c, name, 0)
+        mp.setattr(c, "CLOCK_POLL_S", 0, raising=False)  # Package B22, the step clock of a group's start.
         mp.setattr(c, "git", self.git)
         mp.setattr(c, "runtime_identity", lambda: json.loads(json.dumps(RUNTIME)))
         mp.setattr(c, "mount_identity", lambda path, allow_system=False: {
