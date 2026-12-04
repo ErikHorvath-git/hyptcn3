@@ -224,7 +224,7 @@ V5 = gates.ROOT / "config/collection-v5.json"
 
 
 def v5_copy(protocol):
-    """config/collection-v5.json written to the world's protocol file, the bounds m of G1 null (as today, stated)."""
+    """config/collection-v5.json written to the world's protocol file, the bounds m of G1 null (as until G1, stated)."""
     doc = json.loads(V5.read_text())
     for name in ("k1", "k2a", "k2b"):
         doc["analysis"][name]["m"] = None

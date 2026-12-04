@@ -1438,6 +1438,9 @@ def test_selfcheck_passes_the_file_and_fails_each_deliberate_error(case, tmp_pat
                     else REPLACEMENT_CASES[case](doc, plan, monkeypatch))
         checks = protocol_v5.evaluate(V5, doc, plan)
     else:
+        if case == "null_at_g1":  # The bounds m as before G1 wrote them (the lead's answer to Q99).
+            for k in ("k1", "k2a", "k2b"):
+                doc["analysis"][k]["m"] = None
         failures = {} if case == "real_file" else FILE_CASES[case](doc) if case in FILE_CASES else {
             "analysis": [f"null at analysis.{k}.m determined at G1 (stage G1)" for k in ("k1", "k2a", "k2b")]}
         code, report = selfcheck(tmp_path, doc, *(["--stage", "G1"] if case == "null_at_g1" else []))

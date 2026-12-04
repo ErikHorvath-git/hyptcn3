@@ -35,7 +35,7 @@ LEVEL = .95
 
 
 def protokol(m=.1):
-    """config/collection-v5.json s hranicou m pre K1, K2a a K2b (v subore null do G1)."""
+    """config/collection-v5.json s hranicou m pre K1, K2a a K2b (v subore null do G1, od G1 jej hodnota, Q99)."""
     doc = json.loads(V5.read_text())
     for tvrdenie in ("k1", "k2a", "k2b"):
         doc["analysis"][tvrdenie]["m"] = m
@@ -203,11 +203,11 @@ def test_interval_sa_zopakuje_zo_seedu_svojho_porovnania():
      "hranica m je null: urcuje ju stupen G1 (determined_at), bez nej sa tvrdenie nerozhoduje"),
 ], ids=["k1", "rozhodni", "vysledok"])
 def test_hranica_m_null_sa_odmietne_menom(volanie, dovod):
-    """Navrh B7a 1.5: m je null do G1 (subor protokolu dnes), funkcie ju odmietnu menom; k1 a rozhodni skor, nez
-    citaju straty alebo hodnoty (tu None)."""
+    """Navrh B7a 1.5: m je null do G1 (kopia suboru s m null; subor ju ma od G1, odpoved veduceho ku Q99), funkcie ju
+    odmietnu menom; k1 a rozhodni skor, nez citaju straty alebo hodnoty (tu None)."""
     from tcn import tvrdenia
     with pytest.raises(ValueError) as odmietnute:
-        volanie(tvrdenia, json.loads(V5.read_text()))
+        volanie(tvrdenia, protokol(None))
     assert str(odmietnute.value) == dovod
 
 

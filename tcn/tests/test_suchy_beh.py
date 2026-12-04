@@ -2,8 +2,9 @@
 M_NULL_RULE, CONTROL_CLAIMS_RULE): package C2 of the G1 preparation.
 
 Synthetic records of the shape tcn.finalne writes, their claims built by the code under test (finalne.undecided_claim)
-or by tcn.tvrdenia rozhodni on config/collection-v5.json (read, never written; its bounds m are null, a copy fills
-them), so that every interval is the bootstrap of the file's analysis.statistics. The answers are counted by hand in
+or by tcn.tvrdenia rozhodni on config/collection-v5.json (read, never written; a copy with its bounds m null, as the
+null runs read it before G1 wrote them, the lead's answer to Q99, and a copy with them filled), so that every interval
+is the bootstrap of the file's analysis.statistics. The answers are counted by hand in
 each test from the numbers it chooses: the per-run values are multiples of 1/64 and 1/128 so that every mean is exact,
 and the linear percentile is computed by its formula, h = (n - 1) q (numpy, method linear). The end-to-end run on the
 corpus of tcn/tests/test_finalne.py is in that file. Only mechanics on synthetic numbers: no number here is a result
@@ -22,6 +23,8 @@ from scripts import protocol_v5
 
 REPO = Path(__file__).resolve().parents[2]
 PROTOCOL = json.loads((REPO / "config" / "collection-v5.json").read_text())
+for _claim in protocol_v5.CLAIMS:  # The bounds as the null runs read them, null until G1 wrote them (Q99).
+    PROTOCOL["analysis"][_claim]["m"] = None
 MODE = "campaign"
 CLAIMS = protocol_v5.CLAIMS
 COMPARE = {claim: protocol_v5.analysis_plan(PROTOCOL)[claim]["compare"] for claim in CLAIMS}
