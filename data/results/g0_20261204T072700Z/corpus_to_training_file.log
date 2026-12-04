@@ -1,0 +1,9 @@
+# commit 13e7454a98bbabe26883c811cb885a4bf246ad15
+# date 2026-12-04T09:59:42Z
+# host debian
+# git status --porcelain (only this evidence directory, when clean):
+#   ?? data/results/g0_20261204T072700Z/
+# command nice -n 19 .venv/bin/python -B -m pytest -q -p no:cacheprovider tcn/tests/test_odovzdanie_korpusu.py
+.................................................................        [100%]
+65 passed in 58.46s
+exit 0

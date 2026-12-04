@@ -1,0 +1,89 @@
+{
+ "schema": "hyptcn3/g0-copy/1",
+ "commit": "13e7454a98bbabe26883c811cb885a4bf246ad15",
+ "date": "2026-12-04T11:48:22+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G0 record",
+ "command": "dokazy/G0/overenie.py /home/eh/hyptcn3-logs/v5/dokazy/G0/overenie9/vysledok.json /home/eh/hyptcn3-logs/v5/dokazy/G0/overenie9.json data/results/overenie_G0_20261204T114822Z.json",
+ "n": 7,
+ "source": "/home/eh/hyptcn3-logs/v5/dokazy/G0/overenie9/vysledok.json",
+ "source_sha256": "1a12fd3b2f83c76a6213ea2ae2e4dde9751cf1cf414aaf018143dfcbede5ab02",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "tests": "confirmed",
+   "protocol_selfcheck": "confirmed",
+   "audit_selftest": "confirmed",
+   "corpus_to_training": "confirmed",
+   "analysis_plan_bound": "confirmed",
+   "test_sealed": "confirmed",
+   "audit_probes_reproduced": "confirmed"
+  },
+  "findings": [
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "ADDENDUM_RULE says any other problem of a G1 record keeps it invalid, such as a criterion not passed or a verification not confirmed. The code does this: gates.status calls carried_over only when the problems are exactly [MEASUREMENT_PROBLEM]. No test checks it through status, though. A mutant that looks for an addendum whenever the measurement problem is among the problems passes the whole test_gates.py. The existing test covers only a changed protocol, and there G0 is invalid anyway.",
+    "evidence": "In a scratch worktree at 13e7454 I changed gates.status 'if why == [MEASUREMENT_PROBLEM]' to 'if MEASUREMENT_PROBLEM in why' and ran pytest -q -x scripts/tests/test_gates.py: '38 passed in 1.42s'. On the real code my probe (skripty/doplnok.py) did this: G0 and G1 recorded on code m1, G1 with null_generator 'refuted'; the code changed to m2; G0 recorded on m2; a hand-written addendum_G1 with equal matches of nulovy_0 and strukturovany_1 on commits of m1 and m2. gates.status gave G1 passed false, problems ['measurement code changed since the record', 'verification refuted: null_generator'], and no addendum.",
+    "suggested_fix": "Add a test to test_gates.py: a G1 record with a criterion not passed, or a verdict not confirmed, next to a valid addendum stays invalid in status with both problems."
+   },
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "The step clock ends when the offset's size plus its uncertainty is at most CLOCK_TARGET_S, as skuska/g2.py CLOCK_RULE does. No test lets the uncertainty decide the result. A mutant that compares only the offset passes every clock test in test_campaign.py.",
+    "evidence": "Mutant: 'abs(poll[\"offset_s\"]) + poll[\"uncertainty_s\"] <= CLOCK_TARGET_S' changed to 'abs(poll[\"offset_s\"]) <= CLOCK_TARGET_S'. Running pytest -q -x scripts/tests/test_campaign.py -k 'v5_group_start or step_clock or stop_signal or guest_clock or labctl_of_the_step_clock' gave '12 passed, 101 deselected'. The fake labctl clock always gives uncertainty_s 0.001, with offsets 0.0005, 0.2, 0.3 and -0.03. Three other clock mutants were killed: 'synchronized only' (no offset check), 'a failed labctl exec ends the step', and 'a stop signal taken as not yet'.",
+    "suggested_fix": "Add a poll with offset 0.045 and uncertainty 0.01, which must not end the step, then one with 0.045 and 0.001, which must."
+   },
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "Row 25 of docs/ODCHYLKY_V5.sk.md (B22: the passive close and the step clock) still says the decision was the executor's, 'vykonávateľ bez vedúceho (Q105, Q107), na kontrolu vedúceho'. The lead approved both at 2026-12-03T19:40Z, before the merge. The row also leaves out his check of Q105. Row 26 does name the lead for Q110.",
+    "evidence": "git log -- docs/ODCHYLKY_V5.sk.md: the entry was written in b3995c0 at 2026-12-03T18:06:56Z and renumbered in ee11007 at 20:02:09Z ('the B22 entry becomes 25'), with this column unchanged. OTAZKY 'Vedúci ku Q99 až Q108 (2026-12-03T19:40Z)': 'Oprava generátora (...) schvaľujem do B22 spolu s krokom clock (čakanie na NTP, nie nastavenie) ... Overenie: 0 resetov bez riadku nginx ...'.",
+    "suggested_fix": "Rows are not rewritten, so add a new row that records the lead's approval of row 25 (a) and (b) and his check of Q105."
+   },
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "Q94, approved by the lead on 2026-12-01, and row 22 (d) put two items off to 'the next change of the measurement code'. One is the comment in lab/hyptcn-lab@.service ('refused' should read 'would refuse'). The other is a check of Max processes in lab/install.sh. B22 is that change (c041f5a2 to 8cda8012), but it touches no file in lab/. Neither item is done, and nothing records that they were put off again. Both are a text or a check, not a refusal on the request path. LimitNPROC 7829 stays as the lead decided.",
+    "evidence": "lab/hyptcn-lab@.service:36 still reads '... refused requests before the client gave up.' grep 'Max processes|NPROC' lab/install.sh finds nothing. git diff --name-only 2c558b7..13e7454 -- lab lists only lab/tests/test_services.py. Q94 says: 'Kontrolu Max processes v lab/install.sh pridám pri najbližšej zmene kódu merania' and 'Komentár jednotky („odmietli by“) zmením pri najbližšej zmene kódu merania'. Row 22 (d) says: '... preto sa komentár opraví pri najbližšej zmene kódu merania'.",
+    "suggested_fix": "Record that both were put off: a change in lab/ changes the guest identity and needs a new deployment in the middle of G2. Then do both at the next opening of the lab before G3."
+   },
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "gates.status stops with an AttributeError when an addendum_G1_*.json is valid JSON but not an object. carried_over skips only files it cannot decode (ValueError). Until the file is removed, every gates.require would fail with a traceback: the campaign start, the G2 blocks and the dry run. This only happens while the G1 record's one problem is its measurement code. newest() has the same weakness for gate records.",
+    "evidence": "Probe: next to a valid addendum, a file addendum_G1_20260101T000400Z.json containing '[]'. gates.status raised \"AttributeError: 'list' object has no attribute 'get'\". gates.main(['status', ...]) raised the same, because main catches only ValueError.",
+    "suggested_fix": "In carried_over, skip an addendum that is not a JSON object, the same way an undecodable one is skipped."
+   }
+  ],
+  "checked": [
+   "Trees and bindings. My tree and the main repository are both at 13e7454. My tree is clean at the end; the main repository shows only '?? data/results/g0_20261204T072700Z/'. measurement_sha256 is 8cda8012 in both, from 122 sources, with measurement_dirty empty. measurement_sha256_at gives c041f5a2 for 2c558b7, 564f223, 33aa28b and ef3ba90, and 8cda8012 for c732866 through 13e7454. The G0 protocol hash is fc50f389…, the same as the seventh record. The file bytes hash is 97c650d5…, the same as the self-test record. harness_sha256 is 6ea35c20….",
+   "Merge and diff scope. c732866's tree equals git merge-tree --write-tree 564f223 6b9cfcb (de1a605d), so the merge is clean and automatic. Since 2c558b7 the measurement code changes only in scripts/campaign.py, scripts/collection_archive.py and scripts/host_traffic.py. Since 985cf52 the lab/ files and collection.py come in addition (B19 part 3), and they are unchanged since 2c558b7. 697e749 moves only line references (audit_probes.py, host_periods.json); both files are outside the measurement code. The commands in g0_dokazy9.sh equal those in g0_dokazy8.sh (only comments and the copies' command string differ). The copy in the evidence directory equals g0_dokazy9.sh.",
+   "The record as gates.py will write it. gates.write_record into a scratch results directory, with kriteria9.json and a stand-in verification where every verdict is confirmed, gave passed true and problems []: commit 13e7454, protocol fc50f389, measurement 8cda8012, and status G0 passed. All 30 named evidence paths exist. Each of the 15 logs starts '# commit 13e7454a98bb…', has the single status line of the evidence directory, and ends 'exit 0'. check_claims.sh --json-hlavicky is clean on the main repository's data/results (which includes the evidence directory and b10_pred_po/*.json) and on my tree.",
+   "Self-test and self-check. require_selftest accepts audit_selftest_20261204T054954Z.json: c732866, 246 cases, passed, measurement 8cda8012, cases e1e10c7b. I reran scripts/audit_selftest.py on 13e7454 with --out in scratch (263 s). It equals the record in cases, clean, summary, unreachable, replaced, passed, n and all three hashes. The record equals audit_selftest_20261203T193539Z (c041f5a2) in all 246 cases. So B22 changes nothing the audit refuses, and the audit code (collection_logs, traffic_log, features, protocol_v5, collection.py) is unchanged since 2c558b7. My selfcheck in campaign and rehearsal modes at G0 equals the evidence except for the protocol path. selfcheck_errors shows 112 passed.",
+   "audit_probes_reproduced. The 18 rows and 57 ids of scripts/tests/audit_probes.py equal B10's ids.json. All 17 copied files match their sources by sha256. The three wrapped JSON files equal their sources in values and source_sha256. test_audit_probes.py (56 passed) runs every id and the exact-reason lines that 697e749 moved.",
+   "Passive close (Q105). The client keeps the socket of a response read to its end until close(). close() then reads up to the server's FIN, at most TIMEOUT_S in all, and closes. A response cut short or without a status line closes at once. The request record and end_mono are taken before close; the request's own timeout (urllib, TIMEOUT_S per operation) is unchanged. Probes against local servers on 127.0.0.1: FIN held 0.4 s gives duration_ms 1.5–1.9 and request() 0.40 s for chunked, 204 and 503 responses. A server that never sends FIN gives outcome ok, duration_ms 0.46, request() 10.05 s. A RST after the body gives ok, 0.30 s. With 50 in parallel and FIN held 1 s, all were ok, max duration 51 ms, each request() 1.00–1.05 s.",
+   "So a connection the server never closes holds the pool thread, its socket and the user session (an eshop session also holds its customer) up to TIMEOUT_S longer than before. The next step can go out late, but only by the part of the FIN wait that exceeds its think time; the request log shows this (t_start against t_end + think_s). The pool has cap threads, so other sessions are never starved. The drain after SIGTERM stays at or below about 2×TIMEOUT_S, under TRAFFIC_STOP_GRACE_S of 30 s. Nothing on the request path refuses sooner. On the lab, nginx closes right after a response because the client sends 'Connection: close', so the wait is about one round trip.",
+   "The Q105 check has what it needs. The client sends X-Request-ID = rid, nginx's hyptcn_json log writes rid, and the request log keeps outcome, error, duration and both times. Resets during the FIN wait are swallowed, but they come after an answered request, which has an nginx line.",
+   "Step clock (Q105, Q107). The step only reads: labctl exec runs 'timedatectl show --property=NTPSynchronized --value' via bash -lc, and labctl clock calls guest-get-time. It never sets the clock; sync-clock is not called. It polls every 5 s for at most 300 s, with the target |offset|+uncertainty ≤ 0.05, the same constants and predicate as skuska/g2.py CLOCK_RULE. A failed, timed-out or unstartable labctl counts as not yet. After 300 s it raises GroupStartFailed('clock'), which goes into the start-failure record (step_output with every poll), and GroupStartStop names group_start. A stop signal inside a poll fails the start at 'clock', as at the other steps; a signal between polls ends the run as interrupted. groups/<group>.json is written only after the step, and the capture runs only after ensure_group, so no session is captured first. G2 gets the step through campaign.start_steps, followed by its own B24 wait.",
+   "Codec (Q110), on real data. I copied seven members of g2-a-e07-1 (level 3) to /home/eh/hyptcn3-pytest/g0v9, including one full 1.23 GB snapshot, and wrote a reduced manifest. verify_archive passed and restore_raw reproduced every sha256 with --long=31. Archived again by the current code (-9 --long=31 -T1 --check, member by member, each checked by decompression right after compression), the archive verified and restored equal. codec_info names level 9, window_log 31 and the decompress command. Stored size was 627 MB against 730 MB at level 3. For the full snapshot, -T1 took 16.5 s CPU at 1463 MiB peak RSS; decompression peaked at 1179 MiB. Without --long, zstd refuses: 'Window size larger than maximum : 1230822496 > 134217728'. archive_estimate uses the same command. audit_lock is unchanged, and the campaign and the G2 drivers archive under it. The disk copies were deleted.",
+   "Exception (Q109). ADDENDUM_STAGES is G1 only. An addendum is read only when the record's problems are exactly [MEASUREMENT_PROBLEM]. It must name the record by file name and sha256, give from and to, and hold equal zhoda-kodu matches (schema, equal, exit 0) of nulovy seed 0 and a strukturovany run, shortened path, chyby false. measurement_sha256_at(commit) of the old and new runs is recomputed whenever the addendum is read. In probes, a refuted record was not carried over and a record of G2 was not carried. In scratch status probes the carried G1 lost its pass when the code moved to m3, and the suite does the same for a record edited after its addendum. zhoda-kodu is ZHODA_RULE without the commit and refuses runs of one code, two generators or seeds, or --chyby on only one side.",
+   "Mutants in a scratch worktree, since removed: 16 of 18 killed. Killed: close at once; no deadline; FIN wait before the record; a cut response waiting; clock ending on 'yes' alone; a failed exec ending the step; a stop signal taken as not yet; record sha256 not checked; --chyby allowed; no structured run needed; G2 taking an addendum; the novy code not checked; decompression without --long; level 3; -T0; no check by decompression. Survivors are findings 1 and 2.",
+   "Tests I ran by name, in the prescribed form, deleting --basetemp after each run: 8 files with 393 passed (host_traffic_v5, host_traffic, collection_archive, gates, host_periods, audit_probes, tcn suchy_beh, lab services); 10 campaign and dry-run files with 742 passed; 19 skuska and campaign_report files with 528 passed; 22 further importer and reader files with 1908 passed; test_order_share_c4.py and test_finalne.py together 36 passed in 2236 s. That is 61 files, covering every test file the diff since 2c558b7 changes, imports or reads. I did not run test_prijatie_session.py because the diff does not reach it: it uses only collection.digest and collection.protocol, features, safeguard, boundary_sessions and tcn.porovnanie.",
+   "Principle (Q89–Q93). Nothing in 985cf52..13e7454 adds a place on the request path that refuses before the client: B22 touches no lab file, and B19 part 3 (FETCH_TIMEOUT_S 10, proxy_connect_timeout 10s, LimitNOFILE 65536, TasksMax 32768, nginx main conf in LAB_INSTALLED) is unchanged since 2c558b7. In result.json of runs 33–36, the only problems are 'generator exit code 1' in runs 33 and 35, the known pool 503s and the ~10 s resets from before B19. Journal and nginx errors are 0, drops are 0, and active_max is 5866 and 5871 for eshop and 1177 and 1183 for corp.",
+   "Limits. Nothing was written into /home/eh/projects/hyptcn3. I used no VM, sudo, network, kill, or request to 18080 or 18081. MemAvailable was above 11 GB at every heavy step."
+  ],
+  "unverified": [
+   "Nothing ran on a guest, since both VMs were off. The passive close against real nginx and passt and the step clock against real timedatectl and the guest agent are judged from code, fakes and local servers only. The lead's Q105 field check is still to come.",
+   "passt's timers on this host (0.0~git20250503.587980c-2+deb13u1: handshake 10 s, ACK retransmission) are recalled from its source, not read here.",
+   "The codec was tested on a 7-member subset with one 1.23 GB full snapshot. The -T1 RSS on a ~2 GiB snapshot and the time for a whole session were not measured. The 2.1–2.3 GB and 10–20 min in CODEC_RULE come from the offline measurement, which used -T0.",
+   "The whole suite and the full check_claims.sh (with check F) were not repeated; I accept the evidence's runs on 13e7454.",
+   "The lead's answers are taken as written in OTAZKY_VEDUCEMU.md. I did not read the executor's notes."
+  ]
+ }
+}
