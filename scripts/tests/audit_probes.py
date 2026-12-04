@@ -340,9 +340,9 @@ ROWS = (
          "[measurement]"),
         (("B9b", "f700204"),), "bae0ee8", "refusal",
         (("the record of the complete ending of campaign {name} is missing (its last ending: {last}): ",
-          "scripts/campaign.py:2577"),
+          "scripts/campaign.py:2579"),
          ("campaign {name} is invalid: an invalid campaign has no corpus (scripts/campaign.py ",
-          "scripts/campaign.py:2571")),
+          "scripts/campaign.py:2573")),
         ()),
     Row(16, (("capture", "R8"),),
         "most gates of the acceptance were proven by no test (the verifier's probe: the untested gate of the timestamp "
@@ -372,7 +372,7 @@ ROWS = (
          "scripts/tests/test_campaign_v5.py::test_a_small_campaign_runs_from_initialize_to_finish_corpus"),
         (("B9a", "a0bfa61"),), "ac95f01", "refusal",
         (("the production check of training refused the corpus index {index} (safeguard/training.py ",
-          "scripts/campaign.py:3563"),),
+          "scripts/campaign.py:3565"),),
         ("python3 -m safeguard smoke (safeguard/demo.py) still ends ok on its diagnostic corpus; it is no gate of "
          "protocol v5. The hand-off tests of B1 (row 13) run the production check, training, every method, the "
          "replay and the evaluation without the diagnostic flag; the dry run of G1 (proposal 10.2) is where the "
