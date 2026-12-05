@@ -6,7 +6,7 @@ comparison of safeguard watch with the replay of the same session's archive.
                                    --epochs N|plan [--vysledky R]
     python -m skuska.parita plan   --protocol P
     python -m skuska.parita block  --protocol P --deck DECK.json --zvazok DIR/zvazok.json --vm a --other-vm idle
-                                   [--only w01] [--rate SCENARIO=R ...] [--g2-dir DIR] [--dry-run]
+                                   [--only w01] [--rate SCENARIO=R ...] [--g2-dir DIR] [--archive DIR] [--dry-run]
     .venv/bin/python scripts/campaign_report.py parity WATCH_DIR REPLAY_DIR --out F    (parity_table, COMPARE_RULE)
 
 Binding texts: the lead's G2 skeleton dokazy/G2/kostra/KOSTRA.md (rows H1 and H3, the criterion live_archive_parity,
@@ -1311,6 +1311,8 @@ def main(argv=None):
                        help="the rate of a scenario whose rate is null in the protocol (refused otherwise)")
     block.add_argument("--g2-dir", type=Path, default=g2.G2_DIR, help="the G2 directory: zaznamy/, zataz/, session/, "
                                                                       "parita/")
+    block.add_argument("--archive", type=Path, help="the directory of the archives, <vm>/<session> under it "
+                                                    "(default <--g2-dir>/session; skuska/g2.py Places, Q119)")
     block.add_argument("--dry-run", action="store_true", help="the checks and the commands; nothing is started")
     a = parser.parse_args(argv)
     line = shlex.join(["python", "-m", "skuska.parita", *argv])
@@ -1322,7 +1324,7 @@ def main(argv=None):
         if a.action == "block":
             b = ParityBlock(a.protocol, a.deck, a.vm, zvazok=a.zvazok, other_vm=a.other_vm,
                             only=None if a.only is None else a.only.split(","), rates=g2.parse_rates(a.rate),
-                            places=g2.Places(a.g2_dir), command=line)
+                            places=g2.Places(a.g2_dir, archive=a.archive), command=line)
             result = b.plan() if a.dry_run else b.run()
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 2 if result.get("refusals") or result.get("stopped") else 0

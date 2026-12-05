@@ -975,6 +975,10 @@ def test_the_dry_run_and_the_command_line_of_the_block(tmp_path, deck_file, monk
                         "--only", "w02", "--dry-run"]) == 0
     assert seen["args"] == (Path("P"), Path("D"), "b") and seen["kwargs"]["zvazok"] == Path("Z")
     assert seen["kwargs"]["only"] == ["w02"] and seen["kwargs"]["other_vm"] == "g2"
+    assert seen["kwargs"]["places"].archive == g2.G2_DIR / "session"
+    assert parita.main(["block", "--protocol", "P", "--deck", "D", "--zvazok", "Z", "--vm", "b", "--other-vm", "idle",
+                        "--archive", str(tmp_path / "usb"), "--dry-run"]) == 0
+    assert seen["kwargs"]["places"].archive == tmp_path / "usb"  # Q119: only the archives move.
     capsys.readouterr()
     assert parita.main(["plan", "--protocol", str(REAL)]) == 0
     printed = json.loads(capsys.readouterr().out)

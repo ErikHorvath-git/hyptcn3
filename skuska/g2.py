@@ -2,7 +2,7 @@
 
     python -m skuska.g2 deck  --protocol P --out DECK.json
     python -m skuska.g2 block --protocol P --deck DECK.json --vm a (--sessions N | --only e01,e03)
-                              --other-vm g2|idle [--rate SCENARIO=R ...] [--g2-dir DIR] [--dry-run]
+                              --other-vm g2|idle [--rate SCENARIO=R ...] [--g2-dir DIR] [--archive DIR] [--dry-run]
 
 Binding texts: the lead's G2 skeleton dokazy/G2/kostra/KOSTRA.md (row H1, sections 0 and 3), the map
 dokazy/G2/mapa.md (rows 1 to 6, points A to E) and the lead's answers Q43 (19 occurrences of each type on both VMs
@@ -36,8 +36,9 @@ block's (else it stops) and the driver waits while a heavy process runs. Then fo
   3. the audit as the campaign runs it (campaign.audit_capture: background_command, as the owner, its timeout and
      exit codes, its provenance checked), under the session's protocol.json, one audit or archive on the host at a
      time;
-  4. the archive with collection_archive.archive_session (zstd) to <g2-dir>/session/<vm>/<session>, bound to the
-     audit, then the reclaim of the working raw/ with the campaign id g2 (Q55); nothing is deleted otherwise;
+  4. the archive with collection_archive.archive_session (zstd) to <g2-dir>/session/<vm>/<session>, or to
+     <archive>/<vm>/<session> with --archive (Q119), bound to the audit, then the reclaim of the working raw/ with the
+     campaign id g2 (Q55); nothing is deleted otherwise;
   and the session's record (SESSION_SCHEMA, check E's header) in <g2-dir>/zaznamy/ and a line of the block log.
 A run that exits non-zero is recorded, its audit still runs and the block goes on; a guest mismatch or a refusal of
 the QEMU swap stops the block (REFUSALS), and so does a failed group start, a guest clock not synchronized within
@@ -681,11 +682,14 @@ class Lab:
 
 class Places:
     """Where a block writes (skeleton section 5, Q55): the records zaznamy/, the load zataz/ and the archives
-    session/<vm>/ in the G2 directory, the collection base of each VM in data/diagnostics/G2."""
+    session/<vm>/ in the G2 directory, the collection base of each VM in data/diagnostics/G2. With `archive` the
+    archives go to <archive>/<vm>/ instead, on the disk the block mounts and guards there (Q119: the rest of G2 on the
+    campaign's first root, since the HDD's floor of Q102 holds no more of them); nothing else moves."""
 
-    def __init__(self, g2_dir=G2_DIR, diagnostics=DIAGNOSTICS):
+    def __init__(self, g2_dir=G2_DIR, diagnostics=DIAGNOSTICS, archive=None):
         self.root, self.diagnostics = Path(g2_dir).absolute(), Path(diagnostics).absolute()
-        self.records, self.load, self.archive = self.root / "zaznamy", self.root / "zataz", self.root / "session"
+        self.records, self.load = self.root / "zaznamy", self.root / "zataz"
+        self.archive = self.root / "session" if archive is None else Path(archive).absolute()
 
 
 # ------------------------------------------------------------------ the block
@@ -1243,6 +1247,8 @@ def main(argv=None):
     block.add_argument("--rate", action="append", default=[], metavar="SCENARIO=R",
                        help="the rate of a scenario whose rate is null in the protocol (refused otherwise)")
     block.add_argument("--g2-dir", type=Path, default=G2_DIR, help="the G2 directory: zaznamy/, zataz/, session/")
+    block.add_argument("--archive", type=Path, help="the directory of the archives, <vm>/<session> under it "
+                                                    "(default <--g2-dir>/session; Q119)")
     block.add_argument("--dry-run", action="store_true", help="the checks and the commands; nothing is started")
     a = parser.parse_args(argv)
     line = shlex.join(["python", "-m", "skuska.g2", *argv])
@@ -1254,7 +1260,7 @@ def main(argv=None):
             return 0
         b = Block(a.protocol, a.deck, a.vm, other_vm=a.other_vm, sessions=a.sessions,
                   only=None if a.only is None else a.only.split(","), rates=parse_rates(a.rate),
-                  places=Places(a.g2_dir), command=line)
+                  places=Places(a.g2_dir, archive=a.archive), command=line)
         result = b.plan() if a.dry_run else b.run()
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 2 if result.get("refusals") or result.get("stopped") else 0

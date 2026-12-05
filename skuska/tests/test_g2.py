@@ -468,6 +468,49 @@ def test_the_order_of_steps_of_a_block(tmp_path, deck_file):
     assert "block " + b.block_id in log and log.count("audit True") == 4 and log.strip().endswith("4 sessions recorded")
 
 
+def test_archive_moves_only_the_archives(tmp_path, deck_file, monkeypatch, capsys):
+    """Q119: with --archive the archives go to <archive>/<vm>/<session>, on the disk the block mounts and guards
+    there; the records, the load and the collection base stay where --g2-dir puts them. Without it the archives stay
+    in <g2-dir>/session, and the command line hands the directory to Places."""
+    roots = []
+
+    class Lab(FakeLab):
+        def mount(self, root):
+            roots.append(("mount", Path(root)))
+            return super().mount(root)
+
+        def guard(self, root, mount):
+            roots.append(("guard", Path(root)))
+            return super().guard(root, mount)
+    usb = tmp_path / "usb" / "session"
+    scenario = next(s["scenario"] for s in g2.draw_deck(P)["sessions"] if s["vm"] == "a")
+    lab = Lab(V5)
+    b = g2.Block(V5, deck_file, "a", other_vm="g2", sessions=1, rates={scenario: 4.0}, lab=lab,
+                 places=g2.Places(tmp_path / "G2", diagnostics=tmp_path / "diag", archive=usb),
+                 command="python -m skuska.g2 block --vm a --archive " + str(usb))
+    assert b.run()["stopped"] is None
+    [(source, destination, _)] = lab.archives
+    assert destination == usb / "a" / source.name and set(roots) == {("mount", usb), ("guard", usb)}
+    assert sorted(records(b)) == ["g2-a-e01-1"] and b.log_path.parent == tmp_path / "G2" / "zaznamy"
+    assert not (tmp_path / "G2" / "session").exists()
+    assert g2.Places(tmp_path / "G2").archive == tmp_path / "G2" / "session"
+    seen = []
+
+    class Stub:
+        def __init__(self, *args, **kwargs):
+            seen.append(kwargs["places"])
+
+        def plan(self):
+            return {"refusals": []}
+    monkeypatch.setattr(g2, "Block", Stub)
+    argv = ["block", "--protocol", "P", "--deck", "D", "--vm", "a", "--only", "e09", "--other-vm", "g2",
+            "--g2-dir", str(tmp_path / "G2"), "--dry-run"]
+    assert g2.main(argv) == 0 and g2.main([*argv, "--archive", str(usb)]) == 0
+    capsys.readouterr()
+    assert [p.archive for p in seen] == [tmp_path / "G2" / "session", usb]
+    assert seen[0].records == seen[1].records == tmp_path / "G2" / "zaznamy"
+
+
 def test_a_new_group_when_the_boot_of_the_group_is_gone(tmp_path, deck_file):
     """A session whose group lost its boot (a reboot of the VM) runs in a new group."""
     b, lab = block(tmp_path, deck_file, sessions=2)
