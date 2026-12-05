@@ -5,7 +5,7 @@ comparison of safeguard watch with the replay of the same session's archive.
     python -m skuska.parita zvazok --protocol P --audit AUDIT.json [--audit AUDIT.json ...] --praca WORK --out DIR
                                    --epochs N|plan [--vysledky R]
     python -m skuska.parita plan   --protocol P
-    python -m skuska.parita block  --protocol P --deck DECK.json --zvazok DIR/zvazok.json --vm a --other-vm g2|idle
+    python -m skuska.parita block  --protocol P --deck DECK.json --zvazok DIR/zvazok.json --vm a --other-vm idle
                                    [--only w01] [--rate SCENARIO=R ...] [--g2-dir DIR] [--dry-run]
     .venv/bin/python scripts/campaign_report.py parity WATCH_DIR REPLAY_DIR --out F    (parity_table, COMPARE_RULE)
 
@@ -31,8 +31,10 @@ record zvazok.json (check E's header) with the sha256 of every file of each bund
 plan prints the parity sessions (PLAN_RULE): one on each VM, 2 in all, at rate high and without events. block runs the
 sessions of one VM through skuska/g2.py Block, as root through one pcc-sudo call as the deck's blocks (ParityBlock,
 PARITY_BLOCK_RULE): safeguard watch beside every run, a hook of Block.beside that starts it once raw/ exists
-(WATCH_RULE), and after the audit the replay of its feature archive and the comparison (REPLAY_RULE), everything of
-them in <G2 dir>/parita/<session>/, outside the session's directory. The record of such a session says in its entry
+(WATCH_RULE) and ends it when it falls behind the collector (LAG_RULE), and after the audit the replay of its feature
+archive and the comparison (REPLAY_RULE), then, when the hook ended watch, watch again on the same raw/ and its
+comparison as evidence beside the criterion (CATCHUP_RULE, Q114), everything of them in <G2 dir>/parita/<session>/,
+outside the session's directory. The record of such a session says in its entry
 of beside that watch ran beside it (Q60: no error-free run) and in values.excluded which tables of G2 leave it out
 (EXCLUDED_RULE: no value of G2, Q61).
 
@@ -47,6 +49,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import sys
@@ -758,6 +761,12 @@ TERM_GRACE_S = 30  # As campaign.run_child: SIGTERM to the child's group, SIGKIL
 READ_ONLY_RAW = 'mount --bind -o ro -- "$1" "$1" && shift && exec "$@"'
 REPLAY_TIMEOUT_S = 3600  # The executor's judgment: the replay of 720 rows takes seconds.
 COMPARE_TIMEOUT_S = 600
+LAG_ROWS = 4  # LAG_RULE: watch beside a run is ended when the collector's snapshots exceed its rows by this many.
+SEQUENCE = re.compile(r"_(\d+)_")  # LAG_RULE: a sidecar of a snapshot, as safeguard/runtime.py _SEQUENCE finds it.
+CATCHUP = "dobeh"  # CATCHUP_RULE: <G2 dir>/parita/<session>/dobeh, the output of the catch-up of watch.
+CATCHUP_TABLE = "parita_dobeh.json"  # CATCHUP_RULE: its comparison with the replay.
+CATCHUP_MEMORY_HIGH = "8G"  # CATCHUP_RULE: the cap of the catch-up's scope instead of background_command's 3G.
+CATCHUP_TIMEOUT_S = 8 * 3600  # CATCHUP_RULE: the executor's judgment, the reason is in the rule.
 PLAN_RULE = (
     "the criterion live_archive_parity needs at least one parity session on each VM: the live path reads the "
     "collector's raw/ of that VM with the bundle of that VM's layout (Q61), and one session holds every kind of row "
@@ -801,7 +810,24 @@ WATCH_RULE = (
     "watch.json (check E's header) holds the command, when the hook began, raw/ appeared, watch started and ended, its "
     "exit code (2 when a hold failed or a row was an input error: not judged here), its status.json and whether the "
     "hook ended it; the hook's entry in the session's record says that watch ran beside the run, so the session is no "
-    "error-free run and gives no value of G2 (Q60, Q61)")
+    "error-free run and gives no value of G2 (Q60, Q61). During the run the hook ends watch by LAG_RULE")
+LAG_RULE = (
+    "the executor's decision on Q114 (addendum 4, 2026-12-05T07:05Z, to be checked by the lead; addendum 3 named a "
+    "lag of 15 s, which would also end a watch that waits for its idle timeout after the run, or one during a stall "
+    "of the collector): beside the run the hook "
+    "counts every POLL_S the collector's snapshots in raw/ (their sidecars, *.json with _<seq>_ in the stem, as "
+    "safeguard/runtime.py _candidate_files finds sidecars; a snapshot counts once its sidecar is there, its data file "
+    ".vmicd does not count) and the rows watch has written (processed of its "
+    "status.json), and ends watch (SIGTERM to the exact process group of its own child, SIGKILL after TERM_GRACE_S, "
+    "as after WATCH_WAIT_S) once the snapshots exceed the rows by LAG_ROWS or more: three snapshots wait besides the "
+    "one watch reads. The cost of a row of watch grows with the length of its chain (about 0.027 s a delta in "
+    "g2-a-w01-3), and the chain of a full snapshot at rate high is 21 to 23 GB, more than the host's memory. In "
+    "g2-a-w01-3 (corp_high on VM a, 2026-12-04) watch was first 4 snapshots behind at about 12:04:01Z near seq 80, "
+    "before its first slow row (seq 84, 24.9 s) and 4 min before the lab stalled (12:08Z, seq 110), when the chain "
+    "outgrew the 3G of its scope; before seq 75 it was at most 2 behind. Nothing is judged before watch's first row, "
+    "and the count falls to 0 once watch has caught up after the run, so a watch waiting for its idle timeout is not "
+    "ended. The record says that the lag ended watch and the counts then. The criterion live_archive_parity is "
+    "judged from this watch alone (COMPARE_RULE); CATCHUP_RULE is evidence beside it")
 REPLAY_RULE = (
     "map row 11: after the session's audit, inside the host's audit lock and before the archive (skuska/g2.py step "
     "3), python -m safeguard --threads 1 replay --bundle <the bundle of watch> --allow-diagnostic --archive <the "
@@ -810,14 +836,36 @@ REPLAY_RULE = (
     "the VM's owner with background_command, a child of the block whose step, log and exit code the session's record "
     "holds; neither runs when watch wrote no output and the comparison not when the replay wrote none (the record "
     "says why); a replay or a comparison that exits non-zero is recorded and the block goes on")
+CATCHUP_RULE = (
+    "the executor's decision on Q114 (addendum 3, 2026-12-05, to be checked by the lead): when the hook ended watch "
+    "beside the run (LAG_RULE or WATCH_WAIT_S), after the comparison of REPLAY_RULE, inside the host's audit lock and "
+    "before the archive, the command of watch (WATCH_RULE) runs again on the same raw/ of the session, which no "
+    "collector writes any more, into <G2 dir>/parita/<session>/dobeh, with the MemoryHigh of its scope at "
+    "CATCHUP_MEMORY_HIGH instead of the 3G of background_command: the run is over and its VM idles, so the scope may "
+    "take more; the cap still keeps the chain's page cache from crowding out the VM's QEMU and the host, since the "
+    "chain never fits. It is a child of the "
+    "block for at most CATCHUP_TIMEOUT_S (the executor's judgment: two chains of 21 to 23 GB read anew for each row "
+    "from the SSD at about 0.5 GB/s take about 4.5 h; should the reads come at the 144 MB/s at which watch read in "
+    "g2-a-w01-3 after its stall, the timeout ends the catch-up near seq 480, the step holds the timeout and the "
+    "comparison covers the rows it wrote). Then the mode parity of scripts/campaign_report.py compares "
+    "its output with the replay into <G2 dir>/parita/<session>/parita_dobeh.json (COMPARE_RULE); both are steps of "
+    "the session's record (dobeh, parity_dobeh), neither runs when the replay wrote no output, and the comparison not "
+    "when the catch-up wrote none. It is evidence for the lead beside the criterion: whether the code of the live path "
+    "gives the replay's score and alarm on every row, at the second full snapshot and the invalid rows too. "
+    "live_archive_parity and PARITY_DONE_RULE read only parita.json")
 PARITY_BLOCK_RULE = (
     "a block of the parity plan on one VM (PLAN_RULE): skuska/g2.py Block (BLOCK_RULE) with the plan's sessions of "
     "the VM, the bundle of the VM from the record of python -m skuska.parita zvazok, watch beside each run "
-    "(WATCH_RULE) and the replay and the comparison after the audit (REPLAY_RULE); refused before it, beside the "
+    "(WATCH_RULE, LAG_RULE) and the replay and the comparison after the audit (REPLAY_RULE), then the catch-up of a "
+    "watch the hook ended and its comparison (CATCHUP_RULE); refused before it, beside the "
     "refusals of Block: no record of the bundles, no bundle for the VM, a bundle whose files differ from the sha256 "
     "its record holds, and a seal ledger that safeguard's guard cannot read (tcn.pecat.kontrola, which watch and "
-    "replay ask first). Run it on both VMs at the same time (--other-vm g2 on each), so that no session of the deck "
-    "runs beside a watch")
+    "replay ask first), and --other-vm g2: the other VM runs nothing beside a parity block (--other-vm idle), since "
+    "the catch-up may hold the host's audit lock up to CATCHUP_TIMEOUT_S after the run, and skuska/g2.py classify "
+    "counts no safeguard watch as heavy, so a session of the deck beside it would be counted (the executor's "
+    "decision on Q114, addendum 5, to be checked by the lead; before it the block ran on both VMs at the same time "
+    "with --other-vm g2 on each, so that no session of the deck ran beside a watch; Q111 point 2 runs one VM at a "
+    "time)")
 PARITY_DONE_RULE = ("a parity session is done when a record of it is done by skuska/g2.py DONE_RULE and holds the "
                     "written comparison (its step parity with the exit code 0 or 1); without --only the block takes "
                     "every plan session of its VM that is not done, each as its next attempt")
@@ -889,6 +937,16 @@ def compare_command(watch_out, replay_out, out):
                       str(replay_out), "--out", str(out)])
 
 
+def catchup_command(bundle, session_dir, out):
+    """CATCHUP_RULE: the command of watch (WATCH_RULE) into `out`, as root with its scope's MemoryHigh at
+    CATCHUP_MEMORY_HIGH."""
+    command, scope = watch_command(bundle, session_dir, out), collection.BACKGROUND_SCOPE
+    if command[:len(scope)] != scope:
+        return command
+    return [f"MemoryHigh={CATCHUP_MEMORY_HIGH}" if x.startswith("MemoryHigh=") else x
+            for x in command[:len(scope)]] + command[len(scope):]
+
+
 class Env:
     """The hook's clock, its waits and its child on the real host; a test gives a fake with the same methods."""
 
@@ -906,6 +964,13 @@ class Env:
             stream.flush()
             return subprocess.Popen([str(x) for x in command], cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
                                     start_new_session=True)
+
+    def poll(self, process, seconds):
+        """The exit code of the hook's child once it ends within `seconds`, None while it runs."""
+        try:
+            return process.wait(timeout=seconds)
+        except subprocess.TimeoutExpired:
+            return None
 
     def end(self, process, grace):
         """SIGTERM to the exact process group of the hook's own child, SIGKILL after `grace`; its exit code."""
@@ -935,6 +1000,8 @@ class Watch:
         self.ended = threading.Event()
         self.times = dict.fromkeys(("hook_started_unix", "raw_seen_unix", "watch_started_unix", "watch_ended_unix"))
         self.process, self.exit_code, self.terminated, self.why_not, self.error = None, None, False, None, None
+        self.ended_by = None  # When the hook ended watch: "lag" (LAG_RULE) or "wait" (WATCH_WAIT_S).
+        self.lag = {"limit_rows": LAG_ROWS, "snapshots": None, "processed": None, "behind": None, "at_unix": None}
         self.owned = False  # The hook made the parity directory, so its record may go there.
         self._thread = threading.Thread(target=self._loop, name="g2-parity-watch", daemon=True)
 
@@ -963,10 +1030,29 @@ class Watch:
             self.times["raw_seen_unix"] = self.env.now()
             self.process = self.env.start(self.command, self.log)
             self.times["watch_started_unix"] = self.env.now()
-            self.exit_code = self.process.wait()
+            while (code := self.env.poll(self.process, POLL_S)) is None:
+                behind = self.behind()
+                if behind is not None and behind >= LAG_ROWS:
+                    self.lag.update(at_unix=self.env.now())
+                    self.terminated, self.ended_by = True, "lag"
+                    code = self.env.end(self.process, TERM_GRACE_S)
+                    break
+            self.exit_code = code
             self.times["watch_ended_unix"] = self.env.now()
         except Exception as error:  # noqa: BLE001 - the session's record names it
             self.error = f"{type(error).__name__}: {error}"
+
+    def behind(self):
+        """LAG_RULE: the collector's snapshots in raw/ less the rows watch has written, None before its first row."""
+        try:
+            processed = json.loads((self.out / "status.json").read_text()).get("processed")
+        except (OSError, ValueError, AttributeError):
+            processed = None
+        if type(processed) is not int or processed < 1:
+            return None
+        snapshots = sum(1 for p in (self.session / "raw").glob("*.json") if SEQUENCE.search(p.stem))
+        self.lag.update(snapshots=snapshots, processed=processed, behind=snapshots - processed)
+        return snapshots - processed
 
     def stop(self):
         """After the run: wait for watch to end by its idle timeout, end it after WATCH_WAIT_S; its record
@@ -975,7 +1061,7 @@ class Watch:
         if self._thread.ident is not None:
             self._thread.join(WATCH_WAIT_S)
             if self._thread.is_alive() and self.process is not None:
-                self.terminated = True
+                self.terminated, self.ended_by = True, self.ended_by or "wait"
                 self.exit_code = self.env.end(self.process, TERM_GRACE_S)
                 self.times["watch_ended_unix"] = self.env.now()
             self._thread.join(TERM_GRACE_S)
@@ -990,15 +1076,18 @@ class Watch:
         values = {"stage": g2.STAGE, "session_id": self.spec["session_id"], "vm": self.block.vm,
                   "session_dir": str(self.session), "dir": str(self.dir), "out": str(self.out), "log": str(self.log),
                   "command": self.command, "times": dict(self.times), "exit_code": self.exit_code,
-                  "terminated": self.terminated, "why_not": self.why_not, "error": self.error,
+                  "terminated": self.terminated, "ended_by": self.ended_by, "lag": dict(self.lag),
+                  "why_not": self.why_not, "error": self.error,
                   "status": None if status is None else {k: status.get(k) for k in (
                       "stop_reason", "processed", "scored", "input_errors", "alarm_events", "evidence_errors",
                       "fatal", "ok", "unreadable") if k in status},
                   "bundle": {k: bundle.get(k) for k in ("name", "dir", "sha256")},
                   "bundle_record": {"path": str(self.block.zvazok_path), "sha256": self.block.zvazok_sha256},
-                  "error_free": False, "g2_values": False, "rules": {"watch": WATCH_RULE, "excluded": EXCLUDED_RULE}}
+                  "error_free": False, "g2_values": False,
+                  "rules": {"watch": WATCH_RULE, "lag": LAG_RULE, "excluded": EXCLUDED_RULE}}
         out = {"hook": KIND, "dir": str(self.dir), "out": str(self.out), "record": None, "sha256": None,
-               "exit_code": self.exit_code, "terminated": self.terminated, "why_not": self.why_not,
+               "exit_code": self.exit_code, "terminated": self.terminated, "ended_by": self.ended_by,
+               "lag": dict(self.lag), "why_not": self.why_not,
                "error": self.error, "started": self.times["watch_started_unix"] is not None,
                "error_free": False, "g2_values": False,
                "note": "Q60 and Q61: watch ran beside this run, so it is no error-free run and gives no value of G2"}
@@ -1015,6 +1104,16 @@ class Watch:
         except Exception as error:  # noqa: BLE001 - the session's record names it
             out["error"] = f"the hook's record was not written: {type(error).__name__}: {error}"
         return out
+
+
+def _compared(step, table):
+    """The written comparison `table` (COMPARE_RULE) in the step of the session's record that made it."""
+    if table.is_file():
+        v = g2.read_json(table)["values"]
+        step.update(record=str(table), sha256=_sha(table), holds=v["holds"],
+                    findings_by_kind={k: n for k, n in v["findings_by_kind"].items() if n},
+                    alarms={path: {k: v["alarms"][path][k] for k in ("alarm_rows", "alarm_events")}
+                            for path in ("watch", "replay")}, rows=v["compared"]["seq_both"])
 
 
 def bundle_of(zvazok, vm):
@@ -1099,6 +1198,9 @@ class ParityBlock(g2.Block):
             self.seal()
         except (ValueError, OSError) as error:
             problems.append(f"the seal ledger: safeguard's guard cannot read it ({type(error).__name__}: {error})")
+        if self.other_vm == "g2":
+            problems.append("--other-vm g2: the other VM runs nothing beside a parity block, whose catch-up may hold "
+                            "the audit lock up to CATCHUP_TIMEOUT_S after the run (--other-vm idle, PARITY_BLOCK_RULE)")
         return problems
 
     def audit(self, session_dir, steps):
@@ -1121,13 +1223,25 @@ class ParityBlock(g2.Block):
             steps.append({"step": "parity", "skipped": "safeguard replay wrote no output"})
             return
         step, _ = self.child("parity", compare_command(watch_out, replay_out, table), steps, timeout=COMPARE_TIMEOUT_S)
-        if table.is_file():
-            v = g2.read_json(table)["values"]
-            step.update(record=str(table), sha256=_sha(table), holds=v["holds"],
-                        findings_by_kind={k: n for k, n in v["findings_by_kind"].items() if n},
-                        alarms={path: {k: v["alarms"][path][k] for k in ("alarm_rows", "alarm_events")}
-                                for path in ("watch", "replay")}, rows=v["compared"]["seq_both"])
+        _compared(step, table)
+        if self.watch is not None and self.watch.terminated:
+            self.catch_up(session_dir, replay_out, steps)
         self.chown([base, *(p for p in base.rglob("*"))])
+
+    def catch_up(self, session_dir, replay_out, steps):
+        """CATCHUP_RULE: watch again on the session's raw/ once the hook ended watch beside the run, and its
+        comparison with the replay; evidence beside the criterion."""
+        base = parity_dir(self.places.root, session_dir.name)
+        out, table = base / CATCHUP, base / CATCHUP_TABLE
+        step, _ = self.child(CATCHUP, catchup_command(self.bundle_dir, session_dir, out), steps,
+                             timeout=CATCHUP_TIMEOUT_S)
+        step.update(out=str(out), ended_by=self.watch.ended_by, rule=CATCHUP_RULE)
+        if not out.is_dir():
+            steps.append({"step": "parity_" + CATCHUP, "skipped": "the catch-up of watch wrote no output"})
+            return
+        step, _ = self.child("parity_" + CATCHUP, compare_command(out, replay_out, table), steps,
+                             timeout=COMPARE_TIMEOUT_S)
+        _compared(step, table)
 
     def plan(self):
         """The dry run: Block.plan with the commands of watch, the replay and the comparison of every session."""
@@ -1139,9 +1253,13 @@ class ParityBlock(g2.Block):
                                                                                 base / "watch"),
                        replay=None if self.bundle_dir is None else replay_command(
                            self.bundle_dir, "<the feature archive of the session's audit>", base / "replay"),
-                       compare=compare_command(base / "watch", base / "replay", base / "parita.json"))
+                       compare=compare_command(base / "watch", base / "replay", base / "parita.json"),
+                       catch_up=None if self.bundle_dir is None else catchup_command(self.bundle_dir, session_dir,
+                                                                                     base / CATCHUP),
+                       compare_catch_up=compare_command(base / CATCHUP, base / "replay", base / CATCHUP_TABLE))
         out.update(bundle=None if self.bundle is None else {k: self.bundle.get(k) for k in ("name", "dir", "sha256")},
-                   rules={**out["rules"], "watch": WATCH_RULE, "replay": REPLAY_RULE, "block": PARITY_BLOCK_RULE})
+                   rules={**out["rules"], "watch": WATCH_RULE, "lag": LAG_RULE, "replay": REPLAY_RULE,
+                          "catch_up": CATCHUP_RULE, "block": PARITY_BLOCK_RULE})
         return out
 
 

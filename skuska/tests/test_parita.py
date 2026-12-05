@@ -451,36 +451,56 @@ def parity_rows(n=6):
 
 
 def write_output(directory, configuration, rows, status):
-    directory.mkdir(parents=True)
+    directory.mkdir(parents=True, exist_ok=True)
     (directory / "configuration.json").write_text(json.dumps(configuration))
     (directory / "events.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (directory / "status.json").write_text(json.dumps(status))
 
 
-class FakeWatchProcess:
-    """safeguard watch without a model: at its end it writes the output run_directory writes, with `rows`."""
+def watch_output(a, rows, stop_reason):
+    """The output run_directory of safeguard watch writes for the command line `a`, with `rows`."""
+    manifest = json.loads((a.bundle / "manifest.json").read_text())
+    write_output(a.out, {"bundle_manifest": manifest, "snapshots": str(a.snapshots.resolve()),
+                         "profile": str(a.profile.resolve()), "follow": True, "preserve": True,
+                         "idle_timeout": a.idle_timeout}, rows,
+                 {"stop_reason": stop_reason, "processed": len(rows), "evidence_errors": 3, "ok": False})
 
-    def __init__(self, a, rows, forever):
+
+def sidecars(raw, n):
+    """n sidecars of snapshots in raw/, named as the collector names them (the sequence between underscores)."""
+    for seq in range(n):
+        (raw / f"hyptcn-lab-a_{seq:06d}_20261205T000000000Z.json").write_text("{}")
+
+
+class FakeWatchProcess:
+    """safeguard watch without a model: at its end it writes the output run_directory writes, with `rows`; with
+    `behind` it has written one row while the collector wrote 1 + behind snapshots (a watch behind its collector)."""
+
+    def __init__(self, a, rows, forever, behind=None):
         self.a, self.rows, self.forever, self.stop, self.pid = a, rows, forever, threading.Event(), 4321
+        self.code, self.lock = None, threading.Lock()
+        if behind is not None:
+            sidecars(a.snapshots, 1 + behind)
+            a.out.mkdir(parents=True)
+            (a.out / "status.json").write_text(json.dumps({"running": True, "processed": 1}))
 
     def wait(self, timeout=None):
         if self.forever:
             self.stop.wait(30)
-        manifest = json.loads((self.a.bundle / "manifest.json").read_text())
-        write_output(self.a.out, {"bundle_manifest": manifest, "snapshots": str(self.a.snapshots.resolve()),
-                                  "profile": str(self.a.profile.resolve()), "follow": True, "preserve": True,
-                                  "idle_timeout": self.a.idle_timeout}, self.rows,
-                     {"stop_reason": "stop_requested" if self.forever else "idle_timeout",
-                      "processed": len(self.rows), "evidence_errors": 3, "ok": False})
-        return -15 if self.forever else 2
+        with self.lock:  # The hook's thread and end() may both see the end: the output is written once.
+            if self.code is None:
+                watch_output(self.a, self.rows, "stop_requested" if self.forever else "idle_timeout")
+                self.code = -15 if self.forever else 2
+        return self.code
 
 
 class FakeEnv:
     """The hook's host without a process: start() parses the command line with safeguard's parser and records whether
-    raw/ and profile/ of the session existed when watch started."""
+    raw/ and profile/ of the session existed when watch started; poll() lets a forever watch run until end()."""
 
-    def __init__(self, rows=None, forever=False):
+    def __init__(self, rows=None, forever=False, behind=None):
         self.rows, self.forever, self.started, self.calls, self.ended = rows, forever, threading.Event(), [], []
+        self.behind = behind
 
     def now(self):
         return time.time()
@@ -493,37 +513,59 @@ class FakeEnv:
         self.calls.append({"args": a, "prefix": prefix, "raw": a.snapshots.is_dir(), "profile": a.profile.is_dir(),
                            "command": command})
         Path(log).write_text("watch\n")
-        self.process = FakeWatchProcess(a, parity_rows() if self.rows is None else self.rows, self.forever)
+        self.process = FakeWatchProcess(a, parity_rows() if self.rows is None else self.rows, self.forever,
+                                        self.behind)
         self.started.set()
         return self.process
+
+    def poll(self, process, seconds):
+        if getattr(process, "forever", False) and not process.stop.wait(seconds):
+            return None
+        return process.wait()
 
     def end(self, process, grace):
         self.ended.append((process, grace))
         process.stop.set()
-        return -15
+        return process.wait()  # As the real watch at SIGTERM: its output up to there stays.
 
 
 class ParityLab(FakeLab):
     """FakeLab whose run makes profile/ before raw/ (as scripts/collection.py run does) and lasts until watch beside
-    it started; the replay writes the output replay_directory writes, and the comparison is the real mode of
-    scripts/campaign_report.py in this process."""
+    it started; the replay writes the output replay_directory writes, the catch-up of watch the output of watch, and
+    the comparison is the real mode of scripts/campaign_report.py in this process."""
 
-    def __init__(self, protocol_path, *, replay_rows=None, run_wait=5, **options):
+    def __init__(self, protocol_path, *, replay_rows=None, replay_writes=True, catchup_rows=None, catchup_writes=True,
+                 catchup_timeout=False, run_wait=5, **options):
         super().__init__(protocol_path, **options)
-        self.replay_rows, self.replays, self.comparisons, self.env = replay_rows, [], [], None
+        self.replay_rows, self.replay_writes, self.replays, self.comparisons, self.env = (
+            replay_rows, replay_writes, [], [], None)
+        self.catchup_rows, self.catchup_writes, self.catchup_timeout, self.catchups = (
+            catchup_rows, catchup_writes, catchup_timeout, [])
         self.run_wait = run_wait
 
     def child(self, command, log, *, timeout, lock_fd=None):
         command = [str(x) for x in command]
+        if "safeguard" in command and "watch" in command:
+            a, prefix = safeguard_args(command)
+            self.events.append((parita.CATCHUP,))
+            self.catchups.append((a, prefix, timeout, command))
+            log.write_text("dobeh\n")
+            if self.catchup_writes:
+                watch_output(a, parity_rows() if self.catchup_rows is None else self.catchup_rows,
+                             "stop_requested" if self.catchup_timeout else "idle_timeout")
+            if self.catchup_timeout:  # As campaign.run_child at its timeout: the output written up to there stays.
+                raise TimeoutError("campaign stage timed out: " + str(log))
+            return 2
         if "safeguard" in command and "replay" in command:
             a, prefix = safeguard_args(command)
             self.events.append(("replay", a.archive.name))
             self.replays.append((a, prefix, timeout))
             manifest = json.loads((a.bundle / "manifest.json").read_text())
-            write_output(a.out, {"bundle_manifest": manifest, "archive": str(a.archive),
-                                 "archive_sha256": sha(a.archive), "follow": False, "preserve": False},
-                         parity_rows() if self.replay_rows is None else self.replay_rows,
-                         {"stop_reason": "replay_complete"})
+            if self.replay_writes:
+                write_output(a.out, {"bundle_manifest": manifest, "archive": str(a.archive),
+                                     "archive_sha256": sha(a.archive), "follow": False, "preserve": False},
+                             parity_rows() if self.replay_rows is None else self.replay_rows,
+                             {"stop_reason": "replay_complete"})
             log.write_text("replay\n")
             return 0
         if any(Path(x).name == "campaign_report.py" for x in command):
@@ -579,7 +621,7 @@ def parity_block(tmp_path, deck_file, *, lab=None, env=None, zvazok=None, seal=l
     zvazok = zvazok or fake_bundle(tmp_path)[0]
     places = g2.Places(tmp_path / "G2", diagnostics=tmp_path / "diag")
     b = parita.ParityBlock(REAL, deck_file, "a", zvazok=zvazok, env_factory=lambda: env, seal=seal,
-                           other_vm=options.pop("other_vm", "g2"), places=places, lab=lab,
+                           other_vm=options.pop("other_vm", "idle"), places=places, lab=lab,
                            command="python -m skuska.parita block --vm a", **options)
     return b, lab, env
 
@@ -642,6 +684,7 @@ def test_a_parity_session_runs_watch_beside_after_raw_then_the_replay_and_the_co
     hook = next(x for x in v["beside"] if x["hook"] == parita.KIND)
     assert (hook["started"], hook["exit_code"], hook["terminated"], hook["error_free"], hook["g2_values"]) == (
         True, 2, False, False, False)
+    assert hook["ended_by"] is None and hook["lag"]["at_unix"] is None and not lab.catchups
     assert hook["record"] == str(base / "watch.json") and hook["sha256"] == sha(base / "watch.json")
     watch = json.loads((base / "watch.json").read_text())
     assert {"commit", "date", "host", "guest", "command", "n", "values"} <= set(watch)
@@ -682,10 +725,151 @@ def test_watch_that_outlasts_its_wait_is_ended_by_name(tmp_path, deck_file, fast
     b.run()
     (ended, grace), = env.ended
     assert ended is env.process and grace == parita.TERM_GRACE_S
-    hook = next(x for x in session_record(b)["values"]["beside"] if x["hook"] == parita.KIND)
-    assert (hook["terminated"], hook["exit_code"]) == (True, -15)
+    v = session_record(b)["values"]
+    hook = next(x for x in v["beside"] if x["hook"] == parita.KIND)
+    assert (hook["terminated"], hook["ended_by"], hook["exit_code"]) == (True, "wait", -15)
     watch = json.loads((tmp_path / "G2" / "parita" / "g2-a-w01-1" / "watch.json").read_text())["values"]
     assert watch["terminated"] is True and watch["status"]["stop_reason"] == "stop_requested"
+    steps = {s["step"]: s for s in v["steps"]}
+    assert steps[parita.CATCHUP]["ended_by"] == "wait" and steps["parity_" + parita.CATCHUP]["holds"] is True
+
+
+def test_watch_behind_its_collector_is_ended_by_the_lag_rule_then_caught_up_after_the_audit(
+        tmp_path, deck_file, fast, monkeypatch):
+    """LAG_RULE and CATCHUP_RULE (Q114): a watch LAG_ROWS or more snapshots behind the collector is ended by the
+    hook's own count (ended_by lag), before WATCH_WAIT_S (the fake run ends once watch started, so the count ends it
+    in the wait after the run), and the record says with which counts; after the audit, the replay and the comparison
+    of that watch (its two rows only, so parity fails), the command of watch runs again on the session's raw/ into
+    dobeh, and its comparison is written beside; PARITY_DONE_RULE still reads parita.json."""
+    monkeypatch.setattr(parita, "WATCH_WAIT_S", 60)
+    b, lab, env = parity_block(tmp_path, deck_file, env=FakeEnv(rows=parity_rows()[:2], forever=True, behind=5))
+    assert b.run()["stopped"] is None
+    (ended, grace), = env.ended
+    assert ended is env.process and grace == parita.TERM_GRACE_S
+    v = session_record(b)["values"]
+    hook = next(x for x in v["beside"] if x["hook"] == parita.KIND)
+    assert (hook["terminated"], hook["ended_by"], hook["exit_code"]) == (True, "lag", -15)
+    assert {k: hook["lag"][k] for k in ("limit_rows", "snapshots", "processed", "behind")} == {
+        "limit_rows": parita.LAG_ROWS, "snapshots": 6, "processed": 1, "behind": 5}
+    assert hook["lag"]["at_unix"] is not None
+    base = tmp_path / "G2" / "parita" / "g2-a-w01-1"
+    watch = json.loads((base / "watch.json").read_text())["values"]
+    assert watch["ended_by"] == "lag" and watch["lag"] == hook["lag"] and watch["rules"]["lag"] == parita.LAG_RULE
+    order = [e[0] for e in lab.events if e[0] in ("run", "levels", "audit", "replay", "parity", parita.CATCHUP,
+                                                   "archive")]
+    assert order == ["run", "levels", "audit", "replay", "parity", parita.CATCHUP, "parity", "archive"]
+    (a, _, timeout, command), = lab.catchups
+    (live,) = env.calls
+    session = tmp_path / "diag" / "a" / "g2-a-w01-1"
+    assert command == parita.catchup_command(b.bundle_dir, session, base / parita.CATCHUP)
+    assert command == [str(base / parita.CATCHUP) if x == str(base / "watch") else x for x in map(str, live["command"])]
+    assert (a.command, a.snapshots, a.out, timeout) == ("watch", session / "raw", base / parita.CATCHUP,
+                                                         parita.CATCHUP_TIMEOUT_S)
+    steps = {s["step"]: s for s in v["steps"]}
+    assert steps["parity"]["holds"] is False and steps["parity"]["findings_by_kind"] == {"only_replay": 4}
+    assert (steps[parita.CATCHUP]["exit_code"], steps[parita.CATCHUP]["ended_by"]) == (2, "lag")
+    assert steps[parita.CATCHUP]["rule"] == parita.CATCHUP_RULE
+    compared = steps["parity_" + parita.CATCHUP]
+    assert (compared["exit_code"], compared["holds"], compared["rows"]) == (0, True, 6)
+    assert compared["record"] == str(base / parita.CATCHUP_TABLE) and compared["sha256"] == sha(
+        base / parita.CATCHUP_TABLE)
+    assert sorted(p.name for p in base.iterdir()) == sorted([parita.CATCHUP, parita.CATCHUP_TABLE, "parita.json",
+                                                             "replay", "watch", "watch.json", "watch.log"])
+    assert b.done(v)
+
+
+def test_the_lag_counts_the_snapshots_beyond_the_rows_of_watch_from_its_first_row(tmp_path, deck_file, fast):
+    """LAG_RULE: nothing is judged before watch's first row (no or an unreadable status.json, processed 0); then the
+    sidecars of raw/ less processed, other files of raw/ not counted; a watch that caught up is 0 behind."""
+    b, _, _ = parity_block(tmp_path, deck_file)
+    session = tmp_path / "s"
+    w = parita.Watch(b, {"session_id": "s"}, {"session": session}, FakeEnv())
+    (session / "raw").mkdir(parents=True)
+    sidecars(session / "raw", 7)
+    for name in ("hyptcn-lab-a_000007_20261205T000035000Z.vmicd", "collect.log", "capture.json"):
+        (session / "raw" / name).write_text("")
+    assert w.behind() is None
+    w.out.mkdir(parents=True)
+    for status in ("not json", "[]", json.dumps({"processed": 0}), json.dumps({"processed": True})):
+        (w.out / "status.json").write_text(status)
+        assert w.behind() is None and w.lag["behind"] is None
+    (w.out / "status.json").write_text(json.dumps({"processed": 2}))
+    assert w.behind() == 5 and (w.lag["snapshots"], w.lag["processed"], w.lag["behind"]) == (7, 2, 5)
+    (w.out / "status.json").write_text(json.dumps({"processed": 7, "running": True}))
+    assert w.behind() == 0
+
+
+@pytest.mark.parametrize("behind, ended_by", [(0, "wait"), (parita.LAG_ROWS - 1, "wait"), (parita.LAG_ROWS, "lag")])
+def test_the_lag_ends_watch_at_lag_rows_behind_and_not_before(tmp_path, deck_file, fast, monkeypatch, behind,
+                                                              ended_by):
+    """LAG_RULE at its bound: a watch that never ends by itself, caught up or LAG_ROWS - 1 snapshots behind, is left
+    to its idle timeout and ended after WATCH_WAIT_S; LAG_ROWS behind, the hook's count ends it. The record holds the
+    count either way, the moment only for the lag, and the catch-up follows both."""
+    monkeypatch.setattr(parita, "WATCH_WAIT_S", 0.2)
+    b, lab, env = parity_block(tmp_path, deck_file, env=FakeEnv(rows=parity_rows()[:2], forever=True, behind=behind))
+    assert b.run()["stopped"] is None
+    (ended, grace), = env.ended
+    assert ended is env.process and grace == parita.TERM_GRACE_S
+    v = session_record(b)["values"]
+    hook = next(x for x in v["beside"] if x["hook"] == parita.KIND)
+    assert (hook["terminated"], hook["ended_by"], hook["lag"]["behind"]) == (True, ended_by, behind)
+    assert (hook["lag"]["at_unix"] is not None) == (ended_by == "lag")
+    assert [s["ended_by"] for s in v["steps"] if s["step"] == parita.CATCHUP] == [ended_by]
+
+
+@pytest.mark.parametrize("lab_options", [{"catchup_rows": parity_rows()[:3]},
+                                         {"catchup_rows": parity_rows()[:3], "catchup_timeout": True},
+                                         {"catchup_writes": False}])
+def test_a_catch_up_that_wrote_part_or_nothing_is_compared_or_skipped_by_name(tmp_path, deck_file, fast,
+                                                                             monkeypatch, lab_options):
+    """CATCHUP_RULE: a catch-up that wrote part of the rows, also one its timeout ended (the step holds the timeout),
+    is compared with the replay on the rows it wrote; one that wrote nothing gets no comparison and its step says
+    why. parita.json and PARITY_DONE_RULE are as without a catch-up."""
+    monkeypatch.setattr(parita, "WATCH_WAIT_S", 0.2)
+    b, lab, env = parity_block(tmp_path, deck_file, lab=ParityLab(REAL, **lab_options),
+                               env=FakeEnv(rows=parity_rows()[:2], forever=True))
+    assert b.run()["stopped"] is None
+    v = session_record(b)["values"]
+    steps, base = {s["step"]: s for s in v["steps"]}, tmp_path / "G2" / "parita" / "g2-a-w01-1"
+    timed_out = lab_options.get("catchup_timeout", False)
+    assert steps[parita.CATCHUP]["exit_code"] == (None if timed_out else 2)
+    assert ("error" in steps[parita.CATCHUP]) == timed_out
+    assert not timed_out or steps[parita.CATCHUP]["error"].startswith(f"timeout after {parita.CATCHUP_TIMEOUT_S} s")
+    compared = steps["parity_" + parita.CATCHUP]
+    if lab_options.get("catchup_writes", True):
+        assert (compared["exit_code"], compared["holds"], compared["rows"]) == (1, False, 3)
+        assert compared["findings_by_kind"] == {"only_replay": 3}
+    else:
+        assert compared == {"step": "parity_" + parita.CATCHUP, "skipped": "the catch-up of watch wrote no output"}
+        assert not (base / parita.CATCHUP_TABLE).exists()
+    assert steps["parity"]["record"] == str(base / "parita.json") and steps["parity"]["holds"] is False
+    assert b.done(v)
+
+
+def test_no_catch_up_when_the_replay_wrote_nothing(tmp_path, deck_file, fast, monkeypatch):
+    """CATCHUP_RULE: with no output of the replay a catch-up has nothing to be compared with, so a watch the hook ended
+    gets none; the step parity says why, and the session is not done (PARITY_DONE_RULE)."""
+    monkeypatch.setattr(parita, "WATCH_WAIT_S", 0.2)
+    b, lab, env = parity_block(tmp_path, deck_file, lab=ParityLab(REAL, replay_writes=False),
+                               env=FakeEnv(forever=True))
+    assert b.run()["stopped"] is None
+    v = session_record(b)["values"]
+    hook = next(x for x in v["beside"] if x["hook"] == parita.KIND)
+    assert hook["ended_by"] == "wait" and not lab.catchups
+    steps = {s["step"]: s for s in v["steps"]}
+    assert steps["parity"] == {"step": "parity", "skipped": "safeguard replay wrote no output"}
+    assert parita.CATCHUP not in steps and not b.done(v)
+
+
+def test_a_parity_session_is_done_by_the_comparison_of_watch_beside_the_run_alone(tmp_path, deck_file):
+    """PARITY_DONE_RULE: the comparison of a catch-up (parita_dobeh.json) never makes a session done; the comparison
+    of watch beside the run does, whether parity holds or not."""
+    b, _, _ = parity_block(tmp_path, deck_file)
+    caught_up = {"step": "parity_" + parita.CATCHUP, "exit_code": 0, "record": "parita_dobeh.json"}
+    assert not b.done({"done": True, "steps": [caught_up]})
+    assert not b.done({"done": True, "steps": [{"step": "parity", "skipped": "safeguard replay wrote no output"},
+                                               caught_up]})
+    assert b.done({"done": True, "steps": [{"step": "parity", "exit_code": 1, "record": "parita.json"}, caught_up]})
 
 
 def test_a_run_that_makes_no_raw_starts_no_watch_and_no_replay(tmp_path, deck_file, fast):
@@ -719,7 +903,8 @@ def test_the_replay_is_skipped_by_name_when_watch_wrote_nothing(tmp_path, deck_f
 def test_the_parity_block_refuses_a_foreign_bundle_a_bundle_unlike_its_record_and_an_unreadable_ledger(
         tmp_path, deck_file):
     """PARITY_BLOCK_RULE: no bundle for the VM, a bundle file that differs from its record, a seal ledger the guard
-    cannot read, and a record of no bundles refuse the block before anything starts."""
+    cannot read, a G2 block of the other VM beside it (--other-vm g2) and a record of no bundles refuse the block
+    before anything starts."""
     record, d = fake_bundle(tmp_path / "x", vms=("b",))
     b, _, _ = parity_block(tmp_path, deck_file, zvazok=record)
     with pytest.raises(g2.Refused, match="has no bundle for VM a"):
@@ -736,6 +921,10 @@ def test_the_parity_block_refuses_a_foreign_bundle_a_bundle_unlike_its_record_an
     b, lab, _ = parity_block(tmp_path, deck_file, zvazok=record, seal=unreadable)
     with pytest.raises(g2.Refused, match="safeguard's guard cannot read it"):
         b.run()
+    b, lab, _ = parity_block(tmp_path, deck_file, zvazok=fake_bundle(tmp_path / "g")[0], other_vm="g2")
+    with pytest.raises(g2.Refused, match="--other-vm g2: the other VM runs nothing beside a parity block"):
+        b.run()
+    assert not [e for e in lab.events if e[0] in ("run", "lock")]
     (tmp_path / "none.json").write_text("{}")
     b, lab, _ = parity_block(tmp_path, deck_file, zvazok=tmp_path / "none.json")
     with pytest.raises(g2.Refused, match="is no record of python -m skuska.parita zvazok"):
@@ -768,6 +957,9 @@ def test_the_dry_run_and_the_command_line_of_the_block(tmp_path, deck_file, monk
     (row,) = out["sessions"]
     assert row["session_id"] == "g2-a-w01-1" and safeguard_args(row["watch"])[0].command == "watch"
     assert safeguard_args(row["replay"])[0].archive == Path("<the feature archive of the session's audit>")
+    assert safeguard_args(row["catch_up"])[0].out == tmp_path / "G2" / "parita" / "g2-a-w01-1" / parita.CATCHUP
+    assert row["compare_catch_up"][-1] == str(tmp_path / "G2" / "parita" / "g2-a-w01-1" / parita.CATCHUP_TABLE)
+    assert out["rules"]["lag"] == parita.LAG_RULE and out["rules"]["catch_up"] == parita.CATCHUP_RULE
     assert out["bundle"]["name"] == "zvazok_a_b" and out["rules"]["watch"] == parita.WATCH_RULE
     assert env.calls == [] and not [e for e in lab.events if e[0] in ("run", "lock")]
     seen = {}
@@ -830,6 +1022,27 @@ def test_as_root_watch_reads_raw_through_a_read_only_bind_of_itself(tmp_path, mo
         str(out)]
     for other in (parita.replay_command(bundle, tmp_path / "a.npz", out), parita.compare_command(out, out, out)):
         assert "unshare" not in other and other[:len(head) + len(owner)] == [*head, *owner]
+
+
+def test_as_root_the_catch_up_is_the_command_of_watch_with_the_larger_memory_cap(tmp_path, monkeypatch):
+    """CATCHUP_RULE: as root the catch-up is the command of watch with its own --out and the MemoryHigh of its scope at
+    CATCHUP_MEMORY_HIGH, the rest of the scope, the read-only bind and the owner as watch's; without root the two
+    commands differ only in --out."""
+    import os
+    from types import SimpleNamespace
+    session, bundle = tmp_path / "s", tmp_path / "zvazok_a_b"
+    live, again = tmp_path / "parita" / "watch", tmp_path / "parita" / parita.CATCHUP
+    assert parita.catchup_command(bundle, session, again) == parita.watch_command(bundle, session, again)
+    monkeypatch.setattr(os, "geteuid", lambda: 0)
+    monkeypatch.setattr(collection.shutil, "which", lambda name: f"/usr/bin/{name}")
+    monkeypatch.setenv("SUDO_USER", "eh")
+    monkeypatch.setattr("pwd.getpwnam", lambda name: SimpleNamespace(pw_uid=1000))
+    watch, catch_up = parita.watch_command(bundle, session, live), parita.catchup_command(bundle, session, again)
+    scope = collection.BACKGROUND_SCOPE
+    assert "MemoryHigh=3G" in scope and watch[:len(scope)] == scope
+    assert catch_up[:len(scope)] == [f"MemoryHigh={parita.CATCHUP_MEMORY_HIGH}" if x == "MemoryHigh=3G" else x
+                                     for x in scope]
+    assert catch_up[len(scope):] == [str(again) if x == str(live) else x for x in watch[len(scope):]]
 
 
 def test_the_read_only_bind_shows_new_files_and_refuses_a_hold(tmp_path):

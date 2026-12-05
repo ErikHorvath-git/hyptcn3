@@ -220,9 +220,16 @@ def problems(record, stage, protocol_sha, measurement):
 
 
 def newest(results, stage):
+    """(path, record) of the newest record of `stage` in `results` by its date, else (None, None). A file of a record
+    that is no JSON object is refused by name, never skipped, so that an older record never stands in for it."""
     found = []
     for path in sorted(Path(results).glob(f"gate_{stage}_*.json")):
-        record = json.loads(path.read_text())
+        try:
+            record = json.loads(path.read_text())
+        except ValueError as error:
+            raise ValueError(f"{path.name} is no record of a stage: {error}") from None
+        if type(record) is not dict:
+            raise ValueError(f"{path.name} is no record of a stage: not a JSON object")
         found.append((record.get("date", ""), path, record))
     return max(found, key=lambda item: item[0])[1:] if found else (None, None)
 
@@ -300,7 +307,8 @@ def addendum_problems(addendum, stage, record_path, record, measurement):
     """Why `addendum` does not carry the record of `stage` at `record_path` over to the measurement code `measurement`
     (ADDENDUM_RULE); [] when it does."""
     v = addendum.get("values") if type(addendum) is dict and type(addendum.get("values")) is dict else {}
-    if stage not in ADDENDUM_STAGES or addendum.get("schema") != ADDENDUM_SCHEMA or v.get("stage") != stage:
+    if (type(addendum) is not dict or stage not in ADDENDUM_STAGES or addendum.get("schema") != ADDENDUM_SCHEMA
+            or v.get("stage") != stage):
         return ["not an addendum of stage " + stage]
     named = v.get("record") if type(v.get("record")) is dict else {}
     old = (record.get("values") or {}).get("measurement_sha256")

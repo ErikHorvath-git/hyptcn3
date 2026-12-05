@@ -596,7 +596,7 @@ def v5(tmp_path, monkeypatch):
              "way": ("unit", False),
              "reject": set(), "corrupt": {}, "finished": [], "ledger": results / "kniha_pecati.json",
              "free": {"working": 10**15, "archive": 10**15}, "clock": Clock(), "captured": {},
-             "ntp": [], "ntp_offset": None, "interrupt": None, "raise": {}}
+             "ntp": [], "ntp_offset": None, "ntp_uncertainty": None, "interrupt": None, "raise": {}}
     owner = pwd.getpwuid(os.getuid()).pw_name
     for name in ("RETRY_PAUSE_S", "WAIT_POLL_S", "START_GRACE_S"):
         monkeypatch.setattr(c, name, 0)
@@ -667,14 +667,16 @@ def v5(tmp_path, monkeypatch):
             printed.append({"schema": "hyptcn3/guest-reset/1", "seed": int(command[command.index("--seed") + 1])})
         elif verb == "pretouch":
             printed.append({"schema": "hyptcn3/guest-pretouch/1", "touched": True})
-        elif verb == "exec":  # The step clock (package B22): state["ntp"] scripts (answer, offset), else at once.
+        elif verb == "exec":  # The step clock (package B22): state["ntp"] scripts (answer, offset[, uncertainty]),
+            # else at once; the uncertainty is 0.001 s unless the script names it.
             assert command[command.index("--guest-command") + 1] == c.CLOCK_COMMAND
-            answer, state["ntp_offset"] = state["ntp"].pop(0) if state["ntp"] else ("yes", .0005)
+            answer, state["ntp_offset"], *rest = state["ntp"].pop(0) if state["ntp"] else ("yes", .0005)
+            state["ntp_uncertainty"] = rest[0] if rest else .001
             printed.append({"NTPSynchronized": answer})
         elif verb == "clock":
-            printed.append({"host_before_unix": 1.0, "host_after_unix": 1.002,
-                            "guest_unix": 1.001 + state["ntp_offset"], "offset_s": state["ntp_offset"],
-                            "uncertainty_s": .001})
+            printed.append({"host_before_unix": 1.0, "host_after_unix": 1.0 + 2 * state["ntp_uncertainty"],
+                            "guest_unix": 1.0 + state["ntp_uncertainty"] + state["ntp_offset"],
+                            "offset_s": state["ntp_offset"], "uncertainty_s": state["ntp_uncertainty"]})
         else:
             pytest.fail("a group of protocol schema 3 starts without " + verb)
         log.write_text("".join(json.dumps(value) + "\n" for value in printed))
@@ -1128,8 +1130,23 @@ def test_v5_group_start_waits_for_the_guests_clock_and_records_every_poll(v5):
     assert after[:6] == ["exec", "exec", "clock", "exec", "clock", "capture"]
 
 
+def test_v5_the_step_clock_counts_the_uncertainty_of_the_offset(v5):
+    """GROUP_START_RULE, the step clock: the offset's size plus its uncertainty is at most CLOCK_TARGET_S, so an
+    offset of 0.045 s with an uncertainty of 0.01 s is not yet and the same offset with 0.001 s ends the step (finding 2
+    of the eighth verification of G0)."""
+    directory = v5_init(v5)
+    v5["ntp"] = [("yes", .045, .01), ("yes", .045, .001)]
+    c.execute(directory, vm="a", stop_after=1)
+    first = first_of(directory)
+    step = read_json(directory / "groups" / (first["group"] + ".json"))["start"]["steps"][-1]
+    assert [(x["offset_s"], x["uncertainty_s"]) for x in step["output"]["polls"]] == [(.045, .01), (.045, .001)]
+    verbs = ["capture" if call[0] == "capture" else call[2] for call in v5["calls"] if call[1] == "a"]
+    assert verbs[verbs.index("pretouch") + 1:][:5] == ["exec", "clock", "exec", "clock", "capture"]
+
+
 @pytest.mark.parametrize("ntp, fail, last", [
     ([("yes", .3)], None, '"offset_s": 0.3'),
+    ([("yes", .045, .01)], None, '"uncertainty_s": 0.01'),
     ([], "exec", "labctl exec exited 1: labctl: synthetic failure of exec"),
     ([("no", None)], None, '"synchronized": "no"')])
 def test_v5_a_guest_clock_that_does_not_synchronize_fails_the_group_start_at_the_step_clock(v5, monkeypatch, ntp,

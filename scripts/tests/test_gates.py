@@ -441,6 +441,60 @@ def test_the_cli_writes_an_addendum(world, carried, capsys):
     assert "stage G2 takes no addendum (ADDENDUM_RULE)" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("criteria,verification,problem", [
+    ({"null_generator": {"passed": False, "evidence": "log"}}, {}, "criterion not passed: null_generator"),
+    ({}, {"null_generator": "refuted"}, "verification refuted: null_generator"),
+])
+def test_an_addendum_carries_over_no_record_with_another_problem(world, monkeypatch, criteria, verification, problem):
+    """ADDENDUM_RULE: an addendum that carries a record of G1 over when its one problem is its measurement code carries
+    nothing when the record also has a criterion not passed or a verification not confirmed (status reads addenda only
+    for the problems exactly [MEASUREMENT_PROBLEM]); status names both problems. The addendum is written by hand here,
+    since gates.py addendum refuses such a record (finding 1 of the eighth verification of G0)."""
+    protocol, results, state = world
+    write(world, "G0")
+    g1, why = write(world, "G1", 1, passed("G1", **criteria), verified("G1", **verification))
+    assert why == [problem]
+    state["measurement"] = "m2"
+    write(world, "G0", 2)
+    monkeypatch.setattr(gates, "measurement_sha256_at", lambda commit: {OLD: "m1", NEW: "m2"}[commit])
+    addendum = {"schema": gates.ADDENDUM_SCHEMA, "values": {
+        "stage": "G1", "record": {"path": g1.name, "sha256": gates.sha256(g1), "measurement_sha256": "m1"},
+        "from": "m1", "to": "m2", "matches": [match(), match("strukturovany", 1)]}}
+    assert gates.addendum_problems(addendum, "G1", g1, json.loads(g1.read_text()), "m2") == []
+    (results / "addendum_G1_20260101T000300Z.json").write_text(text(addendum))
+    row = gates.status(results, protocol)[1]
+    assert (row["passed"], row["problems"]) == (False, [gates.MEASUREMENT_PROBLEM, problem]) and "addendum" not in row
+
+
+@pytest.mark.parametrize("content", ["[]\n", "null\n", '"addendum"\n', "{not json\n"])
+def test_a_file_of_an_addendum_that_is_no_json_object_carries_nothing_and_stops_nothing(world, carried, content):
+    """carried_over passes over a file of an addendum that is not JSON or not a JSON object, as over any other file
+    that is no addendum: the valid addendum beside it still carries the record over and status never stops on it
+    (finding 5 of the eighth verification of G0)."""
+    protocol, results, _ = world
+    g1, _, pairs = carried
+    path = gates.write_addendum(results, protocol, "G1", g1, pairs, "the runs", now=T0 + timedelta(minutes=3))
+    (results / "addendum_G1_20260101T000400Z.json").write_text(content)
+    assert gates.status(results, protocol)[1]["addendum"] == str(path)
+
+
+@pytest.mark.parametrize("content,error", [("[]\n", "not a JSON object"), ("{not json\n", "Expecting property name")])
+def test_a_file_of_a_record_that_is_no_json_object_is_refused_by_its_name(world, capsys, content, error):
+    """newest refuses a file of a stage's record that is not JSON or not a JSON object by its name, and never takes
+    an older record in its place: status and require stop with a ValueError, the callers' refusal, and the command
+    line says why (finding 5 of the eighth verification of G0)."""
+    protocol, results, _ = world
+    write(world, "G0")
+    (results / "gate_G0_20260101T000100Z.json").write_text(content)
+    message = "gate_G0_20260101T000100Z.json is no record of a stage: " + error
+    with pytest.raises(ValueError, match=re.escape(message)):
+        gates.status(results, protocol)
+    with pytest.raises(ValueError, match=re.escape(message)):
+        gates.require(results, protocol, "G1")
+    assert gates.main(["status", "--protocol", str(protocol), "--results", str(results)]) == 2
+    assert message in capsys.readouterr().err
+
+
 def test_the_measurement_code_of_a_commit_is_that_of_its_clean_tree():
     """measurement_sha256_at reads the commit's git objects: at HEAD of a tree whose measurement code is clean it is
     measurement_sha256 of the tree, and an unknown commit is refused."""
