@@ -65,7 +65,7 @@ MAX_DOCUMENT = 8 << 20  # KOSTRA B5 section 1: upload cap 8 MiB (nginx.conf: cli
 PAGE_SIZE, MAX_PAGE_SIZE, MAX_PAGE, MAX_QUERY, MAX_IDS = 20, 100, 1000, 64, 100
 REPORTS_KEPT, DOCS_LOGS_KEPT = 100, 12
 STAGE_TIMEOUT_S = 60
-# KOSTRA B5 section 1: the worker loop pauses 0.8 to 1.2 s (uniform), so it has no fixed period.
+REPORT_PAUSE_S = (4., 6.)  # Q116 (B25), see worker; KOSTRA B5 section 1: the loop pauses 0.8 to 1.2 s (uniform).
 PAUSE_S = (.8, 1.2)
 TEMPFAIL = 75  # hyptcn-lab-udrzba.service SuccessExitStatus: the database was unreachable or locked.
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}")
@@ -103,11 +103,11 @@ SQL_DOC_PAGE = ("SELECT id, name, owner, bytes, extract(epoch FROM created_at)::
 SQL_DOC_COUNT = "SELECT count(*) FROM documents"
 SQL_DOC = "SELECT id, name, bytes, sha256 FROM documents WHERE id=%s"
 SQL_DOC_ADD = "INSERT INTO documents (name, owner, bytes, sha256) VALUES (%s, %s, %s, %s) RETURNING id"
-# Report of the last day of orders (stage 1). Executor's judgment (B5a): the row cap keeps a report under a few
-# seconds; the select may wait 10 s for a lock (the services wait 3 s), VACUUM 10 s for a lock and 120 s in all.
-REPORT_QUERY =("SELECT o.id, o.username, o.total_cents, o.status, o.created_at, count(i.product_id) FROM orders o "
-                "LEFT JOIN order_items i ON i.order_id = o.id WHERE o.created_at >= now() - interval '1 day' "
-                "GROUP BY o.id ORDER BY o.id LIMIT 200000")
+# Report of the newest 3000 orders of the last day (stage 1; executor's judgment, Q116 B25: as large as in a cold group
+# whatever eshop ordered before). The select may wait 10 s for a lock (services 3 s), VACUUM 10 s for one, 120 s in all.
+REPORT_QUERY =("SELECT o.id, o.username, o.total_cents, o.status, o.created_at, count(i.product_id) FROM "
+                "(SELECT * FROM orders WHERE created_at >= now() - interval '1 day' ORDER BY id DESC LIMIT 3000) o "
+                "LEFT JOIN order_items i ON i.order_id = o.id GROUP BY 1, 2, 3, 4, 5 ORDER BY o.id DESC")
 VACUUM_TABLES = "products, customers, employees, cart_items, orders, order_items, documents, worker_heartbeat"
 PSQL = ["psql", "-X", "-q", "-v", "ON_ERROR_STOP=1", "-h", "/var/run/postgresql", "-d", "hyptcn_lab"]
 
@@ -624,10 +624,11 @@ class Handler(BaseHTTPRequestHandler):
         return False
 
 
-def worker():
+def worker(clock=time.monotonic):
     stop = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
     signal.signal(signal.SIGINT, lambda *_: stop.set())
+    next_report = 0.0  # Q116 (B25): after a report the rounds of the next REPORT_PAUSE_S complete orders only.
     while not stop.is_set():
         completed = 0
         try:
@@ -646,7 +647,8 @@ def worker():
             print(WORKER_ERROR + str(error).strip(), flush=True)
         if completed:
             print(json.dumps({"service": "worker", "completed": completed}), flush=True)
-        report_round()
+        if clock() >= next_report and report_round() is not None:
+            next_report = clock() + random.uniform(*REPORT_PAUSE_S)
         stop.wait(random.uniform(*PAUSE_S))
 
 

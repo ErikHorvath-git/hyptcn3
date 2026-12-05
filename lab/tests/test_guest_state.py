@@ -10,6 +10,7 @@ from pathlib import Path
 import resource
 import subprocess
 import sys
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -68,10 +69,49 @@ def test_reset_loads_the_seeded_level_and_replaces_everything_written_since(seed
         guest_state.main(["reset", "--seed", "x"])
 
 
+def test_a_segment_drops_the_reports_a_run_left_queued_and_counts_them(tmp_path, monkeypatch):
+    """Q116 (package B25): segment, the boundary of a run, prints drop_queued_reports() as reports_dropped; it removes
+    every queued report and leaves the running and the finished ones."""
+    import inspect
+    monkeypatch.setattr(guest_state, "DATA", tmp_path)
+    for directory in ("spool/queued", "spool/running", "reports"):
+        (tmp_path / directory).mkdir(parents=True)
+    for name in ("spool/queued/a.json", "spool/queued/b.json", "spool/running/c.json", "reports/d.csv.gz"):
+        (tmp_path / name).write_text("{}")
+    assert guest_state.drop_queued_reports() == 2 and guest_state.drop_queued_reports() == 0
+    assert sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file()) == [
+        "reports/d.csv.gz", "spool/running/c.json"]
+    assert '"reports_dropped": drop_queued_reports()' in inspect.getsource(guest_state.segment)
+
+
 def test_the_memory_program_touches_its_memory(monkeypatch):
     monkeypatch.setattr(udalosti, "LOAD_MIB", 16)  # The size of the program, not of the event.
     subprocess.run([sys.executable, "-c", udalosti.load_program(0)], check=True)
     assert resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss >= 16 << 10
+
+
+def test_zataz_pamate_touches_its_memory_in_steps_over_its_ramp_and_holds_it():
+    """Q116 (package B25): the event runs LOAD_RAMP_PROGRAM, which touches LOAD_MIB in LOAD_MIB / LOAD_STEP_MIB equal
+    steps, one at the start of each equal part of LOAD_RAMP_S, then holds it: 100 MiB in one collection interval
+    (the protocol's interval_s) instead of 400 at once, all of it before the shortest occurrence ends
+    (events.duration_s), whose stop checks the effect (LOAD_MIN_KIB). Pretouch still touches it at once."""
+    protocol = json.loads((Path(__file__).resolve().parents[2] / "config/collection-v5.json").read_text())
+    steps = udalosti.LOAD_MIB // udalosti.LOAD_STEP_MIB
+    assert steps * udalosti.LOAD_STEP_MIB == udalosti.LOAD_MIB == 400 and udalosti.LOAD_RAMP_S == 20
+    assert udalosti.LOAD_MIB * protocol["interval_s"] / udalosti.LOAD_RAMP_S == 100
+    assert udalosti.LOAD_RAMP_S < protocol["events"]["duration_s"][0]
+    assert udalosti.load_ramp_command(3600) == ["runuser", "-u", "nobody", "--", "python3", "-c",
+                                                udalosti.LOAD_RAMP_PROGRAM, "400", "20", "20", "3600"]
+    started, rss = time.monotonic(), []
+    with subprocess.Popen([sys.executable, "-c", udalosti.LOAD_RAMP_PROGRAM, "16", "4", "0.8", "0.3"]) as program:
+        while program.poll() is None:
+            try:  # VmRSS of the program while it runs, in KiB.
+                rss.append(int((Path("/proc") / str(program.pid) / "status").read_text().split("VmRSS:")[1].split()[0]))
+            except (OSError, IndexError, ValueError):
+                pass
+            time.sleep(.02)
+    assert program.returncode == 0 and time.monotonic() - started >= .8 + .3
+    assert max(rss) >= 16 << 10 and min(rss) < 16 << 10  # It grew to all of it, not all at once.
 
 
 @pytest.mark.parametrize("peak_kib,touched", [(410_000, True), (200_000, False)])

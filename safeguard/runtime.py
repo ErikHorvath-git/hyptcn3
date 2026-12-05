@@ -408,6 +408,36 @@ def _sequence_hint(path):
     return int(match.group(1)) if match else None
 
 
+class _Chain:
+    """The cursor of frame_from_snapshot for the rows of one run (Q116, package B25): one guestparse.image.ChainCursor
+    of the snapshot directory, built when a row first asks for an image (a following run may start before the first
+    snapshot), so each part of the chain is indexed once; without it every row indexed the whole chain anew (about
+    0.027 s a delta, g2-a-w01-3). Closed after a row whose extraction failed, so the next row builds it anew."""
+
+    def __init__(self, directory):
+        self.directory, self.cursor = directory, None
+
+    def image_at(self, until_seq):
+        if self.cursor is None:
+            from guestparse.image import ChainCursor
+            self.cursor = ChainCursor(self.directory)
+        return self.cursor.image_at(until_seq)
+
+    def close(self):
+        if self.cursor is not None:
+            self.cursor, cursor = None, self.cursor
+            cursor.close()
+
+
+@contextmanager
+def _chain(directory):
+    chain = _Chain(directory)
+    try:
+        yield chain
+    finally:
+        chain.close()
+
+
 def run_directory(bundle, snapshots, profile, output_dir, *, follow=False,
                   idle_timeout=None, stop_event=None, preserve=True,
                   hold_binary="vmicollect/build/vmicollect"):
@@ -476,7 +506,8 @@ def run_directory(bundle, snapshots, profile, output_dir, *, follow=False,
         _atomic_json(output / "status.json", summary)
 
     _atomic_json(output / "status.json", summary)
-    with _failure_status(output, summary), (output / "events.jsonl").open("x", encoding="utf-8") as stream:
+    with _failure_status(output, summary), (output / "events.jsonl").open("x", encoding="utf-8") as stream, \
+            _chain(directory) as chain:
         while True:
             stopping = stop_event is not None and stop_event.is_set()
             timed_out = (idle_timeout is not None and
@@ -544,7 +575,7 @@ def run_directory(bundle, snapshots, profile, output_dir, *, follow=False,
                         frame, state = frame_from_snapshot(
                             directory, profile, seq, previous=previous,
                             session_id=directory.name, max_gap_s=detector.max_gap_s,
-                            min_bin_pages=min_bin_pages)
+                            min_bin_pages=min_bin_pages, cursor=chain)
                         extracted = time.monotonic()
                         row = detector.process(frame)
                         row["detector_processing_ms"] = row["processing_ms"]
@@ -553,6 +584,7 @@ def run_directory(bundle, snapshots, profile, output_dir, *, follow=False,
                         previous = state if frame.valid and row["model_state"] != "input_error" else None
                     except (ValueError, OSError, RuntimeError, KeyError, TypeError) as exc:
                         previous = None
+                        chain.close()
                         row = detector.input_error(seq, "snapshot_extraction: " + str(exc))
                 if seq is not None:
                     seen_seq.add(seq)

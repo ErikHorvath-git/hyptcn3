@@ -3,7 +3,7 @@
 
 Orchestration helper only (not a security agent and not a RAM collector):
 it reports service/database state and closes nginx/journal log segments
-between measured sessions so that each segment belongs to exactly one run.
+between measured sessions so that each segment and each queued report belongs to one run.
 Protocol v5 (proposal 5.4): `reset --seed S` returns the database and the
 documents to the seeded level of lab/seed.py, `pretouch` lets one process
 touch as much memory as the largest event and exit, `levels` prints the
@@ -137,7 +137,7 @@ def describe(path):
 
 
 def segment(label):
-    """Close the current nginx segment; nginx flushes buffers before reopening."""
+    """Close the current nginx segment (nginx flushes buffers before reopening); drop the reports left queued."""
     label = label_ok(label)
     SEGMENTS.mkdir(parents=True, exist_ok=True)
     moved = []
@@ -163,7 +163,25 @@ def segment(label):
     if still_open:
         raise SystemExit(f"nginx processes {still_open} did not reopen their logs; segment left in place")
     print(json.dumps({"schema": "hyptcn3/guest-log-segment/1", "label": label, "closed_unix": time.time(),
-                      "files": [describe(path) for path in moved]}, sort_keys=True))
+                      "files": [describe(path) for path in moved], "reports_dropped": drop_queued_reports()},
+                     sort_keys=True))
+
+
+def drop_queued_reports():
+    """The reports left queued, dropped at every segment, the boundary of a run; their number (Q116, package B25).
+    The corp worker runs at most one every REPORT_PAUSE_S (lab/services.py), fewer than corp requests, so a session
+    leaves reports queued, which the next session would run (Q115: an eshop session after corp ran corp's queue all
+    session). A run drops its own at its end segment, after its traffic stopped and before the levels after it, whose
+    files.reports_queued is so about 0: the number it left is reports_dropped of its session segment. The pre-segment of
+    the next run drops what a run without its end segment left. A running report and the finished ones stay."""
+    dropped = 0
+    for path in (DATA / "spool/queued").glob("*.json"):
+        try:
+            path.unlink()
+            dropped += 1
+        except FileNotFoundError:  # The worker claimed it meanwhile (lab/services.py report_round).
+            pass
+    return dropped
 
 
 def journal(label, since, until):

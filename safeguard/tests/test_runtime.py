@@ -405,6 +405,42 @@ def test_extraction_failure_resets_predecessor_then_recovers(monkeypatch, tmp_pa
     assert previous_seen[2] is None
 
 
+def test_one_chain_cursor_serves_the_rows_and_a_failed_row_builds_it_anew(monkeypatch, tmp_path):
+    """Q116 (package B25): run_directory hands frame_from_snapshot one cursor of its directory (_Chain), which builds a
+    guestparse ChainCursor when a row first asks for an image and keeps it for the following rows; a row whose
+    extraction failed closes it and the next builds it anew; the end of the run closes the last one."""
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    for seq in range(5):
+        sidecar(raw, seq)
+    built, asked, closed, cursors = [], [], [], []
+
+    class FakeCursor:
+        def __init__(self, directory):
+            built.append(directory)
+
+        def image_at(self, seq):
+            asked.append((len(built), seq))
+            return f"image {seq}"
+
+        def close(self):
+            closed.append(len(built))
+    import guestparse.image
+    monkeypatch.setattr(guestparse.image, "ChainCursor", FakeCursor)
+
+    def extract(directory, profile, seq, previous=None, *, cursor, **kwargs):
+        cursors.append(cursor)
+        assert cursor.image_at(seq) == f"image {seq}"
+        if seq == 2:
+            raise ValueError("unreadable snapshot fixture")
+        return frame(seq), {"seq": seq}
+    monkeypatch.setattr(runtime, "frame_from_snapshot", extract)
+    summary = runtime.run_directory(FakeBundle(window=2), raw, "profile", tmp_path / "out", preserve=False)
+    assert summary["processed"] == 5 and summary["input_errors"] == 1
+    assert len({id(c) for c in cursors}) == 1 and built == [raw, raw]
+    assert asked == [(1, 0), (1, 1), (1, 2), (2, 3), (2, 4)] and closed == [1, 2]
+
+
 def test_archive_uses_same_detector_path_without_hold(monkeypatch, tmp_path):
     frames = [frame(seq, full=seq == 0, predecessor=seq != 0,
                     inconclusive=["text_integrity"]) for seq in range(8)]

@@ -67,7 +67,9 @@ from skuska import g2  # noqa: E402
 
 # ------------------------------------------------------------------ the tolerance (Q45), before any comparison
 
-# What the code at commit 2a89b6c computes in (TOLERANCE_RULE), read from the files of PRECISION_SOURCES.
+# What the code at commit 2a89b6c computes in (TOLERANCE_RULE), read from the files of PRECISION_SOURCES; read again at
+# package B25 (Q116), whose chain cursor (safeguard/runtime.py _Chain, safeguard/features.py frame_from_snapshot)
+# leaves the dtype, the batch and the threads as they were.
 NETWORK_DTYPE = "float32"
 BATCH = {"watch": 1, "replay": 1}  # Windows per call of the network on each path.
 THREADS = 1  # Map row 11: --threads 1 for safeguard watch and safeguard replay alike.
@@ -75,10 +77,10 @@ THREADS = 1  # Map row 11: --threads 1 for safeguard watch and safeguard replay 
 # files by name, since the precision must then be found out again before a comparison (Q45).
 PRECISION_SOURCES = {
     "safeguard/bundle.py": "438f761d83960629c34281ec9d1ebbfbdb3301c0ef64b894bbf05234257cd976",
-    "safeguard/runtime.py": "8e22a89fd9ee987460a19c98bda01effbb874345efd8f2afc0198cfe3a5f0480",
+    "safeguard/runtime.py": "3e6af24982804955547ef0783e9007434246c3abc4bda1a6b345bd2247fa787d",
     "safeguard/model.py": "2afbb91abe0cf268632763f80a680235b74d5ce8780466f5ca8630e064b62bde",
     "safeguard/cli.py": "813ebe8e5800c9f3c086952e25e69e7829ce50b512f454f71f99764d2f9c36ce",
-    "safeguard/features.py": "05e45f1147a31ea321d65adc679a191a911c341586e6f3749c3d9a4099a12019",
+    "safeguard/features.py": "5e17610757123950ae0a7496ccc68c7f472ebe7ecf367c740dfe0b57c96d4496",
     "tcn/model.py": "7da3a3f38398bb3536cb6a3a5e12605b3594ede1eefd907be7d0ca3e79470f97",
 }
 # Q45: float64 and the same batch on both paths give 1e-9 relative, float32 or another batch 1e-5 relative.
@@ -90,7 +92,8 @@ TOLERANCE_RULE = (
     "float32 and both paths score one window per call, so the score of a row agrees when math.isclose(live, replay, "
     "rel_tol=1e-5, abs_tol=0) holds, |live - replay| <= 1e-5 x max(|live|, |replay|) (Q45: float32 or another batch "
     "1e-5 relative, float64 and the same batch 1e-9; abs_tol 0 by map question 16, which Q61 accepted). The precision, "
-    "read from the code at commit 2a89b6c (the files of PRECISION_SOURCES): safeguard/bundle.py Bundle.score casts "
+    "read from the code at commit 2a89b6c and again at package B25 (the files of PRECISION_SOURCES; B25 added the "
+    "chain cursor of run_directory and changed nothing of what follows): safeguard/bundle.py Bundle.score casts "
     "the normalized inputs of its window with torch.as_tensor(..., dtype=torch.float32) and runs the predictor and the "
     "classifier on them, torch modules of the default dtype float32 (safeguard/model.py Predictor and Classifier, the "
     "TCN blocks of tcn/model.py, no set_default_dtype and no double() anywhere in them), whose weights load_bundle "

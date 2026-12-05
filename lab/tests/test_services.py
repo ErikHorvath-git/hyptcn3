@@ -527,6 +527,52 @@ def test_worker_pause_is_drawn_from_0_8_to_1_2_seconds(lab, monkeypatch):
     assert len(waits) == 5 and all(.8 <= w <= 1.2 for w in waits) and len(set(waits)) == 5
 
 
+def test_the_worker_runs_a_report_at_most_every_4_to_6_seconds_and_completes_orders_in_every_round(lab, monkeypatch):
+    """Q116 (package B25): every round completes pending orders after PAUSE_S as before, but runs a queued report only
+    once REPORT_PAUSE_S, drawn anew after each report that ran, has passed since that one ended; a round that found no
+    report queued leaves the next round free to run one."""
+    now, waits, rounds, reports = [0.], [], [], []
+
+    class Event(threading.Event):
+        def wait(self, timeout=None):  # No real pause: the clock jumps by it; the 60th one stops the worker.
+            waits.append(timeout)
+            now[0] += timeout
+            if len(waits) == 60:
+                self.set()
+            return self.is_set()
+
+    @contextmanager
+    def database():
+        rounds.append(now[0])
+        yield SimpleNamespace(execute=lambda sql: None, rowcount=0)
+
+    def report_round():
+        reports.append(now[0])
+        return None if len(reports) == 3 else {"report": f"r{len(reports)}"}  # The third round found none queued.
+    monkeypatch.setattr(lab.s.threading, "Event", Event)
+    monkeypatch.setattr(lab.s, "database", database)
+    monkeypatch.setattr(lab.s, "report_round", report_round)
+    handlers = {number: signal.getsignal(number) for number in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        lab.s.worker(clock=lambda: now[0])
+    finally:
+        for number, handler in handlers.items():
+            signal.signal(number, handler)
+    assert len(rounds) == len(waits) == 60 and all(.8 <= w <= 1.2 for w in waits)
+    assert lab.s.REPORT_PAUSE_S == (4., 6.) and 10 <= len(reports) < 20
+    for i in range(len(reports) - 1):  # The round after a report waits it out; the third found none queued.
+        assert (reports[i + 1] - reports[i] <= 1.2) if i == 2 else (4. <= reports[i + 1] - reports[i] <= 6. + 1.2)
+
+
+def test_the_report_holds_the_newest_3000_orders_of_the_last_day(lab):
+    """Q116 (package B25): the select of a report takes at most the newest 3000 orders of the last day before it joins
+    their items, so a report after eshop sessions is as large, and its select as long, as in a cold group (3001 rows in
+    the G2 sessions without eshop before them, up to 26 489 after eshop_high)."""
+    assert ("FROM (SELECT * FROM orders WHERE created_at >= now() - interval '1 day' ORDER BY id DESC LIMIT 3000) o "
+            "LEFT JOIN order_items i ON i.order_id = o.id GROUP BY 1, 2, 3, 4, 5 ORDER BY o.id DESC"
+            ) in lab.s.REPORT_QUERY
+
+
 
 # The pool waits for a connection (package B13, the lead's answer to Q74, 2026-11-25T22:15Z; package B19, the lead's
 # answer to Q91, 2026-11-28T07:50Z): a request waits for a free connection of its service's pool at most the

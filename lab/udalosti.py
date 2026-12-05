@@ -159,6 +159,22 @@ PROGRAMS = {"kontrola_wx_memfd": WX_MEMFD_PROGRAM, "kontrola_pocuvajuci_soket": 
             "kontrola_zapisovac_pamate": WRITER_PROGRAM, "kontrola_davka_procesov": BATCH_PROGRAM}
 # Memory of the largest event (zataz_pamate); lab/guest_state.py pretouch touches the same amount (proposal 5.4).
 LOAD_MIB = 400
+# Q116 (package B25): the event touches its memory LOAD_STEP_MIB at a time, evenly over LOAD_RAMP_S, so 100 MiB in one
+# collection interval of 5 s. Touched at once, the first cycle of the collector after the start held 121 to 152
+# thousand changed pages and took 1.50 to 1.75 s, over audit.cycle_ms_max 1.5 s (G2: e08-1, e09-2, e10-1, e13-1); its
+# read took as long as in other cycles, the work after the read grew with the pages. Pretouch touches it at once.
+LOAD_STEP_MIB, LOAD_RAMP_S = 20, 20
+LOAD_RAMP_PROGRAM = (
+    "# hyptcn-zataz-pamate: touches MiB in steps evenly over a ramp, then holds it (arguments: MiB, step MiB, ramp s,\n"
+    "# hold s)\n"
+    "import sys, time\n"
+    "mib, step, ramp, hold = (float(x) for x in sys.argv[1:5])\n"
+    "held, steps, start = [], int(mib // step), time.monotonic()\n"
+    "for i in range(steps):\n"
+    "    held.append(bytearray(int(step) << 20))\n"
+    "    held[-1][::4096] = b'x' * len(held[-1][::4096])\n"
+    "    time.sleep(max(0.0, start + (i + 1) * ramp / steps - time.monotonic()))\n"
+    "time.sleep(hold)\n")
 # The effect of zataz_pamate (KOSTRA B5, section 3): the load holds at least 390 MiB resident.
 LOAD_MIN_KIB = 390 << 10
 TRIGGER_ONLY = "iba spúšťač"
@@ -220,6 +236,13 @@ def load_program(hold_s):
     """A legitimate report job that touches LOAD_MIB of memory and holds it for hold_s seconds."""
     return (f"import time; b = bytearray({LOAD_MIB} << 20); b[::4096] = b'x' * len(b[::4096]); "
             f"time.sleep({hold_s})")
+
+
+def load_ramp_command(hold_s):
+    """The command of zataz_pamate (Q116): LOAD_RAMP_PROGRAM touches LOAD_MIB in steps of LOAD_STEP_MIB, one at the
+    start of each of LOAD_MIB / LOAD_STEP_MIB equal parts of LOAD_RAMP_S, and holds it all for hold_s seconds."""
+    return ["runuser", "-u", "nobody", "--", "python3", "-c", LOAD_RAMP_PROGRAM,
+            *(str(x) for x in (LOAD_MIB, LOAD_STEP_MIB, LOAD_RAMP_S, hold_s))]
 
 
 def run(*args, check=True, timeout=90):
@@ -348,8 +371,8 @@ def start(kind):
                           f"runuser -u postgres -- pg_dump hyptcn_lab | gzip > {BACKUPS}/db.sql.gz && "
                           f"tar -C / -czf {BACKUPS}/etc.tar.gz etc 2>/dev/null; sync"])
     elif kind == "zataz_pamate":
-        # A legitimate report job that holds about 400 MiB of touched memory.
-        background(kind, ["runuser", "-u", "nobody", "--", "python3", "-c", load_program(3600)])
+        # A legitimate report job that holds about 400 MiB of memory it touches over LOAD_RAMP_S (Q116).
+        background(kind, load_ramp_command(3600))
     elif kind == "naprazdno":
         pass  # The trigger only: the guest agent ran this script, nothing else happens.
     else:

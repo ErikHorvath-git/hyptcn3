@@ -1420,6 +1420,8 @@ NOT_IN_JOURNAL = {
                                   "stop reads into the effect; it writes no journal line",
     "control process batch loop": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the "
                                   "stop reads into the effect; its short processes write no journal line",
+    "zataz_pamate ramp": "runs inside the program of the event zataz_pamate (lab/udalosti.py LOAD_RAMP_PROGRAM), "
+                         "which writes no journal line",
     "log segment reopen wait": "runs in labctl segment between runs; its output goes back to the host",
     "deployment nginx workers wait": "runs in lab/install.sh under labctl deploy; its output is the deploy step's "
                                      "(labctl_deploy.stdout)",

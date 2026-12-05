@@ -221,7 +221,7 @@ def test_archive_roundtrip_preserves_frames_and_requires_quality(tmp_path):
 def test_live_extraction_resets_predecessor_on_gap_and_preserves_checks(monkeypatch, tmp_path, cross_view_complete):
     calls, keys = [], []
     frame = sample(1)
-    def extract(raw, profile, seq, previous, predch_krizove=None, *, min_bin_pages):
+    def extract(raw, profile, seq, previous, cursor=None, predch_krizove=None, *, min_bin_pages):
         calls.append(previous)
         keys.append(predch_krizove)
         row = sample(seq, predecessor=previous is not None)
@@ -285,7 +285,7 @@ def _live_sidecars(tmp_path, seqs):
 
 def test_live_extraction_confirms_cross_view_after_invalid_predecessor(monkeypatch, tmp_path):
     calls = []
-    def extract(raw, profile, seq, previous, predch_krizove=None, *, min_bin_pages):
+    def extract(raw, profile, seq, previous, cursor=None, predch_krizove=None, *, min_bin_pages):
         calls.append((previous, predch_krizove))
         row = sample(seq, predecessor=previous is not None, valid=seq != 1)
         state = {"pids": {1}, "mod_total": 1, "quality": deepcopy(row.quality),
@@ -310,7 +310,7 @@ def test_live_extraction_takes_the_bins_of_its_caller_and_has_no_default(monkeyp
     assert (parameter.kind, parameter.default) == (inspect.Parameter.KEYWORD_ONLY, inspect.Parameter.empty)
     seen = []
 
-    def extract(raw, profile, seq, previous, predch_krizove=None, *, min_bin_pages):
+    def extract(raw, profile, seq, previous, cursor=None, predch_krizove=None, *, min_bin_pages):
         seen.append((seq, min_bin_pages))
         row = sample(seq, predecessor=previous is not None)
         return row.vector, {"pids": {1}, "mod_total": 1, "quality": deepcopy(row.quality), "layout": row.layout,
@@ -321,6 +321,25 @@ def test_live_extraction_takes_the_bins_of_its_caller_and_has_no_default(monkeyp
     _, state = features.frame_from_snapshot(tmp_path, "unused", 1, min_bin_pages=1024)
     features.frame_from_snapshot(tmp_path, "unused", 2, state, min_bin_pages=None)
     assert seen == [(1, 1024), (2, None)]
+
+
+def test_live_extraction_hands_its_callers_cursor_to_the_snapshot_vector(monkeypatch, tmp_path):
+    """Q116 (package B25): frame_from_snapshot gives the extraction (features/snapshot.py vektor_snimky) the cursor its
+    caller keeps for the rows of one directory (safeguard/runtime.py _Chain), and None when the caller has none; the
+    frame does not depend on it (vektor_snimky's contract, guestparse/tests/test_chain_cursor.py)."""
+    seen, cursor = [], object()
+
+    def extract(raw, profile, seq, previous, cursor=None, predch_krizove=None, *, min_bin_pages):
+        seen.append((seq, cursor))
+        row = sample(seq, predecessor=previous is not None)
+        return row.vector, {"pids": {1}, "mod_total": 1, "quality": deepcopy(row.quality), "layout": row.layout,
+                            "krizove_kluce": frozenset()}, []
+    heads = _live_sidecars(tmp_path, (1, 2))
+    monkeypatch.setattr(features, "_vsetky_hlavicky", lambda _: heads)
+    monkeypatch.setattr(features, "vektor_snimky", extract)
+    one, state = features.frame_from_snapshot(tmp_path, "unused", 1, min_bin_pages=None, cursor=cursor)
+    two, _ = features.frame_from_snapshot(tmp_path, "unused", 2, state, min_bin_pages=None)
+    assert seen == [(1, cursor), (2, None)] and two.has_predecessor and not one.has_predecessor
 
 
 @pytest.mark.parametrize("field,value", [("read_errors", 1), ("filled_zero", 1),

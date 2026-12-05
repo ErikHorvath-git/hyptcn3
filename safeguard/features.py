@@ -270,11 +270,15 @@ def frames_from_archive(data, session_id):
     return result
 
 
-def frame_from_snapshot(raw_dir, profile, seq, previous=None, session_id=None, *, max_gap_s=7.5, min_bin_pages):
+def frame_from_snapshot(raw_dir, profile, seq, previous=None, session_id=None, *, max_gap_s=7.5, min_bin_pages,
+                        cursor=None):
     """Extract one raw frame using the same semantic parser as archive creation. min_bin_pages has no default
     (question Q10 to the lead, 2026-11-24): the bins the eight memory columns come from (features/snapshot.py
     pamat_zo_sidecaru), the live run's from its bundle (safeguard/bundle.py Bundle.min_bin_pages) as the audit's from
-    the protocol; None means every bin (schemas 1 and 2), and a legacy caller passes it explicitly."""
+    the protocol; None means every bin (schemas 1 and 2), and a legacy caller passes it explicitly. cursor (Q116,
+    package B25) gives the image of the chain up to seq as guestparse.image.ChainCursor.image_at does, for a caller
+    that reads the rows of one directory in order (safeguard/runtime.py run_directory): each part is indexed once, not
+    at every row, and the frame is the same (features/snapshot.py vektor_snimky); None reads the chain anew."""
     _, gap = _temporal(1, max_gap_s)
     seq = _integer(seq, "sequence")
     raw_dir = str(raw_dir)
@@ -308,7 +312,7 @@ def frame_from_snapshot(raw_dir, profile, seq, previous=None, session_id=None, *
             cross_view = previous.get("krizove_kluce") if adjacent else None
             if not adjacent or not previous["quality"]["behavior_valid"]:
                 previous = None
-    vector, state, notes = vektor_snimky(raw_dir, str(profile), seq, previous,
+    vector, state, notes = vektor_snimky(raw_dir, str(profile), seq, previous, cursor=cursor,
                                          predch_krizove=cross_view, min_bin_pages=min_bin_pages)
     ids, local = perbin_zo_sidecaru(sidepath)
     quality = deepcopy(state["quality"])
