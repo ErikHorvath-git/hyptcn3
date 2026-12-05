@@ -1,0 +1,9 @@
+# commit 7f24f424a499aa5126746b48501710e5e9b31dcb
+# date 2026-12-05T14:01:14Z
+# host debian
+# git status --porcelain (only this evidence directory, when clean):
+#   ?? data/results/g0_20261205T112225Z/
+# command nice -n 19 .venv/bin/python -B -m pytest -q -p no:cacheprovider scripts/tests/test_audit_probes.py
+........................................................                 [100%]
+56 passed in 64.88s (0:01:04)
+exit 0
