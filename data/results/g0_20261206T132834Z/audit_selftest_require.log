@@ -1,0 +1,8 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T16:03:34Z
+# host debian
+# git status --porcelain (only this evidence directory, when clean):
+#   ?? data/results/g0_20261206T132834Z/
+# command nice -n 19 .venv/bin/python -B -c from scripts.audit_selftest import require_selftest; d = require_selftest("config/collection-v5.json"); print({k: d[k] for k in ("date", "commit", "n", "passed", "protocol_sha256", "measurement_sha256", "cases_sha256")})
+{'date': '2026-12-06T12:11:04+00:00', 'commit': 'b29357ce1b2b7f8b2bd714d7bb83db9f21997a12', 'n': 246, 'passed': True, 'protocol_sha256': '97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55', 'measurement_sha256': 'cf2e1ca08bece6aad606a2db225072729c6958c0ba6d21103b71523c88d4e97d', 'cases_sha256': 'e1e10c7befe3b81dcfd6ba2200e7663e9688b9a6e0459adb53911be5a5f657a8'}
+exit 0

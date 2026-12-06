@@ -1,0 +1,79 @@
+{
+ "schema": "hyptcn3/g0-copy/1",
+ "commit": "ca5b6f23bca606e372312906958ce552acedf7bf",
+ "date": "2026-12-06T17:31:36+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G0 record",
+ "command": "dokazy/G0/overenie.py /home/eh/hyptcn3-logs/v5/dokazy/G0/overenie11/vysledok.json /home/eh/hyptcn3-logs/v5/dokazy/G0/overenie11.json data/results/overenie_G0_20261206T173136Z.json",
+ "n": 7,
+ "source": "/home/eh/hyptcn3-logs/v5/dokazy/G0/overenie11/vysledok.json",
+ "source_sha256": "d3d3dbc8de0546e45e5935bfecd13503f450447cde6436568f4156c413e4403e",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "tests": "confirmed",
+   "protocol_selfcheck": "confirmed",
+   "audit_selftest": "confirmed",
+   "corpus_to_training": "confirmed",
+   "analysis_plan_bound": "confirmed",
+   "test_sealed": "confirmed",
+   "audit_probes_reproduced": "confirmed"
+  },
+  "findings": [
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "The ROOTS_RULE text says the root on turn is 'guarded and named in the state' before every capture. The code guards it but does not name it. The text also says 'the record of G4 names the mode' below the floor (FLOOR_RULE), and the lead asked for that in Q118 ('Ktorá z dvoch možností platí, napíš do záznamu G4'). gates.campaign_values does not write archive_floor into values.campaign. The mode is bound only indirectly, through campaign_sha256 (campaign.json holds archive_floor.mode features_only).",
+    "evidence": "scripts/campaign.py:892 calls root_on_turn(manifest, ...) and throws the result away. No update_state carries the root (grep root_on_turn finds only 892, 930 and 2566). campaign_values in my probe gave the keys ['archive_roots','campaign_sha256','directory','id','plan_sha256','protocol_sha256','rule'], with no archive_floor.",
+    "suggested_fix": "Either write the root on turn into the state (update_state ..., archive_root=root['name']) and add archive_floor to values.campaign, or correct both rule texts. The executor can also name the mode in the evidence of the G4 record. Nothing here sits on a request's path or changes the audit."
+   },
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "g2_estimate (DISK_RULE) says 'every condition refused by name', but there are two gaps. A record in zaznamy/g2-*.json that is not valid JSON stops init with a bare JSONDecodeError that does not name the file. A record that parses as JSON but is not an object is skipped silently, never refused. Separately, the estimate reads protocol.json from each session_dir under data/diagnostics/G2, so a cleanup after the G2 and G1 records that removes those directories would make init refuse. That refusal is by name and safe.",
+    "evidence": "Probe on a scratch copy of the 27 records: adding '{broken' gave 'JSONDecodeError Expecting property name enclosed in double quotes: line 1 column 2 (char 1)', with no file named. With '[1,2]' instead, the estimate counted 6 sessions as before. On the real directory, g2_estimate(dokazy/G2, 7feb2b06..., p, 'zstd') gave 6 sessions (e09-3, e11-2, e13-2, e08-2, e10-2, e12-2), session_bytes 52660619888 = ceil(43883849906 x 1.2) and archive_bytes 13410333040 = ceil(11175277533 x 1.2). It refused code cf2e1ca0, a malformed code and compression none, each by name.",
+    "suggested_fix": "In g2_estimate, read each record inside try/except (OSError, ValueError) and refuse with record.name. Refuse a record that is not an object, or one with another schema, by name instead of skipping it. Keep the G2 session directories (or their protocol.json) until init has run."
+   },
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "The lead's answers do not cover a continuation, and the rules do not say what happens there. initialize() freezes a new g3b_inline (the same first ceil(0.3 x groups) groups of the full plan) in every campaign of mode campaign, continuations included. A continuation therefore opens its inline G3b again, even after its predecessor wrote g3b_inline.json failed. Its G3B_INVALID count starts at zero, because rejections() reads only its own directory, while the denominator stays the 42 planned trial sessions, including the groups it took over. The count of EARLY_STOP_RULE, by contrast, runs on across a continuation. This does not weaken the audit, and a continuation already needs the lead's written cause (CONTINUATION_RULE).",
+    "evidence": "scripts/campaign.py initialize (lines 1395 to 1397) sets g3b_inline whenever mode == 'campaign', with no check of manifest['continues']. g3b_invalid_stop counts rejections(directory) of the campaign's own directory. g3b_inline_passed counts taken-over sessions as finished (finished() includes taken_over).",
+    "suggested_fix": "State the continuation case in G3B_INLINE_RULE and G3B_INVALID_RULE. Either carry the predecessor's g3b_inline outcome and its counted rejections over, or record that a continuation opens a new inline G3b, and ask the lead which applies."
+   },
+   {
+    "criterion": "tests",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "NOT_EVALUATED_RULE admits an item that has no 'passed' key at all, not only {passed: null}, because item.get('passed') is None. The rule text and row 35 name {passed: null, ...}. The verdict is still exact, so the item is never counted as passed.",
+    "evidence": "gates.problems on a G2 record whose controls_paired is {'not_evaluated': NOT_EVALUATED_RULE, 'evidence': 'x'} with verdict not_evaluated gave []. The other cases were all refused: the text with one trailing space, passed False, blank evidence, a passed item given the verdict not_evaluated, the rule used for event_effects or at G0, and the verdict not_evaluated at G1.",
+    "suggested_fix": "Require 'passed' in item and item['passed'] is None in not_evaluated()."
+   }
+  ],
+  "checked": [
+   "Bindings. My tree is at ca5b6f2 with a clean status. measurement_sha256 is cf2e1ca0... from 122 sources, and measurement_dirty() is []. measurement_sha256_at gives 7feb2b06 for b87f199, 6310c03 and f50de98, and cf2e1ca0 for b29357c, 31c6f67 and ca5b6f2, so only B26 changes the measurement code. The G0 protocol hash is fc50f389..., the same as the ninth record. The file bytes hash to 97c650d5... is_measurement: campaign.py and collection_archive.py are True; gates.py, campaign_report.py, host_periods.json, audit_probes.py, skuska/ and lab/tests are False. B26 changes only lab/tests in lab/, and none of the 15 files of collection.lab_files() changes.",
+   "The record as gates.py writes it. gates.write_record into a scratch directory, with kriteria11.json and a stand-in verification where every verdict is confirmed, gave: commit ca5b6f2, protocol fc50f389, measurement cf2e1ca0, harness 480616b3, problems []. status then showed G0 passed and G3a/G3b dropped. All 30 evidence paths exist in the main repository. gates.status on the main data/results gives G0 'measurement code changed since the record', G1/G2/G4 to G6 no record, and G3a/G3b dropped. check_claims.sh --json-hlavicky with VMIC_RESULTS_DIR set to the main data/results reports clean headers, the final evidence directory with its wrapped b10 JSON files included.",
+   "Evidence logs. All 14 logs and MANIFEST.log start with '# commit ca5b6f2...', show only '?? data/results/g0_20261206T132834Z/' and end with 'exit 0'. pytest.log: 7012 passed, 41 skipped, matching PRIRUCKA (7012/41/7053). check_claims.log: clean, 295 files. Both selfcheck logs end with passed true; selfcheck_errors: 112 passed. The row files name rows 13 (R1), 12 (M9) and 10 (M5). The copy of g0_dokazy.sh equals dokazy/G0/g0_dokazy11.sh and differs from g0_dokazy10.sh only in the header comment and the copies' command string. The 17 copied b10 files match their sources by sha256. ids.json, pred_runs.json and pred_later.json equal their sources in values and source_sha256.",
+   "audit_selftest. require_selftest accepts audit_selftest_20261206T121104Z.json (commit b29357c, n 246, measurement cf2e1ca0, protocol 97c650d5, cases e1e10c7b). Its cases, clean, summary, unreachable and replaced equal those of audit_selftest_20261205T100522Z (B25), so the audit refuses exactly what it refused before. I reran scripts/audit_selftest.py on my tree (265 s, --out to scratch). It equals the record in every field but command, commit, date, protocol path and seconds.",
+   "The audit and the capture. collection.py adds only invalid_rows_outside_events, computed with marked_rows_by_type over the same times, windows and types. The invalid seq are a subset of flagged_seq (features/acceptance.py:171), so the new call cannot raise where the old one did not. It is null in the same branch as marked_rows_outside_events. Nothing in the audit or acceptance reads it; only campaign.py invalid_rows_entry does. collection_archive.floor_session is new and runs only from campaign.archive_capture below the floor. Captures and refusals are unchanged.",
+   "Dropped stages. status adds a row {passed: None, dropped} for G3a and G3b that does not set open_before. require passes over rows that carry 'dropped'. write_record refuses G3a and G3b by name before anything else. main status exits 0 on passed or dropped rows. The only other gate users: collection.SESSION_GATES (campaign G5, rehearsal G3a, so G0 to G2), tcn/finalne GATES (generalka G3a, final G6) and skuska/g2 (G1). tcn/hodnoty checks only the stage_binding of earlier stages and needs no G3a or G3b record. No code reads a record of G3a or G3b.",
+   "G4 and the start (Q121, Q123). INIT_STAGES campaign is require('G4'), i.e. G0 to G2; START_STAGES campaign is require('G5'), i.e. G0, G1, G2 and G4. execute and launch both call require_campaign(directory). write_record refuses G4 without a campaign and any other stage with one. Probes of campaign_values refused mode rehearsal, empty archive_roots, a protocol.json differing by one byte and a directory missing its files, each by name. require_campaign admitted the named campaign and chains B->A and C->B->A. It refused an unnamed campaign, a link with a wrong sha256, the named campaign after a one-byte change, a chain through it, and a missing G4. values.campaign is read wholly from the directory.",
+   "Inline G3b. trial_groups is ceil(Fraction('0.3') x groups) in order of first appearance: 1, 3, 9, 10, 11, 44 groups give 1, 1, 3, 3, 4, 14; 44 groups give 42 trial sessions. The groups, the share and invalid_share are frozen in campaign.json. g3b_inline_passed writes passed only when finished() holds for every planned row of the trial groups, once, by write_new. g3b_inline_failed is called in begin_ending, i.e. at every ending (operator stop, early stop, g3b_invalid, limit, error, launch invalid), with its kind and cause, once.",
+   "G3B_INVALID_RULE. invalid_outside probes: an audit rejection with no entry, codes None or outside null counts; outside 0, codes [] or capture_incomplete does not. g3b_invalid_stop on a scratch directory: 6 counted rejections plus one outside the trial groups and one with every row inside gave None; a 7th (outside null) gave count 7 of 42 with share 0.15. A decided g3b_inline.json gives None. The comparison is len <= Fraction('0.15') x planned. The stop calls begin_ending('stopped') with detail g3b_invalid, which writes g3b_inline failed. early_stop_record reads RESUME_TRIGGERS, so run and launch need --cause. early_stop_restart still reads only the early_stop key, so the restart point stays.",
+   "START_RULE. take_audit_lock is the only place the lock is taken. KeptLock.held takes it only when fd is None, and line 3851 (the index) follows an unconditional kept.release(), so the lock is never taken twice in one process. The fd is non-inheritable. The lock is kept after the held block, through the next wait, capacity guard, group start and capture. It is let go once due = monotonic() + warmup_s + 120 is reached (run_child calls the guard every 2 s), after the capture, before every pause of wait_for_earlier_roles, after the loop, and in finally (return, stop request, error). The only cross-VM wait in campaign.py is the role wait, so no deadlock. The audit, the protocol and the capture are unchanged.",
+   "Roots and floor. v5_roots takes each root of ARCHIVE_ROOTS once, refuses unknown, repeated or missing roots, and refuses --archive-on-system-disk under schema 3. Each root is frozen in order with mount_identity, reserve_bytes (usb min_free_gib, hdd 100 GiB) and dir. root_on_turn guards every root in order before testing free >= original bytes + reserve, so a missing root stops the run. session_root continues an interrupted archive. The root and destination go into the checkpoint or rejection record (archive_entry), and archive_dest and campaign_report read them back. Below every floor, an incomplete capture without an audit raises and keeps its raw data. floor_session checks the session and campaign ids, the audit's session_dir, the features sha256, a real raw/, the audited files present with their source_sha256, and the vmicd set. Only then does it write raw-floor.json (write_new: fsync, link, dir sync) and delete the audited files. archive_session's reclaim is unchanged, and nothing else deletes raw data.",
+   "Findings of the ninth verification. Row 33 of ODCHYLKY records the third deferral with its reason and the window, and LimitNPROC stays. The new lab tests kill all three mutants on a scratch export: the ramp touched at once and then slept (test_the_ramp_touches_one_step_at_a_time fails), the pause drawn once, and the pause counted from the start of a report (the new worker test fails on both). The unmutated export passes 3 of 3.",
+   "Registers. Every source line in scripts/host_periods.json points at its loop (campaign.py 1094 'while True' lock wait, 1173, 1865, 2015, 2526, 3679, 3718). Every cited line in audit_probes.py holds its text (rows 1, 5, 14, 15 and 18 re-pointed). Q119 (skuska/g2.py and parita.py --archive) is outside the measurement code.",
+   "Principle (Q89 to Q93). Nothing in the diff sits on a request's path: no timeout, queue, pool or limit of the lab or generator was added, and lab/ is unchanged but tests.",
+   "Tests on my tree (--basetemp in scratch, deleted after each run). 97 files that import a changed module (52 at import), name a changed file or path, or read a changed register: scripts/tests 3099 passed; skuska/tests and lab/tests 556 passed; features, safeguard, tcn, TCN-gui and guestparse 1518 passed and 9 skipped. tcn/tests/test_prijatie_session.py 1384 passed. scripts/tests/test_order_share_c4.py 1 passed (33:55). My tree's git status stayed clean."
+  ],
+  "unverified": [
+   "Nothing was run against a deployed lab, a real campaign directory, a mounted /mnt/archiv or a real floor case. Roots, floor, START_RULE and inline G3b were judged from the code, the tests and the scratch probes above.",
+   "The 9 skips in my batch of features, safeguard, tcn, TCN-gui and guestparse were not itemised. The suite in the evidence skips 41 for environment reasons (no display, no real full snapshot).",
+   "Whether lab-vs-code classification of audit rejections during the inline G3b, which the lead's 'chyba kódu' asks for, can be done from records alone was not judged. The code replaces every audit rejection as before and leaves the classification to the executor and lead."
+  ]
+ }
+}
