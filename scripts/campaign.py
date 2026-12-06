@@ -46,6 +46,7 @@ from datetime import datetime, timezone
 import fcntl
 from fractions import Fraction
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -62,8 +63,9 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts import collection, protocol_v5
-from scripts.collection_archive import (ZSTD, ZSTD_COMPRESS, archive_session, digest, guard_mount, mount_identity,
-                                        now, read_json, sync_dir, verify_archive, write_new)
+from scripts.collection_archive import (FLOOR_RECORD, ZSTD, ZSTD_COMPRESS, archive_session, digest, floor_session,
+                                        guard_mount, mount_identity, now, read_json, sync_dir, verify_archive,
+                                        write_new)
 
 BASE = ROOT / "data/campaigns"
 COLLECTIONS = ROOT / "data/collections"
@@ -81,6 +83,10 @@ RETRY_PAUSE_S = 60
 WAIT_POLL_S = 10
 # Runners of one campaign are launched one after another; a runner that is not up yet is not a stopped one.
 START_GRACE_S = 120
+# START_RULE (package B26, the executor's answer to Q124): how long past the capture's warmup_s a runner keeps the audit
+# lock over the start of its next capture: the start of the collector (in G2 it held its 2.6 GB with mlock within 20 s)
+# and its first full snapshot (written in at most 54 s in G2).
+START_GUARD_S = 120
 
 # ------------------------------------------------------------------ protocol v5 (package B9a, agent K)
 
@@ -120,20 +126,89 @@ PILOT_RULE = (
     "the start of every session (scripts/collection.py run, decision D13), and the host's vm.swappiness is frozen in "
     "the runtime that verify_frozen compares; schemas 1 and 2 keep the accepted pilot")
 DISK_RULE = (
-    "decision D12 and the skeleton's section 5 (Disk), design B9a 1.3 item 3: under protocol schema 3 one session is "
-    "estimated by the largest accepted session so far, its working bytes (bytes of its archive manifest) and its "
-    "archive bytes (stored_bytes), each the largest recorded in attempts/*.done.json; in mode campaign init "
-    "--estimate-from seeds both with the largest accepted session of an ended rehearsal of the protocol (frozen in "
-    "campaign.json as disk_estimate.seed), in mode rehearsal there is no seed, so before its first accepted session "
-    "only min_free_gib is checked; the working disk must hold min_free_gib, this VM's next session and the part of "
-    "every other VM's current session not written yet; the archive disk min_free_gib and the archive bytes of every "
-    "session still to capture: the assignments not finished and, in mode campaign, the replacements its limit still "
-    "allows (D12 counts the campaign with its replacements); init refuses a campaign that does not fit; schemas 1 and "
-    "2 keep the estimate of the pilot")
+    "decision D12 and the skeleton's section 5 (Disk), design B9a 1.3 item 3, and package B26 (the lead's skeleton of "
+    "G4 and G5, answers to Q118 and Q121): under protocol schema 3 one session is estimated by the largest accepted "
+    "session so far, its working bytes (bytes of its archive manifest) and its archive bytes (stored_bytes), each the "
+    "largest recorded in attempts/*.done.json; in mode campaign init --estimate-from seeds both (frozen in "
+    "campaign.json as disk_estimate.seed), with the largest accepted session of an ended rehearsal of the protocol or, "
+    "since stage G3 is cancelled, with the largest of the counted deck sessions of G2 on the measurement code that "
+    "--estimate-code names (the records of python -m skuska.g2 block), each times G2_ESTIMATE_MARGIN; in mode "
+    "rehearsal there is no seed, so before its first accepted session only min_free_gib is checked; the working disk "
+    "must hold min_free_gib, this VM's next session and the part of every other VM's current session not written yet; "
+    "the archive is checked per session and root (ROOTS_RULE), and the room of the whole campaign on one archive disk "
+    "is no longer required (Q118); below the floor of every root FLOOR_RULE applies; schemas 1 and 2 keep the "
+    "estimate of the pilot")
 STAGES_RULE = (
     "skeleton row stupne, design B9a 1.3 item 4: a campaign of mode campaign starts only on valid readiness records of "
-    "G0 to G4 (scripts/gates.py require(..., 'G5')), a rehearsal on G0 to G2 (require(..., 'G3a')), each also on a "
-    "passed self-test of the audit checks (scripts/audit_selftest.py require_selftest); init, launch and run check them")
+    "G0, G1, G2 and G4 (scripts/gates.py require(..., 'G5'), which passes over G3a and G3b, dropped since package B26 "
+    "by scripts/gates.py DROPPED_RULE), a rehearsal on G0 to G2 (require(..., 'G3a')), each also on a passed "
+    "self-test of the audit checks (scripts/audit_selftest.py require_selftest); launch and run check them, and so "
+    "does init of a rehearsal; init of mode campaign checks the stages before G4 (require(..., 'G4'): G0, G1 and G2) "
+    "and the self-test, because the record of G4 names the campaign it freezes (package B26, the lead's answers to "
+    "Q121 and Q123, scripts/gates.py CAMPAIGN_RULE), and launch and run of mode campaign refuse a campaign that the "
+    "valid record of G4 does not name and does not continue (scripts/gates.py require_campaign)")
+ROOTS_RULE = (
+    "package B26 (the lead's skeleton of G4 and G5, answers to Q118 and Q121): under protocol schema 3 a campaign "
+    "archives to the roots of ARCHIVE_ROOTS in their order, constants of this file and not of the protocol (Q121): "
+    "usb, the archive disk, with the protocol's min_free_gib as its reserve, then hdd, on the system disk, above its "
+    "floor of 100 GiB; init takes the path of each root once (--archive-root NAME=DIR: an unknown name, a root given "
+    "twice or one missing is refused by name, and so is --archive-on-system-disk, since the constant says which root "
+    "lies on the system disk) and freezes in campaign.json, per root in that order, its name, its path, the identity "
+    "of its disk (mount_identity: target, type, UUID), its reserve in bytes and its directory <root>/campaigns/<name>; "
+    "the first root holds the campaign's frozen files, its index, its corpus and its closing record; at the archive of "
+    "a session its root is the first that keeps its reserve after the session's original bytes (the bound that "
+    "collection_archive.publish_archive checks, since the compressed size is unknown in advance), every root before it "
+    "guarded first, so that a missing root on turn stops the run and never sends the session to the next root; the "
+    "root and the destination go into the session's checkpoint attempts/<session>.done.json, or its rejection "
+    "record, from which every later reader takes them; before every capture the root on turn by the estimate "
+    "(DISK_RULE) is guarded and named in the state")
+FLOOR_RULE = (
+    "package B26 (the lead's skeleton of G4 and G5, answer to Q118 point 2): below the floor of every root (no root "
+    "keeps its reserve after the session's original bytes) a session that the campaign audited keeps its features "
+    "only (FLOOR_MODE): its audit record and its feature archive stay on the working disk, made by the extractor the "
+    "training reads (the audit's features; extractor_sha256 frozen in campaign.json), and "
+    "collection_archive.floor_session writes the record raw-floor.json with the sha256 of every raw file, checked "
+    "against the audit's source_sha256, and of the features, checked against its features_sha256, before it deletes "
+    "the raw files; the checkpoint states the archive none (floor) with the record's sha256; a capture "
+    "that ended incomplete (no audit, no features) is never deleted below the floor: the run stops by name and its raw "
+    "data stay; the record of G4 names the mode")
+G3B_INLINE_RULE = (
+    "package B26 (the lead's skeleton of G4 and G5, answer to Q118 point 2, on POKYNY_SKRATENIE point 5): G3a and G3b "
+    "are dropped (scripts/gates.py DROPPED_RULE), and in a campaign of mode campaign the first ceil(G3B_INLINE_SHARE x "
+    "the number of groups of the plan) groups in the order of the plan are its trial groups, frozen in campaign.json "
+    "(g3b_inline.groups); once every session of the trial groups is finished (accepted and archived, or taken over), "
+    "the runner that finished the last one writes g3b_inline.json, passed with the time; an ending of the campaign "
+    "before then (stopped, paused or invalid: an error of the code, the operator's stop, an early stop, the exhausted "
+    "limit of replacements) writes it failed with the ending's kind and cause, once and for good: the campaign stays "
+    "as that ending leaves it (a stopped one resumes by RESUME_RULE), and the executor asks the lead before it runs "
+    "again (a question to the lead, whose answer the records of G5 cite); a rejection by the audit for a cause of the "
+    "lab is replaced as before (REPLACEMENT_RULE) and fails nothing by itself (G3B_INVALID_RULE counts those for "
+    "invalid rows outside the event windows); the sessions of the trial groups count")
+G3B_INVALID_RULE = (
+    "the lead's answer to Q127 (2026-12-06T11:35Z: inline G3b gets this criterion besides G3B_INLINE_RULE): while the "
+    "inline G3b of a campaign of mode campaign is undecided (no g3b_inline.json), after every rejection by its audit "
+    "the runner counts, over the rejection records of every VM, the rejected sessions of the trial groups whose audit "
+    "refused invalid rows (a code invalid_rows:...) and found one of them or more inside no event window "
+    "(values.invalid_rows_outside_events, scripts/collection.py marked_rows_record: every row of a session without "
+    "events lies inside none), a record that cannot tell it counted as well; when that number exceeds the share "
+    "g3b_inline.invalid_share of campaign.json (G3B_INVALID_SHARE) of the planned sessions of the trial groups, the "
+    "campaign ends stopped, its cause naming the number, the planned sessions, the share and the rejected sessions, "
+    "g3b_inline.json is written failed with it (G3B_INLINE_RULE), and the executor asks the lead before the campaign "
+    "runs again: run and launch need the written cause of RESUME_RULE (the lead's answer), the stop and the resume "
+    "are deviations of the records as for an early stop, and the restart point of the count of EARLY_STOP_RULE stays "
+    "where it was; an early stop of the same audit is a second trigger beside it. The executor's reading of the lead's "
+    "'more than 15 % of the sessions', approved by the lead 2026-12-06T12:00Z (the stricter of two readings): of the "
+    "planned sessions of the trial groups, checked after every rejection, and a rejection counts when one of its "
+    "invalid rows lies outside the windows")
+START_RULE = (
+    "package B26 (the executor's answer to Q124, approved by the lead 2026-12-06T11:35Z): the runner that "
+    "ends the archive of a session keeps the audit lock (audit_lock) over its next group start and capture until "
+    "warmup_s + START_GUARD_S after that capture began, so that no audit or archive of another VM begins between the "
+    "end of the archive and the start of the next collector (G2, e11-2: a collector that started 124 s after the other "
+    "VM's audit began left the host monitor a gap of 2.614 s, which the audit refuses); it lets the lock go earlier "
+    "when the capture ends, before it waits for the roles of another VM (ORDER_RULE: that VM needs the lock to finish "
+    "them) and when the run ends; the audit, the protocol and the capture are unchanged, and so is the state of a "
+    "runner held at the lock")
 REPLACEMENT_RULE = (
     "proposal 7.3, skeleton row náhrada, design B9a 1.3 item 5: replacement n of a planned session (ID <plan "
     "session>-r<n>) is attempt n + 1 of its row, drawn by protocol_v5.replacement in the campaign's mode: the same VM, "
@@ -296,7 +371,8 @@ RESUME_RULE = (
     "HARNESS chapter 7 (a met stop rule is a stop and a question), skeleton section 5, F6 of the verification of "
     "B9b and the lead's answer to Q24 (2026-11-24): when the last recorded ending of a campaign of protocol schema 3 "
     "is a stopped ending with an early stop "
-    "among its triggers (EARLY_STOP_RULE), run and launch are refused by name unless a written cause already "
+    "among its triggers (EARLY_STOP_RULE), or since the lead's answer to Q127 a stop of the inline G3b "
+    "(G3B_INVALID_RULE, a stop rule as well), run and launch are refused by name unless a written cause already "
     "answers that record, or the command carries --cause TEXT, the written analysis of the stop; the campaign resumes "
     "only when that analysis finds no cause in the measurement code or the lab and their frozen hashes are unchanged: "
     "answer_early_stop compares the frozen measurement code and lab first (frozen_hashes, INVALID_RULE), and after a "
@@ -361,7 +437,8 @@ RULES = {"order": ORDER_RULE, "mode": MODE_RULE, "pilot": PILOT_RULE, "disk": DI
          "replacement": REPLACEMENT_RULE, "limit": LIMIT_RULE, "group_start": GROUP_START_RULE, "seal": SEAL_RULE,
          "frozen_tree": FROZEN_TREE_RULE, "ending": ENDING_RULE, "pause": PAUSE_RULE,
          "continuation": CONTINUATION_RULE, "invalid": INVALID_RULE, "early_stop": EARLY_STOP_RULE,
-         "resume": RESUME_RULE, "interleave": INTERLEAVE_RULE, "grids": GRID_RULE}
+         "resume": RESUME_RULE, "interleave": INTERLEAVE_RULE, "grids": GRID_RULE, "roots": ROOTS_RULE,
+         "floor": FLOOR_RULE, "g3b_inline": G3B_INLINE_RULE, "g3b_invalid": G3B_INVALID_RULE, "start": START_RULE}
 # ENDING_RULE: the endings of a record's name, with the design's Slovak names.
 ENDINGS = {"complete": "úplná", "paused": "pozastavená", "stopped": "zastavená", "invalid": "neplatná",
            "closed": "uzavretá operátorom"}
@@ -384,8 +461,21 @@ COMPLETE_CAUSE = ("every planned session is accepted: archived here, or taken ov
 # FROZEN_TREE_RULE: the two status columns of git status --porcelain of a record of this campaign: new (untracked or
 # added) or modified.
 RECORD_CODES = ("??", "A ", "AM", " M", "M ", "MM")
-# STAGES_RULE: the stage gates.require checks before (every stage up to the one before it) by the campaign's mode.
-START_STAGES = {"campaign": ("G5", "G0 to G4"), "rehearsal": ("G3a", "G0 to G2")}
+# STAGES_RULE: the stage gates.require checks before (every stage up to the one before it) by the campaign's mode, at
+# launch and run (START_STAGES) and at init (INIT_STAGES: mode campaign before the record of G4, which names it).
+START_STAGES = {"campaign": ("G5", "G0, G1, G2 and G4"), "rehearsal": ("G3a", "G0 to G2")}
+INIT_STAGES = {"campaign": ("G4", "G0, G1 and G2"), "rehearsal": ("G3a", "G0 to G2")}
+# ROOTS_RULE, FLOOR_RULE, DISK_RULE and G3B_INLINE_RULE (package B26, the lead's answers to Q118 and Q121: constants of
+# the measurement code, frozen in campaign.json): the archive roots in their order, each (name, reserve in GiB or None
+# for the protocol's min_free_gib, whether it lies on the system disk); the mode below the floor and the checkpoint's
+# word for it; the margin of the estimate from G2; the share of trial groups and the file of their outcome.
+ARCHIVE_ROOTS = (("usb", None, False), ("hdd", 100, True))
+FLOOR_MODE = "features_only"
+FLOOR = "none (floor)"
+G2_ESTIMATE_MARGIN = 1.2
+G3B_INLINE_SHARE = 0.3
+G3B_INLINE = "g3b_inline.json"
+G3B_INVALID_SHARE = 0.15  # G3B_INVALID_RULE (the lead's answer to Q127), frozen in campaign.json as well.
 # GROUP_START_RULE: the labctl verbs of the start of a group, in order, each with its timeout in seconds (the
 # executor's judgment: an outer bound above the bounds scripts/labctl.py and lab/guest_state.py set for the step, so
 # that labctl ends a stuck step with its own reason first: the wait for the domain shut off, STOP_TIMEOUT_S 180 s; the
@@ -475,7 +565,17 @@ def session_dir(manifest, row):
     return COLLECTIONS / manifest["id"] / row["vm"] / row["session_id"]
 
 
-def archive_dest(manifest, row):
+def archive_dest(manifest, row, directory=None):
+    """Where the archive of the session of `row` lies: under ROOTS_RULE (package B26) the destination its checkpoint
+    or its rejection record in `directory` names (None below the floor, FLOOR_RULE), else <archive_dir> of the
+    campaign's one root."""
+    if directory is not None and manifest.get("archive_roots"):
+        for path in (Path(directory) / "attempts" / (row["session_id"] + ".done.json"),
+                     rejection_file(Path(directory), row["session_id"])):
+            if path.exists():
+                record = read_json(path)
+                if "destination" in record:
+                    return None if record["destination"] is None else Path(record["destination"])
     return Path(manifest["archive_dir"]) / "collections" / row.get("vm", "") / row["session_id"]
 
 
@@ -765,8 +865,14 @@ def largest_session(directory, manifest):
 
 
 def v5_capacity_guard(manifest, p, directory):
-    """DISK_RULE for the next session of this VM (manifest: the VM's view), and at init for the whole campaign."""
-    guard_mount(manifest["archive_root"], manifest["archive_mount"])
+    """DISK_RULE for the next session of this VM (manifest: the VM's view), and at init for the whole campaign: the
+    working disk for the next session; the archive per session and root (ROOTS_RULE, package B26): the root on turn
+    for the working bytes of one session, every root up to it guarded, and below the floor of every root FLOOR_RULE
+    (no refusal). A campaign frozen without roots keeps its one root and the room of every session still to
+    capture."""
+    roots = manifest.get("archive_roots")
+    if not roots:
+        guard_mount(manifest["archive_root"], manifest["archive_mount"])
     reserve = p["min_free_gib"] * 2**30
     largest = largest_session(directory, manifest)
     working = archived = 0
@@ -782,9 +888,76 @@ def v5_capacity_guard(manifest, p, directory):
     if shutil.disk_usage(COLLECTIONS).free < working + reserve:
         raise ValueError(f"insufficient working space for the next session: {working + reserve} bytes needed "
                          "(scripts/campaign.py DISK_RULE)")
+    if roots:  # ROOTS_RULE: the archive is decided per session at its archive; here the roots up to the one on turn.
+        root_on_turn(manifest, largest["session_bytes"] if largest is not None else 0)
+        return
     if shutil.disk_usage(manifest["archive_root"]).free < archived + reserve:
         raise ValueError(f"insufficient archive space for the sessions still to capture: {archived + reserve} bytes "
                          "needed (scripts/campaign.py DISK_RULE)")
+
+
+def root_specs(p):
+    """ROOTS_RULE: [(name, reserve in bytes, on the system disk)] of ARCHIVE_ROOTS in their order, under protocol p."""
+    return [(name, (p["min_free_gib"] if gib is None else gib) * 2**30, system) for name, gib, system in ARCHIVE_ROOTS]
+
+
+def v5_roots(values, p, name):
+    """ROOTS_RULE at init: the roots of the campaign `name` from the values of --archive-root NAME=DIR, each root of
+    ARCHIVE_ROOTS once, frozen in their order with the identity of their disks; every condition refused by name before
+    anything is made."""
+    names = [root for root, _, _ in ARCHIVE_ROOTS]
+    given = {}
+    for value in values or []:
+        root, sep, path = str(value).partition("=")
+        if not sep or not root or not path:
+            raise ValueError(f"--archive-root {value}: under protocol schema 3 each root is NAME=DIR, once for each of "
+                             f"{', '.join(names)} (scripts/campaign.py ROOTS_RULE)")
+        if root not in names:
+            raise ValueError(f"--archive-root {value}: unknown root {root}, the roots are {', '.join(names)} "
+                             "(scripts/campaign.py ROOTS_RULE)")
+        if root in given:
+            raise ValueError(f"--archive-root names the root {root} twice (scripts/campaign.py ROOTS_RULE)")
+        given[root] = Path(path).absolute()
+    missing = [root for root in names if root not in given]
+    if missing:
+        raise ValueError("--archive-root misses the root " + ", ".join(missing) + ": each of " + ", ".join(names)
+                         + " once (scripts/campaign.py ROOTS_RULE)")
+    return [{"name": root, "root": str(given[root]), "mount": mount_identity(given[root], allow_system=system),
+             "reserve_bytes": reserve, "dir": str(given[root] / "campaigns" / name)}
+            for root, reserve, system in root_specs(p)]
+
+
+def root_on_turn(manifest, needed):
+    """ROOTS_RULE: the first of the campaign's frozen roots that keeps its reserve after `needed` more bytes, every
+    root before it and itself guarded first (guard_mount: a missing root stops, it is never passed over); None below
+    the floor of every root (FLOOR_RULE)."""
+    for root in manifest["archive_roots"]:
+        guard_mount(root["root"], root["mount"])
+        if shutil.disk_usage(root["root"]).free >= needed + root["reserve_bytes"]:
+            return root
+    return None
+
+
+def original_bytes(session):
+    """The bytes of the regular files under a session directory, its symlinks not followed: what
+    collection_archive.publish_archive needs free above a root's reserve before it archives the session (ROOTS_RULE)."""
+    total = 0
+    for top, _, files in os.walk(session):
+        for name in files:
+            path = Path(top) / name
+            if not path.is_symlink() and path.is_file():
+                total += path.stat().st_size
+    return total
+
+
+def session_root(manifest, session):
+    """ROOTS_RULE: the root whose directory already holds an archive of `session`, published or staged (an
+    interrupted archive goes on where it began), else None."""
+    for root in manifest["archive_roots"]:
+        destination = Path(root["dir"]) / "collections" / manifest.get("vm", "") / session.name
+        if destination.exists() or destination.with_name(".partial-" + destination.name).exists():
+            return root
+    return None
 
 
 def ended(directory, manifest):
@@ -831,25 +1004,88 @@ def rehearsal_estimate(path, p, compression):
             "session_bytes": max(size[1] for size in sizes), "archive_bytes": max(size[2] for size in sizes)}
 
 
-def require_stages(protocol_path, mode):
-    """STAGES_RULE: the readiness records and the self-test a campaign of this mode starts on; ValueError by name."""
+G2_SESSION_SCHEMA = "hyptcn3/g2-session/1"  # DISK_RULE (package B26): the records of python -m skuska.g2 block.
+
+
+def g2_estimate(path, code, p, compression):
+    """DISK_RULE in mode campaign without a rehearsal (package B26, the lead's answer to Q118): the seed of the
+    estimate from the counted deck sessions of G2 on the measurement code `code`, the records <path>/zaznamy/g2-*.json
+    of python -m skuska.g2 block made on a clean tree of that code: the largest original bytes and the largest stored
+    bytes of their archives, each times G2_ESTIMATE_MARGIN, with the session of the largest; each record's session
+    must have run under a protocol of this campaign's shape (ESTIMATE_KEYS but the name, read from its protocol.json)
+    and archived with this campaign's compression; every condition refused by name."""
+    from scripts import gates  # Inside the function, as require_stages: gates imports collection.
+    path = Path(path).resolve()
+    if type(code) is not str or not re.fullmatch(r"[0-9a-f]{64}", code):
+        raise ValueError("--estimate-code names the measurement code of the sessions of G2 by its sha256, 64 hex "
+                         "digits of scripts/gates.py measurement_sha256 (scripts/campaign.py DISK_RULE)")
+    records = sorted((path / "zaznamy").glob("g2-*.json"))
+    if not records:
+        raise ValueError(f"--estimate-from {path}: no record of a session of G2 (zaznamy/g2-*.json)")
+    taken, codes = [], {}
+    for record in records:
+        doc = read_json(record)
+        v = doc.get("values") if type(doc) is dict else None
+        if (type(v) is not dict or doc.get("schema") != G2_SESSION_SCHEMA or v.get("kind") != "deck"
+                or v.get("counted") is not True or v.get("done") is not True or doc.get("commit_dirty") is not False):
+            continue
+        commit = doc.get("commit")
+        if commit not in codes:
+            codes[commit] = gates.measurement_sha256_at(commit) if type(commit) is str else None
+        if codes[commit] != code:
+            continue
+        archive = v.get("archive")
+        if (type(archive) is not dict or archive.get("compression") != compression
+                or type(archive.get("bytes")) is not int or type(archive.get("stored_bytes")) is not int):
+            raise ValueError(f"--estimate-from {path}: the session {v.get('session_id')} has no archive with this "
+                             f"campaign's compression {compression or 'none'} ({record.name})")
+        try:
+            shape = read_json(Path(v["session_dir"]) / "protocol.json")
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise ValueError(f"--estimate-from {path}: the protocol of the session {v.get('session_id')} cannot be "
+                             f"read ({type(error).__name__}: {error})") from None
+        differing = [key for key in ESTIMATE_KEYS if key != "name" and shape.get(key) != p.get(key)]
+        if differing:
+            raise ValueError(f"--estimate-from {path}: the session {v['session_id']} ran under another shape than "
+                             "this campaign: " + ", ".join(differing))
+        taken.append((record, v["session_id"], archive["bytes"], archive["stored_bytes"]))
+    if not taken:
+        raise ValueError(f"--estimate-from {path}: no counted deck session of G2 on the measurement code {code} "
+                         "from a clean tree")
+    largest = max(taken, key=lambda item: (item[3], item[2]))
+    return {"source": "g2", "directory": str(path), "measurement_sha256": code,
+            "records": {record.name: digest(record) for record, *_ in taken}, "accepted_sessions": len(taken),
+            "session": largest[1], "margin": G2_ESTIMATE_MARGIN,
+            "session_bytes": math.ceil(max(item[2] for item in taken) * G2_ESTIMATE_MARGIN),
+            "archive_bytes": math.ceil(max(item[3] for item in taken) * G2_ESTIMATE_MARGIN)}
+
+
+def require_stages(protocol_path, mode, directory=None):
+    """STAGES_RULE: the readiness records and the self-test a campaign of this mode is initialized on (no directory)
+    or starts on (its directory; in mode campaign also the record of G4 that names it, scripts/gates.py
+    require_campaign); ValueError by name."""
     from scripts import gates  # Inside the function, as scripts/collection.py: gates imports collection.
     from scripts.audit_selftest import require_selftest
-    stage, needed = START_STAGES[mode]
+    stage, needed = (INIT_STAGES if directory is None else START_STAGES)[mode]
     try:
         gates.require(gates.ROOT / "data/results", protocol_path, stage)
+        if directory is not None and mode == "campaign":
+            gates.require_campaign(gates.ROOT / "data/results", protocol_path, directory)
     except ValueError as error:
-        raise ValueError(f"a campaign of mode {mode} starts on valid readiness records of {needed}: {error}") from None
+        verb = "is initialized" if directory is None else "starts"
+        raise ValueError(f"a campaign of mode {mode} {verb} on valid readiness records of {needed}: {error}") from None
     require_selftest(protocol_path)
 
 
-@contextmanager
-def audit_lock(directory, **state):
-    """One audit/archive on the host at a time, over all VMs and campaigns.
+def take_audit_lock(directory, **state):
+    """One audit/archive on the host at a time, over all VMs and campaigns: the descriptor that holds the lock
+    (os.close lets it go).
 
     Feature extraction and the compressing archiver are the heavy host work
     between captures (CPU, memory, SSD and archive disk); two at once would
     load the other VM's running capture twice. Waits; interrupts end the wait.
+    A runner keeps it from an archive over the start of its next capture
+    (START_RULE, KeptLock).
     """
     COLLECTIONS.mkdir(parents=True, exist_ok=True)
     fd = os.open(COLLECTIONS / ".audit.lock", os.O_CREAT | os.O_RDWR, 0o644)
@@ -858,16 +1094,57 @@ def audit_lock(directory, **state):
         while True:
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
+                return fd
             except BlockingIOError:
                 if not waiting:
                     update_state(directory, status="running", stage="audit-wait", **state,
-                                 message="another VM's audit or archive is running")
+                                 message="another VM's audit, archive or start of a capture is running")
                 waiting = True
                 time.sleep(WAIT_POLL_S)
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+@contextmanager
+def audit_lock(directory, **state):
+    """take_audit_lock over the block, let go at its end."""
+    fd = take_audit_lock(directory, **state)
+    try:
         yield
     finally:
         os.close(fd)
+
+
+class KeptLock:
+    """START_RULE: the audit lock of a runner, kept from the end of an archive over the start of its next capture."""
+
+    def __init__(self):
+        self.fd = None
+
+    @contextmanager
+    def held(self, directory, **state):
+        """The lock over an audit and an archive, taken unless kept; kept after the block, let go if it raises."""
+        if self.fd is None:
+            self.fd = take_audit_lock(directory, **state)
+        try:
+            yield
+        except BaseException:
+            self.release()
+            raise
+
+    def release(self, due=None):
+        """Lets the lock go, at once or once time.monotonic() reaches `due`; nothing when it is not kept."""
+        if self.fd is not None and (due is None or time.monotonic() >= due):
+            os.close(self.fd)
+            self.fd = None
+
+    def until(self, due, guard):
+        """run_child's guard of a capture: `guard`, then the lock let go once `due` is reached."""
+        def check():
+            guard()
+            self.release(due)
+        return check
 
 
 def pilot_reports(p, values):
@@ -947,12 +1224,22 @@ def v5_freeze(a, p, compression):
             raise ValueError(NULL_LIMIT)
         if a.estimate_from is None:
             raise ValueError("a campaign of mode campaign needs --estimate-from, the directory of an ended rehearsal "
-                             "of the protocol (scripts/campaign.py DISK_RULE)")
+                             "of the protocol or the directory of G2 with --estimate-code (scripts/campaign.py "
+                             "DISK_RULE)")
     elif a.estimate_from is not None:
         raise ValueError("--estimate-from belongs to mode campaign: a rehearsal estimates from its own accepted "
                          "sessions (scripts/campaign.py DISK_RULE)")
+    code = getattr(a, "estimate_code", None)
+    g2 = a.estimate_from is not None and (Path(a.estimate_from) / "zaznamy").is_dir()
+    if g2 and code is None:
+        raise ValueError("--estimate-from of the directory of G2 needs --estimate-code, the measurement code of its "
+                         "sessions (scripts/campaign.py DISK_RULE)")
+    if code is not None and not g2:
+        raise ValueError("--estimate-code belongs to --estimate-from of the directory of G2 (scripts/campaign.py "
+                         "DISK_RULE)")
     require_stages(a.protocol, mode)
-    seed = None if mode == "rehearsal" else rehearsal_estimate(a.estimate_from, p, compression)
+    seed = (None if mode == "rehearsal" else g2_estimate(a.estimate_from, code, p, compression) if g2
+            else rehearsal_estimate(a.estimate_from, p, compression))
     per_vm = {}
     for vm in vm_names(p):  # PILOT_RULE: the guest environment of every VM, recorded here (no pilot to take it from).
         view = collection.for_vm(p, vm)
@@ -964,6 +1251,97 @@ def v5_freeze(a, p, compression):
                           "measurement_sha256": gates.measurement_sha256(),
                           "measurement_files_sha256": collection.measurement_sources(),
                           "lab_sha256": collection.lab_sha256()}
+
+
+G3B_INLINE_SCHEMA = "hyptcn3/campaign-g3b-inline/1"  # G3B_INLINE_RULE: the outcome of the trial groups.
+
+
+def trial_groups(planned):
+    """G3B_INLINE_RULE: the first ceil(G3B_INLINE_SHARE x the number of groups) groups of the plan, in its order."""
+    groups = list(dict.fromkeys(row["group"] for row in planned["sessions"]))
+    return groups[:math.ceil(Fraction(str(G3B_INLINE_SHARE)) * len(groups))]
+
+
+def g3b_inline_passed(directory, manifest, vm):
+    """G3B_INLINE_RULE: once every session of the trial groups is finished, g3b_inline.json passed with the time,
+    written once (by whichever runner finishes the last one; the other finds it there)."""
+    inline = manifest.get("g3b_inline")
+    if not inline or (directory / G3B_INLINE).exists():
+        return
+    rows = [r for r in manifest["sessions"] if r["group"] in set(inline["groups"])]
+    if not all(finished(directory, manifest, r) for r in rows):
+        return
+    try:
+        write_new(directory / G3B_INLINE, {"schema": G3B_INLINE_SCHEMA, "passed": True, "date": now(), "vm": vm,
+                                           "groups": inline["groups"], "sessions": len(rows),
+                                           "rejections_by_cause": rejections_by_cause(directory),
+                                           "rule": G3B_INLINE_RULE})
+    except FileExistsError:
+        return  # The other runner wrote it first.
+    update_state(directory, vm=vm, status="running", stage="g3b-inline", message="inline G3b passed: every session "
+                 f"of the {len(inline['groups'])} trial groups is finished (scripts/campaign.py G3B_INLINE_RULE)")
+
+
+def g3b_inline_failed(directory, kind, cause):
+    """G3B_INLINE_RULE: an ending before every session of the trial groups is finished writes g3b_inline.json failed
+    with its kind and cause (once; a campaign without trial groups, or whose inline G3b is decided, writes nothing)."""
+    try:
+        inline = read_json(directory / "campaign.json").get("g3b_inline")
+    except (OSError, ValueError):
+        return
+    if not inline or (directory / G3B_INLINE).exists():
+        return
+    try:
+        write_new(directory / G3B_INLINE, {"schema": G3B_INLINE_SCHEMA, "passed": False, "date": now(),
+                                           "ending": kind, "cause": cause, "groups": inline["groups"],
+                                           "rule": G3B_INLINE_RULE})
+    except FileExistsError:
+        pass
+
+
+def invalid_rows_entry(values):
+    """G3B_INVALID_RULE: what the rejection record of an audit keeps of its invalid rows: the codes of the acceptance
+    verdict about them (invalid_rows:...; null when the verdict has no list of codes) and the count of them inside no
+    event window (values.invalid_rows_outside_events, null when the audit could not tell it)."""
+    codes = (values.get("acceptance") or {}).get("codes")
+    return {"codes": [code for code in codes if str(code).startswith("invalid_rows")] if type(codes) is list else None,
+            "outside_events": values.get("invalid_rows_outside_events")}
+
+
+def invalid_outside(record):
+    """G3B_INVALID_RULE: whether a rejection record counts: a rejection by the audit for invalid rows, one of them or
+    more outside the event windows; what the record cannot tell (no entry, no codes, no count) counts, never as none."""
+    if record.get("cause", "audit_rejected") != "audit_rejected":
+        return False
+    entry = record.get("invalid_rows")
+    if type(entry) is not dict or type(entry.get("codes")) is not list:
+        return True
+    outside = entry.get("outside_events")
+    return bool(entry["codes"]) and (type(outside) is not int or outside > 0)
+
+
+def g3b_invalid_stop(directory, manifest):
+    """G3B_INVALID_RULE: while the inline G3b of the campaign is undecided, {count, sessions, share, rejected} when more
+    than the frozen share of the planned sessions of its trial groups were rejected for invalid rows outside the event
+    windows (the rejection records of every VM), else None."""
+    inline = manifest.get("g3b_inline")
+    if not inline or (Path(directory) / G3B_INLINE).exists():
+        return None
+    if "invalid_share" not in inline:
+        raise ValueError("campaign.json names no g3b_inline.invalid_share (scripts/campaign.py G3B_INVALID_RULE)")
+    groups = set(inline["groups"])
+    planned = sum(row["group"] in groups for row in manifest["sessions"])
+    rejected = [r["session"] for r in rejections(directory) if r.get("group") in groups and invalid_outside(r)]
+    if len(rejected) <= Fraction(str(inline["invalid_share"])) * planned:
+        return None
+    return {"count": len(rejected), "sessions": planned, "share": inline["invalid_share"], "rejected": rejected}
+
+
+def g3b_invalid_cause(stop):
+    """G3B_INVALID_RULE: the sentence of its stop."""
+    return (f"inline G3b: {stop['count']} of the {stop['sessions']} planned sessions of the trial groups rejected for "
+            f"invalid rows outside the event windows ({', '.join(stop['rejected'])}), more than the share "
+            f"{stop['share']} of them (the lead's answer to Q127, scripts/campaign.py G3B_INVALID_RULE)")
 
 
 def initialize(a):
@@ -984,8 +1362,18 @@ def initialize(a):
     name = a.name or stamp() + ("_" + planned["name"] if mode else "_benign_v2")
     if not re.fullmatch(CAMPAIGN_NAME, name):
         raise ValueError("invalid campaign name")
-    archive_root = Path(a.archive_root).absolute()
-    mount = mount_identity(archive_root, allow_system=a.archive_on_system_disk)
+    if schema3(p):  # ROOTS_RULE (package B26): the roots of ARCHIVE_ROOTS, the first holding the campaign's files.
+        if a.archive_on_system_disk:
+            raise ValueError("--archive-on-system-disk belongs to protocol schemas 1 and 2: under schema 3 "
+                             "ARCHIVE_ROOTS says which root lies on the system disk (scripts/campaign.py ROOTS_RULE)")
+        roots = v5_roots(a.archive_root, p, name)
+        archive_root, mount = Path(roots[0]["root"]), roots[0]["mount"]
+    else:
+        given = a.archive_root if isinstance(a.archive_root, list) else [a.archive_root]
+        if len(given) != 1:
+            raise ValueError("protocol schemas 1 and 2 take one --archive-root")
+        roots, archive_root = None, Path(given[0]).absolute()
+        mount = mount_identity(archive_root, allow_system=a.archive_on_system_disk)
     owner = pwd.getpwuid(int(os.environ.get("SUDO_UID", os.getuid())))
     directory = BASE / name
     for i, row in enumerate(planned["sessions"]):
@@ -1003,6 +1391,13 @@ def initialize(a):
                 **(per_vm[None] if None in per_vm else {"vms": per_vm}),
                 "archive_root": str(archive_root), "archive_mount": mount,
                 "archive_dir": str(archive_root / "campaigns" / name),
+                # ROOTS_RULE, FLOOR_RULE and G3B_INLINE_RULE (package B26): the roots in their order, the mode below
+                # the floor of every root, and in mode campaign the trial groups.
+                **({"archive_roots": roots, "archive_floor": {"mode": FLOOR_MODE, "rule": FLOOR_RULE}}
+                   if roots else {}),
+                **({"g3b_inline": {"share": G3B_INLINE_SHARE, "groups": trial_groups(planned),
+                                   "rule": G3B_INLINE_RULE, "invalid_share": G3B_INVALID_SHARE}}
+                   if mode == "campaign" else {}),
                 "archive_compression": compression,
                 "working_storage": collection.storage_identity(COLLECTIONS),
                 "sessions": planned["sessions"], "planned_capture_hours": planned["planned_hours"],
@@ -1013,7 +1408,8 @@ def initialize(a):
     todo = {vm: [r for r in planned["sessions"] if r.get("vm") == vm and taken_over(manifest, r) is None]
             for vm in per_vm}
     COLLECTIONS.mkdir(exist_ok=True, parents=True)
-    archive_root.mkdir(exist_ok=True, parents=True)
+    for root in [archive_root] if roots is None else [Path(r["root"]) for r in roots]:
+        root.mkdir(exist_ok=True, parents=True)
     for vm in per_vm:
         capacity_guard(vm_view(manifest, p, vm)[0], p, len(todo[vm]), directory)
     # Group names repeat in every campaign of a protocol. Only a campaign
@@ -1048,7 +1444,8 @@ def initialize(a):
                           "sessions_to_capture": sum(map(len, todo.values())),
                           "discarded_groups": [g["group"] for g in manifest["continues"]["discarded_groups"]]}
                          if "continues" in manifest else {}),
-                      "archive": str(external)}, indent=2))
+                      "archive": str(external),
+                      **({"archive_roots": [r["dir"] for r in roots]} if roots else {})}, indent=2))
     return directory
 
 
@@ -1162,7 +1559,7 @@ def taken_session(previous, old, old_p, final, group):
     try:
         done = read_json(previous / "attempts" / (name + ".done.json"))
         pointer = read_json(previous / "attempts" / (name + ".audit.json"))
-        report, session, archive = Path(pointer["path"]), session_dir(old, final), archive_dest(old, final)
+        report, session, archive = Path(pointer["path"]), session_dir(old, final), archive_dest(old, final, previous)
         doc, meta = read_json(report), read_json(session / "session.json")
         v = doc["values"]
         try:
@@ -1179,7 +1576,9 @@ def taken_session(previous, old, old_p, final, group):
                                 and all(meta[k] == final[k] for k in ("role", "group", "scenario", "seed", "session_id"))
                                 and meta.get("vm") == final.get("vm") and meta.get("campaign_id") == old["id"],
             "features": digest(v["features"]) == v["features_sha256"],
-            "archive": digest(archive / "archive-manifest.json") == done["manifest_sha256"]
+            # FLOOR_RULE (package B26): a session below the floor has its floor record and no archive.
+            "archive": digest(session / FLOOR_RECORD) == done["floor_sha256"] if done.get("archive") == FLOOR
+                       else digest(archive / "archive-manifest.json") == done["manifest_sha256"]
                        and (session / "raw").is_symlink() and os.readlink(session / "raw") == str(archive / "raw"),
             "group boot": meta["guest_before"] == group["identity"]}
     except (OSError, KeyError, json.JSONDecodeError) as exc:
@@ -1912,7 +2311,19 @@ def group_boot_lost(directory, p, row):
     return None
 
 
-def reject(directory, manifest, p, row, cause, reasons, report=None):
+def archive_entry(archived, destination):
+    """What a checkpoint or a rejection record states of a session's archive: the sha256 of its manifest, under
+    ROOTS_RULE with its root and destination; below the floor (FLOOR_RULE) the archive none (floor) with the floor
+    record's sha256; `destination` is the one root's of a campaign frozen without roots."""
+    if "floor" in archived:
+        return {"archive": FLOOR, "floor_sha256": archived["floor_sha256"], "archive_root": None, "destination": None}
+    where = Path(archived.get("destination") or destination)
+    return {"manifest_sha256": digest(where / "archive-manifest.json"),
+            **({"archive_root": archived["root"], "destination": archived["destination"]} if "root" in archived
+               else {})}
+
+
+def reject(directory, manifest, p, row, cause, reasons, report=None, archived=None, values=None):
     """Record a session the campaign cannot use, with its cause; schedule its replacement if the
     protocol's rule allows.
 
@@ -1974,6 +2385,10 @@ def reject(directory, manifest, p, row, cause, reasons, report=None):
         **{k: row[k] for k in ("vm", "role", "group", "scenario", "seed", "replaces", "attempt") if k in row},
         "cause": cause, "reasons": reasons,
         **({} if report is None else {"audit": str(report), "audit_sha256": digest(report)}),
+        # G3B_INVALID_RULE (the lead's answer to Q127): what the audit found of its invalid rows.
+        **({} if values is None else {"invalid_rows": invalid_rows_entry(values)}),
+        # ROOTS_RULE and FLOOR_RULE (package B26): where its archive went, read back by archive_dest.
+        **({} if archived is None or "root" not in archived else archive_entry(archived, None)),
         "replacement": replacement, "replacements_before": used, "max_per_campaign": limit,
         **({"limit_applied": applied, "plan_mode": manifest["mode"]} if schema3(p) else {}),
         **({"not_replaced": refused} if refused else {}),
@@ -2090,7 +2505,7 @@ def wait_message(row, pending, groups):
     return "waiting for " + "; ".join(parts)
 
 
-def wait_for_earlier_roles(directory, manifest, p, row):
+def wait_for_earlier_roles(directory, manifest, p, row, before_wait=None):
     """Keep the time order of the plan across VMs, not only inside each VM (ORDER_RULE).
 
     features/dataset.py accepts a corpus only if all train sessions end before
@@ -2104,7 +2519,8 @@ def wait_for_earlier_roles(directory, manifest, p, row):
     else None. The state names what the runner waits for. The reason is a Stop:
     it carries the stop request the runner honored, the operator's or under
     protocol schema 3 another runner's trigger of an ending (package B9b: a pause
-    ends this wait too, PAUSE_RULE), and what the runner was held for.
+    ends this wait too, PAUSE_RULE), and what the runner was held for. `before_wait` is called before every pause
+    of the wait (START_RULE: the runner lets the audit lock it kept go, since the other VMs need it to finish).
     """
     shown, grace = None, time.monotonic() + START_GRACE_S
     while True:
@@ -2128,16 +2544,40 @@ def wait_for_earlier_roles(directory, manifest, p, row):
             update_state(directory, vm=row["vm"], status="running", stage="role-wait", group=row["group"],
                          role=row["role"], message=message)
             shown = message
+        if before_wait is not None:
+            before_wait()
         time.sleep(WAIT_POLL_S)
 
 
 def archive_capture(directory, manifest, session, p, audit=None):
+    """The archive of a session and the reclaim of its raw/ (ROOTS_RULE, package B26): to the root that already holds
+    an archive of it (an interrupted archive goes on there), else to the root on turn, the first that keeps its
+    reserve after the session's original bytes, every root up to it guarded; below the floor of every root its
+    features only (FLOOR_RULE: collection_archive.floor_session), and a capture without an audit stops by name. A
+    campaign frozen without roots archives to its one root. Returns the archive's doc, under schema 3 with the root's
+    name and the destination (both None below the floor, with the floor record's sha256)."""
     update_state(directory, vm=manifest.get("vm"), status="running", stage="archive", session=session.name)
-    destination = Path(manifest["archive_dir"]) / "collections" / manifest.get("vm", "") / session.name
-    guard = lambda: guard_mount(manifest["archive_root"], manifest["archive_mount"])
-    return archive_session(session, destination, guard, reclaim=True, campaign_id=manifest["id"],
-                           audit=audit, reserve_bytes=p["min_free_gib"] * 2**30,
-                           compress=manifest.get("archive_compression"))
+    if not manifest.get("archive_roots"):
+        destination = Path(manifest["archive_dir"]) / "collections" / manifest.get("vm", "") / session.name
+        guard = lambda: guard_mount(manifest["archive_root"], manifest["archive_mount"])
+        return archive_session(session, destination, guard, reclaim=True, campaign_id=manifest["id"],
+                               audit=audit, reserve_bytes=p["min_free_gib"] * 2**30,
+                               compress=manifest.get("archive_compression"))
+    root = session_root(manifest, session) or root_on_turn(manifest, original_bytes(session))
+    if root is None:
+        if audit is None:
+            raise ValueError(f"session {session.name} ended incomplete below the floor of every archive root: it has "
+                             "neither an archive nor features, so its raw data stay on the working disk "
+                             "(scripts/campaign.py FLOOR_RULE)")
+        update_state(directory, vm=manifest.get("vm"), status="running", stage="archive-floor", session=session.name,
+                     message="below the floor of every archive root: the features only (scripts/campaign.py "
+                             "FLOOR_RULE)")
+        return dict(floor_session(session, audit, campaign_id=manifest["id"]), root=None, destination=None)
+    destination = Path(root["dir"]) / "collections" / manifest.get("vm", "") / session.name
+    guard = lambda: guard_mount(root["root"], root["mount"])
+    doc = archive_session(session, destination, guard, reclaim=True, campaign_id=manifest["id"], audit=audit,
+                          reserve_bytes=root["reserve_bytes"], compress=manifest.get("archive_compression"))
+    return dict(doc, root=root["name"], destination=str(destination))
 
 
 def seal_session(directory, manifest, row, report):
@@ -2289,17 +2729,23 @@ def unclean_end(directory, vm, previous):
                 "run of the VM before it resumed (scripts/campaign.py ENDING_RULE)."})
 
 
-def early_stop_triggers(pointer, what):
+def early_stop_triggers(pointer, what, keys=("early_stop",)):
     """EARLY_STOP_RULE and RESUME_RULE, one reading for both (the restart point of the count, early_stop_restart, and
     the written cause of a resume, early_stop_record): the early-stop triggers of the recorded ending `pointer` (of
-    endings/), a trigger whose detail holds early_stop, read from its record in RESULTS. ValueError by name for a
-    record that is missing or has another sha256 than endings/ names: `what` cannot be told then."""
+    endings/), a trigger whose detail holds early_stop, read from its record in RESULTS; RESUME_RULE asks with the
+    keys of RESUME_TRIGGERS, so that a stop of the inline G3b (g3b_invalid) needs the written cause as well, and the
+    restart point of the count stays that of the early stops. ValueError by name for a record that is missing or has
+    another sha256 than endings/ names: `what` cannot be told then."""
     path = RESULTS / pointer["record"]
     if not path.is_file() or digest(path) != pointer["sha256"]:
         raise ValueError(f"the record {path} of the ending {pointer['ending']} of {pointer['date']} is missing or "
                          f"has another sha256 than endings/ names, so {what} cannot be told")
     triggers = (read_json(path).get("values") or {}).get("triggers") or []
-    return [t for t in triggers if type(t) is dict and type(t.get("detail")) is dict and t["detail"].get("early_stop")]
+    return [t for t in triggers if type(t) is dict and type(t.get("detail")) is dict
+            and any(t["detail"].get(key) for key in keys)]
+
+
+RESUME_TRIGGERS = ("early_stop", "g3b_invalid")  # RESUME_RULE: the triggers whose stop needs a written cause.
 
 
 def early_stop_record(directory):
@@ -2309,7 +2755,8 @@ def early_stop_record(directory):
     latest = latest_ending(directory)
     if latest is None or latest["ending"] != "stopped":
         return None
-    triggers = early_stop_triggers(latest, "whether its stop needs a written cause (scripts/campaign.py RESUME_RULE)")
+    triggers = early_stop_triggers(latest, "whether its stop needs a written cause (scripts/campaign.py RESUME_RULE)",
+                                   keys=RESUME_TRIGGERS)
     return (latest, triggers) if triggers else None
 
 
@@ -2400,6 +2847,7 @@ def begin_ending(directory, protocol, vm, kind, cause, detail=None):
         pending["triggers"].append({"date": now(), "vm": None if vm is NOBODY else vm, "ending": kind,
                                     "cause": cause, "detail": detail})
         write_new(path, pending, replace=True)
+        g3b_inline_failed(directory, kind, cause)  # G3B_INLINE_RULE: an ending before the trial groups are finished.
         for other in active_runners(directory, protocol, but=vm):
             try:
                 write_new(directory / vm_file("stop-request.json", other), {
@@ -2984,6 +3432,10 @@ def deviation_events(directory, campaign, triggers, interleaved, failures=()):
             events.append({"event": "early_stop", "date": trigger["date"], "vm": trigger.get("vm"),
                            "session": detail.get("session"), "cause": trigger["cause"],
                            "decision": {k: v for k, v in detail["early_stop"].items() if k != "rule"}})
+        if type(detail.get("g3b_invalid")) is dict:  # G3B_INVALID_RULE (Q127): the stop of the inline G3b, as one.
+            events.append({"event": "g3b_invalid", "date": trigger["date"], "vm": trigger.get("vm"),
+                           "session": detail.get("session"), "cause": trigger["cause"],
+                           "decision": detail["g3b_invalid"]})
         if trigger["ending"] in names:
             events.append({"event": names[trigger["ending"]], "date": trigger["date"], "vm": trigger.get("vm"),
                            "cause": trigger["cause"]})
@@ -3095,7 +3547,8 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
     """Run the sessions of one VM in plan order (all sessions of a single-VM campaign).
 
     A multi-VM campaign has one runner process per VM; they share the frozen
-    plan, the audit lock and the final index, nothing else. Under protocol
+    plan, the audit lock (kept from an archive over the start of the next
+    capture, START_RULE) and the final index, nothing else. Under protocol
     schema 3 (package B9b, ENDING_RULE) the runner meets the endings of the
     campaign: the record of the complete ending before the index; a pause, or
     an invalidation, when the limit refuses a rejection (PAUSE_RULE,
@@ -3175,6 +3628,17 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
         begin_ending(directory, protocol, vm, "stopped", cause, {"early_stop": stop, "session": row["session_id"]})
         return last("stopped", "early-stop", cause, early_stop=stop)
 
+    def g3b_invalid_ending(invalid, row, stop):
+        """G3B_INVALID_RULE: the stopped ending the rejections for invalid rows outside the event windows of the trial
+        groups call for after the audit of `row`, an early stop of the same audit (`stop`) a second trigger beside it;
+        the runner stops with it."""
+        cause = f"after the audit of {row['session_id']}, {g3b_invalid_cause(invalid)}"
+        begin_ending(directory, protocol, vm, "stopped", cause, {"g3b_invalid": invalid, "session": row["session_id"]})
+        if stop is not None:
+            begin_ending(directory, protocol, vm, "stopped", f"early stop after the audit of {row['session_id']}: "
+                         + early_stop_cause(stop), {"early_stop": stop, "session": row["session_id"]})
+        return last("stopped", "g3b-invalid", cause, g3b_invalid=invalid)
+
     def ending_already():
         """ENDING_RULE: an ending another runner began while this one finished its last session: this runner stops as
         part of it (its stop request, if any, honored), instead of the complete ending."""
@@ -3186,6 +3650,7 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
         return honor(request)
     interrupts = collection.Interrupts()
     owns_lock, inhibitor = False, None
+    kept = KeptLock()  # START_RULE: the audit lock, kept from an archive over the start of the next capture.
     status_file = directory / vm_file("status.json", vm)
     stop_file = directory / vm_file("stop-request.json", vm)
     try:
@@ -3200,7 +3665,7 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                              message="previous run ended without a final status; its session is incomplete")
             verify_frozen(directory, manifest, p)
             if schema3(p):
-                require_stages(directory / "protocol.json", manifest["mode"])  # STAGES_RULE
+                require_stages(directory / "protocol.json", manifest["mode"], directory)  # STAGES_RULE
             if stop_file.exists():
                 # A request is meant for a running campaign; one left by a previous run is not.
                 os.replace(stop_file, directory / "events" / f"{stamp()}_{stop_file.stem}-stale.json")
@@ -3232,9 +3697,14 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                     if not check_session(session, manifest, row, directory, p):
                         raise ValueError("completed session lost its provenance")
                     report, values = audit_capture(directory, manifest, p, row, session, guard)
-                    if (not values["accepted"] or digest(destination / "archive-manifest.json") != done["manifest_sha256"]
-                            or not (session / "raw").is_symlink()
-                            or os.readlink(session / "raw") != str(destination / "raw")):
+                    if done.get("archive") == FLOOR:  # FLOOR_RULE: the floor record beside its features, no archive.
+                        mismatch = digest(session / FLOOR_RECORD) != done["floor_sha256"]
+                    else:  # ROOTS_RULE: the destination its checkpoint names, else (no roots) the one root's.
+                        where = Path(done.get("destination") or destination)
+                        mismatch = (digest(where / "archive-manifest.json") != done["manifest_sha256"]
+                                    or not (session / "raw").is_symlink()
+                                    or os.readlink(session / "raw") != str(where / "raw"))
+                    if not values["accepted"] or mismatch:
                         raise ValueError("completed archive checkpoint mismatch")
                     reports.append(report)
                     continue
@@ -3271,7 +3741,7 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                                     "runner stopped before its next capture (scripts/campaign.py ENDING_RULE)",
                                     ending_record=newest["record"])
                     if vm is not None:
-                        reason = wait_for_earlier_roles(directory, manifest, p, row)
+                        reason = wait_for_earlier_roles(directory, manifest, p, row, before_wait=kept.release)
                         if reason:
                             if reason.request is not None:
                                 return honor(reason.request, reason.waited)
@@ -3289,6 +3759,7 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                         break
                     update_state(directory, vm=vm, status="running", stage="capture", capture_started_at=now(),
                                  message=None)
+                    due = time.monotonic() + p["warmup_s"] + START_GUARD_S  # START_RULE: the collector has started.
                     command = [sys.executable, ROOT / "scripts/collection.py", "--protocol", directory / "protocol.json",
                                "run", "--role", row["role"], "--group", row["group"], "--scenario", row["scenario"],
                                "--seed", str(row["seed"]),
@@ -3301,7 +3772,9 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                                *(["--vm", vm] if vm else []),
                                *(["--replaces", row["replaces"]] if "replaces" in row else [])]
                     rc = run_child(command, directory / "logs" / f"capture_{stamp()}.log", lock_fd=lock_fd,
-                                   timeout=p["warmup_s"] + p["cycles"] * p["interval_s"] + 300, guard=guard)
+                                   timeout=p["warmup_s"] + p["cycles"] * p["interval_s"] + 300,
+                                   guard=kept.until(due, guard))
+                    kept.release()  # START_RULE: the capture ended; its audit takes the lock again.
                     if rc and not session.exists():
                         raise ValueError("capture could not start; see campaign log")
                     if ended_before_measurement(session):
@@ -3315,17 +3788,18 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                     raise GroupStartStop(STOP_MESSAGE["group_start"] + ": " + str(refused_start), failure)
                 # The session stays on the working disk while it waits; its VM starts nothing new.
                 values = None  # The values of its audit, None for a capture that did not complete (no audit).
-                with audit_lock(directory, vm=vm, session=session.name):
+                with kept.held(directory, vm=vm, session=session.name):  # START_RULE: kept after the archive.
                     if not check_session(session, manifest, row, directory, p):
-                        archive_capture(directory, manifest, session, p)
+                        archived = archive_capture(directory, manifest, session, p)
                         cause, reasons = "capture_incomplete", incomplete_reasons(session)
-                        replacement = reject(directory, manifest, p, row, cause, reasons)
+                        replacement = reject(directory, manifest, p, row, cause, reasons, archived=archived)
                     else:
                         verify_frozen(directory, manifest, p)
                         report, values = audit_capture(directory, manifest, p, row, session, guard)
                         archived = archive_capture(directory, manifest, session, p, report)
                         cause, reasons = (None, None) if values["accepted"] else ("audit_rejected", values["reasons"])
-                        replacement = cause and reject(directory, manifest, p, row, cause, reasons, report)
+                        replacement = cause and reject(directory, manifest, p, row, cause, reasons, report,
+                                                       archived=archived, values=values)
                         if not cause and schema3(p) and sealed_role(row["role"]):
                             seal_session(directory, manifest, row, report)  # SEAL_RULE: before the checkpoint.
                 if cause:
@@ -3342,11 +3816,14 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                             return limit_ending(record)
                         raise ValueError(STOP_MESSAGE[cause] + ": " + "; ".join(reasons))
                     rows.insert(i + 1, replacement)
+                    invalid = g3b_invalid_stop(directory, manifest) if v5 and values is not None else None
+                    if invalid is not None:  # G3B_INVALID_RULE (Q127): its trigger first, an early stop beside it.
+                        return g3b_invalid_ending(invalid, row, stop)
                     if stop is not None:
                         return early_ending(stop, row)
                     continue
                 write_new(checkpoint, {"session": session.name, "audit": str(report), "audit_sha256": digest(report),
-                                       "manifest_sha256": digest(destination / "archive-manifest.json"),
+                                       **archive_entry(archived, destination),
                                        # DISK_RULE: the sizes of the accepted session, from its archive manifest.
                                        "session_bytes": archived["bytes"],
                                        "archive_bytes": archived.get("stored_bytes", archived["bytes"]),
@@ -3355,12 +3832,14 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                 processed += 1
                 update_state(directory, vm=vm, status="running", stage="session-complete",
                              accepted_archived=len(reports))
+                g3b_inline_passed(directory, manifest, vm)  # G3B_INLINE_RULE: after the last session of the trial.
                 stop = (early_stop_check(directory, vm, row, values, p, report, continues=manifest.get("continues"))
                         if v5 else None)  # EARLY_STOP_RULE.
                 if stop is not None:
                     return early_ending(stop, row)
                 if stop_after and processed >= stop_after and i + 1 < len(rows):
                     return last("stopped", "between-sessions", "requested stop-after boundary")
+            kept.release()  # START_RULE: no next capture; the index below takes the lock again.
             if vm is None:
                 if ending_already() is not None:
                     return 0
@@ -3403,6 +3882,7 @@ def execute(directory, *, stop_after=None, vm=None, cause=None):
                              signals=interrupts.received)
         raise
     finally:
+        kept.release()  # START_RULE: a run that ends lets the lock it kept go.
         release_sleep_inhibitor(inhibitor)
         interrupts.restore()
 
@@ -3599,7 +4079,7 @@ def launch(directory, stop_after=None, vm=None, cause=None):
         settle(directory, manifest, p, command=command)
         raise
     if schema3(p):
-        require_stages(directory / "protocol.json", manifest["mode"])  # STAGES_RULE
+        require_stages(directory / "protocol.json", manifest["mode"], directory)  # STAGES_RULE
     # KillMode=mixed: SIGTERM reaches only the runner, which stops its child in
     # order; anything left after it exits (or after the timeout) gets SIGKILL.
     for name in vm_names(p) if vm is None else [vm]:
@@ -3748,14 +4228,20 @@ def main(argv=None):
     init.add_argument("--mode", choices=protocol_v5.MODES,
                       help="Protocol schema 3 (required there, no default; refused under schemas 1 and 2): the plan "
                            "of the campaign or of its rehearsal (MODE_RULE)")
-    init.add_argument("--estimate-from", type=Path, metavar="REHEARSAL_DIR",
+    init.add_argument("--estimate-from", type=Path, metavar="REHEARSAL_OR_G2_DIR",
                       help="Protocol schema 3, mode campaign (required there, refused otherwise): the campaign "
-                           "directory of an ended rehearsal whose largest accepted session seeds the disk estimate "
-                           "(DISK_RULE)")
-    init.add_argument("--archive-root", type=Path, required=True)
+                           "directory of an ended rehearsal whose largest accepted session seeds the disk estimate, "
+                           "or the directory of G2 whose counted deck sessions on --estimate-code seed it (DISK_RULE)")
+    init.add_argument("--estimate-code", metavar="SHA256",
+                      help="With --estimate-from of the directory of G2 (required there, refused otherwise): the "
+                           "measurement code of its sessions that seed the estimate (DISK_RULE, package B26)")
+    init.add_argument("--archive-root", action="append", required=True, metavar="[NAME=]DIR",
+                      help="Protocol schemas 1 and 2: the one archive root; schema 3: NAME=DIR once for each root of "
+                           "ARCHIVE_ROOTS (ROOTS_RULE)")
     init.add_argument("--name")
     init.add_argument("--archive-on-system-disk", action="store_true",
-                      help="Explicitly allow an archive on the root filesystem (no second disk)")
+                      help="Protocol schemas 1 and 2: explicitly allow an archive on the root filesystem (no second "
+                           "disk); schema 3 refuses it (ARCHIVE_ROOTS says which root lies there, ROOTS_RULE)")
     init.add_argument("--archive-compression", choices=["zstd", "none"], default="zstd")
     init.add_argument("--continue", dest="continues", type=Path, metavar="CAMPAIGN_DIR",
                       help="Continue this campaign of the same protocol once: take over its complete groups, capture "
@@ -3801,10 +4287,12 @@ def main(argv=None):
         close(a.directory, a.reason)
     else:
         manifest, _ = load_campaign(a.directory)
-        guard_mount(manifest["archive_root"], manifest["archive_mount"])
+        for root in manifest.get("archive_roots") or [{"root": manifest["archive_root"],
+                                                       "mount": manifest["archive_mount"]}]:
+            guard_mount(root["root"], root["mount"])
         for row in (r for planned in manifest["sessions"] for r in chain(a.directory.resolve(), planned)):
-            dest = archive_dest(manifest, row)
-            if dest.exists():
+            dest = archive_dest(manifest, row, a.directory.resolve())
+            if dest is not None and dest.exists():  # FLOOR_RULE: a session below the floor has no archive.
                 verify_archive(dest, session_dir(manifest, row))
                 print("verified " + row["session_id"], flush=True)
     return 0

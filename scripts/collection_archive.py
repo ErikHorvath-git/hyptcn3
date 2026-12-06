@@ -476,6 +476,74 @@ def archive_session(source, destination, guard, *, reclaim=False, campaign_id=No
     return doc
 
 
+FLOOR_RECORD = "raw-floor.json"
+FLOOR_SCHEMA = "hyptcn3/raw-floor/1"
+FLOOR_NOTE = (
+    "scripts/campaign.py FLOOR_RULE (package B26, the lead's answer to Q118 point 2): below the floor of every archive "
+    "root the session keeps its features only; the raw files the audit examined (its source_sha256) were deleted "
+    "after this record named each with its size and sha256, checked against the audit, and the features with the "
+    "sha256 the audit states; the files of raw/ outside the audit's inputs stay")
+
+
+def floor_session(source, audit, *, campaign_id):
+    """FLOOR_RULE of scripts/campaign.py: below the floor of every archive root the features of an audited session
+    stay and the raw files its audit examined go. Refuses, deleting nothing: another campaign's session, an audit of
+    another session or whose features differ from its features_sha256, a raw/ that is no real directory, and audited
+    files that are missing, no regular files or differ from the audit's source_sha256 (an image set unlike the
+    audit's too). Then writes FLOOR_RECORD (exclusive and fsynced) with the size and sha256 of every audited raw file
+    and the features' sha256, and only then deletes those files. A record already there (an interrupted floor) must
+    name this audit, and every audited file still there must be the one it names; the deletion then goes on."""
+    source = Path(source).absolute()
+    if source.resolve() != source:
+        raise ValueError("floor session path must not contain symlinks")
+    meta = read_json(source / "session.json")
+    if not campaign_id or meta.get("campaign_id") != campaign_id:
+        raise ValueError("only this campaign's raw working copies can be deleted below the floor")
+    v = read_json(audit)["values"]
+    if v.get("session_dir") != str(source):
+        raise ValueError("the audit is of another session; nothing deleted below the floor")
+    if digest(v["features"]) != v["features_sha256"]:
+        raise ValueError("the features differ from the audit's features_sha256; nothing deleted below the floor")
+    raw, record_path = source / "raw", source / FLOOR_RECORD
+    if raw.is_symlink() or not raw.is_dir():
+        raise ValueError("raw/ is no real directory; nothing deleted below the floor")
+    expected = v["source_sha256"]
+    if record_path.exists():
+        record = read_json(record_path)
+        if record.get("audit_sha256") != digest(audit) or set(record.get("raw", {})) != set(expected):
+            raise ValueError("the floor record names another audit; nothing deleted below the floor")
+        for name in expected:
+            path = raw / name
+            if path.exists() and (path.is_symlink() or not path.is_file()
+                                  or digest(path) != record["raw"][name]["sha256"]):
+                raise ValueError(f"raw file {name} differs from the floor record; nothing deleted below the floor")
+    else:
+        found = {n for n in files_in(raw)}
+        if not set(expected) <= found:
+            raise ValueError("audited raw files are missing; nothing deleted below the floor")
+        if {n for n in found if n.endswith(".vmicd")} != {n for n in expected if n.endswith(".vmicd")}:
+            raise ValueError("raw image set differs from the audited inputs; nothing deleted below the floor")
+        entries = {}
+        for name in sorted(expected):
+            path = raw / name
+            if digest(path) != expected[name]:
+                raise ValueError(f"raw file {name} differs from the audit's source_sha256; nothing deleted below the "
+                                 "floor")
+            entries[name] = {"size": path.stat().st_size, "sha256": expected[name]}
+        record = {"schema": FLOOR_SCHEMA, "session_id": meta.get("session_id"), "campaign_id": campaign_id,
+                  "audit": str(audit), "audit_sha256": digest(audit), "features": v["features"],
+                  "features_sha256": v["features_sha256"], "raw": entries, "archive": "none (floor)",
+                  "bytes": sum(item["size"] for item in entries.values()), "date": now(), "rule": FLOOR_NOTE}
+        write_new(record_path, record)
+    for name in sorted(expected):
+        path = raw / name
+        if path.exists():
+            path.unlink()
+    sync_dir(raw)
+    return {"floor": str(record_path), "floor_sha256": digest(record_path), "files": len(expected),
+            "bytes": record["bytes"], "stored_bytes": 0}
+
+
 def restore_marker(destination, doc):
     """The marker RESTORED of a raw/ restored from the verified archive `destination` with manifest `doc`
     (RESTORE_RULE): the session named by the archive's session.json (its session_id and campaign_id, None where it has

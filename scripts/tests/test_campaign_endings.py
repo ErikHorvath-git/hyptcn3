@@ -544,8 +544,7 @@ def test_the_one_continuation_needs_a_paused_campaign_and_names_every_refusal(tm
         lab = collection.lab_sha256()
         monkeypatch.setattr(collection, "lab_sha256", lambda: {**lab, "lab/udalosti.py": "0" * 64})
     argv = ["init", "--protocol", str(protocol), "--mode", "rehearsal" if case == "mode" else "campaign",
-            "--archive-root", str(h.archive), "--name", "pokracovanie", "--archive-on-system-disk",
-            "--archive-compression", "none", *([] if case == "mode" else ["--estimate-from", str(rehearsal)]),
+            *h.roots(), "--name", "pokracovanie", "--archive-compression", "none", *([] if case == "mode" else ["--estimate-from", str(rehearsal)]),
             *([] if case == "cause_alone" else ["--continue", str(directory)]),
             "--cause", "the gap came from the host's backup job, now disabled"]
     if said is not None:
@@ -750,8 +749,8 @@ def test_a_new_file_refuses_the_continuation_by_name_and_leaves_the_campaign_pau
     new.parent.mkdir()
     new.write_bytes(b"synthetic compiled file of the test")
     files["lab/stary.pyc"], _ = new, ignored.add("lab/stary.pyc")
-    argv = ["init", "--protocol", str(protocol), "--mode", "campaign", "--archive-root", str(h.archive), "--name",
-            "pokracovanie", "--archive-on-system-disk", "--archive-compression", "none", "--estimate-from",
+    argv = ["init", "--protocol", str(protocol), "--mode", "campaign", *h.roots(), "--name", "pokracovanie",
+            "--archive-compression", "none", "--estimate-from",
             str(rehearsal), "--continue", str(directory), "--cause", "the gap came from the host's backup job"]
     with pytest.raises(ValueError, match="^" + re.escape(
             "new files beside the measurement code and the lab that campaign kampan froze: lab/stary.pyc; remove them "
@@ -1081,14 +1080,14 @@ def test_a_written_cause_answers_only_its_own_early_stop(tmp_path, monkeypatch):
 
 # ---------------------------------------------------------------- package B11 (agent G): the lead's answer to Q24, N1
 
-CONTINUE = ["init", "--mode", "campaign", "--name", "pokracovanie", "--archive-on-system-disk", "--archive-compression",
-            "none"]  # init --continue of a paused campaign, beside its protocol, archive, rehearsal and cause.
+CONTINUE = ["init", "--mode", "campaign", "--name", "pokracovanie", "--archive-compression",
+            "none"]  # init --continue of a paused campaign, beside its protocol, archive roots, rehearsal and cause.
 
 
 def continue_campaign(h, protocol, directory, cause):
     """init --continue of the paused campaign `directory` (CONTINUATION_RULE), as the operator runs it; the
     continuation's directory."""
-    argv = [*CONTINUE, "--protocol", str(protocol), "--archive-root", str(h.archive), "--estimate-from",
+    argv = [*CONTINUE, "--protocol", str(protocol), *h.roots(), "--estimate-from",
             str(h.root / "rehearsals" / "kampan-generalka"), "--continue", str(directory), "--cause", cause]
     with contextlib.redirect_stdout(io.StringIO()):
         c.main(argv)

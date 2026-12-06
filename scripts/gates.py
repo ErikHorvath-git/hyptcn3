@@ -18,15 +18,24 @@ record runs the self-check of a schema-3 protocol for the stage first (scripts/p
 of a stage up to it is null, and every other check) and writes nothing unless every check passed; it is no
 criterion, it enforces the rule of the file that each record binds by its hash (lead's remarks on B4, part 1,
 section 2). Records of schemas 1 and 2 are written as before.
-A record of stage G3b also carries values.owner_information: the numbers of the model of the early stop
-(features/audit_policy.py EARLY_STOP_MODEL; the lead's answer to Q24, 2026-11-24), for the owner's decision and no
-criterion (OWNER_INFORMATION). The owner sees them before deciding: write_record writes a record whose criteria do not
-all pass (it is recorded with passed false and its problems, and the stage stays open), so the first G3b record is
-written with owner_decision not yet passed and carries the numbers; the owner decides on it, and the record with
-owner_decision passed follows as the newest.
+A record of stage G4 also carries values.owner_information: the numbers of the model of the early stop
+(features/audit_policy.py EARLY_STOP_MODEL; the lead's answer to Q24, 2026-11-24), for the decision to start the
+campaign and no criterion (OWNER_INFORMATION). Q24 put them into the record of G3b, which the owner decided on; with G3b
+dropped (package B26, DROPPED_RULE) the start is decided on the record of G4, the lead's "štart kampane" (Q118), so
+they go there. write_record writes a record whose criteria do not all pass (it is recorded with passed false and its
+problems, and the stage stays open).
 An addendum (package B22, the lead's answer to Q109) carries a record of G1 over to new measurement code only with a
 proof of match (ADDENDUM_RULE): the command runs tcn/suchy_beh.py zhoda-kodu on the pairs of runs itself and writes
 addendum_G1_<UTC>.json; status then reads the record as valid on the new code, and on no other.
+G3a and G3b are dropped (package B26, DROPPED_RULE): status shows them as dropped, neither valid nor open, require
+passes over them and record refuses them by name.
+The shortened G2 does not evaluate three of its criteria (the lead's answer to Q125, NOT_EVALUATED_RULE): a record of
+G2 states each as not evaluated with the verdict not_evaluated, never as passed, and problems admits that for those
+three only.
+A record of stage G4 names the campaign it freezes (package B26, the lead's answers to Q121 and Q123, CAMPAIGN_RULE):
+record G4 takes --campaign DIR and reads values.campaign from that directory; require_campaign, which
+scripts/campaign.py asks before a campaign of mode campaign starts, refuses a campaign the valid record of G4 does not
+name and does not continue.
 The tool keeps the chain honest. What a criterion means is written in
 docs/NAVRH_PROTOKOL_V5.sk.md (chapter 10) and docs/HARNESS_V5.sk.md; the evidence is produced
 by the commands named there, never typed in by hand.
@@ -63,23 +72,24 @@ CRITERIA = {
     "G5": ("plan_complete", "stop_rules", "campaign_record"),
     "G6": ("single_final_run", "report", "claims_check"),
 }
-VERDICTS = ("confirmed", "refuted", "unverifiable")
+VERDICTS = ("confirmed", "refuted", "unverifiable", "not_evaluated")  # The last only by NOT_EVALUATED_RULE (Q125).
 # What a record's protocol_sha256 is the hash of; the record names it as protocol_hash_rule.
 BYTES_RULE = "sha256 of the file bytes"
 STAGE_RULE = ("sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the "
               "protocol without the paths that determined_at assigns to stages after {stage}")
 # The lead's answer to Q24 (2026-11-24): what a record of a stage carries for the owner beside its criteria, by stage;
 # information only, never a criterion (problems does not read it).
-OWNER_INFORMATION = {"G3b": ("early_stop_model", "features/audit_policy.py EARLY_STOP_MODEL")}
+OWNER_INFORMATION = {"G4": ("early_stop_model", "features/audit_policy.py EARLY_STOP_MODEL")}  # G3b's until B26.
 OWNER_NOTE = ("the lead's answer to Q24 (2026-11-24): the numbers of the model of the early stop, a model and not a "
-              "measurement, for the owner's decision (criterion owner_decision); information, no criterion")
+              "measurement, for the decision to start the campaign (the owner's on G3b until package B26, the lead's "
+              "štart kampane on G4 since, Q118); information, no criterion")
 
 
 def owner_information(stage):
     """values.owner_information of a record of `stage` (OWNER_INFORMATION), None for a stage that carries none."""
     if stage not in OWNER_INFORMATION:
         return None
-    from features.audit_policy import EARLY_STOP_MODEL  # Inside the function: only a record of G3b reads it.
+    from features.audit_policy import EARLY_STOP_MODEL  # Inside the function: only a record of G4 reads it.
     key, source = OWNER_INFORMATION[stage]
     return {key: EARLY_STOP_MODEL, "source": source, "note": OWNER_NOTE}
 
@@ -205,6 +215,8 @@ def problems(record, stage, protocol_sha, measurement):
         return out + ["criteria differ from the stage definition"]
     for name in CRITERIA[stage]:
         item = criteria[name]
+        if not_evaluated(stage, name, item):  # NOT_EVALUATED_RULE (Q125): stated as not evaluated, never passed.
+            continue
         if type(item) is not dict or item.get("passed") is not True:
             out.append("criterion not passed: " + name)
         elif not isinstance(item.get("evidence"), str) or not item["evidence"].strip():
@@ -215,7 +227,8 @@ def problems(record, stage, protocol_sha, measurement):
     verdicts = check.get("verdicts")
     if type(verdicts) is not dict or set(verdicts) != set(CRITERIA[stage]):
         return out + ["verification does not cover every criterion"]
-    out += [f"verification {verdict}: {name}" for name, verdict in sorted(verdicts.items()) if verdict != "confirmed"]
+    out += [f"verification {verdict}: {name}" for name, verdict in sorted(verdicts.items())
+            if verdict != (NOT_EVALUATED_VERDICT if not_evaluated(stage, name, criteria[name]) else "confirmed")]
     return out
 
 
@@ -238,6 +251,9 @@ def status(results, protocol):
     measurement = measurement_sha256()
     rows, open_before = [], False
     for stage in STAGES:
+        if stage in DROPPED:  # DROPPED_RULE: no record, and the chain goes on past it.
+            rows.append({"stage": stage, "passed": None, "record": None, "problems": [], "dropped": DROPPED_RULE})
+            continue
         path, record = newest(results, stage)
         why = ["no record"] if record is None else problems(record, stage, stage_sha256(protocol, stage), measurement)
         carried = carried_over(results, stage, path, record, measurement) if why == [MEASUREMENT_PROBLEM] else None
@@ -249,6 +265,107 @@ def status(results, protocol):
                      **({"addendum": str(carried)} if carried is not None else {})})
         open_before = open_before or bool(why)
     return rows
+
+
+# ---------------------------------------------------------- the dropped stages (package B26, the lead's answer to Q118)
+
+DROPPED = ("G3a", "G3b")
+DROPPED_RULE = (
+    "the lead's skeleton of G4 and G5 (answer to Q118, 2026-12-05) on POKYNY_SKRATENIE point 5 (2026-12-03): stage G3 is "
+    "cancelled, so G3a and G3b have no rehearsal and no record; every later stage stands on the valid records of the "
+    "stages before it but those two (a campaign of mode campaign on G0, G1, G2 and G4), the first groups of the "
+    "campaign are its inline G3b (scripts/campaign.py G3B_INLINE_RULE), and the values that determined_at assigns to "
+    "G3a and G3b are written by python -m tcn.hodnoty before the record of G4, whose self-check holds them (Q120); "
+    "status shows each as dropped, neither valid nor open, require passes over it and record refuses it by name")
+
+
+# ---------------------------------------------------------- the criteria the shortened G2 does not evaluate (Q125)
+
+NOT_EVALUATED = {"G2": ("ground_truth_under_load", "controls_paired", "live_fault_injections")}
+NOT_EVALUATED_VERDICT = "not_evaluated"
+NOT_EVALUATED_RULE = (
+    "the lead's answer to Q125 (2026-12-06T11:35Z, option A) on POKYNY_SKRATENIE point 4 (2026-12-03: the shortened "
+    "G2 gives only the values the audit of the campaign needs) and the answers to Q111 and Q116 (the rest of the list "
+    "of G2 dropped): a record of G2 states ground_truth_under_load, controls_paired and live_fault_injections as not "
+    "evaluated, an item {passed: null, not_evaluated: this rule, evidence: what stands in for it, or why nothing "
+    "does}, never as passed; the independent verification of G2 gives such a criterion the verdict not_evaluated "
+    "once it has checked that no session of it ran and the record does not claim it, never confirmed; problems admits "
+    "such an item and verdict only for these criteria of G2, and every other criterion as before")
+
+
+def not_evaluated(stage, name, item):
+    """NOT_EVALUATED_RULE: whether the item states criterion `name` of `stage` as not evaluated, as the rule admits."""
+    return (name in NOT_EVALUATED.get(stage, ()) and type(item) is dict and item.get("passed") is None
+            and item.get("not_evaluated") == NOT_EVALUATED_RULE
+            and isinstance(item.get("evidence"), str) and bool(item["evidence"].strip()))
+
+
+# ---------------------------------------------------------- the campaign of G4 (package B26, answers to Q121 and Q123)
+
+CAMPAIGN_STAGES = ("G4",)
+CAMPAIGN_FILES = ("campaign.json", "plan.json", "protocol.json")  # What scripts/campaign.py init writes once.
+CAMPAIGN_RULE = (
+    "the lead's answer to Q121 (2026-12-05T14:45Z: the record of G4 names the paths, identities and reserves of the "
+    "archive roots and the hash of campaign.json) and Q123 (scripts/campaign.py init of mode campaign stands on G0 to "
+    "G2, so the campaign exists before the record of G4): a record of stage G4 names the campaign it freezes in "
+    "values.campaign, which record G4 --campaign DIR reads from that campaign's directory, never typed by hand: its "
+    "id and directory, the sha256 of campaign.json, plan.json and protocol.json, and the archive roots campaign.json "
+    "froze; record refuses G4 without --campaign, --campaign beside another stage, a directory without those files, a "
+    "campaign of another mode than campaign or without archive roots, and one whose protocol.json differs in its "
+    "bytes from the protocol of the record; require_campaign, which scripts/campaign.py launch and run ask in mode "
+    "campaign, refuses a campaign that is not the one the valid record of G4 names and does not continue it "
+    "(campaign.json continues, every link of the chain checked by the sha256 its successor froze)")
+
+
+def campaign_values(directory, protocol):
+    """values.campaign of a record of stage G4 (CAMPAIGN_RULE), read from the campaign's directory; ValueError by name
+    before anything is written."""
+    directory = Path(directory).absolute()
+    missing = [name for name in CAMPAIGN_FILES if not (directory / name).is_file()]
+    if missing:
+        raise ValueError(f"--campaign {directory} holds no " + ", no ".join(missing) + " (scripts/gates.py "
+                         "CAMPAIGN_RULE)")
+    manifest = json.loads((directory / "campaign.json").read_text())
+    if manifest.get("mode") != "campaign":
+        raise ValueError(f"--campaign {directory} is a campaign of mode {manifest.get('mode')!r}, not of mode campaign "
+                         "(scripts/gates.py CAMPAIGN_RULE)")
+    if not manifest.get("archive_roots"):
+        raise ValueError(f"--campaign {directory} froze no archive roots (scripts/gates.py CAMPAIGN_RULE)")
+    if sha256(directory / "protocol.json") != sha256(protocol):
+        raise ValueError(f"--campaign {directory} froze another protocol: its protocol.json differs in its bytes from "
+                         f"{protocol} (scripts/gates.py CAMPAIGN_RULE)")
+    return {"id": manifest["id"], "directory": str(directory),
+            "campaign_sha256": sha256(directory / "campaign.json"), "plan_sha256": sha256(directory / "plan.json"),
+            "protocol_sha256": sha256(directory / "protocol.json"), "archive_roots": manifest["archive_roots"],
+            "rule": CAMPAIGN_RULE}
+
+
+def require_campaign(results, protocol, directory):
+    """CAMPAIGN_RULE: raise unless the valid record of G4 for this protocol and code names the campaign at `directory`
+    or a campaign it continues, through every link of its chain of continuations."""
+    row = next(row for row in status(results, protocol) if row["stage"] == "G4")
+    if not row["passed"]:
+        raise ValueError("stage G4 is not valid: " + "; ".join(row["problems"]))
+    record = Path(row["record"])
+    named = json.loads(record.read_text())["values"].get("campaign") or {}
+    if not named.get("campaign_sha256"):
+        raise ValueError(f"the record of G4 {record.name} names no campaign (scripts/gates.py CAMPAIGN_RULE)")
+    here, chain = Path(directory), []
+    frozen = first = sha256(here / "campaign.json")
+    while frozen != named["campaign_sha256"]:  # Each link is a sha256 its successor froze, so the chain has no cycle.
+        manifest = json.loads((here / "campaign.json").read_text())
+        chain.append(str(manifest.get("id")))
+        link = manifest.get("continues")
+        if not link:
+            raise ValueError(f"campaign {chain[0]} (campaign.json {first[:12]}) is not the campaign {named.get('id')} "
+                             f"({named['campaign_sha256'][:12]}) that the record of G4 {record.name} names, nor a "
+                             "continuation of it" + (f" (its chain: {' -> '.join(chain)})" if len(chain) > 1 else "")
+                             + " (scripts/gates.py CAMPAIGN_RULE)")
+        here = Path(str(link.get("directory")))
+        if not (here / "campaign.json").is_file() or sha256(here / "campaign.json") != link.get("campaign_sha256"):
+            raise ValueError(f"campaign {chain[-1]} continues {link.get('campaign')}, which is not at {here} as it "
+                             "froze it (campaign.json missing or with another sha256; scripts/gates.py CAMPAIGN_RULE)")
+        frozen = link["campaign_sha256"]
 
 
 # ---------------------------------------------------------- the addendum (package B22, the lead's answer to Q109)
@@ -379,7 +496,7 @@ def require(results, protocol, stage):
     if stage not in STAGES:
         raise ValueError("unknown stage: " + str(stage))
     for row in status(results, protocol)[:STAGES.index(stage)]:
-        if not row["passed"]:
+        if not row["passed"] and "dropped" not in row:  # DROPPED_RULE: a dropped stage is passed over.
             raise ValueError(f"stage {row['stage']} is not valid: " + "; ".join(row["problems"]))
 
 
@@ -398,18 +515,29 @@ def selfcheck_problems(protocol, stage):
             for c in report["checks"] if c["result"] != "passed"]
 
 
-def write_record(results, protocol, stage, criteria, verification, command, now=None):
-    """Write a stage record. Refuses a stage whose predecessors are not valid, a schema-3 protocol whose self-check
-    for the stage does not pass (selfcheck_problems), and to overwrite; a refusal writes nothing."""
+def write_record(results, protocol, stage, criteria, verification, command, now=None, campaign=None):
+    """Write a stage record. Refuses a dropped stage (DROPPED_RULE), a record of G4 without the campaign it freezes and
+    a campaign beside another stage (CAMPAIGN_RULE), a stage whose predecessors are not valid, a schema-3 protocol
+    whose self-check for the stage does not pass (selfcheck_problems), a campaign campaign_values refuses, and to
+    overwrite; a refusal writes nothing."""
+    if stage in DROPPED:
+        raise ValueError(f"stage {stage} is dropped and takes no record (scripts/gates.py DROPPED_RULE)")
+    if (campaign is None) == (stage in CAMPAIGN_STAGES):
+        raise ValueError(f"a record of stage {stage} " + ("names the campaign it freezes: --campaign DIR"
+                                                          if campaign is None else "takes no --campaign")
+                         + " (scripts/gates.py CAMPAIGN_RULE)")
     require(results, protocol, stage)
     protocol_sha, rule = stage_binding(protocol, stage)
     refused = selfcheck_problems(protocol, stage)
     if refused:
         raise ValueError(f"protocol self-check for stage {stage} did not pass, nothing recorded: " + " | ".join(refused))
+    frozen = None if campaign is None else campaign_values(campaign, protocol)
     now = now or datetime.now(timezone.utc)
     values = {"stage": stage, "protocol": str(protocol), "protocol_sha256": protocol_sha, "protocol_hash_rule": rule,
               "measurement_sha256": measurement_sha256(), "harness_sha256": sha256(__file__),
               "criteria": criteria, "verification": verification}
+    if frozen is not None:
+        values["campaign"] = frozen
     information = owner_information(stage)
     if information is not None:  # Q24: the numbers the owner sees when deciding (G3b); no criterion.
         values["owner_information"] = information
@@ -440,6 +568,8 @@ def main(argv=None):
             p.add_argument("--criteria", type=Path, required=True, help="JSON {criterion: {passed, evidence}}")
             p.add_argument("--verification", type=Path, required=True, help="JSON {independent, by, verdicts}")
             p.add_argument("--command", required=True, help="the command that produced the evidence")
+            p.add_argument("--campaign", type=Path, help="stage G4: the directory of the campaign it freezes "
+                                                         "(CAMPAIGN_RULE)")
         if name == "addendum":
             p.add_argument("--record", type=Path, required=True, help="the record of the stage it carries over")
             p.add_argument("--pair", nargs=2, action="append", required=True, metavar=("OLD", "NEW"),
@@ -450,7 +580,7 @@ def main(argv=None):
         if a.action == "status":
             rows = status(a.results, a.protocol)
             print(json.dumps(rows, indent=1, ensure_ascii=False))
-            return 0 if all(row["passed"] for row in rows) else 2
+            return 0 if all(row["passed"] or "dropped" in row for row in rows) else 2
         if a.action == "require":
             require(a.results, a.protocol, a.stage)
             return 0
@@ -459,10 +589,12 @@ def main(argv=None):
             print(json.dumps({"addendum": str(path), "record": str(a.record)}, indent=1, ensure_ascii=False))
             return 0
         path, why = write_record(a.results, a.protocol, a.stage, json.loads(a.criteria.read_text()),
-                                 json.loads(a.verification.read_text()), a.command)
-        information = json.loads(path.read_text())["values"].get("owner_information")  # Q24: shown to the owner.
+                                 json.loads(a.verification.read_text()), a.command, campaign=a.campaign)
+        values = json.loads(path.read_text())["values"]
+        information = values.get("owner_information")  # Q24: shown to the owner.
         print(json.dumps({"record": str(path), "passed": not why, "problems": why,
-                          **({"owner_information": information} if information is not None else {})},
+                          **({"owner_information": information} if information is not None else {}),
+                          **({"campaign": values["campaign"]} if "campaign" in values else {})},
                          indent=1, ensure_ascii=False))
         return 0 if not why else 2
     except ValueError as error:

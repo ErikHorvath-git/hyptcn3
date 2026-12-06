@@ -1752,14 +1752,17 @@ def present(*values):
     return all(value is not MISSING for value in values)
 
 
-def marked_rows_record(directory, native, metadata, p, flagged, result):
+def marked_rows_record(directory, native, metadata, p, flagged, result, invalid=()):
     """The marked rows of a session by event type (package B9b, agent Z, and its fix: F5 and F8 of the verification of
     B9b): marked_rows_by_type, event_occurrences_by_type, marked_rows_outside_events and marked_rows_note of the
     audit's values (features/acceptance.py MARKED_ROWS_RULE; the campaign sums the two maps for its early stop,
     scripts/campaign.py early_stop_check). Under protocol schema 3: every event type of events.types, in the event
     windows of the occurrences of the session's events.json as its log audit takes them (scripts/collection_logs.py
     event_window, with the session's event_grace_s); a session that plans no event and has no events.json has none.
-    The three counts are null, with the reason as the note, under schemas 1 and 2 (no event types) and when the
+    Beside them invalid_rows_outside_events, the invalid rows alone (`invalid`, their seq) inside no window, by the
+    same function and windows (the lead's answer to Q127: the campaign's inline G3b counts its rejections for invalid
+    rows outside the event windows, scripts/campaign.py G3B_INVALID_RULE).
+    The four counts are null, with the reason as the note, under schemas 1 and 2 (no event types) and when the
     events.json of a session that plans events is missing or cannot be read or windowed: then the rows cannot be told
     by type, and never as 0."""
     from features.acceptance import MARKED_ROWS_RULE, marked_rows_by_type  # The import line above is full.
@@ -1782,11 +1785,13 @@ def marked_rows_record(directory, native, metadata, p, flagged, result):
         why = "the session plans events and has no events.json: the marked rows cannot be told by type"
     if why is not None:
         return {"marked_rows_by_type": None, "event_occurrences_by_type": None, "marked_rows_outside_events": None,
-                "marked_rows_note": why}
+                "invalid_rows_outside_events": None, "marked_rows_note": why}
     times = {int(seq): float(t) for seq, t in zip(result["seq"], result["casy"])}
     by_type, occurrences, outside = marked_rows_by_type(flagged, times, windows, types)
     return {"marked_rows_by_type": by_type, "event_occurrences_by_type": occurrences,
-            "marked_rows_outside_events": outside, "marked_rows_note": MARKED_ROWS_RULE}
+            "marked_rows_outside_events": outside,
+            "invalid_rows_outside_events": marked_rows_by_type(invalid, times, windows, types)[2],
+            "marked_rows_note": MARKED_ROWS_RULE}
 
 
 def majflt_record(faults):
@@ -2000,7 +2005,8 @@ def audit_session(directory, p, protocol_path, output=None):
              if present(first_lateness) else None)
     # Package B9b: the flagged rows by event type, recorded for every session; the campaign judges them after every
     # audit (features/audit_policy.py early_stop), the audit never does.
-    marked = marked_rows_record(directory, native, metadata, p, flagged, result)
+    marked = marked_rows_record(directory, native, metadata, p, flagged, result,
+                                [row["seq"] for row in verdict["facts"]["invalid_rows"]])
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     output = Path(output).resolve() if output else directory / f"audit_{stamp}.json"
     feature_path = output.with_suffix(".npz")

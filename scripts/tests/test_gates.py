@@ -65,10 +65,26 @@ def verified(stage, **change):
     return {"independent": True, "by": "second reader", "verdicts": verdicts}
 
 
+def campaign(world, name, mode="campaign", roots=True, protocol_bytes=None):
+    """A campaign directory as scripts/campaign.py init leaves it, as far as CAMPAIGN_RULE reads it (package B26):
+    campaign.json (id, mode, the archive roots), plan.json and protocol.json, the protocol's bytes unless given."""
+    protocol, results, _ = world
+    directory = results.parent / "campaigns" / name
+    directory.mkdir(parents=True)
+    manifest = {"id": name, "mode": mode,
+                **({"archive_roots": [{"name": "usb", "root": "/archiv"}, {"name": "hdd", "root": "/hdd"}]}
+                   if roots else {})}
+    (directory / "campaign.json").write_text(text(manifest))
+    (directory / "plan.json").write_text(text({"sessions": []}))
+    (directory / "protocol.json").write_bytes(protocol.read_bytes() if protocol_bytes is None else protocol_bytes)
+    return directory
+
+
 def write(world, stage, minutes=0, criteria=None, verification=None):
     protocol, results, _ = world
+    frozen = campaign(world, f"kampan-{minutes}") if stage in gates.CAMPAIGN_STAGES else None  # CAMPAIGN_RULE
     return gates.write_record(results, protocol, stage, criteria or passed(stage), verification or verified(stage),
-                              "command", now=T0 + timedelta(minutes=minutes))
+                              "command", now=T0 + timedelta(minutes=minutes), campaign=frozen)
 
 
 def valid(world):
@@ -135,15 +151,15 @@ def test_changed_measurement_code_or_protocol_reopens_every_stage(world):
                                     "min_score_coverage": 524 / 720}), ["G0", "G1"]),
     # a changed G1 value reopens G1 and every later stage, not G0
     (text(STAGED), changed(STAGED, {"analysis.k1.m": 0.04}), ["G0"]),
-    # G3b determines its value: G0 to G3a stay valid
-    (text(STAGED), changed(STAGED, {"replacement.max_per_campaign": 2}), ["G0", "G1", "G2", "G3a"]),
+    # G3b determines its value: G0 to G2 stay valid (G3a and G3b are dropped and hold no record, DROPPED_RULE)
+    (text(STAGED), changed(STAGED, {"replacement.max_per_campaign": 2}), ["G0", "G1", "G2"]),
     # a value outside determined_at reopens every stage, also beside a path of a later stage
     (text(STAGED), changed(STAGED, {"invalid_rows.traversals": []}), []),
     # moving a path to another stage changes determined_at itself
     (text(STAGED), changed(STAGED, {"determined_at.G1": [], "determined_at.G2": [
         "invalid_rows.max", "min_score_coverage", "scenarios.*.rate", "analysis.k1.m"]}), []),
     # the same document in other bytes: only G4 and later hash the file
-    (text(STAGED), text(STAGED, indent=None), ["G0", "G1", "G2", "G3a", "G3b"]),
+    (text(STAGED), text(STAGED, indent=None), ["G0", "G1", "G2"]),
     # without determined_at (schemas 1 and 2) every stage hashes the file, as before stage hashes
     (text({"name": "p"}), text({"name": "p"}, indent=None), []),
 ], ids=["G2_determined", "G1_changed", "G3b_determined", "outside", "determined_at_moved", "bytes_only",
@@ -151,13 +167,14 @@ def test_changed_measurement_code_or_protocol_reopens_every_stage(world):
 def test_a_stage_binds_the_protocol_without_the_values_of_later_stages(world, before, after, valid_after):
     protocol, results, _ = world
     protocol.write_text(before)
-    for minutes, stage in enumerate(gates.STAGES):
+    recorded = [stage for stage in gates.STAGES if stage not in gates.DROPPED]  # DROPPED_RULE: no record of those.
+    for minutes, stage in enumerate(recorded):
         assert write(world, stage, minutes)[1] == []
-    assert valid(world) == list(gates.STAGES)
+    assert valid(world) == recorded
     protocol.write_text(after)
     reopened = [row["stage"] for row in gates.status(results, protocol)
                 if row["problems"] == ["protocol file changed since the record"]]
-    assert valid(world) == valid_after and reopened == [s for s in gates.STAGES if s not in valid_after]
+    assert valid(world) == valid_after and reopened == [s for s in recorded if s not in valid_after]
 
 
 def test_a_record_carries_its_stage_hash_and_names_the_rule(world):
@@ -291,49 +308,213 @@ def test_the_self_check_before_a_record_reads_schema_3_only(world, tmp_path):
         assert state["selfcheck"](other, "G0") == []
 
 
-# Package B11 (agent G): the lead's answer to Q24 (2026-11-24), the numbers of the model of the early stop in the record
-# of stage G3b, for the owner's decision; no criterion.
+# Package B11 (agent G): the lead's answer to Q24 (2026-11-24), the numbers of the model of the early stop for the
+# decision to start the campaign; no criterion. Package B26 (the lead's answer to Q118): in the record of G4, since G3b,
+# which carried them, is dropped.
 
-def test_a_g3b_record_carries_the_numbers_of_the_early_stop_model_and_no_new_criterion(world, capsys):
-    """Every record of stage G3b carries values.owner_information: features/audit_policy.py EARLY_STOP_MODEL (0.12 to
+def test_a_g4_record_carries_the_numbers_of_the_early_stop_model_and_no_new_criterion(world, capsys):
+    """Every record of stage G4 carries values.owner_information: features/audit_policy.py EARLY_STOP_MODEL (0.12 to
     0.28 false stops per healthy campaign, a model and not a measurement) with its source and note, and no other stage
-    carries it. The owner sees it before deciding: the first G3b record, with owner_decision not yet passed, is
-    written with passed false and the stage stays open; the record with owner_decision passed follows and passes. The
-    criteria of G3b are those of the stage (no new criterion), and the command that writes the record prints the
-    numbers beside its result."""
+    carries it. A G4 record whose criteria do not all pass is written with passed false and the stage stays open; the
+    record with every criterion passed follows and passes. The criteria of G4 are those of the stage (no new
+    criterion), and the command that writes the record prints the numbers beside its result."""
     from features.audit_policy import EARLY_STOP_MODEL
     protocol, results, _ = world
-    for minutes, stage in enumerate(("G0", "G1", "G2", "G3a")):
+    for minutes, stage in enumerate(("G0", "G1", "G2")):
         assert write(world, stage, minutes)[1] == []
-    first, why = write(world, "G3b", 4, criteria=passed("G3b", owner_decision={"passed": False, "evidence": "open"}))
+    first, why = write(world, "G4", 4, criteria=passed("G4", tag={"passed": False, "evidence": "open"}))
     record = json.loads(first.read_text())
     information = record["values"]["owner_information"]
     assert information["early_stop_model"] == EARLY_STOP_MODEL
     assert information["early_stop_model"]["false_stops_per_campaign"] == [0.12, 0.28]
     assert information["source"] == "features/audit_policy.py EARLY_STOP_MODEL" and "Q24" in information["note"]
     assert "no criterion" in information["note"] and "not a measurement" in EARLY_STOP_MODEL["kind"]
-    assert why == record["values"]["problems"] == ["criterion not passed: owner_decision"]
-    assert record["values"]["passed"] is False and "G3b" not in valid(world)
-    final, why = write(world, "G3b", 5)
-    assert why == [] and valid(world) == ["G0", "G1", "G2", "G3a", "G3b"]
+    assert why == record["values"]["problems"] == ["criterion not passed: tag"]
+    assert record["values"]["passed"] is False and "G4" not in valid(world)
+    final, why = write(world, "G4", 5)
+    assert why == [] and valid(world) == ["G0", "G1", "G2", "G4"]
     assert json.loads(final.read_text())["values"]["owner_information"] == information
     for path in sorted(results.glob("gate_*.json")):
         values = json.loads(path.read_text())["values"]
-        assert ("owner_information" in values) == (values["stage"] == "G3b"), path.name
-    assert gates.CRITERIA["G3b"] == ("candidate_commit_untouched", "chain_end_to_end", "replacement_limit",
-                                     "no_unexplained_periodicity", "audit_bounds_hold", "owner_decision")
+        assert ("owner_information" in values) == (values["stage"] == "G4"), path.name
+    assert gates.CRITERIA["G4"] == ("tag", "protocol_and_plan_hashed", "preregistration_pushed", "deviation_log_open")
     criteria, verification = results.parent / "criteria.json", results.parent / "verification.json"
-    criteria.write_text(json.dumps(passed("G3b", owner_decision={"passed": False, "evidence": "open"})))
-    verification.write_text(json.dumps(verified("G3b")))
+    criteria.write_text(json.dumps(passed("G4", tag={"passed": False, "evidence": "open"})))
+    verification.write_text(json.dumps(verified("G4")))
     capsys.readouterr()
-    assert gates.main(["record", "G3b", "--protocol", str(protocol), "--results", str(results), "--criteria",
-                       str(criteria), "--verification", str(verification), "--command", "command"]) == 2
+    assert gates.main(["record", "G4", "--protocol", str(protocol), "--results", str(results), "--criteria",
+                       str(criteria), "--verification", str(verification), "--command", "command", "--campaign",
+                       str(campaign(world, "kampan-cli"))]) == 2
     printed = json.loads(capsys.readouterr().out)
-    assert printed["owner_information"] == information and printed["problems"] == [
-        "criterion not passed: owner_decision"]
+    assert printed["owner_information"] == information and printed["problems"] == ["criterion not passed: tag"]
+    assert printed["campaign"]["id"] == "kampan-cli"
     assert gates.main(["record", "G0", "--protocol", str(protocol), "--results", str(results), "--criteria",
                        str(criteria), "--verification", str(verification), "--command", "command"]) == 2
     assert "owner_information" not in json.loads(capsys.readouterr().out)
+
+
+# Package B26 (the lead's answer to Q118 on POKYNY_SKRATENIE point 5): G3a and G3b are dropped (DROPPED_RULE).
+
+def test_g3a_and_g3b_are_dropped_and_the_chain_passes_over_them(world, capsys):
+    """status shows G3a and G3b as dropped (passed None, no record, no problem), so they neither pass nor open the
+    chain: require passes over them, a stage after them needs the valid stages before it but those two (G4 needs G0,
+    G1 and G2, G5 needs G4), and an open G2 still keeps G4 open; record refuses them by name and writes nothing; the
+    command status exits 0 once every stage but the dropped ones has passed."""
+    protocol, results, _ = world
+    write(world, "G0", 0)
+    write(world, "G1", 1)
+    with pytest.raises(ValueError, match="stage G2 is not valid: no record"):
+        gates.require(results, protocol, "G4")
+    write(world, "G2", 2)
+    rows = {row["stage"]: row for row in gates.status(results, protocol)}
+    for stage in gates.DROPPED:
+        assert rows[stage] == {"stage": stage, "passed": None, "record": None, "problems": [],
+                               "dropped": gates.DROPPED_RULE}
+        with pytest.raises(ValueError, match=f"stage {stage} is dropped and takes no record"):
+            write(world, stage, 9)
+    assert gates.DROPPED == ("G3a", "G3b") and "Q118" in gates.DROPPED_RULE
+    assert not list(results.glob("gate_G3*.json"))
+    assert rows["G4"]["problems"] == ["no record"]
+    gates.require(results, protocol, "G4")
+    with pytest.raises(ValueError, match="stage G4 is not valid: no record"):
+        gates.require(results, protocol, "G5")
+    write(world, "G4", 4)
+    gates.require(results, protocol, "G5")
+    status = ["status", "--protocol", str(protocol), "--results", str(results)]
+    assert gates.main(status) == 2
+    write(world, "G5", 5)
+    write(world, "G6", 6)
+    capsys.readouterr()
+    assert gates.main(status) == 0
+    printed = {row["stage"]: row for row in json.loads(capsys.readouterr().out)}
+    assert [s for s, row in printed.items() if row["passed"]] == ["G0", "G1", "G2", "G4", "G5", "G6"]
+    assert [s for s, row in printed.items() if "dropped" in row] == ["G3a", "G3b"]
+
+
+# Package B26 (the lead's answers to Q121 and Q123): the record of G4 names the campaign it freezes (CAMPAIGN_RULE).
+
+def unevaluated(evidence="the shortened G2 ran no session of it (POKYNY_SKRATENIE point 4, Q111, Q116)"):
+    """An item of NOT_EVALUATED_RULE (the lead's answer to Q125): stated as not evaluated, never as passed."""
+    return {"passed": None, "not_evaluated": gates.NOT_EVALUATED_RULE, "evidence": evidence}
+
+
+def test_a_g2_record_states_three_criteria_as_not_evaluated_and_nothing_else(world):
+    """NOT_EVALUATED_RULE (the lead's answer to Q125): a record of G2 passes with ground_truth_under_load,
+    controls_paired and live_fault_injections stated as not evaluated and verified as not_evaluated; the same item for
+    another criterion, the verdict confirmed for such an item, not_evaluated for a passed one, an item without its rule
+    or its evidence, and the item at another stage keep the stage open."""
+    write(world, "G0")
+    write(world, "G1", 1)
+    names = gates.NOT_EVALUATED["G2"]
+    assert names == ("ground_truth_under_load", "controls_paired", "live_fault_injections")
+    items, verdicts = {name: unevaluated() for name in names}, dict.fromkeys(names, "not_evaluated")
+    path, why = write(world, "G2", 2, criteria=passed("G2", **items), verification=verified("G2", **verdicts))
+    assert why == [] and valid(world) == ["G0", "G1", "G2"]
+    record = json.loads(path.read_text())["values"]
+    assert all(record["criteria"][name]["passed"] is None for name in names)  # Never stated as passed.
+    for minutes, (criteria, verification, problem) in enumerate([
+            ({**items, "event_effects": unevaluated()}, {**verdicts, "event_effects": "not_evaluated"},
+             "criterion not passed: event_effects"),
+            (items, {**verdicts, "controls_paired": "confirmed"}, "verification confirmed: controls_paired"),
+            ({**items, "controls_paired": {"passed": True, "evidence": "x"}}, verdicts,
+             "verification not_evaluated: controls_paired"),
+            ({**items, "controls_paired": {**unevaluated(), "not_evaluated": "another rule"}}, verdicts,
+             "criterion not passed: controls_paired"),
+            ({**items, "controls_paired": unevaluated(" ")}, verdicts, "criterion not passed: controls_paired"),
+    ], start=3):
+        path, why = write(world, "G2", minutes, criteria=passed("G2", **criteria),
+                          verification=verified("G2", **verification))
+        assert problem in why and json.loads(path.read_text())["values"]["passed"] is False
+    path, why = write(world, "G1", 20, criteria=passed("G1", fault_injections=unevaluated()),
+                      verification=verified("G1", fault_injections="not_evaluated"))
+    assert "criterion not passed: fault_injections" in why
+
+
+def record_g4(world, frozen, minutes=9, stage="G4"):
+    protocol, results, _ = world
+    return gates.write_record(results, protocol, stage, passed(stage), verified(stage), "command",
+                              now=T0 + timedelta(minutes=minutes), campaign=frozen)
+
+
+def test_a_g4_record_names_the_campaign_it_freezes_and_refuses_one_it_cannot(world):
+    """record G4 reads values.campaign from --campaign (id, directory, the sha256 of campaign.json, plan.json and
+    protocol.json, the archive roots), never typed by hand; it refuses by name and writes nothing: G4 without
+    --campaign, --campaign beside another stage, a directory without the files init writes, a campaign of mode
+    rehearsal, one without archive roots and one whose protocol.json differs in its bytes from the protocol."""
+    protocol, results, _ = world
+    for minutes, stage in enumerate(("G0", "G1", "G2")):
+        assert write(world, stage, minutes)[1] == []
+    good = campaign(world, "kampan")
+    with pytest.raises(ValueError, match=r"^a record of stage G4 names the campaign it freezes: --campaign DIR "
+                                         r"\(scripts/gates.py CAMPAIGN_RULE\)$"):
+        record_g4(world, None)
+    with pytest.raises(ValueError, match=r"^a record of stage G2 takes no --campaign "
+                                         r"\(scripts/gates.py CAMPAIGN_RULE\)$"):
+        record_g4(world, good, stage="G2")
+    (results.parent / "prazdny").mkdir()
+    for directory, reason in (
+            (results.parent / "prazdny", "holds no campaign.json, no plan.json, no protocol.json"),
+            (campaign(world, "generalka", mode="rehearsal"), "is a campaign of mode 'rehearsal', not of mode campaign"),
+            (campaign(world, "bez-korenov", roots=False), "froze no archive roots"),
+            (campaign(world, "iny", protocol_bytes=b'{"name": "q"}\n'), "froze another protocol: its protocol.json "
+                                                                       "differs in its bytes")):
+        with pytest.raises(ValueError, match=re.escape(reason)):
+            record_g4(world, directory)
+    assert len(list(results.glob("gate_*.json"))) == 3  # G0, G1 and G2: no refusal wrote a record.
+    path, why = record_g4(world, good)
+    manifest = json.loads((good / "campaign.json").read_text())
+    assert why == [] and json.loads(path.read_text())["values"]["campaign"] == {
+        "id": "kampan", "directory": str(good), "campaign_sha256": gates.sha256(good / "campaign.json"),
+        "plan_sha256": gates.sha256(good / "plan.json"), "protocol_sha256": gates.sha256(protocol),
+        "archive_roots": manifest["archive_roots"], "rule": gates.CAMPAIGN_RULE}
+    assert all(answer in gates.CAMPAIGN_RULE for answer in ("Q121", "Q123")) and gates.CAMPAIGN_STAGES == ("G4",)
+
+
+def continuation(world, name, previous):
+    """A campaign directory that continues `previous` (campaign.json continues, as scripts/campaign.py take_over)."""
+    directory = campaign(world, name)
+    manifest = json.loads((directory / "campaign.json").read_text())
+    manifest["continues"] = {"campaign": previous.name, "directory": str(previous),
+                             "campaign_sha256": gates.sha256(previous / "campaign.json")}
+    (directory / "campaign.json").write_text(text(manifest))
+    return directory
+
+
+def test_require_campaign_admits_the_campaign_g4_names_and_its_continuations_only(world):
+    """require_campaign, which scripts/campaign.py launch and run ask in mode campaign: the valid record of G4 names
+    the campaign by the sha256 of its campaign.json, and a continuation passes when its chain of continues leads to
+    it, every link checked by the sha256 its successor froze; any other campaign, its continuation, a link whose
+    campaign.json changed, a changed campaign.json and a G4 that is not valid are refused by name."""
+    protocol, results, state = world
+    for minutes, stage in enumerate(("G0", "G1", "G2")):
+        write(world, stage, minutes)
+    frozen = campaign(world, "kampan")
+    with pytest.raises(ValueError, match="^stage G4 is not valid: no record$"):
+        gates.require_campaign(results, protocol, frozen)
+    path, _ = record_g4(world, frozen, minutes=4)
+    second = continuation(world, "kampan-2", frozen)
+    third = continuation(world, "kampan-3", second)
+    for directory in (frozen, second, third):
+        gates.require_campaign(results, protocol, directory)
+    other = campaign(world, "ina")
+    sha = {d.name: gates.sha256(d / "campaign.json")[:12] for d in (frozen, other)}
+    with pytest.raises(ValueError, match=re.escape(
+            f"campaign ina (campaign.json {sha['ina']}) is not the campaign kampan ({sha['kampan']}) that the record "
+            f"of G4 {path.name} names, nor a continuation of it (scripts/gates.py CAMPAIGN_RULE)")):
+        gates.require_campaign(results, protocol, other)
+    with pytest.raises(ValueError, match=re.escape("nor a continuation of it (its chain: ina-2 -> ina)")):
+        gates.require_campaign(results, protocol, continuation(world, "ina-2", other))
+    (second / "campaign.json").write_text((second / "campaign.json").read_text() + "\n")
+    moved = f"^campaign kampan-3 continues kampan-2, which is not at {re.escape(str(second))} as it froze it"
+    with pytest.raises(ValueError, match=moved):
+        gates.require_campaign(results, protocol, third)
+    (frozen / "campaign.json").write_text((frozen / "campaign.json").read_text() + "\n")
+    with pytest.raises(ValueError, match=r"^campaign kampan \(campaign.json [0-9a-f]{12}\) is not the campaign "
+                                         r"kampan "):
+        gates.require_campaign(results, protocol, frozen)
+    state["measurement"] = "m2"
+    with pytest.raises(ValueError, match="^stage G4 is not valid: measurement code changed since the record$"):
+        gates.require_campaign(results, protocol, frozen)
 
 
 # ---------------------------------------------------------- the addendum (package B22, the lead's answer to Q109)

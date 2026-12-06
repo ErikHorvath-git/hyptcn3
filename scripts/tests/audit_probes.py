@@ -175,7 +175,7 @@ ROWS = (
         "sidecar)",
         (CASE + "[lateness]",),
         (("B3", "0b3c276"),), "c39accb", "refusal",
-        (("cycle start later than the audit bound", "scripts/collection.py:1932"),),
+        (("cycle start later than the audit bound", "scripts/collection.py:1937"),),
         ()),
     Row(2, (("capture", "R7"), ("lab", "LAB-04")),
         "an event that did not run or had no effect was accepted (the auditor's probe: an unexecuted event accepted "
@@ -224,10 +224,10 @@ ROWS = (
         (("B3", "0b3c276"), ("B5a", "2a95852"), (LATER, "a446043", "Q29")), "c39accb", "refusal",
         (("QEMU swap was not disabled before start: memory.swap.max is ", "scripts/collection.py:1186"),
          ("QEMU memory was swapped before start: qemu_swap_kb is ", "scripts/collection.py:1190"),
-         ("QEMU swap was not disabled before start", "scripts/collection.py:1866"),
-         ("QEMU memory was swapped before start", "scripts/collection.py:1870"),
+         ("QEMU swap was not disabled before start", "scripts/collection.py:1871"),
+         ("QEMU memory was swapped before start", "scripts/collection.py:1875"),
          ("qemu_swap", "scripts/collection_logs.py:905"),
-         ("collector major faults per cycle above the audit bound", "scripts/collection.py:1960")),
+         ("collector major faults per cycle above the audit bound", "scripts/collection.py:1965")),
         ("audit.collector_majflt_max is null in config/collection-v5.json until G2 (proposal 10.9, the lead's answer "
          "to Q29; the fix of B10, agent Q), so under the G0 file the probe of 500 collector major faults per cycle is "
          "still accepted: the audit records and prints the counts (values.collector_majflt) and they are never a "
@@ -327,7 +327,7 @@ ROWS = (
          "[gate_085]"),
         (("B2", "7a459eb"), ("B4", "9e7e43c")), "432dd2e", "refusal",
         (("incomplete model inputs under ", "features/acceptance.py:245"),
-         ("pilot is not accepted for this protocol: ", "scripts/campaign.py:675"),
+         ("pilot is not accepted for this protocol: ", "scripts/campaign.py:775"),
          ("invalid_rows.max is unreachable under the score coverage gate", "scripts/collection.py:203"),
          ("score coverage gate outside the interval bound to invalid_rows.max", "scripts/protocol_v5.py:1880")),
         ()),
@@ -340,9 +340,9 @@ ROWS = (
          "[measurement]"),
         (("B9b", "f700204"),), "bae0ee8", "refusal",
         (("the record of the complete ending of campaign {name} is missing (its last ending: {last}): ",
-          "scripts/campaign.py:2579"),
+          "scripts/campaign.py:3027"),
          ("campaign {name} is invalid: an invalid campaign has no corpus (scripts/campaign.py ",
-          "scripts/campaign.py:2573")),
+          "scripts/campaign.py:3021")),
         ()),
     Row(16, (("capture", "R8"),),
         "most gates of the acceptance were proven by no test (the verifier's probe: the untested gate of the timestamp "
@@ -372,7 +372,7 @@ ROWS = (
          "scripts/tests/test_campaign_v5.py::test_a_small_campaign_runs_from_initialize_to_finish_corpus"),
         (("B9a", "a0bfa61"),), "ac95f01", "refusal",
         (("the production check of training refused the corpus index {index} (safeguard/training.py ",
-          "scripts/campaign.py:3565"),),
+          "scripts/campaign.py:4045"),),
         ("python3 -m safeguard smoke (safeguard/demo.py) still ends ok on its diagnostic corpus; it is no gate of "
          "protocol v5. The hand-off tests of B1 (row 13) run the production check, training, every method, the "
          "replay and the evaluation without the diagnostic flag; the dry run of G1 (proposal 10.2) is where the "

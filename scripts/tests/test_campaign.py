@@ -591,6 +591,7 @@ def v5(tmp_path, monkeypatch):
     protocol = v5_protocol(source / "protocol.json")
     domains = {"hyptcn-test-a": "a", "hyptcn-test-b": "b"}
     state = {"tmp": tmp_path, "protocol": protocol, "captures": captures, "calls": [], "stages": [], "selftests": [],
+             "named": [],
              "qemu": {vm: {"pid": 100 + i, "start_ticks": 1, "host_boot": "host-boot"} for i, vm in enumerate("ab")},
              "boot": {"a": "boot-a-0", "b": "boot-b-0"}, "pid": 200, "fail": None, "same_qemu": False,
              "way": ("unit", False),
@@ -607,6 +608,8 @@ def v5(tmp_path, monkeypatch):
     monkeypatch.setattr(pecat, "KNIHA", state["ledger"])
     monkeypatch.setattr(pecat, "ZAZNAM", state["ledger"])
     monkeypatch.setattr(gates, "require", lambda results, path, stage: state["stages"].append((Path(path).name, stage)))
+    monkeypatch.setattr(gates, "require_campaign",  # Package B26 (Q123): the campaign the record of G4 names.
+                        lambda results, path, directory: state["named"].append((Path(path).name, Path(directory).name)))
     monkeypatch.setattr(audit_selftest, "require_selftest",
                         lambda path, directory=None: state["selftests"].append(Path(path).name))
     monkeypatch.setattr(os, "geteuid", lambda: 0)
@@ -793,10 +796,12 @@ def v5(tmp_path, monkeypatch):
 
 
 def v5_init(v5, mode="rehearsal", **changes):
-    """init of the test's campaign as its command line gives it (no pilot report, no name: the plan's)."""
+    """init of the test's campaign as its command line gives it (no pilot report, no name: the plan's); the two roots
+    of ARCHIVE_ROOTS, the first where the campaign's files lie (ROOTS_RULE, package B26)."""
     arguments = SimpleNamespace(protocol=v5["protocol"], name=None, archive_compression="none", pilot_report=None,
-                                archive_root=v5["tmp"] / "archive", archive_on_system_disk=True, continues=None,
-                                mode=mode, estimate_from=None)
+                                archive_root=[f"usb={v5['tmp'] / 'archive'}", f"hdd={v5['tmp'] / 'archive-hdd'}"],
+                                archive_on_system_disk=False, continues=None, mode=mode, estimate_from=None,
+                                estimate_code=None)
     vars(arguments).update(changes)
     return c.initialize(arguments)
 
@@ -862,7 +867,8 @@ def test_v5_init_of_a_rehearsal_freezes_its_mode_plan_and_guests(v5):
     ("null_limit", "replacement.max_per_campaign is null (it is determined at G3b"),
     ("no_estimate", "a campaign of mode campaign needs --estimate-from"),
     ("estimate_in_rehearsal", "--estimate-from belongs to mode campaign"),
-    ("stages", "a campaign of mode rehearsal starts on valid readiness records of G0 to G2: stage G0 is not valid"),
+    ("stages", "a campaign of mode rehearsal is initialized on valid readiness records of G0 to G2: stage G0 is not "
+               "valid"),
     ("mode_under_schema_2", "--mode applies only to protocol schema 3"),
 ], ids=["no_mode", "pilot", "null_limit", "no_estimate", "estimate_in_rehearsal", "stages", "mode_under_schema_2"])
 def test_v5_init_refuses_by_name(v5, monkeypatch, case, reason):
@@ -883,26 +889,22 @@ def test_v5_init_refuses_by_name(v5, monkeypatch, case, reason):
     assert not c.BASE.exists()
 
 
-@pytest.mark.parametrize("archive_free, refused", [
-    (31 * 400, None),
-    (31 * 400 - 1, "insufficient archive space for the sessions still to capture: 12400 bytes needed"),
-], ids=["fits", "does_not_fit"])
-def test_v5_campaign_estimate_is_seeded_by_an_ended_rehearsal(v5, archive_free, refused):
+def test_v5_campaign_estimate_is_seeded_by_an_ended_rehearsal(v5):
     """DISK_RULE in mode campaign: --estimate-from seeds the estimate with the largest accepted session of the
-    rehearsal (1500 working bytes, 400 archive bytes); init refuses a campaign whose 30 sessions and the 1
-    replacement its limit allows do not fit on the archive disk; the working disk holds both VMs' next sessions."""
+    rehearsal (1500 working bytes, 400 archive bytes); the working disk holds both VMs' next sessions; since package
+    B26 (the lead's answer to Q118) init no longer asks an archive disk for the room of the whole campaign: with less
+    than one session's room on every root it starts, and FLOOR_RULE decides at the archive."""
     v5_protocol(v5["protocol"], limit=1)
     rehearsal = ended_rehearsal(v5)
-    v5["free"] = {"working": 2 * 1500, "archive": archive_free}
-    if refused:
-        with pytest.raises(ValueError, match="^" + re.escape(refused)):
-            v5_init(v5, "campaign", estimate_from=rehearsal)
-        return
+    v5["free"] = {"working": 2 * 1500 - 1, "archive": 10**15}
+    with pytest.raises(ValueError, match="^insufficient working space for the next session: 3000 bytes needed"):
+        v5_init(v5, "campaign", estimate_from=rehearsal)
+    v5["free"] = {"working": 2 * 1500, "archive": 1}
     directory = v5_init(v5, "campaign", estimate_from=rehearsal)
     seed = read_json(directory / "campaign.json")["disk_estimate"]["seed"]
     assert (seed["campaign"], seed["session_bytes"], seed["archive_bytes"], seed["accepted_sessions"],
             seed["session"]) == (rehearsal.name, 1500, 400, 2, "s0")
-    assert v5["stages"] == [("protocol.json", "G5")]
+    assert v5["stages"][-1] == ("protocol.json", "G4") and v5["named"] == []  # STAGES_RULE: init before G4 (Q123).
 
 
 @pytest.mark.parametrize("case, reason", [
@@ -921,9 +923,10 @@ def test_v5_estimate_source_is_refused_by_name(v5, case, reason):
 
 
 def test_v5_rehearsal_estimate_follows_its_largest_accepted_session(v5):
-    """DISK_RULE in mode rehearsal: before its first accepted session only min_free_gib is needed; after it the largest
-    accepted session times the sessions still to capture (14 of 15; no replacement counted, the limit is not applied),
-    and on the working disk this VM's next session and the other VM's; the sizes come from the archive manifest."""
+    """DISK_RULE in mode rehearsal: before its first accepted session only min_free_gib is needed; after it the working
+    disk holds this VM's next session and the other VM's, the largest accepted session each; the sizes come from the
+    archive manifest. Since package B26 (Q118, ROOTS_RULE and FLOOR_RULE) the archive is decided per session at its
+    archive, so a full archive disk is no refusal here."""
     v5_protocol(v5["protocol"], min_free_gib=1)
     directory = v5_init(v5)
     view, p = c.vm_view(*c.load_campaign(directory), "a")
@@ -935,13 +938,12 @@ def test_v5_rehearsal_estimate_follows_its_largest_accepted_session(v5):
     done, = (read_json(path) for path in (directory / "attempts").glob("*.done.json"))
     archived = read_json(next((v5["tmp"] / "archive").rglob("archive-manifest.json")))
     assert (done["session_bytes"], done["archive_bytes"]) == (archived["bytes"], archived["bytes"])  # uncompressed
-    need = {"working": 2 * done["session_bytes"] + reserve, "archive": 14 * done["archive_bytes"] + reserve}
+    need = {"working": 2 * done["session_bytes"] + reserve, "archive": 0}
     v5["free"] = dict(need)
     c.capacity_guard(view, p, 0, directory)
-    for disk, message in (("working", "insufficient working space"), ("archive", "insufficient archive space")):
-        v5["free"] = {**need, disk: need[disk] - 1}
-        with pytest.raises(ValueError, match="^" + message):
-            c.capacity_guard(view, p, 0, directory)
+    v5["free"] = {**need, "working": need["working"] - 1}
+    with pytest.raises(ValueError, match="^insufficient working space"):
+        c.capacity_guard(view, p, 0, directory)
 
 
 def test_v5_capture_names_the_mode_and_the_attempt_and_no_pilot(v5):

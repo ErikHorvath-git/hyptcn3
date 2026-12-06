@@ -521,3 +521,81 @@ def test_system_disk_guard_requires_existing_real_directory(tmp_path, monkeypatc
     findmnt["filesystems"][0]["uuid"] = "reinstalled"
     with pytest.raises(ValueError, match="identity changed"):
         arc.guard_mount(archive, identity)
+
+
+# Package B26 (the lead's skeleton of G4 and G5, answer to Q118 point 2): below the floor of every archive root the
+# features of an audited session stay and the raw files its audit examined go (scripts/campaign.py FLOOR_RULE).
+
+def floor_audit(src, **change):
+    """The audit record of the fixture's session as floor_session reads it: its directory, its raw inputs by name
+    and sha256 (a.vmicd, b.vmicd and the sidecar a.json; raw/collector.log stays outside them) and its features."""
+    (src / "raw/a.json").write_text('{"sidecar": "a"}')
+    (src / "raw/collector.log").write_text("not an input of the audit")
+    values = {"session_dir": str(src), "features": str(src / "features.npz"),
+              "features_sha256": arc.digest(src / "features.npz"),
+              "source_sha256": {n: arc.digest(src / "raw" / n) for n in ("a.vmicd", "b.vmicd", "a.json")}}
+    values.update(change)
+    audit = src / "audit.json"
+    arc.write_new(audit, {"values": values}, replace=True)
+    return audit
+
+
+def test_below_the_floor_the_audited_raw_files_go_after_their_record(session):
+    """floor_session writes raw-floor.json with each audited raw file's size and sha256 and the features' sha256,
+    then deletes those files only: the features, the audit, session.json and the file outside the audit's inputs
+    stay; a second call (an interrupted floor) finds the record and deletes nothing more."""
+    src, _ = session
+    audit = floor_audit(src)
+    sizes = {n: (src / "raw" / n).stat().st_size for n in ("a.vmicd", "b.vmicd", "a.json")}
+    doc = arc.floor_session(src, audit, campaign_id="test")
+    record = arc.read_json(src / arc.FLOOR_RECORD)
+    assert doc == {"floor": str(src / arc.FLOOR_RECORD), "floor_sha256": arc.digest(src / arc.FLOOR_RECORD),
+                   "files": 3, "bytes": sum(sizes.values()), "stored_bytes": 0}
+    assert record["raw"] == {n: {"size": sizes[n], "sha256": arc.read_json(audit)["values"]["source_sha256"][n]}
+                             for n in sizes}
+    assert (record["archive"], record["campaign_id"], record["audit_sha256"]) == (
+        "none (floor)", "test", arc.digest(audit))
+    assert record["features_sha256"] == arc.digest(src / "features.npz") and "FLOOR_RULE" in record["rule"]
+    assert sorted(p.name for p in (src / "raw").iterdir()) == ["collector.log"]
+    assert (src / "features.npz").exists() and (src / "session.json").exists() and audit.exists()
+    again = arc.floor_session(src, audit, campaign_id="test")
+    assert again == doc and sorted(p.name for p in (src / "raw").iterdir()) == ["collector.log"]
+
+
+@pytest.mark.parametrize("case, message", [
+    ("campaign", "only this campaign's raw working copies"),
+    ("session", "the audit is of another session"),
+    ("features", "the features differ from the audit's features_sha256"),
+    ("missing", "audited raw files are missing"),
+    ("images", "raw image set differs from the audited inputs"),
+    ("changed", "raw file b.vmicd differs from the audit's source_sha256"),
+    ("link", "non-regular archive input"),
+    ("record", "the floor record names another audit"),
+])
+def test_below_the_floor_nothing_is_deleted_unless_every_check_holds(session, case, message):
+    """floor_session refuses by name and deletes nothing: another campaign's session, an audit of another session or
+    with other features, audited files that are missing, an image set unlike the audit's, a raw file whose bytes
+    are not the audited ones, a link in raw/, and a record of another audit already there."""
+    src, _ = session
+    audit = floor_audit(src)
+    campaign = "test"
+    if case == "campaign":
+        campaign = "other"
+    elif case == "session":
+        audit = floor_audit(src, session_dir=str(src.parent / "other"))
+    elif case == "features":
+        (src / "features.npz").write_bytes(b"other features")
+    elif case == "missing":
+        (src / "raw/a.json").unlink()
+    elif case == "images":
+        (src / "raw/c.vmicd").write_bytes(b"an image the audit never saw")
+    elif case == "changed":
+        (src / "raw/b.vmicd").write_bytes(b"changed after the audit")
+    elif case == "link":
+        (src / "raw/link").symlink_to(src / "features.npz")
+    elif case == "record":
+        arc.write_new(src / arc.FLOOR_RECORD, {"audit_sha256": "0" * 64, "raw": {}})
+    before = sorted(p.name for p in (src / "raw").iterdir())
+    with pytest.raises(ValueError, match=re.escape(message)):
+        arc.floor_session(src, audit, campaign_id=campaign)
+    assert sorted(p.name for p in (src / "raw").iterdir()) == before

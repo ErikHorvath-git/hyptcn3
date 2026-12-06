@@ -564,6 +564,52 @@ def test_the_worker_runs_a_report_at_most_every_4_to_6_seconds_and_completes_ord
         assert (reports[i + 1] - reports[i] <= 1.2) if i == 2 else (4. <= reports[i + 1] - reports[i] <= 6. + 1.2)
 
 
+def test_the_pause_of_a_report_is_drawn_anew_after_each_and_counted_from_its_end(lab, monkeypatch):
+    """Q116 (package B25), the second finding of the ninth verification of G0: each report that ran draws its own
+    pause from REPORT_PAUSE_S after it ended, so with reports of 3 s the next report starts at least that pause after
+    the end of the one before (and at most one round later), and the drawn pauses differ; a pause drawn once before
+    the loop, or counted from the start of a report, fails here."""
+    now, waits, reports, draws = [0.], [], [], []
+
+    class Event(threading.Event):
+        def wait(self, timeout=None):  # No real pause: the clock jumps by it; the 80th one stops the worker.
+            waits.append(timeout)
+            now[0] += timeout
+            if len(waits) == 80:
+                self.set()
+            return self.is_set()
+
+    @contextmanager
+    def database():
+        yield SimpleNamespace(execute=lambda sql: None, rowcount=0)
+
+    def report_round():
+        started = now[0]
+        now[0] += 3.  # Every report lasts 3 s.
+        reports.append((started, now[0]))
+        return {"report": f"r{len(reports)}"}
+    uniform = lab.s.random.uniform
+
+    def drawn(low, high):
+        value = uniform(low, high)
+        if (low, high) == lab.s.REPORT_PAUSE_S:
+            draws.append(value)
+        return value
+    monkeypatch.setattr(lab.s.threading, "Event", Event)
+    monkeypatch.setattr(lab.s, "database", database)
+    monkeypatch.setattr(lab.s, "report_round", report_round)
+    monkeypatch.setattr(lab.s.random, "uniform", drawn)
+    handlers = {number: signal.getsignal(number) for number in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        lab.s.worker(clock=lambda: now[0])
+    finally:
+        for number, handler in handlers.items():
+            signal.signal(number, handler)
+    assert len(reports) >= 5 and len(draws) >= len(reports) - 1 and len(set(draws)) == len(draws)
+    for (_, end), (start, _), pause in zip(reports, reports[1:], draws):
+        assert pause <= start - end <= pause + 1.2, (end, start, pause)
+
+
 def test_the_report_holds_the_newest_3000_orders_of_the_last_day(lab):
     """Q116 (package B25): the select of a report takes at most the newest 3000 orders of the last day before it joins
     their items, so a report after eshop sessions is as large, and its select as long, as in a cold group (3001 rows in

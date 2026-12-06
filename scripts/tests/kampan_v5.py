@@ -33,7 +33,8 @@ then calls the real function. Only what touches the lab VMs, the host or the ext
                          of data/results/kniha_pecati.json is refused before it happens (Harness.patch)
     the host             git (HEAD test-commit, a clean tree), the runtime identity (vm.swappiness 1), the archive
                          mount, the frozen-tree check, the sleep inhibitor, root and the owner (SUDO_USER), the stages
-                         (scripts.gates.require) and the self-test (scripts.audit_selftest.require_selftest), recorded
+                         (scripts.gates.require), the campaign the record of G4 names (scripts.gates.require_campaign,
+                         package B26) and the self-test (scripts.audit_selftest.require_selftest), recorded
     the guard            subprocess.Popen refuses virsh, ssh, systemctl, systemd-run, busctl, kill, pkill,
                          systemd-inhibit, runuser, sudo, and a labctl, capture or ledger child the harness did not
                          serve: no lab or host command runs for real, and the lab VMs on this host are never touched
@@ -157,26 +158,28 @@ class Clock:
 
 
 def marked_rows(p, counts=None):
-    """values.marked_rows_by_type, event_occurrences_by_type, marked_rows_outside_events and marked_rows_note of an
-    audit (package B9b, agent Z, and its fix: Q24; design NAVRH_B9b 1.3, scripts/collection.py marked_rows_record):
-    under protocol schema 3 the marked rows (invalid rows and rows closed by a parser rule) inside the event windows of
-    every event type of the protocol, here 0 (the fake's sessions are clean and plan no event) unless a test gives the
-    count (Harness.marked), and none outside them; the windowed occurrences of every type, 0 but one of each type a
-    test gives a count for (a session holds a type at most once); under schemas 1 and 2 none of them is counted (null,
-    with the reason)."""
+    """values.marked_rows_by_type, event_occurrences_by_type, marked_rows_outside_events, invalid_rows_outside_events
+    and marked_rows_note of an audit (package B9b, agent Z, and its fix: Q24; design NAVRH_B9b 1.3, the lead's answer
+    to Q127; scripts/collection.py marked_rows_record): under protocol schema 3 the marked rows (invalid rows and rows
+    closed by a parser rule) inside the event windows of every event type of the protocol, here 0 (the fake's sessions
+    are clean and plan no event) unless a test gives the count (Harness.marked), and none outside them, invalid or
+    not; the windowed occurrences of every type, 0 but one of each type a test gives a count for (a session holds a
+    type at most once); under schemas 1 and 2 none of them is counted (null, with the reason)."""
     if p.get("schema") != pv.SCHEMA:
         return {"marked_rows_by_type": None, "event_occurrences_by_type": None, "marked_rows_outside_events": None,
+                "invalid_rows_outside_events": None,
                 "marked_rows_note": "the protocol names no event types (protocol schema 1 or 2; fake of the test)"}
     unknown = set(counts or {}) - set(p["events"]["types"])
     if unknown:
         raise AssertionError("marked rows of event types the protocol does not name: " + ", ".join(sorted(unknown)))
     return {"marked_rows_by_type": {name: (counts or {}).get(name, 0) for name in sorted(p["events"]["types"])},
             "event_occurrences_by_type": {name: int(name in (counts or {})) for name in sorted(p["events"]["types"])},
-            "marked_rows_outside_events": 0, "marked_rows_note": "synthetic counts of the fake audit of the test"}
+            "marked_rows_outside_events": 0, "invalid_rows_outside_events": 0,
+            "marked_rows_note": "synthetic counts of the fake audit of the test"}
 
 
 def audit_values(directory, p, protocol_path, output, *, extractor, accepted=True, rejection=REJECTION,
-                 tolerated=None, marked=None):
+                 tolerated=None, marked=None, outside=None):
     """The values of the audit record of a session a fake capture left in `directory` (session.json, raw/ and end.json
     with measure_start_unix, the time of its first row), as collection.py audit records them: the real feature
     archive of a clean session of the protocol's own grid (scripts/tests/boundary_sessions.py extraction_result, its
@@ -190,7 +193,8 @@ def audit_values(directory, p, protocol_path, output, *, extractor, accepted=Tru
     added); values.timing with the phase of the collector's grid (grid_phase_s: the first row's time modulo
     interval_s, the fake's cycles start on time) and the periodic run of the flagged rows (a refusal with the code
     periodicity has the run that refuses, audit.periodicity.equal_spacings); the marked rows by event type
-    (marked_rows of `marked`)."""
+    (marked_rows of `marked`). The lead's answer to Q127: `outside` given, the invalid rows outside the event windows
+    (values.invalid_rows_outside_events, which scripts/campaign.py G3B_INVALID_RULE reads of a rejection)."""
     directory, output = Path(directory), Path(output)
     meta, end = read_json(directory / "session.json"), read_json(directory / "end.json")
     sid, role = meta["session_id"], meta["role"]
@@ -225,6 +229,8 @@ def audit_values(directory, p, protocol_path, output, *, extractor, accepted=Tru
               "session_dir": str(directory), "source_sha256": {path.name: digest(path) for path in raw},
               "raw_bytes": sum(path.stat().st_size for path in raw)}
     values.update(marked_rows(p, marked))
+    if outside is not None:
+        values["invalid_rows_outside_events"] = outside
     if not accepted:
         code, reason = rejection
         values.update(accepted=False, reasons=[reason],
@@ -490,13 +496,15 @@ class Harness:
     Records, in one order (`order`): lab.calls (every labctl command) and captures (every capture child:
     vm, sid, role, group, scenario, attempt, mode, seed, replaces, t0, t1, boot, qemu, ledger and done before it);
     audits; children (every child served); gates and selftests (the stages and self-tests asked, with "phase"
-    campaign or session); kontrola (calls of tcn.pecat.kontrola: none during a campaign); finished (every call of
-    finish_corpus: campaign, vm, reports); printed (what each run of a runner printed, Harness.step).
+    campaign or session); named (the campaigns asked of the record of G4, scripts/gates.py require_campaign, package
+    B26); kontrola (calls of tcn.pecat.kontrola: none during a campaign); finished (every call of finish_corpus:
+    campaign, vm, reports); printed (what each run of a runner printed, Harness.step).
 
     What a test injects, each keyed by (group, scenario, attempt) of a session of any campaign of the harness or by
     (campaign, group, scenario, attempt) of one campaign (Harness.injected): reject (the audit refuses it), codes
     ((code, reason) of that refusal, else REJECTION), tolerated ({register id: count} the audit adds to its
-    exceptions), marked ({event type: marked rows}), fail_capture (the capture child fails before it writes anything:
+    exceptions), marked ({event type: marked rows}), outside (its invalid rows outside the event windows, the lead's
+    answer to Q127), fail_capture (the capture child fails before it writes anything:
     an error of the runner), during (a function the capture calls once it has written the session, while its runner
     runs) and overlap ((key of an earlier session, seconds): the session starts that long after the start of that
     session, so the two run at the same time on the two VMs)."""
@@ -519,11 +527,12 @@ class Harness:
         self.sequence = itertools.count(1)
         self.lab.sequence = self.sequence
         self.clock = Clock()
-        self.captures, self.audits, self.children, self.gates, self.selftests = [], [], [], [], []
+        self.captures, self.audits, self.children, self.gates, self.selftests, self.named = [], [], [], [], [], []
         self.kontrola, self.finished, self.refusals, self.campaigns, self.printed = [], [], [], [], []
         self.reject = set()  # (group, scenario, attempt) of the sessions the audit refuses.
-        # Package B9b: what a test injects (the class docstring), keyed as reject.
+        # Package B9b: what a test injects (the class docstring), keyed as reject; outside since the answer to Q127.
         self.codes, self.tolerated, self.marked, self.during, self.overlap = {}, {}, {}, {}, {}
+        self.outside = {}
         self.fail_capture = set()
         self.phase = "campaign"  # "session" while a capture or an audit child runs (the stages it asks).
         self.label = None  # The step of a test's scenario, kept in the records of the stages and the self-tests.
@@ -553,13 +562,18 @@ class Harness:
         collection.protocol(path)  # The loader's checks, before any campaign reads it.
         return path
 
+    def roots(self):
+        """--archive-root of each root of ARCHIVE_ROOTS (ROOTS_RULE, package B26): the archive of this test's disk
+        first, where the campaign's files lie, and a second root beside it."""
+        return ["--archive-root", f"usb={self.archive}", "--archive-root", f"hdd={self.root / 'archive-hdd'}"]
+
     def init(self, protocol, mode, name, estimate_from=None, *, continues=None, cause=None, extra=()):
         """scripts/campaign.py init with the command line of design 1.3: --mode, and --estimate-from in mode
         campaign; the archive on this test's disk, without compression (the sessions are small). Package B9b
         (design NAVRH_B9b 1.2): continues, the directory of the paused campaign it continues (--continue), with its
         written cause (--cause); extra, more arguments as they are. Returns the campaign directory."""
-        argv = ["init", "--protocol", str(protocol), "--mode", mode, "--archive-root", str(self.archive),
-                "--name", name, "--archive-on-system-disk", "--archive-compression", "none"]
+        argv = ["init", "--protocol", str(protocol), "--mode", mode, *self.roots(), "--name", name,
+                "--archive-compression", "none"]
         if estimate_from is not None:
             argv += ["--estimate-from", str(estimate_from)]
         if continues is not None:
@@ -793,6 +807,7 @@ class Harness:
         mp.setattr(collection, "audit_session", self.audit)
         from scripts import audit_selftest, gates
         mp.setattr(gates, "require", self.require)
+        mp.setattr(gates, "require_campaign", self.require_campaign)
         mp.setattr(audit_selftest, "require_selftest", self.require_selftest)
         from tcn import pecat
         mp.setattr(pecat, "KNIHA", self.ledger)
@@ -870,6 +885,11 @@ class Harness:
     def require(self, results, protocol, stage):
         """scripts/gates.py require: every stage before `stage` valid; recorded, never refused."""
         self.gates.append({"stage": stage, "protocol_sha256": digest(protocol), "phase": self.phase,
+                           "label": self.label})
+
+    def require_campaign(self, results, protocol, directory):
+        """scripts/gates.py require_campaign: the valid record of G4 names this campaign; recorded, never refused."""
+        self.named.append({"campaign": Path(directory).name, "protocol_sha256": digest(protocol), "phase": self.phase,
                            "label": self.label})
 
     def require_selftest(self, protocol_path, directory=None):
@@ -1023,7 +1043,8 @@ class Harness:
     def audit(self, directory, p, protocol_path, output):
         """collection.py audit (collection.audit_session): the record of the session with its real archive
         (audit_values); a session named in reject is refused with REJECTION, or with the (code, reason) a test gives
-        it in codes; tolerated and marked add the counts a test gives it (package B9b)."""
+        it in codes; tolerated and marked add the counts a test gives it (package B9b), outside its invalid rows outside
+        the event windows (the lead's answer to Q127)."""
         src = Path(directory)
         meta = read_json(src / "session.json")
         key = (meta["campaign_id"], meta["group"], meta["scenario"], meta.get("attempt"))
@@ -1031,7 +1052,8 @@ class Harness:
         output = Path(output)
         values = audit_values(src, p, protocol_path, output, extractor=self.extractor, accepted=accepted,
                               rejection=self.injected(self.codes, *key, default=REJECTION),
-                              tolerated=self.injected(self.tolerated, *key), marked=self.injected(self.marked, *key))
+                              tolerated=self.injected(self.tolerated, *key), marked=self.injected(self.marked, *key),
+                              outside=self.injected(self.outside, *key))
         campaign = read_json(Path(protocol_path).resolve().parent / "campaign.json")
         write_new(output, {"schema": "hyptcn3/collection-audit/1", "date": "2026-11-23T00:00:00+00:00",
                            "commit": campaign["commit"], "commit_dirty": False, "measurement_dirty": [],

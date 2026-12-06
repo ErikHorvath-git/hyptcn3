@@ -7,8 +7,9 @@ extraction from guest RAM is replaced): the rows the periodicity rule reads (inv
 the event type whose event window (the log audit's, scripts/collection_logs.py event_window) holds their time, the
 windowed occurrences of each type, and the rows outside every window (values.marked_rows_by_type,
 event_occurrences_by_type, marked_rows_outside_events, marked_rows_note); the counts the campaign sums for the rule of
-early stop (features/audit_policy.py early_stop). The names of package B9b are imported inside the tests, so this file
-collects on the code before it. Mechanics only; no number here is a measurement (HONESTY P4).
+early stop (features/audit_policy.py early_stop); since the lead's answer to Q127 also the invalid rows alone outside
+every window (values.invalid_rows_outside_events), which the inline G3b of a campaign counts. The names of package B9b
+are imported inside the tests, so this file collects on the code before it. Mechanics only; no number here is a measurement (HONESTY P4).
 """
 import copy
 import itertools
@@ -65,6 +66,7 @@ def test_the_audit_counts_the_marked_rows_by_the_event_whose_window_holds_them(f
             values["marked_rows_note"]) == ({**dict.fromkeys(types, 0), "zamok_tabulky": 1},
                                             {**dict.fromkeys(types, 0), "zamok_tabulky": 1}, 2, MARKED_ROWS_RULE)
     assert values["timing"]["periodic_run"]["flagged_rows"] == 3  # The same rows the periodicity rule reads.
+    assert values["invalid_rows_outside_events"] == 1  # Q127: invalid row 10 only; row 0 is inside, row 5 not invalid.
     totals = {kind: {"marked": values["marked_rows_by_type"][kind],
                      "occurrences": values["event_occurrences_by_type"][kind]} for kind in types}
     assert early_stop(values, p, totals) is None
@@ -82,9 +84,11 @@ def test_a_session_without_events_has_its_marked_rows_outside_every_event(famili
     zero = dict.fromkeys(sorted(p["events"]["types"]), 0)
     assert (values["marked_rows_by_type"], values["event_occurrences_by_type"],
             values["marked_rows_outside_events"]) == (zero, zero, 3)
+    assert values["invalid_rows_outside_events"] == 2  # Q127: both invalid rows, as no window holds them.
     p, _, values = audited(families, "S3", "marked-other", event=True)  # restart_sluzby, a type of protocol v3.
     assert (values["marked_rows_by_type"], values["event_occurrences_by_type"],
             values["marked_rows_outside_events"]) == ({**zero, "restart_sluzby": 1}, {**zero, "restart_sluzby": 1}, 2)
+    assert values["invalid_rows_outside_events"] == 1
 
 
 def test_the_marked_rows_are_not_counted_when_they_cannot_be_told_by_type(families):
@@ -96,6 +100,7 @@ def test_the_marked_rows_are_not_counted_when_they_cannot_be_told_by_type(famili
     assert (values["marked_rows_by_type"], values["event_occurrences_by_type"], values["marked_rows_outside_events"],
             values["marked_rows_note"]) == (*nothing, "the protocol names no event types (protocol schema 1 or 2): "
                                                       "the marked rows are not counted by type")
+    assert values["invalid_rows_outside_events"] is None  # Q127: null with them, never 0.
     p, session, _ = audited(families, "S3", "marked-lost", event=True)
     events = (session.directory / "events.json").read_text()
     (session.directory / "events.json").unlink()
@@ -103,6 +108,7 @@ def test_the_marked_rows_are_not_counted_when_they_cannot_be_told_by_type(famili
     assert (values["marked_rows_by_type"], values["event_occurrences_by_type"], values["marked_rows_outside_events"],
             values["marked_rows_note"]) == (*nothing, "the session plans events and has no events.json: the marked "
                                                       "rows cannot be told by type")
+    assert values["invalid_rows_outside_events"] is None
     for text, name, error in (("{not json", "third", "JSONDecodeError"),
                               (json.dumps({"events": {"type": "zamok_tabulky"}}), "fourth", "TypeError")):
         (session.directory / "events.json").write_text(text)

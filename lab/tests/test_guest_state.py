@@ -114,6 +114,27 @@ def test_zataz_pamate_touches_its_memory_in_steps_over_its_ramp_and_holds_it():
     assert max(rss) >= 16 << 10 and min(rss) < 16 << 10  # It grew to all of it, not all at once.
 
 
+def test_the_ramp_touches_one_step_at_a_time():
+    """Q116 (package B25), the second finding of the ninth verification of G0: a program that touched every step at
+    once and then slept passed the test above, since the interpreter's own RSS lies below its 16 MiB. Here a step (32
+    MiB) is larger than the interpreter, so RSS crosses 40 MiB only with the first step and 100 MiB only with the
+    third, and the third comes at least one part of the ramp (0.4 s) after the first; a slower host only stretches
+    the gap."""
+    started, rss = time.monotonic(), []
+    with subprocess.Popen([sys.executable, "-c", udalosti.LOAD_RAMP_PROGRAM, "128", "32", "1.6", "0.2"]) as program:
+        while program.poll() is None:
+            try:  # (seconds since the start, VmRSS in KiB) while the program runs.
+                rss.append((time.monotonic() - started,
+                            int((Path("/proc") / str(program.pid) / "status").read_text().split("VmRSS:")[1].split()[0])))
+            except (OSError, IndexError, ValueError):
+                pass
+            time.sleep(.01)
+    assert program.returncode == 0 and max(kib for _, kib in rss) >= 128 << 10
+    first = next(t for t, kib in rss if kib >= 40 << 10)
+    third = next(t for t, kib in rss if kib >= 100 << 10)
+    assert third - first >= .4, (first, third)
+
+
 @pytest.mark.parametrize("peak_kib,touched", [(410_000, True), (200_000, False)])
 def test_pretouch_runs_the_program_of_the_largest_event_once(monkeypatch, capsys, tmp_path, peak_kib, touched):
     (tmp_path / "meminfo").write_text("MemTotal: 2000000 kB\nMemAvailable: 1500000 kB\n")

@@ -516,6 +516,90 @@ def test_audits_and_archives_are_serialized_across_vms(multi, monkeypatch):
             fcntl.flock(os.open(multi["captures"] / ".audit.lock", os.O_RDWR), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
+def locked(multi):
+    """Whether something holds the audit lock: a try without waiting, from a descriptor of its own."""
+    fd = os.open(multi["captures"] / ".audit.lock", os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return False
+    except BlockingIOError:
+        return True
+    finally:
+        os.close(fd)
+
+
+def capture(command):
+    """The command is a capture (collection.py run), not a reboot."""
+    argv = list(map(str, command))
+    return "run" in argv and "reboot" not in argv
+
+
+@pytest.mark.parametrize("guard_s, kept", [(-10**9, False), (10**9, True)])
+def test_a_runner_keeps_the_audit_lock_from_its_archive_over_the_start_of_its_next_capture(multi, monkeypatch,
+                                                                                         guard_s, kept):
+    """START_RULE (package B26, Q124): after the archive of its first session VM a still holds the audit lock when its
+    next capture starts, so that no audit of VM b can begin; the run's guard lets it go once warmup_s + START_GUARD_S
+    passed (kept while they have not), and the end of the run leaves it free. VM b's train group goes first, so that
+    VM a waits for no role."""
+    directory, child, seen = multi["directory"], c.run_child, []
+    c.execute(directory, vm="b")  # Its train group; it stops before dev, since VM a has not finished train.
+
+    def run_child(command, log, **kw):
+        if capture(command):
+            held = locked(multi)
+            kw["guard"]()
+            seen.append((held, locked(multi)))
+        return child(command, log, **kw)
+    monkeypatch.setattr(c, "run_child", run_child)
+    monkeypatch.setattr(c, "START_GUARD_S", guard_s)
+    c.execute(directory, vm="a", stop_after=2)
+    assert seen == [(False, False), (True, kept)]
+    assert [call[2] for call in multi["calls"] if call[:2] == ("capture", "a")] \
+        == [row["group"] for row in multi["rows"] if row["vm"] == "a"][:2]
+    assert not locked(multi)
+
+
+def test_a_runner_lets_the_kept_lock_go_before_it_waits_for_the_roles_of_the_other_vm(multi, monkeypatch):
+    """START_RULE with ORDER_RULE (package B26, Q124): VM a keeps the lock from the archive of train-1 up to its wait
+    for VM b's train group and lets it go before the first pause of that wait, since VM b needs the lock to finish
+    that group (a runner that waited holding it would never be let go)."""
+    directory, update, seen = multi["directory"], c.update_state, []
+    c.update_state(directory, vm="b", status="running", stage="capture", pid=os.getpid(),
+                   process_identity={"alive": os.getpid()})  # VM b runs, so VM a waits for its train group.
+
+    def spy(directory, **values):
+        if values.get("vm") == "a" and values.get("stage") == "role-wait":
+            seen.append(("role-wait", locked(multi)))
+        return update(directory, **values)
+
+    def sleep(seconds):
+        seen.append(("pause", locked(multi)))
+        c.request_stop(directory, "a")  # Ends the wait: the runner honors it before its next capture.
+    monkeypatch.setattr(c, "update_state", spy)
+    monkeypatch.setattr(c.time, "sleep", sleep)
+    c.execute(directory, vm="a")
+    assert seen == [("role-wait", True), ("pause", False)]
+    assert vm_state(multi, "a")["stage"] == "between-sessions" and not locked(multi)
+
+
+def test_a_runner_lets_the_kept_lock_go_when_its_next_capture_fails(multi, monkeypatch):
+    """START_RULE (package B26, Q124): a capture that fails while its runner keeps the lock from the archive before it
+    ends the run with its error, and the lock is free again."""
+    directory, child, seen = multi["directory"], c.run_child, []
+    c.execute(directory, vm="b")
+
+    def run_child(command, log, **kw):
+        if capture(command):
+            seen.append(locked(multi))
+            if len(seen) == 2:
+                raise RuntimeError("the capture child failed")
+        return child(command, log, **kw)
+    monkeypatch.setattr(c, "run_child", run_child)
+    with pytest.raises(RuntimeError, match="^the capture child failed$"):
+        c.execute(directory, vm="a")
+    assert seen == [False, True] and not locked(multi)
+
+
 def test_capacity_counts_what_the_other_vm_still_writes(multi, monkeypatch):
     directory = multi["directory"]
     manifest, p = c.vm_view(*c.load_campaign(directory), "a")

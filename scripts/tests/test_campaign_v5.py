@@ -145,8 +145,9 @@ def test_a_small_campaign_runs_from_initialize_to_finish_corpus(scenario):
     from initialize to finish_corpus with the real features.dataset.build over synthetic sessions, and the index passes
     the production check of training: the subprocess finish_corpus runs, and validate_index again here. The index
     holds exactly one accepted session of the campaign per planned row and goes to the archive. The start asks the
-    stages of its mode (design 1.3 item 4): G5 and the self-test for the campaign, G3a and the self-test for the
-    rehearsal; every capture asked the stage of its mode as well (design 1.2)."""
+    stages of its mode (design 1.3 item 4): G5, the record of G4 that names the campaign and the self-test for the
+    campaign, whose init asks G4 (the stages before it, package B26, Q123), G3a and the self-test for the rehearsal
+    and its init; every capture asked the stage of its mode as well (design 1.2)."""
     from safeguard.training import validate_index
     s, h = scenario, scenario.h
     states = {vm: read_json(s.campaign / c.vm_file("status.json", vm)) for vm in VMS}
@@ -163,10 +164,12 @@ def test_a_small_campaign_runs_from_initialize_to_finish_corpus(scenario):
     _, _, records = validate_index(corpus)
     assert Counter(r["role"] for r in records) == dict.fromkeys(pv.ROLES, 6)
     assert read_json(Path(read_json(s.campaign / "campaign.json")["archive_dir"]) / "corpus.json") == doc
-    for label, protocol, stage in (("rehearsal", s.protocol_r, "G3a"), ("campaign", s.protocol_c, "G5")):
+    for label, protocol, init, stage, named in (("rehearsal", s.protocol_r, "G3a", "G3a", set()),
+                                                ("campaign", s.protocol_c, "G4", "G5", {s.campaign.name})):
         asked = {g["stage"] for g in h.gates if g["label"] == label and g["phase"] == "campaign"}
-        assert asked == {stage}, label
+        assert asked == {init, stage}, label
         assert {g["stage"] for g in h.gates if g["label"] == label and g["phase"] == "session"} == {stage}, label
+        assert {n["campaign"] for n in h.named if n["label"] == label} == named, label
         tested = {t["protocol_sha256"] for t in h.selftests if t["label"] == label and t["phase"] == "campaign"}
         assert tested == {digest(protocol)}, label
 

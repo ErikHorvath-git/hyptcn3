@@ -85,11 +85,14 @@ FAKES = (
     {"fake": "archive", "what": "the archive mount on the run's working directory (no archive disk), without "
      "compression", "why": "no archive disk in G1; the copies of the archiver are real",
      "patches": ["scripts.campaign.mount_identity", "scripts.campaign.guard_mount"]},
-    {"fake": "the stages and the self-test of the campaign", "what": "scripts.gates.require and "
-     "scripts.audit_selftest.require_selftest inside the campaign and its children: recorded, never refused",
+    {"fake": "the stages and the self-test of the campaign", "what": "scripts.gates.require, "
+     "scripts.gates.require_campaign and scripts.audit_selftest.require_selftest inside the campaign and its "
+     "children: recorded, never refused",
      "why": "a campaign session needs G0 to G4 and a self-test record of G2 rates (scripts/collection.py "
-     "SESSION_GATES); the command itself calls the real gates.require of G1 on the real file and on the copy",
-     "patches": ["scripts.gates.require", "scripts.audit_selftest.require_selftest"]},
+     "SESSION_GATES), and a campaign of mode campaign the record of G4 that names it (scripts/gates.py "
+     "CAMPAIGN_RULE, package B26); the command itself calls the real gates.require of G1 on the real file and on the "
+     "copy",
+     "patches": ["scripts.gates.require", "scripts.gates.require_campaign", "scripts.audit_selftest.require_selftest"]},
     {"fake": "sleep inhibitor", "what": "campaign.hold_sleep_inhibitor and sleep_inhibited", "why": "needs logind",
      "patches": ["scripts.campaign.hold_sleep_inhibitor", "scripts.campaign.sleep_inhibited"]},
     {"fake": "root", "what": "os.geteuid 0, SUDO_USER the account that runs the command (SUDO_UID, SUDO_GID and "

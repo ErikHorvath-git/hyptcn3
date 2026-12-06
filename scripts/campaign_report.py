@@ -1747,6 +1747,21 @@ def coverage_row(s, path, coverage, values):
     return out
 
 
+def archive_fallback(manifest, archive_dir, directory, vm, sid):
+    """Where a session's archive lies when its archive_receipt.json names none: under ROOTS_RULE of
+    scripts/campaign.py (package B26) the destination its checkpoint names (None below the floor, FLOOR_RULE), else
+    <archive_dir>/collections/<vm>/<session> of the campaign's one root."""
+    done = Path(directory) / "attempts" / f"{sid}.done.json"
+    if manifest.get("archive_roots") and done.exists():
+        try:
+            record = json.loads(done.read_text())
+        except ValueError:
+            record = {}
+        if "destination" in record:
+            return None if record["destination"] is None else Path(record["destination"])
+    return archive_dir / "collections" / (vm or "") / sid if archive_dir else None
+
+
 def archive_step(s, inputs, fallback):
     row = s.row
     receipt, state = read_optional(s, inputs, "archive_receipt.json", "archive_receipt")
@@ -2615,7 +2630,7 @@ def build_campaign(directory, collections, inputs, results=None):
             ctx = {"manifest": view, "plan_row": plan_row, "protocol": protocol, "state": state,
                    "groups": group_docs, "pointer": directory / "attempts" / f"{sid}.audit.json",
                    "done": directory / "attempts" / f"{sid}.done.json",
-                   "archive_fallback": archive_dir / "collections" / (vm or "") / sid if archive_dir else None}
+                   "archive_fallback": archive_fallback(manifest, archive_dir, directory, vm, sid)}
             s = read_session(path, inputs, ctx)
         else:
             s = planned_session(sid, path, plan_row, state, protocol)
