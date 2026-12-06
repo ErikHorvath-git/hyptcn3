@@ -1,0 +1,421 @@
+{
+ "schema": "hyptcn3/stage-values/1",
+ "commit": "bd15496956e36eb1cbf38f28ff27a2c1dc124029",
+ "commit_dirty": true,
+ "date": "2026-12-06T17:32:40+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python -m tcn.hodnoty zapis G2 --protocol config/collection-v5.json --values /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/zapis3_20261206T173239Z/hodnoty_zapis3.json --record data/results/hodnoty_G2_20261206T173239Z.json",
+ "n": 11,
+ "values": {
+  "stage": "G2",
+  "partial": false,
+  "protocol": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+  "protocol_sha256_before": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55",
+  "protocol_sha256_after": "fb4d12e400f33b51b2afdcbd71fe8c7aa24d0e51707ccfbcac50c30e49df564d",
+  "earlier_bindings": {
+   "G0": {
+    "sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G0"
+   },
+   "G1": {
+    "sha256": "51d131ee22db77a1ad5599ed84924828ae03bb56efb8e3785c072d6153d3e82c",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G1"
+   }
+  },
+  "stage_binding_after": {
+   "sha256": "338010809d1fef34959c715f473e0da66dec56eebe72bc3708b3cbe8207dd192",
+   "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G2"
+  },
+  "paths": [
+   {
+    "path": "audit.collector_majflt_max",
+    "pattern": "audit.collector_majflt_max",
+    "old": null,
+    "new": 0,
+    "rule": [
+     {
+      "source": "protocol:audit.collector_majflt_note",
+      "text": "The bound of the collector's major faults per cycle (the lead's answer to question Q29, 2026-11-24; risk capture R4 of the code audit data/results/audit_kodu_v5_20261120.json, whose protocol control asked for collector majflt 0). The count is capture.rusage.majflt of every sidecar, the major faults of the collector's sampling thread during that cycle (getrusage RUSAGE_THREAD, vmicollect/src/collector.c). The audit of every session of schema 3 records and prints the largest count of one cycle, its seq, the sum and the cycles counted (scripts/collection.py majflt_record, values.collector_majflt); a sidecar whose count is missing or no integer of at least 0 is a reason, never 0. collector_majflt_max is null until G2 (determined_at, proposal 10.9): until then the counts are recorded and printed and never a reason. The rule, written before the data: the largest count per cycle observed in the error-free runs of G2 on both VMs; at zero the bound is 0. From G2 on the audit rejects a session with a cycle above the bound, and the audit self-test builds the case of one cycle at the bound + 1 (scripts/tests/audit_cases.py cases)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| major faulty zberača na cyklus | G2 | najväčší počet na cyklus v bezchybných behoch G2 na oboch VM; pri nule 0 (vedúci 2026-11-24, Q29) |",
+      "cells": {
+       "value": "major faulty zberača na cyklus",
+       "stage": "G2",
+       "rule": "najväčší počet na cyklus v bezchybných behoch G2 na oboch VM; pri nule 0 (vedúci 2026-11-24, Q29)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/majflt.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/majflt.json",
+      "size": 10531,
+      "sha256": "8bd6b922b96e09b91a1600ace6b384819c43e437c43adf2c4c21bd4610a482e0"
+     },
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/majflt_7c3b0b53.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/majflt_7c3b0b53.json",
+      "size": 9887,
+      "sha256": "5d2b62a0bfbebadeb8317708e2ca3a2ba0544920406a2d13f4cf7b2719824e18"
+     }
+    ],
+    "derivation": "the rule of audit.collector_majflt_note: the largest count per cycle in the error-free runs of G2 on both VMs (accepted, or rejected for unlisted collector warnings alone, Q60), one table per protocol the sessions were audited under (e09-3, e13-2, e08-2, e12-2 under the protocol 97c650d5; e05-1, e07-1, e06-1 under 7c3b0b53): 0 in every cycle of all seven, so 0 (Q29); approved by the lead's answer to Q125 (2026-12-06T11:35Z)"
+   },
+   {
+    "path": "audit.warnings_allowed",
+    "pattern": "audit.warnings_allowed",
+    "old": null,
+    "new": [
+     "libbpf: Error in bpf_create_map_xattr\\(pages\\):Invalid argument\\(-22\\)\\. Retrying without BTF\\.",
+     "ebpf: 4\\.00 KiB pamate hosta nie je anonymna \\(/dev/zero \\(deleted\\)\\) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+     "ebpf: pri takejto VM zbieraj radsej konkretne oblasti \\(capture\\.regions\\), nech nenafuknes jej pamat na plnu velkost",
+     "zapisovac: '(zapis|sidecar)' snimky seq=(0|360) trva [0-9]{1,2} s, najstarsia snimka vo fronte caka [0-9]{1,2} s, fronta [0-9]+ snimok \\([0-9]+\\.[0-9]{2} (MiB|GiB)\\)"
+    ],
+    "rule": [
+     {
+      "source": "protocol:exceptions.collector_warnings.cause",
+      "text": "collector warnings that match an allowed pattern"
+     },
+     {
+      "source": "protocol:exceptions.collector_warnings.decision",
+      "text": "audit.warnings_allowed, determined in G2; null allows none"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| zoznam povolených varovaní zberača | G2 | všetky vzory pozorované pri bezchybných behoch |",
+      "cells": {
+       "value": "zoznam povolených varovaní zberača",
+       "stage": "G2",
+       "rule": "všetky vzory pozorované pri bezchybných behoch"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/varovania_20261206T133300Z.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/varovania_20261206T133300Z.json",
+      "size": 28030,
+      "sha256": "2b019755f801f205ab12761cd0b82a3725d922d77b3565b3c88c4429b9b52753"
+     }
+    ],
+    "derivation": "the rule of the lead's G2 skeleton (point 4: every pattern of a collector warning observed in faultless runs): the four patterns the lead approved in the answer to Q125 (2026-12-06T11:35Z), matched in full (re.fullmatch) by every collector warning of the 19 counted deck sessions of the survey of all 22 G2 archives: the libbpf and the two ebpf messages in every session, and the writer's warning `zapisovac` only at the full snapshots (seq 0 and 360) under 100 s (15 warnings, 33 to 91 s); the stall of g2-a-w01-3 (seq 171, 30 to 215 s) and its scheduler warning stay refused"
+   },
+   {
+    "path": "controls.baseline",
+    "pattern": "controls.baseline",
+    "old": {
+     "processes": [
+      -3.0,
+      5.0
+     ],
+     "MemAvailable_kb": [
+      -78497.84,
+      19769.679999999997
+     ]
+    },
+    "new": {
+     "processes": [
+      -3.0,
+      5.0
+     ],
+     "MemAvailable_kb": [
+      -78497.84,
+      19769.679999999997
+     ]
+    },
+    "rule": [
+     {
+      "source": "protocol:controls.note",
+      "text": "Controls on the VM, classes A (edge) and B (volume), proposal 7.4: 7 controls and 7 paired negatives per kind, at least 60 s each, horizon 180 s from the start (skeleton B8 section 1, the lead's number), only in role test_controls with three slots per session; 70 controls fill 70 of the 72 slots and the plan records the two empty ones (skeleton section 6). Durations as the events (B8 skeleton). Package B8: every kind states its class, its doses and its occurrences per dose (per_dose; null for class A, which has no dose), the feature columns it should move (features/snapshot.py MENA) with the expected shift of each over the occurrence against the mean of the 12 rows before its start (skeleton section 4; a number, or for class B one per dose), and the module kind its candidates. baseline is the tolerance of the level part of the return predicate (skeleton section 3): null until G2, then for processes and MemAvailable_kb the band [low, high] of their change since the start of the session, the 1st to the 99th percentile in a long lab trial without events. The numbers are the author's judgment by proposal 10.9. The expected shifts (controls.kinds.*.expect) are values of G0 (the lead's answer to question Q20, 2026-11-24; finding S6 of the B8 verification): judgment by proposal 10.9, which the owner may change only before G1, and not in determined_at; G2 checks them on the lab with controls.baseline, and a kind that misses its expected shift is a finding for the lead and a change of the protocol before G3, not a new value set in silence."
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T123018Z.json",
+      "size": 13068,
+      "sha256": "fa00ea8a380b01f5a0618d17a0e1b6d95828d5dafaf5a0ba89b54a0f6fe30a47"
+     }
+    ],
+    "derivation": "carried over unchanged from the write hodnoty_G2_20261129T123018Z.json (Zápis 2, BASELINE_RULE): the lead's answer to Q116 carries the values of G2 that do not depend on B25 with a deviation"
+   },
+   {
+    "path": "invalid_rows.max",
+    "pattern": "invalid_rows.max",
+    "old": 3,
+    "new": 2,
+    "rule": [
+     {
+      "source": "protocol:invalid_rows.note",
+      "text": "Preliminary until G2 (POKYNY 2026-11-22 section 4): max 3 and the gate 557/720 above, bound by the inequality (ideal - 33 (max + 1)) / cycles < gate <= (ideal - 33 max) / cycles; G2 determines max by the formula of proposal 10.9 (at most 6) and the gate follows from it."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| tolerancia neplatných riadkov na session | G2 | najmenšie číslo, pri ktorom je podľa miery na hranicu udalosti z G2 pravdepodobnosť prekročenia v jednej session pod 1 %; najviac 6 |",
+      "cells": {
+       "value": "tolerancia neplatných riadkov na session",
+       "stage": "G2",
+       "rule": "najmenšie číslo, pri ktorom je podľa miery na hranicu udalosti z G2 pravdepodobnosť prekročenia v jednej session pod 1 %; najviac 6"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/marked.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/marked.json",
+      "size": 67022,
+      "sha256": "ab2283abd73176b5395e79cecb8eb8bdaf2bd28350e55c6d5a26d05f402ca6c6"
+     }
+    ],
+    "derivation": "the proposal of campaign_report.py marked over the audits of the six counted G2 sessions on the code of B25 (Q116), by the rule of invalid_rows.note and the model of Q49: lambda 0.027777777777777776 over 36 event boundaries, N ~ Poisson(6 lambda), the smallest max with P(N > max) below 0.01 is 2 (P = 0.0006812970041361055); the gate follows from the inequality of invalid_rows.note as 590 of 720 windows; approved by the lead's answer to Q127 (2026-12-06T11:35Z)"
+   },
+   {
+    "path": "min_score_coverage",
+    "pattern": "min_score_coverage",
+    "old": 0.7736111111111111,
+    "new": 0.8194444444444444,
+    "rule": [
+     {
+      "source": "protocol:invalid_rows.note",
+      "text": "Preliminary until G2 (POKYNY 2026-11-22 section 4): max 3 and the gate 557/720 above, bound by the inequality (ideal - 33 (max + 1)) / cycles < gate <= (ideal - 33 max) / cycles; G2 determines max by the formula of proposal 10.9 (at most 6) and the gate follows from it."
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/marked.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/marked.json",
+      "size": 67022,
+      "sha256": "ab2283abd73176b5395e79cecb8eb8bdaf2bd28350e55c6d5a26d05f402ca6c6"
+     }
+    ],
+    "derivation": "the proposal of campaign_report.py marked over the audits of the six counted G2 sessions on the code of B25 (Q116), by the rule of invalid_rows.note and the model of Q49: lambda 0.027777777777777776 over 36 event boundaries, N ~ Poisson(6 lambda), the smallest max with P(N > max) below 0.01 is 2 (P = 0.0006812970041361055); the gate follows from the inequality of invalid_rows.note as 590 of 720 windows; approved by the lead's answer to Q127 (2026-12-06T11:35Z)"
+   },
+   {
+    "path": "profiles.corp.max_concurrent",
+    "pattern": "profiles.*.max_concurrent",
+    "old": 2150,
+    "new": 2150,
+    "rule": [
+     {
+      "source": "protocol:profiles.corp.note",
+      "text": "Profile corp (proposal 5.2): an employee logs in with a password (lab/seed.py employee_password), then takes a number of document actions drawn uniformly from actions, each drawn by shares: a document list page (drawn Zipf over the pages of page_size documents), a download (drawn Zipf over the seeded documents), an upload (document_sizes) or a report request, which the worker runs as three subprocesses and whose status the employee checks once. Zipf has the exponent zipf_s. The login wave is arrivals.peak_at wave_start. actions, shares, page_size and zipf_s are the author's judgment. max_concurrent 250 is preliminary until G2 (determined_at G2; the lead's answer to Q5, 2026-11-24): G2 sets it to twice the largest number of user sessions in progress at rate high in its long run, after a cap that does not bind for that run; 250 is the author's judgment of the first value, and the lab test on the VM measured that it binds at 8 user sessions per second. The saturation series of G2 runs on a copy whose max_concurrent is at least 4 x 60 x its highest rate (scenario_rule.basis)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop súbežnosti profilov (`profiles.*.max_concurrent`) | G2 | dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5) |",
+      "cells": {
+       "value": "strop súbežnosti profilov (`profiles.*.max_concurrent`)",
+       "stage": "G2",
+       "rule": "dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T123018Z.json",
+      "size": 13068,
+      "sha256": "fa00ea8a380b01f5a0618d17a0e1b6d95828d5dafaf5a0ba89b54a0f6fe30a47"
+     }
+    ],
+    "derivation": "carried over unchanged from the write hodnoty_G2_20261129T123018Z.json (Zápis 2, MAX_CONCURRENT_RULE): the lead's answer to Q116 carries the values of G2 that do not depend on B25 with a deviation"
+   },
+   {
+    "path": "profiles.eshop.max_concurrent",
+    "pattern": "profiles.*.max_concurrent",
+    "old": 12826,
+    "new": 12826,
+    "rule": [
+     {
+      "source": "protocol:profiles.eshop.note",
+      "text": "Profile eshop (proposal 5.2): customers' user sessions as a funnel against the catalog, the cart, the orders and the static files of the lab (lab/services.py, lab/nginx.conf; objects of lab/seed.py). order_share is proposal 5.7, zipf_s skeleton section 2. max_concurrent 500 is preliminary until G2 (determined_at G2; the lead's answer to Q5, 2026-11-24): G2 sets it to twice the largest number of user sessions in progress at rate high in its long run, after a cap that does not bind for that run; 500 is the author's judgment of the first value (a user session of about 9 requests lasts about a minute, so about 60 x rate are in progress at the peak), and the lab test on the VM measured that it binds at 8 user sessions per second. The saturation series of G2 runs on a copy whose max_concurrent is at least 4 x 60 x its highest rate (scenario_rule.basis)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop súbežnosti profilov (`profiles.*.max_concurrent`) | G2 | dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5) |",
+      "cells": {
+       "value": "strop súbežnosti profilov (`profiles.*.max_concurrent`)",
+       "stage": "G2",
+       "rule": "dvojnásobok najväčšieho počtu súbežných relácií pri `rate` high v dlhom behu (kap. 10.3); do G2 platia predbežné hodnoty 500 a 250 (vedúci 2026-11-24, Q5)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T123018Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T123018Z.json",
+      "size": 13068,
+      "sha256": "fa00ea8a380b01f5a0618d17a0e1b6d95828d5dafaf5a0ba89b54a0f6fe30a47"
+     }
+    ],
+    "derivation": "carried over unchanged from the write hodnoty_G2_20261129T123018Z.json (Zápis 2, MAX_CONCURRENT_RULE): the lead's answer to Q116 carries the values of G2 that do not depend on B25 with a deviation"
+   },
+   {
+    "path": "scenarios.corp_high.rate",
+    "pattern": "scenarios.*.rate",
+    "old": 18.1016,
+    "new": 18.1016,
+    "rule": [
+     {
+      "source": "protocol:scenario_rule.basis",
+      "text": "rate is the peak of the arrival envelope: the share peak_share of the server's throughput measured at saturation in G2 for the scenario's intensity; the mean follows from the envelope. The throughput (the lead's answer to Q5, 2026-11-24) comes from a diagnostic series per profile, no session, on a copy of this file whose max_concurrent does not bind (at least 4 x 60 x the highest rate of the series): a step fails on the server when a request of its peak lacks its expected result or the p95 latency of the peak is at least 1000 ms (the lab-test tool's judgment, scripts/lab_trial.py LATENCY_P95_BOUND_MS, no value of this file); a step with a user session dropped or without a peak is invalid (finding F1 of the B5c verification); after the first failed step the boundary is bisected (the lead's answer to Q5) at the geometric midpoint, rounded to three decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading, package B11, of the lead's \"until neighbouring steps are closer than 15 %\"); the throughput is the highest served rate."
+     },
+     {
+      "source": "protocol:scenario_rule.note",
+      "text": "Peak shares 0.3 and 0.8 are the author's judgment (skeleton section 1); the peak-to-mean ratio of at least 2 is proposal 5.7 (author's proposal, judgment). The lab test on the VM after B5 checks the rule before G2 fixes rate. In G2 rate high must also hold the bounds of the cycle time (audit.cycle_ms_max) and the size of a session against the disk estimate of decision D12; if it does not, that is a finding for the lead, and peak_share 0.8 does not change by itself (the lead's answer to Q5, 2026-11-24). The order in G2: a cap that does not bind is set before the runs at rate high (profiles.*.max_concurrent is a value of G2), then the long runs at rate high, then twice their largest number of user sessions in progress."
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "size": 21519,
+      "sha256": "78946dc9997a00f3e14c93fab2a307d6a99a213e8dd9af5bcf4f28e3e6ff4c7d"
+     },
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/skuska_20261206T045911Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/skuska_20261206T045911Z.json",
+      "size": 68874,
+      "sha256": "b8e25ce6b86900b7d5511edfe5bacd574d3b150a6af1728ff2443b24346447ad"
+     },
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/rezerva_H2_20261206T045911Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/rezerva_H2_20261206T045911Z.json",
+      "size": 9873,
+      "sha256": "3d47e851d83c12f45dfb5eb5139eec53f93e63c8897d74a041e386473aa62c00"
+     },
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/zataz_H2_20261206T045911Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/zataz_H2_20261206T045911Z.json",
+      "size": 4997,
+      "sha256": "fee8424096e68a71a9c453465898b9add5c68914e0ef691d0a05abe7b66922d9"
+     }
+    ],
+    "derivation": "carried over unchanged from the write hodnoty_G2_20261129T065044Z.json (Zápis 1): the lead's answer to Q116 carries the values of G2 that do not depend on B25 with a deviation; the corp series on the code of B25 (Q122) gave the throughput 24.675 at or below the lead's threshold 25.86, so the corp rates stay"
+   },
+   {
+    "path": "scenarios.corp_low.rate",
+    "pattern": "scenarios.*.rate",
+    "old": 6.7881,
+    "new": 6.7881,
+    "rule": [
+     {
+      "source": "protocol:scenario_rule.basis",
+      "text": "rate is the peak of the arrival envelope: the share peak_share of the server's throughput measured at saturation in G2 for the scenario's intensity; the mean follows from the envelope. The throughput (the lead's answer to Q5, 2026-11-24) comes from a diagnostic series per profile, no session, on a copy of this file whose max_concurrent does not bind (at least 4 x 60 x the highest rate of the series): a step fails on the server when a request of its peak lacks its expected result or the p95 latency of the peak is at least 1000 ms (the lab-test tool's judgment, scripts/lab_trial.py LATENCY_P95_BOUND_MS, no value of this file); a step with a user session dropped or without a peak is invalid (finding F1 of the B5c verification); after the first failed step the boundary is bisected (the lead's answer to Q5) at the geometric midpoint, rounded to three decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading, package B11, of the lead's \"until neighbouring steps are closer than 15 %\"); the throughput is the highest served rate."
+     },
+     {
+      "source": "protocol:scenario_rule.note",
+      "text": "Peak shares 0.3 and 0.8 are the author's judgment (skeleton section 1); the peak-to-mean ratio of at least 2 is proposal 5.7 (author's proposal, judgment). The lab test on the VM after B5 checks the rule before G2 fixes rate. In G2 rate high must also hold the bounds of the cycle time (audit.cycle_ms_max) and the size of a session against the disk estimate of decision D12; if it does not, that is a finding for the lead, and peak_share 0.8 does not change by itself (the lead's answer to Q5, 2026-11-24). The order in G2: a cap that does not bind is set before the runs at rate high (profiles.*.max_concurrent is a value of G2), then the long runs at rate high, then twice their largest number of user sessions in progress."
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "size": 21519,
+      "sha256": "78946dc9997a00f3e14c93fab2a307d6a99a213e8dd9af5bcf4f28e3e6ff4c7d"
+     },
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/skuska_20261206T045911Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/skuska_20261206T045911Z.json",
+      "size": 68874,
+      "sha256": "b8e25ce6b86900b7d5511edfe5bacd574d3b150a6af1728ff2443b24346447ad"
+     },
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/rezerva_H2_20261206T045911Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/rezerva_H2_20261206T045911Z.json",
+      "size": 9873,
+      "sha256": "3d47e851d83c12f45dfb5eb5139eec53f93e63c8897d74a041e386473aa62c00"
+     },
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/zataz_H2_20261206T045911Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/zataz_H2_20261206T045911Z.json",
+      "size": 4997,
+      "sha256": "fee8424096e68a71a9c453465898b9add5c68914e0ef691d0a05abe7b66922d9"
+     }
+    ],
+    "derivation": "carried over unchanged from the write hodnoty_G2_20261129T065044Z.json (Zápis 1): the lead's answer to Q116 carries the values of G2 that do not depend on B25 with a deviation; the corp series on the code of B25 (Q122) gave the throughput 24.675 at or below the lead's threshold 25.86, so the corp rates stay"
+   },
+   {
+    "path": "scenarios.eshop_high.rate",
+    "pattern": "scenarios.*.rate",
+    "old": 102.4,
+    "new": 102.4,
+    "rule": [
+     {
+      "source": "protocol:scenario_rule.basis",
+      "text": "rate is the peak of the arrival envelope: the share peak_share of the server's throughput measured at saturation in G2 for the scenario's intensity; the mean follows from the envelope. The throughput (the lead's answer to Q5, 2026-11-24) comes from a diagnostic series per profile, no session, on a copy of this file whose max_concurrent does not bind (at least 4 x 60 x the highest rate of the series): a step fails on the server when a request of its peak lacks its expected result or the p95 latency of the peak is at least 1000 ms (the lab-test tool's judgment, scripts/lab_trial.py LATENCY_P95_BOUND_MS, no value of this file); a step with a user session dropped or without a peak is invalid (finding F1 of the B5c verification); after the first failed step the boundary is bisected (the lead's answer to Q5) at the geometric midpoint, rounded to three decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading, package B11, of the lead's \"until neighbouring steps are closer than 15 %\"); the throughput is the highest served rate."
+     },
+     {
+      "source": "protocol:scenario_rule.note",
+      "text": "Peak shares 0.3 and 0.8 are the author's judgment (skeleton section 1); the peak-to-mean ratio of at least 2 is proposal 5.7 (author's proposal, judgment). The lab test on the VM after B5 checks the rule before G2 fixes rate. In G2 rate high must also hold the bounds of the cycle time (audit.cycle_ms_max) and the size of a session against the disk estimate of decision D12; if it does not, that is a finding for the lead, and peak_share 0.8 does not change by itself (the lead's answer to Q5, 2026-11-24). The order in G2: a cap that does not bind is set before the runs at rate high (profiles.*.max_concurrent is a value of G2), then the long runs at rate high, then twice their largest number of user sessions in progress."
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "size": 21519,
+      "sha256": "78946dc9997a00f3e14c93fab2a307d6a99a213e8dd9af5bcf4f28e3e6ff4c7d"
+     }
+    ],
+    "derivation": "carried over unchanged from the write hodnoty_G2_20261129T065044Z.json (Zápis 1): the lead's answer to Q116 carries the values of G2 that do not depend on B25 with a deviation"
+   },
+   {
+    "path": "scenarios.eshop_low.rate",
+    "pattern": "scenarios.*.rate",
+    "old": 38.4,
+    "new": 38.4,
+    "rule": [
+     {
+      "source": "protocol:scenario_rule.basis",
+      "text": "rate is the peak of the arrival envelope: the share peak_share of the server's throughput measured at saturation in G2 for the scenario's intensity; the mean follows from the envelope. The throughput (the lead's answer to Q5, 2026-11-24) comes from a diagnostic series per profile, no session, on a copy of this file whose max_concurrent does not bind (at least 4 x 60 x the highest rate of the series): a step fails on the server when a request of its peak lacks its expected result or the p95 latency of the peak is at least 1000 ms (the lab-test tool's judgment, scripts/lab_trial.py LATENCY_P95_BOUND_MS, no value of this file); a step with a user session dropped or without a peak is invalid (finding F1 of the B5c verification); after the first failed step the boundary is bisected (the lead's answer to Q5) at the geometric midpoint, rounded to three decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading, package B11, of the lead's \"until neighbouring steps are closer than 15 %\"); the throughput is the highest served rate."
+     },
+     {
+      "source": "protocol:scenario_rule.note",
+      "text": "Peak shares 0.3 and 0.8 are the author's judgment (skeleton section 1); the peak-to-mean ratio of at least 2 is proposal 5.7 (author's proposal, judgment). The lab test on the VM after B5 checks the rule before G2 fixes rate. In G2 rate high must also hold the bounds of the cycle time (audit.cycle_ms_max) and the size of a session against the disk estimate of decision D12; if it does not, that is a finding for the lead, and peak_share 0.8 does not change by itself (the lead's answer to Q5, 2026-11-24). The order in G2: a cap that does not bind is set before the runs at rate high (profiles.*.max_concurrent is a value of G2), then the long runs at rate high, then twice their largest number of user sessions in progress."
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/results/hodnoty_G2_20261129T065044Z.json",
+      "size": 21519,
+      "sha256": "78946dc9997a00f3e14c93fab2a307d6a99a213e8dd9af5bcf4f28e3e6ff4c7d"
+     }
+    ],
+    "derivation": "carried over unchanged from the write hodnoty_G2_20261129T065044Z.json (Zápis 1): the lead's answer to Q116 carries the values of G2 that do not depend on B25 with a deviation"
+   }
+  ],
+  "values_file": {
+   "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/zapis3_20261206T173239Z/hodnoty_zapis3.json",
+   "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/zapis3_20261206T173239Z/hodnoty_zapis3.json",
+   "sha256": "e9322970849529fff7917dda713766b6bd9b5e2b6ace2e5eddbe8eb4b5394882",
+   "note": "Zápis 3, the final write of G2 after the shortened G2 (POKYNY_SKRATENIE point 4, Q111, Q116, Q125); made by dokazy/G2/zapis3.py from the tables of dokazy/G2/g2_tabulky.sh."
+  },
+  "checks": {
+   "loader": "collection.protocol accepted the new file",
+   "selfcheck": {
+    "stage": "G2",
+    "modes": [
+     "campaign",
+     "rehearsal"
+    ],
+    "passed": true
+   },
+   "form": "json.dumps(doc, indent=2) + newline, the form of config/collection-v5.json and scripts/lab_trial.py copies",
+   "earlier_bindings": "equal before and after"
+  },
+  "selftest_due": "the bytes of the protocol file changed: before the next capture a new record of the audit self-test is due (python3 scripts/audit_selftest.py --protocol P; scripts/audit_selftest.py require_selftest binds the file's sha256 and scripts/collection.py run refuses a capture without a passed record for it)",
+  "rule": "the lead's answer to Q66 (one writer for every stage): only the concrete paths of determined_at.<stage> are written, a wildcard expanded to the keys of the file; any other path is refused by name before anything is written, and a final write names every path of the stage; gates.stage_binding of every earlier stage is equal before and after; the loader and protocol_v5.selfcheck in both plan modes pass on the new file, at stage G0 for a partial write and at the stage for a final one; the bytes keep FORM_RULE; the protocol and the record go to temporary files, the record is linked to its name (refused when it exists) and the protocol renamed over the file; no value has a default"
+ },
+ "note": "Provenance of values a stage after G0 determines (proposal 10.9), written by python -m tcn.hodnoty zapis; not a measurement, the sources hold the measurements."
+}
