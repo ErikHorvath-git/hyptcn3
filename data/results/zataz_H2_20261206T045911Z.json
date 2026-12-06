@@ -1,0 +1,137 @@
+{
+ "schema": "hyptcn3/g2-load/1",
+ "stage": "skuska",
+ "commit": "6310c03d3d846aeb36adaaefaa727c71a4fdf631",
+ "commit_dirty": true,
+ "date": "2026-12-06T04:59:19+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python3 -I /home/eh/hyptcn3-logs/v5/dokazy/G2/zataz_suhrn.py /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/zataz.jsonl data/results/zataz_H2_20261206T045911Z.json /mnt/ssd/hyptcn3-work/h2behy/53-deploy-a /mnt/ssd/hyptcn3-work/h2behy/53-deploy-b /mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp /mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp",
+ "n": 4,
+ "values": {
+  "rule": "the lead's answer to Q70: heavy is a process of his list: the whole suite (pytest without a named test file; check_claims.sh or check_prirucka.sh without --json-hlavicky, and gen_prirucka.py, run it), the whole self-test (scripts/audit_selftest.py), test_prijatie_session.py, C4 and training (tcn.suchy_beh outside a test's basetemp, safeguard ... train, tcn.train), a run on the other VM (lab_trial.py or collection.py run with another --vm); light is pytest of named test files and check E alone (check_claims.sh --json-hlavicky); own is the run's own lab_trial.py; shell is the shell of a tool call whose text names a listed process, which is listed apart; unknown is a pytest line the sampler cut before its files",
+  "sampler": {
+   "script": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zataz.sh",
+   "script_sha256": "57dfc5f7988ebeee385fca09ee8e056baaf0b304a76a6ff3663dce14c97ed5ac",
+   "file": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/zataz.jsonl",
+   "file_sha256": "a4cb9e82c2c97c23bc56c44d1967fad69e81ce0d2a654a5bd7299ec3df21d25b",
+   "samples": 192462,
+   "first": "2026-11-24T23:11:25Z",
+   "last": "2026-12-06T04:59:13Z",
+   "interval_s": 5,
+   "cut": 300
+  },
+  "summarizer_sha256": "e18214249d27d8674ada2baac216b6dcbfabe2b237541b67b7eac03cc8564a31",
+  "runs": [
+   {
+    "run": "53-deploy-a",
+    "step": "deploy",
+    "vm": "a",
+    "profile": null,
+    "window": [
+     "2026-12-06T03:32:58Z",
+     "2026-12-06T03:33:14Z"
+    ],
+    "samples": 3,
+    "largest_gap_s": 6.0,
+    "loadavg_1m": {
+     "max": 0.42,
+     "mean": 0.367
+    },
+    "verdict": "quiet",
+    "unknown": 0,
+    "processes": [
+     {
+      "command": "/home/eh/projects/hyptcn3/.venv/bin/python -B scripts/lab_trial.py deploy --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm a --out /mnt/ssd/hyptcn3-work/h2behy/53-deploy-a",
+      "class": "own",
+      "samples": 3,
+      "first": "2026-12-06T03:32:59Z",
+      "last": "2026-12-06T03:33:10Z"
+     }
+    ]
+   },
+   {
+    "run": "53-deploy-b",
+    "step": "deploy",
+    "vm": "b",
+    "profile": null,
+    "window": [
+     "2026-12-06T03:33:15Z",
+     "2026-12-06T03:33:30Z"
+    ],
+    "samples": 3,
+    "largest_gap_s": 5.0,
+    "loadavg_1m": {
+     "max": 0.87,
+     "mean": 0.74
+    },
+    "verdict": "quiet",
+    "unknown": 0,
+    "processes": [
+     {
+      "command": "/home/eh/projects/hyptcn3/.venv/bin/python -B scripts/lab_trial.py deploy --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm b --out /mnt/ssd/hyptcn3-work/h2behy/53-deploy-b",
+      "class": "own",
+      "samples": 3,
+      "first": "2026-12-06T03:33:20Z",
+      "last": "2026-12-06T03:33:30Z"
+     }
+    ]
+   },
+   {
+    "run": "54-saturation-a-corp",
+    "step": "saturation",
+    "vm": "a",
+    "profile": "corp",
+    "window": [
+     "2026-12-06T03:33:31Z",
+     "2026-12-06T04:16:11Z"
+    ],
+    "samples": 507,
+    "largest_gap_s": 6.0,
+    "loadavg_1m": {
+     "max": 2.69,
+     "mean": 1.176
+    },
+    "verdict": "quiet",
+    "unknown": 0,
+    "processes": [
+     {
+      "command": "/home/eh/projects/hyptcn3/.venv/bin/python -B scripts/lab_trial.py saturation --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm a --profile corp --scenario corp_high --rates 16,32,64,128,256 --out /mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp",
+      "class": "own",
+      "samples": 507,
+      "first": "2026-12-06T03:33:35Z",
+      "last": "2026-12-06T04:16:07Z"
+     }
+    ]
+   },
+   {
+    "run": "55-saturation-b-corp",
+    "step": "saturation",
+    "vm": "b",
+    "profile": "corp",
+    "window": [
+     "2026-12-06T04:16:13Z",
+     "2026-12-06T04:58:53Z"
+    ],
+    "samples": 508,
+    "largest_gap_s": 6.0,
+    "loadavg_1m": {
+     "max": 3.49,
+     "mean": 1.367
+    },
+    "verdict": "quiet",
+    "unknown": 0,
+    "processes": [
+     {
+      "command": "/home/eh/projects/hyptcn3/.venv/bin/python -B scripts/lab_trial.py saturation --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm b --profile corp --scenario corp_high --rates 16,32,64,128,256 --out /mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp",
+      "class": "own",
+      "samples": 508,
+      "first": "2026-12-06T04:16:17Z",
+      "last": "2026-12-06T04:58:53Z"
+     }
+    ]
+   }
+  ]
+ },
+ "note": "The host's load beside the runs of H2, for the lead's check of Q70; not a measurement of a guest."
+}

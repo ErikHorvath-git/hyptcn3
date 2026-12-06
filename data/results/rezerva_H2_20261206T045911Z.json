@@ -1,0 +1,386 @@
+{
+ "schema": "hyptcn3/g2-reserve/1",
+ "stage": "skuska",
+ "commit": "6310c03d3d846aeb36adaaefaa727c71a4fdf631",
+ "commit_dirty": true,
+ "date": "2026-12-06T04:59:30+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python3 -I /home/eh/hyptcn3-logs/v5/dokazy/G2/rezerva_suhrn.py /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/cpu.jsonl data/results/rezerva_H2_20261206T045911Z.json /mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp /mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp",
+ "n": 2,
+ "values": {
+  "rule": "Per step of a series, and per long or scenario run, in its measure phase (the request log's header start_unix plus the\nmono bounds of the interval log's measure intervals):\n- cpu: the QEMU of the run's VM (the sampler's qemu-<vm>, the pid of result.json), its utime + stime of one sampling\n  interval (sleep 5 plus the sampler's own time; 1000 ticks is both vCPUs busy, CLK_TCK 100), over the pairs of\n  consecutive samples inside the phase at most MAX_GAP_S apart: n, p50, p90 and p99 (nearest rank) and the share at\n  or above FULL_TICKS. The lead's check of Q90 and Q91: a long run at rate high passes it with that share below\n  SHARE_BOUND; a check, not a criterion.\n- busiest_second: the most requests that started within one second (sliding, t_start_mono), every route and phase of\n  the log, and within the measure phase. For a served step the rule of B19 (Q91, Q92: LISTEN_BACKLOG 16384 holds while\n  the busiest second times the client's timeout of 10 s stays within it) is judged: ok, or over.\nA series also gets its cpu over every step's measure phase.",
+  "full_ticks": 950,
+  "share_bound": 0.05,
+  "max_gap_s": 6,
+  "listen_backlog": 16384,
+  "timeout_s": 10,
+  "sampler": {
+   "script": "/home/eh/hyptcn3-logs/v5/dokazy/G2/cpu.sh",
+   "script_sha256": "f8aa712300f2a5c3f23cf4017c0533dcbbf24e7414c8cc4991296e8bc3fed4f8",
+   "file": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/cpu.jsonl",
+   "file_sha256": "56ad492b42bc49ae5b7bc9b2a06526b2dca14a62e74a9f5add509499c0ffd6f7",
+   "samples": 144644,
+   "first": "2026-11-27T07:05:02Z",
+   "last": "2026-12-06T04:59:16Z"
+  },
+  "summarizer_sha256": "f67109c1b58fbcaa7dfdb56a328f545c86a95b2a3b495139f25bc208350c4b95",
+  "runs": [
+   {
+    "run": "54-saturation-a-corp",
+    "step": "saturation",
+    "vm": "a",
+    "profile": "corp",
+    "scenario": "corp_high",
+    "qemu": {
+     "pid": 2263466,
+     "start_ticks": 399613085,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-a",
+    "steps": [
+     {
+      "step": "step-01",
+      "rate": 16.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-01",
+      "window": [
+       1796528131.989,
+       1796528491.868
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 365,
+       "p90": 714,
+       "p99": 775,
+       "share_full": 0.0
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 135,
+        "from_mono": 259.570269
+       },
+       "measure": {
+        "requests": 135,
+        "from_mono": 259.570269
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1350,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-02",
+      "rate": 32.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-02",
+      "window": [
+       1796528643.738,
+       1796529003.696
+      ],
+      "cpu": {
+       "n": 71,
+       "p50": 550,
+       "p90": 1051,
+       "p99": 1057,
+       "share_full": 0.4225
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 218,
+        "from_mono": 486.184024
+       },
+       "measure": {
+        "requests": 191,
+        "from_mono": 437.48203
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-03",
+      "rate": 22.627,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-03",
+      "window": [
+       1796529156.125,
+       1796529516.18
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 415,
+       "p90": 930,
+       "p99": 1019,
+       "share_full": 0.0857
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 170,
+        "from_mono": 258.801375
+       },
+       "measure": {
+        "requests": 170,
+        "from_mono": 258.801375
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1700,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-04",
+      "rate": 26.908,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-04",
+      "window": [
+       1796529668.172,
+       1796530028.189
+      ],
+      "cpu": {
+       "n": 71,
+       "p50": 560,
+       "p90": 1051,
+       "p99": 1058,
+       "share_full": 0.2535
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 204,
+        "from_mono": 304.877585
+       },
+       "measure": {
+        "requests": 204,
+        "from_mono": 304.877585
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-05",
+      "rate": 24.675,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-05",
+      "window": [
+       1796530180.241,
+       1796530540.257
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 464,
+       "p90": 963,
+       "p99": 1053,
+       "share_full": 0.1571
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 193,
+        "from_mono": 407.344715
+       },
+       "measure": {
+        "requests": 193,
+        "from_mono": 407.344715
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1930,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     }
+    ],
+    "cpu": {
+     "n": 352,
+     "p50": 466,
+     "p90": 1037,
+     "p99": 1055,
+     "share_full": 0.1847
+    }
+   },
+   {
+    "run": "55-saturation-b-corp",
+    "step": "saturation",
+    "vm": "b",
+    "profile": "corp",
+    "scenario": "corp_high",
+    "qemu": {
+     "pid": 2263658,
+     "start_ticks": 399614373,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "sampler_name": "qemu-b",
+    "steps": [
+     {
+      "step": "step-01",
+      "rate": 16.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-01",
+      "window": [
+       1796530694.066,
+       1796531054.015
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 379,
+       "p90": 702,
+       "p99": 791,
+       "share_full": 0.0
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 132,
+        "from_mono": 259.413586
+       },
+       "measure": {
+        "requests": 132,
+        "from_mono": 259.413586
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1320,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-02",
+      "rate": 32.0,
+      "kind": "initial",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-02",
+      "window": [
+       1796531205.825,
+       1796531565.798
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 530,
+       "p90": 1051,
+       "p99": 1156,
+       "share_full": 0.4286
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 220,
+        "from_mono": 491.83819
+       },
+       "measure": {
+        "requests": 185,
+        "from_mono": 428.20207
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-03",
+      "rate": 22.627,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-03",
+      "window": [
+       1796531718.284,
+       1796532078.149
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 410,
+       "p90": 936,
+       "p99": 1005,
+       "share_full": 0.0571
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 172,
+        "from_mono": 257.294771
+       },
+       "measure": {
+        "requests": 172,
+        "from_mono": 257.294771
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1720,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     },
+     {
+      "step": "step-04",
+      "rate": 26.908,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-04",
+      "window": [
+       1796532229.722,
+       1796532589.902
+      ],
+      "cpu": {
+       "n": 70,
+       "p50": 535,
+       "p90": 1052,
+       "p99": 1059,
+       "share_full": 0.2429
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 210,
+        "from_mono": 333.347283
+       },
+       "measure": {
+        "requests": 210,
+        "from_mono": 333.347283
+       }
+      },
+      "served": false
+     },
+     {
+      "step": "step-05",
+      "rate": 24.675,
+      "kind": "bisection",
+      "dir": "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-05",
+      "window": [
+       1796532741.723,
+       1796533101.937
+      ],
+      "cpu": {
+       "n": 71,
+       "p50": 463,
+       "p90": 979,
+       "p99": 1048,
+       "share_full": 0.1408
+      },
+      "busiest_second": {
+       "all_phases": {
+        "requests": 191,
+        "from_mono": 407.364187
+       },
+       "measure": {
+        "requests": 191,
+        "from_mono": 407.364187
+       }
+      },
+      "served": true,
+      "backlog_rule": {
+       "requests_in_timeout": 1910,
+       "listen_backlog": 16384,
+       "ok": true
+      }
+     }
+    ],
+    "cpu": {
+     "n": 351,
+     "p50": 458,
+     "p90": 1038,
+     "p99": 1059,
+     "share_full": 0.1738
+    }
+   }
+  ]
+ },
+ "note": "The CPU of the lab VMs and the busiest second of the runs of H2, for the lead's checks of Q90 and Q91 and the rule of B19; not a measurement of a guest."
+}

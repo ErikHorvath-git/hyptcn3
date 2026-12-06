@@ -1,0 +1,2242 @@
+{
+ "schema": "hyptcn3/lab-trial/1",
+ "stage": "skuska",
+ "date": "2026-12-06T04:59:12+00:00",
+ "commit": "6310c03d3d846aeb36adaaefaa727c71a4fdf631",
+ "host": "Debian GNU/Linux 13 (trixie), kernel 7.2.9+deb13-amd64",
+ "guest": {
+  "vms": [
+   {
+    "vm": "a",
+    "domain": "hyptcn-lab-a",
+    "identity": {
+     "kernel": "6.1.0-42-cloud-amd64",
+     "boot_id": "28068c66-5cdb-488e-8101-cb2ac9be800c",
+     "machine_id": "9e2a10882e8b4503badca552312df4e1",
+     "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+     "mismatch": []
+    }
+   },
+   {
+    "vm": "b",
+    "domain": "hyptcn-lab-b",
+    "identity": {
+     "kernel": "6.1.0-42-cloud-amd64",
+     "boot_id": "86391766-294d-4b94-a296-127df0a20acc",
+     "machine_id": "2196641a5e5e486c9dd49e8c20b87fc8",
+     "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+     "mismatch": []
+    }
+   }
+  ]
+ },
+ "command": "scripts/lab_trial.py record --out-record data/results/skuska_20261206T045911Z.json /mnt/ssd/hyptcn3-work/h2behy/53-deploy-a /mnt/ssd/hyptcn3-work/h2behy/53-deploy-b /mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp /mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp",
+ "n": 4,
+ "protocol": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json",
+ "protocol_sha256": "54e9d62f40b4e92cf760b59408393096a17c64a22889a19e6937928fd4e11155",
+ "values": {
+  "runs": [
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/53-deploy-a",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "deploy",
+    "command": "scripts/lab_trial.py deploy --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm a --out /mnt/ssd/hyptcn3-work/h2behy/53-deploy-a",
+    "protocol": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json",
+    "protocol_sha256": "54e9d62f40b4e92cf760b59408393096a17c64a22889a19e6937928fd4e11155",
+    "protocol_name": "server-normal-v5",
+    "vm": "a",
+    "domain": "hyptcn-lab-a",
+    "target": "http://127.0.0.1:18080",
+    "commit": "6310c03d3d846aeb36adaaefaa727c71a4fdf631",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 2263466,
+     "start_ticks": 399613085,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1796527978.3293169,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "labctl": {
+     "command": [
+      "/home/eh/projects/hyptcn3/.venv/bin/python",
+      "/home/eh/hyptcn3-g2/scripts/labctl.py",
+      "deploy",
+      "--domain",
+      "hyptcn-lab-a",
+      "--vm",
+      "a",
+      "--port",
+      "18080"
+     ],
+     "rc": 0,
+     "swap_failed": false,
+     "libvirtd": null,
+     "qemu_swap": {
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "cgroup_before": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "domain": "hyptcn-lab-a",
+      "memory": {
+       "anon": 4468686848,
+       "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+       "charged": true,
+       "charged_share": 0.9,
+       "memory_current": 4526092288,
+       "qemu": [
+        {
+         "pid": 2263466,
+         "rss_anon_kb": 2146880,
+         "vm_rss_kb": 2159068
+        },
+        {
+         "pid": 2263658,
+         "rss_anon_kb": 2140112,
+         "vm_rss_kb": 2152188
+        }
+       ],
+       "rss_anon_kb": 4286992,
+       "share": 1.018
+      },
+      "memory_swap_max": "0",
+      "qemu_pid": 2263466,
+      "scope": null,
+      "swap_max_before": "0",
+      "temporary": false,
+      "vm_swap_kb": 0,
+      "way": "unit"
+     },
+     "state": {
+      "uri": "qemu:///session",
+      "domain": "hyptcn-lab-a",
+      "target": "http://127.0.0.1:18080",
+      "health": {
+       "status": "ok",
+       "service": "orders",
+       "database": true
+      },
+      "vm": "a"
+     },
+     "other_lines": 14,
+     "stderr": ""
+    },
+    "health": {
+     "ok": true,
+     "attempts": 1
+    },
+    "guest": {
+     "kernel": "6.1.0-42-cloud-amd64",
+     "boot_id": "28068c66-5cdb-488e-8101-cb2ac9be800c",
+     "machine_id": "9e2a10882e8b4503badca552312df4e1",
+     "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+     "mismatch": []
+    },
+    "qemu_memory": {
+     "domain": "hyptcn-lab-a",
+     "qemu_pid": 2263466,
+     "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+     "memory_swap_max": "0",
+     "vm_swap_kb": 0,
+     "rss_anon_kb": 2147428,
+     "own": {
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "memory_current": 4607041536,
+      "anon": 4469248000,
+      "swap_current": 0,
+      "swap_max": "0"
+     },
+     "charge": {
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "memory_current": 4607041536,
+      "anon": 4469248000,
+      "qemu": [
+       {
+        "pid": 2263466,
+        "vm_rss_kb": 2159616,
+        "rss_anon_kb": 2147428
+       },
+       {
+        "pid": 2263658,
+        "vm_rss_kb": 2152188,
+        "rss_anon_kb": 2140112
+       }
+      ],
+      "rss_anon_kb": 4287540,
+      "share": 1.018,
+      "charged": true,
+      "charged_share": 0.9
+     },
+     "own_anon_share": 1.018,
+     "charged_to_own_cgroup": true,
+     "holders": [
+      {
+       "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+       "memory_current": 4607041536,
+       "anon": 4469248000,
+       "swap_current": 0,
+       "swap_max": "0"
+      }
+     ],
+     "vm_swappiness": 1
+    },
+    "ended_unix": 1796527994.6957414,
+    "qemu_after": {
+     "pid": 2263466,
+     "start_ticks": 399613085,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   },
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/53-deploy-b",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "deploy",
+    "command": "scripts/lab_trial.py deploy --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm b --out /mnt/ssd/hyptcn3-work/h2behy/53-deploy-b",
+    "protocol": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json",
+    "protocol_sha256": "54e9d62f40b4e92cf760b59408393096a17c64a22889a19e6937928fd4e11155",
+    "protocol_name": "server-normal-v5",
+    "vm": "b",
+    "domain": "hyptcn-lab-b",
+    "target": "http://127.0.0.1:18081",
+    "commit": "6310c03d3d846aeb36adaaefaa727c71a4fdf631",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 2263658,
+     "start_ticks": 399614373,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1796527995.0227735,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "labctl": {
+     "command": [
+      "/home/eh/projects/hyptcn3/.venv/bin/python",
+      "/home/eh/hyptcn3-g2/scripts/labctl.py",
+      "deploy",
+      "--domain",
+      "hyptcn-lab-b",
+      "--vm",
+      "b",
+      "--port",
+      "18081"
+     ],
+     "rc": 0,
+     "swap_failed": false,
+     "libvirtd": null,
+     "qemu_swap": {
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "cgroup_before": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "domain": "hyptcn-lab-b",
+      "memory": {
+       "anon": 4469379072,
+       "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+       "charged": true,
+       "charged_share": 0.9,
+       "memory_current": 4618981376,
+       "qemu": [
+        {
+         "pid": 2263466,
+         "rss_anon_kb": 2147428,
+         "vm_rss_kb": 2159616
+        },
+        {
+         "pid": 2263658,
+         "rss_anon_kb": 2140240,
+         "vm_rss_kb": 2152376
+        }
+       ],
+       "rss_anon_kb": 4287668,
+       "share": 1.018
+      },
+      "memory_swap_max": "0",
+      "qemu_pid": 2263658,
+      "scope": null,
+      "swap_max_before": "0",
+      "temporary": false,
+      "vm_swap_kb": 0,
+      "way": "unit"
+     },
+     "state": {
+      "uri": "qemu:///session",
+      "domain": "hyptcn-lab-b",
+      "target": "http://127.0.0.1:18081",
+      "health": {
+       "status": "ok",
+       "service": "orders",
+       "database": true
+      },
+      "vm": "b"
+     },
+     "other_lines": 14,
+     "stderr": ""
+    },
+    "health": {
+     "ok": true,
+     "attempts": 1
+    },
+    "guest": {
+     "kernel": "6.1.0-42-cloud-amd64",
+     "boot_id": "86391766-294d-4b94-a296-127df0a20acc",
+     "machine_id": "2196641a5e5e486c9dd49e8c20b87fc8",
+     "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+     "mismatch": []
+    },
+    "qemu_memory": {
+     "domain": "hyptcn-lab-b",
+     "qemu_pid": 2263658,
+     "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+     "memory_swap_max": "0",
+     "vm_swap_kb": 0,
+     "rss_anon_kb": 2140560,
+     "own": {
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "memory_current": 4697718784,
+      "anon": 4469682176,
+      "swap_current": 0,
+      "swap_max": "0"
+     },
+     "charge": {
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+      "memory_current": 4697718784,
+      "anon": 4469682176,
+      "qemu": [
+       {
+        "pid": 2263466,
+        "vm_rss_kb": 2159592,
+        "rss_anon_kb": 2147404
+       },
+       {
+        "pid": 2263658,
+        "vm_rss_kb": 2152696,
+        "rss_anon_kb": 2140560
+       }
+      ],
+      "rss_anon_kb": 4287964,
+      "share": 1.018,
+      "charged": true,
+      "charged_share": 0.9
+     },
+     "own_anon_share": 1.018,
+     "charged_to_own_cgroup": true,
+     "holders": [
+      {
+       "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hyptcn-libvirtd.service",
+       "memory_current": 4697718784,
+       "anon": 4469682176,
+       "swap_current": 0,
+       "swap_max": "0"
+      }
+     ],
+     "vm_swappiness": 1
+    },
+    "ended_unix": 1796528010.4824753,
+    "qemu_after": {
+     "pid": 2263658,
+     "start_ticks": 399614373,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   },
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "saturation",
+    "command": "scripts/lab_trial.py saturation --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm a --profile corp --scenario corp_high --rates 16,32,64,128,256 --out /mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp",
+    "protocol": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json",
+    "protocol_sha256": "54e9d62f40b4e92cf760b59408393096a17c64a22889a19e6937928fd4e11155",
+    "protocol_name": "server-normal-v5",
+    "vm": "a",
+    "domain": "hyptcn-lab-a",
+    "target": "http://127.0.0.1:18080",
+    "commit": "6310c03d3d846aeb36adaaefaa727c71a4fdf631",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 2263466,
+     "start_ticks": 399613085,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1796528011.6570058,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "profile": "corp",
+    "scenario": "corp_high",
+    "intensity": "high",
+    "rates": [
+     16.0,
+     32.0,
+     64.0,
+     128.0,
+     256.0
+    ],
+    "series_protocol": {
+     "rule": "the steps run on a copy of the protocol whose profiles.<profile>.max_concurrent is max(the protocol's, ceil(240 x the highest rate of --rates)), so the generator's ceiling does not bind (the lead's answer to Q5); the series directory keeps the given file, every step directory the copy",
+     "path": "profiles.corp.max_concurrent",
+     "before": 2150,
+     "after": 61440,
+     "sha256_before": "54e9d62f40b4e92cf760b59408393096a17c64a22889a19e6937928fd4e11155",
+     "sha256_after": "548a9d140ef08e55e022b24359a057f1a72c94ed1dc7c280ec1106049931a8d4"
+    },
+    "steps": [
+     {
+      "step": "step-01",
+      "kind": "initial",
+      "rate": 16.0,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 16.0,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 3132970924965770343,
+         "traffic_arrivals": 1503604955068705394,
+         "traffic_choices": 6042026679950848555,
+         "traffic_sizes": 3305301346897147299
+        },
+        "target": "http://127.0.0.1:18080",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-01/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 3132970924965770343, \"traffic_arrivals\": 1503604955068705394, \"traffic_choices\": 6042026679950848555, \"traffic_sizes\": 3305301346897147299}",
+        "--rate",
+        "16.0",
+        "--target",
+        "http://127.0.0.1:18080",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-01",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-01/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-01/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-01/traffic.json"
+       ],
+       "run_id": "e57c085aaa2a",
+       "start_unix": 1796528011.7576277,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796528131.7961822
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796528491.8444583
+        }
+       ],
+       "stop": {
+        "pid": 2516685,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 18146,
+        "ok": 17755,
+        "errors": 391,
+        "intended_errors": 391,
+        "intended_errors_matched": 391,
+        "unexpected_results": 0,
+        "arrivals": 2781,
+        "admitted": 2781,
+        "dropped": 0,
+        "user_sessions_completed": 2657,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 12,
+       "seconds": 60.0,
+       "offered": 931,
+       "admitted": 931,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 812,
+       "requests": 5110,
+       "unexpected": 0,
+       "p95_ms": 114.09,
+       "sessions_per_s": 15.516667,
+       "requests_per_s": 85.166667
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": []
+     },
+     {
+      "step": "step-02",
+      "kind": "initial",
+      "rate": 32.0,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 32.0,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 7080025613279171387,
+         "traffic_arrivals": 11064006502986985733,
+         "traffic_choices": 370524919576187198,
+         "traffic_sizes": 16080567590109343320
+        },
+        "target": "http://127.0.0.1:18080",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-02/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 7080025613279171387, \"traffic_arrivals\": 11064006502986985733, \"traffic_choices\": 370524919576187198, \"traffic_sizes\": 16080567590109343320}",
+        "--rate",
+        "32.0",
+        "--target",
+        "http://127.0.0.1:18080",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-02",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-02/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-02/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-02/traffic.json"
+       ],
+       "run_id": "e1e0c2c0a008",
+       "start_unix": 1796528523.4934723,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796528643.5526206
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796529003.5934272
+        }
+       ],
+       "stop": {
+        "pid": 2519358,
+        "stopped_by": "SIGTERM",
+        "rc": 1
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 36709,
+        "ok": 25312,
+        "errors": 11397,
+        "intended_errors": 676,
+        "intended_errors_matched": 484,
+        "unexpected_results": 10913,
+        "arrivals": 6138,
+        "admitted": 6138,
+        "dropped": 0,
+        "user_sessions_completed": 5075,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 17,
+       "seconds": 85.0,
+       "offered": 2798,
+       "admitted": 2798,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 2575,
+       "requests": 12181,
+       "unexpected": 811,
+       "p95_ms": 10000.63,
+       "sessions_per_s": 32.917647,
+       "requests_per_s": 143.305882
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": [
+       "811 requests without their expected result",
+       "p95 latency 10000.6 ms, not below 1000 ms"
+      ]
+     },
+     {
+      "step": "step-03",
+      "kind": "bisection",
+      "rate": 22.627,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 22.627,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 15670429669210137445,
+         "traffic_arrivals": 14610474508980501875,
+         "traffic_choices": 10468945443639578812,
+         "traffic_sizes": 15304964624941837894
+        },
+        "target": "http://127.0.0.1:18080",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-03/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 15670429669210137445, \"traffic_arrivals\": 14610474508980501875, \"traffic_choices\": 10468945443639578812, \"traffic_sizes\": 15304964624941837894}",
+        "--rate",
+        "22.627",
+        "--target",
+        "http://127.0.0.1:18080",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-03",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-03/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-03/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-03/traffic.json"
+       ],
+       "run_id": "933de014b3be",
+       "start_unix": 1796529036.0787425,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796529156.1163988
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796529516.1612728
+        }
+       ],
+       "stop": {
+        "pid": 2523544,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 23644,
+        "ok": 23133,
+        "errors": 511,
+        "intended_errors": 511,
+        "intended_errors_matched": 511,
+        "unexpected_results": 0,
+        "arrivals": 3595,
+        "admitted": 3595,
+        "dropped": 0,
+        "user_sessions_completed": 3471,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 12,
+       "seconds": 60.0,
+       "offered": 1431,
+       "admitted": 1431,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 1228,
+       "requests": 7147,
+       "unexpected": 0,
+       "p95_ms": 235.198,
+       "sessions_per_s": 23.85,
+       "requests_per_s": 119.116667
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": []
+     },
+     {
+      "step": "step-04",
+      "kind": "bisection",
+      "rate": 26.908,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 26.908,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 10001689431061159504,
+         "traffic_arrivals": 10949986994529610576,
+         "traffic_choices": 12121769399250879720,
+         "traffic_sizes": 9844312974105693013
+        },
+        "target": "http://127.0.0.1:18080",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-04/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 10001689431061159504, \"traffic_arrivals\": 10949986994529610576, \"traffic_choices\": 12121769399250879720, \"traffic_sizes\": 9844312974105693013}",
+        "--rate",
+        "26.908",
+        "--target",
+        "http://127.0.0.1:18080",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-04",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-04/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-04/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-04/traffic.json"
+       ],
+       "run_id": "71c074e8b3f9",
+       "start_unix": 1796529547.9375072,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796529667.9877765
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796530028.029976
+        }
+       ],
+       "stop": {
+        "pid": 2526170,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 31490,
+        "ok": 30879,
+        "errors": 611,
+        "intended_errors": 611,
+        "intended_errors_matched": 611,
+        "unexpected_results": 0,
+        "arrivals": 4835,
+        "admitted": 4835,
+        "dropped": 0,
+        "user_sessions_completed": 4664,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 15,
+       "seconds": 75.0,
+       "offered": 2062,
+       "admitted": 2062,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 1559,
+       "requests": 10993,
+       "unexpected": 0,
+       "p95_ms": 1113.087,
+       "sessions_per_s": 27.493333,
+       "requests_per_s": 146.573333
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": [
+       "p95 latency 1113.09 ms, not below 1000 ms"
+      ]
+     },
+     {
+      "step": "step-05",
+      "kind": "bisection",
+      "rate": 24.675,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 24.675,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 11527143197640242043,
+         "traffic_arrivals": 5262116765964721328,
+         "traffic_choices": 391480716667833444,
+         "traffic_sizes": 1146894204036232416
+        },
+        "target": "http://127.0.0.1:18080",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-05/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 11527143197640242043, \"traffic_arrivals\": 5262116765964721328, \"traffic_choices\": 391480716667833444, \"traffic_sizes\": 1146894204036232416}",
+        "--rate",
+        "24.675",
+        "--target",
+        "http://127.0.0.1:18080",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-05",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-05/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-05/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/54-saturation-a-corp/step-05/traffic.json"
+       ],
+       "run_id": "5249e2546db0",
+       "start_unix": 1796530060.0013328,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796530180.0905144
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796530540.1333828
+        }
+       ],
+       "stop": {
+        "pid": 2528984,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 29149,
+        "ok": 28586,
+        "errors": 563,
+        "intended_errors": 563,
+        "intended_errors_matched": 563,
+        "unexpected_results": 0,
+        "arrivals": 4547,
+        "admitted": 4547,
+        "dropped": 0,
+        "user_sessions_completed": 4227,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 14,
+       "seconds": 70.0,
+       "offered": 1705,
+       "admitted": 1705,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 1334,
+       "requests": 9209,
+       "unexpected": 0,
+       "p95_ms": 502.108,
+       "sessions_per_s": 24.357143,
+       "requests_per_s": 131.557143
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": []
+     }
+    ],
+    "saturation": {
+     "rule": "the server's throughput at saturation (the lead's answer to Q5, 2026-11-24): a diagnostic series, no session, on the series copy of the protocol; a step fails on the server when a request of its peak intervals lacks its expected result or their p95 latency is at least the bound; a step without a peak or with a user session dropped in it is invalid and ends the series with an error (finding F1 of the B5c verification); the steps of --rates run in increasing order up to the first failed one, then the bisection (the lead's answer to Q5) at the geometric midpoint of the highest served and the lowest failed rate, rounded to 3 decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading of the lead's 15 %, package B11); the throughput is the highest served rate, and proposed_rate is scenario_rule.peak_share of it",
+     "latency_p95_bound_ms": 1000,
+     "step_ratio_max": 1.15,
+     "rate": 24.675,
+     "failure": {
+      "rate": 26.908,
+      "reasons": [
+       "p95 latency 1113.09 ms, not below 1000 ms"
+      ]
+     },
+     "bracket": [
+      24.675,
+      26.908
+     ],
+     "ratio": 1.090496,
+     "delivered_sessions_per_s": 24.357143,
+     "requests_per_s": 131.557143,
+     "proposed_rate": {
+      "low": 7.4025,
+      "high": 19.74
+     }
+    },
+    "ended_unix": 1796530571.778199,
+    "qemu_after": {
+     "pid": 2263466,
+     "start_ticks": 399613085,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   },
+   {
+    "dir": "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp",
+    "schema": "hyptcn3/lab-trial-run/1",
+    "step": "saturation",
+    "command": "scripts/lab_trial.py saturation --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json --vm b --profile corp --scenario corp_high --rates 16,32,64,128,256 --out /mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp",
+    "protocol": "/home/eh/hyptcn3-logs/v5/dokazy/G2/behy/53-protokol-rate-null.json",
+    "protocol_sha256": "54e9d62f40b4e92cf760b59408393096a17c64a22889a19e6937928fd4e11155",
+    "protocol_name": "server-normal-v5",
+    "vm": "b",
+    "domain": "hyptcn-lab-b",
+    "target": "http://127.0.0.1:18081",
+    "commit": "6310c03d3d846aeb36adaaefaa727c71a4fdf631",
+    "measurement_dirty": [],
+    "qemu": {
+     "pid": 2263658,
+     "start_ticks": 399614373,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "started_unix": 1796530573.7315702,
+    "judgment": {
+     "deploy_timeout_s": 1800,
+     "header_timeout_s": 60,
+     "tick_s": 1,
+     "drain_s": 300,
+     "stop_grace_s": 60,
+     "saturation_measure_s": 360,
+     "saturation_drain_s": 30,
+     "latency_p95_bound_ms": 1000,
+     "charged_share": 0.9,
+     "holder_share": 0.5,
+     "restart_window_s": 60,
+     "midpoint_decimals": 3,
+     "guest_sql_timeout_s": 180,
+     "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+    },
+    "lead": {
+     "step_ratio_max": 1.15,
+     "cap_factor_s": 240,
+     "proposed_cap_factor": 2,
+     "autovacuum_remainder_s": [
+      1,
+      4
+     ],
+     "write_routes": [
+      "/api/cart",
+      "/api/orders"
+     ],
+     "write_tail_over_ms": [
+      2000,
+      5000
+     ],
+     "write_tail_finding_ms": 8000,
+     "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+    },
+    "completed": true,
+    "error": null,
+    "profile": "corp",
+    "scenario": "corp_high",
+    "intensity": "high",
+    "rates": [
+     16.0,
+     32.0,
+     64.0,
+     128.0,
+     256.0
+    ],
+    "series_protocol": {
+     "rule": "the steps run on a copy of the protocol whose profiles.<profile>.max_concurrent is max(the protocol's, ceil(240 x the highest rate of --rates)), so the generator's ceiling does not bind (the lead's answer to Q5); the series directory keeps the given file, every step directory the copy",
+     "path": "profiles.corp.max_concurrent",
+     "before": 2150,
+     "after": 61440,
+     "sha256_before": "54e9d62f40b4e92cf760b59408393096a17c64a22889a19e6937928fd4e11155",
+     "sha256_after": "548a9d140ef08e55e022b24359a057f1a72c94ed1dc7c280ec1106049931a8d4"
+    },
+    "steps": [
+     {
+      "step": "step-01",
+      "kind": "initial",
+      "rate": 16.0,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 16.0,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 3132970924965770343,
+         "traffic_arrivals": 1503604955068705394,
+         "traffic_choices": 6042026679950848555,
+         "traffic_sizes": 3305301346897147299
+        },
+        "target": "http://127.0.0.1:18081",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-01/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 3132970924965770343, \"traffic_arrivals\": 1503604955068705394, \"traffic_choices\": 6042026679950848555, \"traffic_sizes\": 3305301346897147299}",
+        "--rate",
+        "16.0",
+        "--target",
+        "http://127.0.0.1:18081",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-01",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-01/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-01/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-01/traffic.json"
+       ],
+       "run_id": "6d4b574e0a7c",
+       "start_unix": 1796530573.8360868,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796530693.8702219
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796531053.9171793
+        }
+       ],
+       "stop": {
+        "pid": 2531769,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 18146,
+        "ok": 17755,
+        "errors": 391,
+        "intended_errors": 391,
+        "intended_errors_matched": 391,
+        "unexpected_results": 0,
+        "arrivals": 2781,
+        "admitted": 2781,
+        "dropped": 0,
+        "user_sessions_completed": 2657,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 12,
+       "seconds": 60.0,
+       "offered": 931,
+       "admitted": 931,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 811,
+       "requests": 5110,
+       "unexpected": 0,
+       "p95_ms": 107.846,
+       "sessions_per_s": 15.516667,
+       "requests_per_s": 85.166667
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": []
+     },
+     {
+      "step": "step-02",
+      "kind": "initial",
+      "rate": 32.0,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 32.0,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 7080025613279171387,
+         "traffic_arrivals": 11064006502986985733,
+         "traffic_choices": 370524919576187198,
+         "traffic_sizes": 16080567590109343320
+        },
+        "target": "http://127.0.0.1:18081",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-02/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 7080025613279171387, \"traffic_arrivals\": 11064006502986985733, \"traffic_choices\": 370524919576187198, \"traffic_sizes\": 16080567590109343320}",
+        "--rate",
+        "32.0",
+        "--target",
+        "http://127.0.0.1:18081",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-02",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-02/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-02/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-02/traffic.json"
+       ],
+       "run_id": "83116ef4aeda",
+       "start_unix": 1796531085.582176,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796531205.6257586
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796531565.6667445
+        }
+       ],
+       "stop": {
+        "pid": 2534459,
+        "stopped_by": "SIGTERM",
+        "rc": 1
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 36517,
+        "ok": 24539,
+        "errors": 11978,
+        "intended_errors": 677,
+        "intended_errors_matched": 472,
+        "unexpected_results": 11506,
+        "arrivals": 6138,
+        "admitted": 6138,
+        "dropped": 0,
+        "user_sessions_completed": 5036,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 17,
+       "seconds": 85.0,
+       "offered": 2797,
+       "admitted": 2797,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 2592,
+       "requests": 12049,
+       "unexpected": 1113,
+       "p95_ms": 10001.018,
+       "sessions_per_s": 32.905882,
+       "requests_per_s": 141.752941
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": [
+       "1113 requests without their expected result",
+       "p95 latency 10001 ms, not below 1000 ms"
+      ]
+     },
+     {
+      "step": "step-03",
+      "kind": "bisection",
+      "rate": 22.627,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 22.627,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 15670429669210137445,
+         "traffic_arrivals": 14610474508980501875,
+         "traffic_choices": 10468945443639578812,
+         "traffic_sizes": 15304964624941837894
+        },
+        "target": "http://127.0.0.1:18081",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-03/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 15670429669210137445, \"traffic_arrivals\": 14610474508980501875, \"traffic_choices\": 10468945443639578812, \"traffic_sizes\": 15304964624941837894}",
+        "--rate",
+        "22.627",
+        "--target",
+        "http://127.0.0.1:18081",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-03",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-03/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-03/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-03/traffic.json"
+       ],
+       "run_id": "132e881e8ef7",
+       "start_unix": 1796531598.0240033,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796531718.0846972
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796532078.1280406
+        }
+       ],
+       "stop": {
+        "pid": 2538743,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 23644,
+        "ok": 23133,
+        "errors": 511,
+        "intended_errors": 511,
+        "intended_errors_matched": 511,
+        "unexpected_results": 0,
+        "arrivals": 3595,
+        "admitted": 3595,
+        "dropped": 0,
+        "user_sessions_completed": 3471,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 12,
+       "seconds": 60.0,
+       "offered": 1433,
+       "admitted": 1433,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 1228,
+       "requests": 7157,
+       "unexpected": 0,
+       "p95_ms": 228.449,
+       "sessions_per_s": 23.883333,
+       "requests_per_s": 119.283333
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": []
+     },
+     {
+      "step": "step-04",
+      "kind": "bisection",
+      "rate": 26.908,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 26.908,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 10001689431061159504,
+         "traffic_arrivals": 10949986994529610576,
+         "traffic_choices": 12121769399250879720,
+         "traffic_sizes": 9844312974105693013
+        },
+        "target": "http://127.0.0.1:18081",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-04/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 10001689431061159504, \"traffic_arrivals\": 10949986994529610576, \"traffic_choices\": 12121769399250879720, \"traffic_sizes\": 9844312974105693013}",
+        "--rate",
+        "26.908",
+        "--target",
+        "http://127.0.0.1:18081",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-04",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-04/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-04/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-04/traffic.json"
+       ],
+       "run_id": "8ea6cbc6a286",
+       "start_unix": 1796532109.6837516,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796532229.7189205
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796532589.7620523
+        }
+       ],
+       "stop": {
+        "pid": 2541374,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 31490,
+        "ok": 30879,
+        "errors": 611,
+        "intended_errors": 611,
+        "intended_errors_matched": 611,
+        "unexpected_results": 0,
+        "arrivals": 4835,
+        "admitted": 4835,
+        "dropped": 0,
+        "user_sessions_completed": 4664,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 15,
+       "seconds": 75.0,
+       "offered": 2063,
+       "admitted": 2063,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 1571,
+       "requests": 10965,
+       "unexpected": 0,
+       "p95_ms": 1152.194,
+       "sessions_per_s": 27.506667,
+       "requests_per_s": 146.2
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": [
+       "p95 latency 1152.19 ms, not below 1000 ms"
+      ]
+     },
+     {
+      "step": "step-05",
+      "kind": "bisection",
+      "rate": 24.675,
+      "run": {
+       "traffic": {
+        "generator": "scripts/host_traffic.py",
+        "load_model": "open loop: user sessions arrive as a non-homogeneous Poisson process with intensity rate x envelope(t), at most max_concurrent in progress",
+        "profile": "corp",
+        "scenario": "corp_high",
+        "intensity": "high",
+        "rate": 24.675,
+        "rate_source": "command line",
+        "seed_group": "skuska/saturation/corp_high",
+        "seeds": {
+         "traffic": 11527143197640242043,
+         "traffic_arrivals": 5262116765964721328,
+         "traffic_choices": 391480716667833444,
+         "traffic_sizes": 1146894204036232416
+        },
+        "target": "http://127.0.0.1:18081",
+        "dur_s": 480,
+        "warmup_s": 120,
+        "summary_interval_s": 5,
+        "initial_phase": "warmup"
+       },
+       "error": null,
+       "health_attempts": 1,
+       "generator_command": [
+        "/home/eh/projects/hyptcn3/.venv/bin/python",
+        "/home/eh/hyptcn3-g2/scripts/host_traffic.py",
+        "--profile",
+        "corp",
+        "--protocol",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-05/protocol.json",
+        "--scenario",
+        "corp_high",
+        "--seeds",
+        "{\"traffic\": 11527143197640242043, \"traffic_arrivals\": 5262116765964721328, \"traffic_choices\": 391480716667833444, \"traffic_sizes\": 1146894204036232416}",
+        "--rate",
+        "24.675",
+        "--target",
+        "http://127.0.0.1:18081",
+        "--dur",
+        "480",
+        "--warmup-s",
+        "120",
+        "--session-id",
+        "step-05",
+        "--requests-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-05/traffic_requests.jsonl",
+        "--intervals-log",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-05/traffic_intervals.jsonl",
+        "--summary-interval-s",
+        "5",
+        "--initial-phase",
+        "warmup",
+        "--out",
+        "/mnt/ssd/hyptcn3-work/h2behy/55-saturation-b-corp/step-05/traffic.json"
+       ],
+       "run_id": "0aad6afd4f08",
+       "start_unix": 1796532621.6773567,
+       "signals": [
+        {
+         "signal": "SIGUSR1",
+         "unix": 1796532741.7129612
+        },
+        {
+         "signal": "SIGUSR2",
+         "unix": 1796533101.7555041
+        }
+       ],
+       "stop": {
+        "pid": 2544219,
+        "stopped_by": "SIGTERM",
+        "rc": 0
+       },
+       "status": {
+        "final": true,
+        "phase": "post",
+        "requests": 29149,
+        "ok": 28586,
+        "errors": 563,
+        "intended_errors": 563,
+        "intended_errors_matched": 563,
+        "unexpected_results": 0,
+        "arrivals": 4547,
+        "admitted": 4547,
+        "dropped": 0,
+        "user_sessions_completed": 4226,
+        "logging_error": null,
+        "worker_errors": 0
+       }
+      },
+      "log_problems": [],
+      "peak": {
+       "intervals": 14,
+       "seconds": 70.0,
+       "offered": 1703,
+       "admitted": 1703,
+       "dropped": 0,
+       "drop_reasons": {},
+       "active_max": 1333,
+       "requests": 9189,
+       "unexpected": 0,
+       "p95_ms": 503.063,
+       "sessions_per_s": 24.328571,
+       "requests_per_s": 131.271429
+      },
+      "write_tail": {
+       "routes": [
+        "/api/cart",
+        "/api/orders"
+       ],
+       "phase": "measure",
+       "event_windows": [],
+       "by_request": {},
+       "all": {
+        "requests": 0,
+        "p99_ms": null,
+        "max_ms": null,
+        "over_2000_ms": 0,
+        "over_5000_ms": 0
+       },
+       "in_events": {
+        "by_request": {},
+        "all": {
+         "requests": 0,
+         "p99_ms": null,
+         "max_ms": null,
+         "over_2000_ms": 0,
+         "over_5000_ms": 0
+        }
+       }
+      },
+      "errors": [],
+      "reasons": []
+     }
+    ],
+    "saturation": {
+     "rule": "the server's throughput at saturation (the lead's answer to Q5, 2026-11-24): a diagnostic series, no session, on the series copy of the protocol; a step fails on the server when a request of its peak intervals lacks its expected result or their p95 latency is at least the bound; a step without a peak or with a user session dropped in it is invalid and ends the series with an error (finding F1 of the B5c verification); the steps of --rates run in increasing order up to the first failed one, then the bisection (the lead's answer to Q5) at the geometric midpoint of the highest served and the lowest failed rate, rounded to 3 decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading of the lead's 15 %, package B11); the throughput is the highest served rate, and proposed_rate is scenario_rule.peak_share of it",
+     "latency_p95_bound_ms": 1000,
+     "step_ratio_max": 1.15,
+     "rate": 24.675,
+     "failure": {
+      "rate": 26.908,
+      "reasons": [
+       "p95 latency 1152.19 ms, not below 1000 ms"
+      ]
+     },
+     "bracket": [
+      24.675,
+      26.908
+     ],
+     "ratio": 1.090496,
+     "delivered_sessions_per_s": 24.328571,
+     "requests_per_s": 131.271429,
+     "proposed_rate": {
+      "low": 7.4025,
+      "high": 19.74
+     }
+    },
+    "ended_unix": 1796533133.5111313,
+    "qemu_after": {
+     "pid": 2263658,
+     "start_ticks": 399614373,
+     "host_boot": "eb635e03-638a-4d7c-ab67-9ee1a4d410cf"
+    },
+    "problems": [],
+    "findings": []
+   }
+  ],
+  "saturation": {
+   "corp": {
+    "by_vm": {
+     "a": {
+      "run": "54-saturation-a-corp",
+      "scenario": "corp_high",
+      "rule": "the server's throughput at saturation (the lead's answer to Q5, 2026-11-24): a diagnostic series, no session, on the series copy of the protocol; a step fails on the server when a request of its peak intervals lacks its expected result or their p95 latency is at least the bound; a step without a peak or with a user session dropped in it is invalid and ends the series with an error (finding F1 of the B5c verification); the steps of --rates run in increasing order up to the first failed one, then the bisection (the lead's answer to Q5) at the geometric midpoint of the highest served and the lowest failed rate, rounded to 3 decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading of the lead's 15 %, package B11); the throughput is the highest served rate, and proposed_rate is scenario_rule.peak_share of it",
+      "latency_p95_bound_ms": 1000,
+      "step_ratio_max": 1.15,
+      "rate": 24.675,
+      "failure": {
+       "rate": 26.908,
+       "reasons": [
+        "p95 latency 1113.09 ms, not below 1000 ms"
+       ]
+      },
+      "bracket": [
+       24.675,
+       26.908
+      ],
+      "ratio": 1.090496,
+      "delivered_sessions_per_s": 24.357143,
+      "requests_per_s": 131.557143,
+      "proposed_rate": {
+       "low": 7.4025,
+       "high": 19.74
+      }
+     },
+     "b": {
+      "run": "55-saturation-b-corp",
+      "scenario": "corp_high",
+      "rule": "the server's throughput at saturation (the lead's answer to Q5, 2026-11-24): a diagnostic series, no session, on the series copy of the protocol; a step fails on the server when a request of its peak intervals lacks its expected result or their p95 latency is at least the bound; a step without a peak or with a user session dropped in it is invalid and ends the series with an error (finding F1 of the B5c verification); the steps of --rates run in increasing order up to the first failed one, then the bisection (the lead's answer to Q5) at the geometric midpoint of the highest served and the lowest failed rate, rounded to 3 decimals (the executor's judgment, package B11), until the failed rate is less than 1.15 times the served one (the executor's reading of the lead's 15 %, package B11); the throughput is the highest served rate, and proposed_rate is scenario_rule.peak_share of it",
+      "latency_p95_bound_ms": 1000,
+      "step_ratio_max": 1.15,
+      "rate": 24.675,
+      "failure": {
+       "rate": 26.908,
+       "reasons": [
+        "p95 latency 1152.19 ms, not below 1000 ms"
+       ]
+      },
+      "bracket": [
+       24.675,
+       26.908
+      ],
+      "ratio": 1.090496,
+      "delivered_sessions_per_s": 24.328571,
+      "requests_per_s": 131.271429,
+      "proposed_rate": {
+       "low": 7.4025,
+       "high": 19.74
+      }
+     }
+    },
+    "rule": "Q64: the series of each VM and profile; a profile's proposed rate is that of the VM with the smaller served rate (rate), since one rate holds for both VMs",
+    "combined": {
+     "vm": "a",
+     "rate": 24.675,
+     "proposed_rate": {
+      "low": 7.4025,
+      "high": 19.74
+     }
+    }
+   }
+  },
+  "proposed_rate": {
+   "eshop_low": null,
+   "eshop_high": null,
+   "corp_low": 7.4025,
+   "corp_high": 19.74
+  },
+  "proposed_max_concurrent": {
+   "rule": "per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only",
+   "by_vm": {
+    "a": {
+     "rule": "per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only",
+     "profiles": {
+      "eshop": {
+       "scenarios": [
+        "eshop_high"
+       ],
+       "run": null,
+       "rate": null,
+       "active_max": null,
+       "max_concurrent": null,
+       "protocol_max_concurrent": 12826,
+       "why": "no long run of eshop_high"
+      },
+      "corp": {
+       "scenarios": [
+        "corp_high"
+       ],
+       "run": null,
+       "rate": null,
+       "active_max": null,
+       "max_concurrent": null,
+       "protocol_max_concurrent": 2150,
+       "why": "no long run of corp_high"
+      }
+     }
+    },
+    "b": {
+     "rule": "per profile 2 x the most concurrent user sessions (active_max) of the measure phase of the long run of the profile's high scenario, the last one given (the lead's answer to Q5: max_concurrent is a value of G2, determined_at); a long run that reached its protocol's max_concurrent, or dropped a user session, gives a lower bound only",
+     "profiles": {
+      "eshop": {
+       "scenarios": [
+        "eshop_high"
+       ],
+       "run": null,
+       "rate": null,
+       "active_max": null,
+       "max_concurrent": null,
+       "protocol_max_concurrent": 12826,
+       "why": "no long run of eshop_high"
+      },
+      "corp": {
+       "scenarios": [
+        "corp_high"
+       ],
+       "run": null,
+       "rate": null,
+       "active_max": null,
+       "max_concurrent": null,
+       "protocol_max_concurrent": 2150,
+       "why": "no long run of corp_high"
+      }
+     }
+    }
+   },
+   "profiles": {
+    "eshop": {
+     "max_concurrent": null,
+     "by_vm": {
+      "a": null,
+      "b": null
+     }
+    },
+    "corp": {
+     "max_concurrent": null,
+     "by_vm": {
+      "a": null,
+      "b": null
+     }
+    }
+   }
+  },
+  "proposed_baseline": {
+   "rule": "controls.note: the band [low, high] of the change of processes and of MemAvailable_kb since the start of the session, the 1st to the 99th percentile in a long lab trial without events; the changes of every long run of the record that sampled labctl levels (long --levels-every), pooled",
+   "runs": [],
+   "changes": {
+    "processes": 0,
+    "MemAvailable_kb": 0
+   },
+   "band": {
+    "processes": null,
+    "MemAvailable_kb": null
+   }
+  },
+  "periods": {
+   "a": null,
+   "b": null
+  },
+  "autovacuum_property": {
+   "a": null,
+   "b": null
+  },
+  "judgment": {
+   "deploy_timeout_s": 1800,
+   "header_timeout_s": 60,
+   "tick_s": 1,
+   "drain_s": 300,
+   "stop_grace_s": 60,
+   "saturation_measure_s": 360,
+   "saturation_drain_s": 30,
+   "latency_p95_bound_ms": 1000,
+   "charged_share": 0.9,
+   "holder_share": 0.5,
+   "restart_window_s": 60,
+   "midpoint_decimals": 3,
+   "guest_sql_timeout_s": 180,
+   "note": "the executor's judgment (scripts/lab_trial.py), none of them a value of the protocol; charged_share is accepted by the lead (Q26)"
+  },
+  "lead": {
+   "step_ratio_max": 1.15,
+   "cap_factor_s": 240,
+   "proposed_cap_factor": 2,
+   "autovacuum_remainder_s": [
+    1,
+    4
+   ],
+   "write_routes": [
+    "/api/cart",
+    "/api/orders"
+   ],
+   "write_tail_over_ms": [
+    2000,
+    5000
+   ],
+   "write_tail_finding_ms": 8000,
+   "note": "the lead's answers to Q5 and Q9 (2026-11-24) and to Q89 and Q91 (2026-11-28), none of them a value of the protocol"
+  }
+ },
+ "problems": [
+  "no saturation run of profile eshop: no rate proposed for eshop_low",
+  "no scenario run of scenario eshop_low on VM a",
+  "no long run of scenario eshop_low on VM a",
+  "no scenario run of scenario eshop_low on VM b",
+  "no long run of scenario eshop_low on VM b",
+  "no saturation run of profile eshop: no rate proposed for eshop_high",
+  "no scenario run of scenario eshop_high on VM a",
+  "no long run of scenario eshop_high on VM a",
+  "no scenario run of scenario eshop_high on VM b",
+  "no long run of scenario eshop_high on VM b",
+  "no scenario run of scenario corp_low on VM a",
+  "no long run of scenario corp_low on VM a",
+  "no scenario run of scenario corp_low on VM b",
+  "no long run of scenario corp_low on VM b",
+  "no scenario run of scenario corp_high on VM a",
+  "no long run of scenario corp_high on VM a",
+  "no scenario run of scenario corp_high on VM b",
+  "no long run of scenario corp_high on VM b"
+ ],
+ "findings": [],
+ "note": "Lab test on one VM after package B5 (docs/HARNESS_V5.sk.md chapter 5 point 11, RIADENIE point 4), stage skuska: evidence of no criterion of G0 or G2. No collector, no sudo, no session, nothing in data/collections. The proposed rates are proposals: G2 determines scenarios.*.rate."
+}
