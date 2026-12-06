@@ -165,7 +165,7 @@ def missing_key(doc):
 
 
 def gate_085(doc):
-    doc["min_score_coverage"] = .85  # max 3: three isolated rows leave 557 of 720
+    doc["min_score_coverage"] = .85  # max 2 (Zápis 3 of G2): two isolated rows leave 590 of 720
     return {"loader": [UNREACHABLE], "reachability": [OUTSIDE, REFUSED]}
 
 
@@ -519,7 +519,9 @@ def gate_at_the_lower_end(doc):
     """S2 of the B4 verification (package B10, mutant C20): the gate at the lower end of the interval bound to
     invalid_rows.max 3, (656 - 33 * 4) / 720 (656 clean windows of 720 rows, 33 lost per isolated row), which the
     interval excludes: the witness of max + 1 = 4 isolated rows keeps exactly the gate and is accepted, so the gate
-    alone does not refuse it."""
+    alone does not refuse it. The case keeps max 3, the file's value before Zápis 3 of G2 (determined_at G2) wrote 2:
+    under max 2 this gate lies below the interval's lower end (557 of 720) and no longer at it."""
+    doc["invalid_rows"]["max"] = 3
     doc["min_score_coverage"] = (656 - 33 * 4) / 720
     return {"reachability": [OUTSIDE, "witness with invalid_rows.max + 1 rows is not refused by the gate alone"]}
 
@@ -1607,10 +1609,14 @@ def test_the_loader_refuses_a_determined_at_that_a_stage_record_could_not_bind(t
 
 def test_reachability_fails_when_a_witness_falls_back_to_worst_invalid_rows(tmp_path, monkeypatch):
     """With too few placements allowed the witnesses of 3 and 4 rows are those of worst_invalid_rows: 33 rows apart,
-    so the one of 4 rows is periodic as well."""
+    so the one of 4 rows is periodic as well. Under invalid_rows.max 3 and its gate 557/720, the file's values before
+    Zápis 3 of G2 (determined_at G2) wrote max 2 and 590/720; under max 2 the witness of 3 rows has two equal spacings,
+    which the periodicity bound (3 equal spacings) does not refuse."""
     from features import acceptance
     monkeypatch.setattr(acceptance, "WITNESS_STEPS", 10)  # The v5 grid needs 33 placements per row.
-    code, report = selfcheck(tmp_path, json.loads(V5.read_text()))
+    doc = json.loads(V5.read_text())
+    doc["invalid_rows"]["max"], doc["min_score_coverage"] = 3, 557 / 720  # The values before Zápis 3 of G2.
+    code, report = selfcheck(tmp_path, doc)
     assert code == 2
     assert {c["check"]: (c["result"], c["reasons"]) for c in report["checks"]} == expected_checks(reachability=[
         "witness with invalid_rows.max + 1 rows is not refused by the gate alone",

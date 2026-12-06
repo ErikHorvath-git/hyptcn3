@@ -6,8 +6,11 @@ collector's sampling thread during that cycle (vmicollect/src/meta.c, collector.
 one cycle, the seq of the first cycle with it, the sum and the cycles counted in values.collector_majflt, prints them
 in its summary, and names a missing or malformed count as a reason, never as 0 (scripts/collection.py audit_session,
 majflt_record). The bound is the protocol value audit.collector_majflt_max: null until G2 (determined_at), with its
-rule in audit.collector_majflt_note. A number refuses a session with a cycle above it, and the audit self-test then
-builds the case of one cycle at bound + 1 (scripts/tests/audit_cases.py cases). Schemas 1 and 2 do not read the count.
+rule in audit.collector_majflt_note; Zápis 3 of G2 (commit 975b2d8) wrote 0 into config/collection-v5.json, the rule's
+bound at zero. A number refuses a session with a cycle above it, and the audit self-test then builds the case of one
+cycle at bound + 1 (scripts/tests/audit_cases.py cases). Schemas 1 and 2 do not read the count. The tests of the null
+bound run under protocols that keep the value of the file before Zápis 3: the small protocol of the self-test
+(scripts/tests/test_audit_selftest.py small_doc) and before_zapis_3().
 The names this package adds are imported inside the tests, so this file collects on the code before it and fails
 there test by test. Synthetic sessions only: the bound 7 and the counts 500 and 7 are numbers of these tests, not
 measurements, and 0 is the rule's bound at zero.
@@ -31,7 +34,8 @@ CASE_ID = "collector_majflt_above_bound"
 @pytest.fixture(scope="module")
 def small(tmp_path_factory):
     """(protocol, its path) of the small schema-3 protocol of the audit self-test (interval 1 s, 96 cycles, windows of
-    8, a full snapshot every 64; scripts/tests/test_audit_selftest.py small_doc) with the bound of the G0 file."""
+    8, a full snapshot every 64; scripts/tests/test_audit_selftest.py small_doc) with the null bound the file held
+    before Zápis 3 of G2 (small_doc keeps it)."""
     from scripts import collection
     from scripts.tests import boundary_sessions as bs
     from scripts.tests.test_audit_selftest import small_doc
@@ -83,19 +87,41 @@ def v5(**audit):
     return doc
 
 
+# The values that Zápis 3 of G2 (commit 975b2d8, tcn.hodnoty zapis G2) wrote into the paths of determined_at G2 the
+# audit judges by, each with the value the file held before it, from G0 through the runs of G2.
+BEFORE_ZAPIS_3 = {"invalid_rows.max": 3, "min_score_coverage": 557 / 720, "audit.warnings_allowed": None,
+                  "audit.collector_majflt_max": None}
+
+
+def before_zapis_3(path):
+    """config/collection-v5.json with the paths of BEFORE_ZAPIS_3 set back to those values, written at `path`: the
+    file as it stood before Zápis 3 of G2 (determined_at G2), every other value as the file has it. The path."""
+    doc = json.loads(V5.read_text())
+    for dotted, value in BEFORE_ZAPIS_3.items():
+        *parents, key = dotted.split(".")
+        node = doc
+        for part in parents:
+            node = node[part]
+        assert key in node and node[key] != value, dotted  # Zápis 3 wrote another value there.
+        node[key] = value
+    Path(path).write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+    return Path(path)
+
+
 # ------------------------------------------------------------------ the protocol key
 
 
-def test_the_v5_file_states_the_bound_null_until_g2_with_the_rule_of_q29(tmp_path):
-    """The lead's answer to Q29: audit.collector_majflt_max is null in the G0 file and determined at G2 (determined_at
-    names it there and nowhere else), and its note holds the lead's rule (in English) with the question it answers.
-    The self-check of stage G0 finds no null outside determined_at; the one of stage G2 names this null, and no longer
-    once G2 sets the bound. A bound set at G2 keeps the records of G0 and G1 and reopens G2 and every later stage."""
+def test_the_v5_file_states_the_bound_0_written_at_g2_with_the_rule_of_q29(tmp_path):
+    """The lead's answer to Q29: audit.collector_majflt_max was null until G2 and is determined at G2 (determined_at
+    names it there and nowhere else); Zápis 3 of G2 (commit 975b2d8) wrote 0, the rule's bound at zero. Its note holds
+    the lead's rule (in English) with the question it answers. The self-check of stage G0 finds no null outside
+    determined_at; the one of stage G2 no longer names the bound, and named its null in the file before Zápis 3
+    (before_zapis_3). The bound set at G2 keeps the records of G0 and G1 and reopens G2 and every later stage."""
     from features.audit_policy import audit_bounds
     from scripts import gates, protocol_v5
     doc = json.loads(V5.read_text())
     bounds = audit_bounds(doc)
-    assert bounds["collector_majflt_max"] is None
+    assert (type(bounds["collector_majflt_max"]), bounds["collector_majflt_max"]) == (int, 0)
     assert all(text in bounds["collector_majflt_note"] for text in (
         "Q29", "capture R4", "capture.rusage.majflt", "null until G2",
         "the largest count per cycle observed in the error-free runs of G2 on both VMs; at zero the bound is 0",
@@ -104,15 +130,15 @@ def test_the_v5_file_states_the_bound_null_until_g2_with_the_rule_of_q29(tmp_pat
     assert [stage for stage, paths in doc["determined_at"].items() for path in paths if "collector_majflt" in path] == [
         "G2"]
     assert protocol_v5.check_analysis(doc) == []
-    assert [r for r in protocol_v5.check_analysis(doc, stage="G2") if "collector_majflt" in r] == [
-        "null at audit.collector_majflt_max determined at G2 (stage G2)"]
+    assert [r for r in protocol_v5.check_analysis(doc, stage="G2") if "collector_majflt" in r] == []
     before, after = tmp_path / "before.json", tmp_path / "after.json"
-    before.write_bytes(V5.read_bytes())
-    doc["audit"]["collector_majflt_max"] = 0
-    after.write_text(json.dumps(doc, indent=2) + "\n")
+    earlier = json.loads(before_zapis_3(before).read_text())
+    assert [r for r in protocol_v5.check_analysis(earlier, stage="G2") if "collector_majflt" in r] == [
+        "null at audit.collector_majflt_max determined at G2 (stage G2)"]
+    earlier["audit"]["collector_majflt_max"] = 0  # The file before Zápis 3 with the bound of G2 alone set.
+    after.write_text(json.dumps(earlier, indent=2, ensure_ascii=False) + "\n")
     assert [stage for stage in gates.STAGES
             if gates.stage_binding(before, stage) == gates.stage_binding(after, stage)] == ["G0", "G1"]
-    assert [r for r in protocol_v5.check_analysis(doc, stage="G2") if "collector_majflt" in r] == []
 
 
 @pytest.mark.parametrize("value", [None, 0, 7], ids=["null", "zero", "seven"])
@@ -250,20 +276,25 @@ def test_schemas_1_and_2_do_not_read_the_count(tmp_path):
 
 @pytest.mark.parametrize("bound", [0, 7], ids=["zero", "seven"])
 def test_the_self_test_builds_the_case_of_the_bound_only_once_the_bound_is_a_number(small, tmp_path, bound):
-    """Under the null bound of G0 (the small protocol and the v5 file) the self-test's list (audit_cases.cases) is
-    CASES, which holds no case of the bound, and UNREACHABLE names the bound's reason. Under a copy with a bound (0, or
-    7, a number of this test only) the list holds the case of one cycle at bound + 1 right after the RAM cases, the
-    real audit refuses it with exactly the bound's reason, UNREACHABLE no longer names it, and require_selftest asks a
-    record for that list. With the cap of rule-closed rows set too, the case of the cap comes first."""
+    """Under the null bound of G0 (the small protocol and the v5 file before Zápis 3 of G2, before_zapis_3) the
+    self-test's list (audit_cases.cases) is CASES, which holds no case of the bound, and UNREACHABLE names the bound's
+    reason. Under a copy with a bound (0, or 7, a number of this test only) the list holds the case of one cycle at
+    bound + 1 right after the RAM cases, the real audit refuses it with exactly the bound's reason, UNREACHABLE no
+    longer names it, and require_selftest asks a record for that list. With the cap of rule-closed rows set too, the
+    case of the cap comes first. The v5 file itself, with the bound 0 that Zápis 3 wrote, lists the case as well."""
     from scripts import audit_selftest, collection
     from scripts.tests import audit_cases
     p, _ = small
-    for null in (p, collection.protocol(V5)):
+    for null in (p, collection.protocol(before_zapis_3(tmp_path / "before.json"))):
         assert null["audit"]["collector_majflt_max"] is None
         assert (audit_cases.cases(null), BOUND in audit_cases.unreachable(null)) == (audit_cases.CASES, True)
     assert CASE_ID not in [case.id for case in audit_cases.CASES]
     capped, path = bounded(p, tmp_path, bound)
     ram, logs = [case.id for case in audit_cases.RAM_CASES], [case.id for case in audit_cases.LOG_CASES]
+    written = collection.protocol(V5)
+    assert written["audit"]["collector_majflt_max"] == 0
+    assert ([case.id for case in audit_cases.cases(written)], BOUND in audit_cases.unreachable(written)) == (
+        ram + [CASE_ID] + logs, False)
     listed = audit_cases.cases(capped)
     assert [case.id for case in listed] == ram + [CASE_ID] + logs
     assert BOUND not in audit_cases.unreachable(capped)

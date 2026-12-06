@@ -39,13 +39,21 @@ def sha256(path):
 
 def small_doc(profile):
     """The small protocol with four scenarios, which take the four v5 entries of the file (eshop and corp, low and
-    high): the cases of the v5 traffic need a scenario of each profile (package B5b)."""
+    high): the cases of the v5 traffic need a scenario of each profile (package B5b).
+
+    Its audit section keeps the bound of the collector's major faults per cycle null, the value the file held until
+    Zápis 3 of G2 (commit 975b2d8, determined_at G2) wrote 0: audit_sections takes the bound from the file, and the
+    tests of this protocol are those of the null bound, as its other bounds of G2 and G3b are null (no collector
+    warning allowed, no cap of rule-closed rows). The cases of a numeric bound run under copies that set one
+    (scripts/tests/test_collector_majflt.py bounded)."""
     from scripts.tests import boundary_sessions as bs
     doc = bs.protocol_doc(profile, schema="hyptcn3/collection-protocol/3", cycles=96, pilot_cycles=80,
                           window_rows=8, full_every=64, gate=bs.worst_gate(96, 8, 64, bs.RULE["max"]),
                           group_prefix="st-", name="audit-selftest-small",
                           scenarios={name: {} for name in ("steady", "bursty", "office", "office_busy")})
-    return dict(doc, **bs.audit_sections(1))
+    sections = bs.audit_sections(1)
+    sections["audit"]["collector_majflt_max"] = None  # Its value before Zápis 3 of G2 (determined_at G2).
+    return dict(doc, **sections)
 
 
 @pytest.fixture(scope="module")
@@ -412,7 +420,22 @@ def test_schema_3_protocol_without_its_sections_is_refused(small, tmp_path, chan
         audit_policy.register(doc)
 
 
-def test_selftest_protocol_carries_the_bounds_of_g0_and_the_whole_register():
+# The patterns of audit.warnings_allowed that Zápis 3 of G2 wrote (commit 975b2d8; the lead's answer to Q125), each a
+# regular expression a collector warning must match in full, written out here.
+WARNINGS_ALLOWED_G2 = [
+    r"libbpf: Error in bpf_create_map_xattr\(pages\):Invalid argument\(-22\)\. Retrying without BTF\.",
+    r"ebpf: 4\.00 KiB pamate hosta nie je anonymna \(/dev/zero \(deleted\)\) - citanie stranky, ktorej sa host este "
+    r"nedotkol, ju hostitelovi NAOZAJ alokuje",
+    r"ebpf: pri takejto VM zbieraj radsej konkretne oblasti \(capture\.regions\), nech nenafuknes jej pamat na plnu "
+    r"velkost",
+    r"zapisovac: '(zapis|sidecar)' snimky seq=(0|360) trva [0-9]{1,2} s, najstarsia snimka vo fronte caka [0-9]{1,2} "
+    r"s, fronta [0-9]+ snimok \([0-9]+\.[0-9]{2} (MiB|GiB)\)"]
+
+
+def test_selftest_protocol_carries_the_bounds_of_g0_and_g2_and_the_whole_register():
+    """The bounds of G0, and those of G2 that Zápis 3 of G2 wrote (commit 975b2d8): the four patterns of the collector
+    warnings allowed and the bound 0 of the collector's major faults per cycle, both paths of determined_at G2 and of
+    no other stage. The cap of rule-closed rows stays null until G3b."""
     from features import audit_policy
     from scripts import collection
     p = collection.protocol(SELFTEST_PROTOCOL)
@@ -420,10 +443,14 @@ def test_selftest_protocol_carries_the_bounds_of_g0_and_the_whole_register():
         "hyptcn3/collection-protocol/3", 5, 7.5, 32, 360, 720)
     assert {k: v for k, v in p["audit"].items()
             if k not in ("periodicity", "traffic", "early_stop", "collector_majflt_note")} == {
-        "lateness_max_s": .5, "cycle_ms_max": {"delta": 1500, "full": 3500}, "warnings_allowed": None,
-        "rule_closed_rows_max": None, "collector_majflt_max": None}
-    # The lead's answer to Q29: the bound of the collector's major faults per cycle is null until G2, its note holds
-    # the rule (scripts/tests/test_collector_majflt.py reads it in full).
+        "lateness_max_s": .5, "cycle_ms_max": {"delta": 1500, "full": 3500}, "warnings_allowed": WARNINGS_ALLOWED_G2,
+        "rule_closed_rows_max": None, "collector_majflt_max": 0}
+    assert type(p["audit"]["collector_majflt_max"]) is int
+    assert [(stage, path) for stage, paths in p["determined_at"].items() for path in paths
+            if path in ("audit.warnings_allowed", "audit.collector_majflt_max")] == [
+        ("G2", "audit.warnings_allowed"), ("G2", "audit.collector_majflt_max")]
+    # The lead's answer to Q29: the bound of the collector's major faults per cycle was null until G2, which wrote 0
+    # by the rule at zero; its note holds the rule (scripts/tests/test_collector_majflt.py reads it in full).
     assert all(text in p["audit"]["collector_majflt_note"]
                for text in ("Q29", "G2", "both VMs", "at zero the bound is 0"))
     # Package B9b and its fix (Q24): the rule of the early stop, one rate per event type of the file, each null until
