@@ -1,0 +1,15 @@
+# commit b95e4eda8c7dcaf4adff870aef26d5dc5a66b279
+# date 2026-12-06T13:56:31Z
+# host debian
+# directory /home/eh/hyptcn3-pytest/g2tab/20261206T134718Z/b95e4ed
+# git status --porcelain:
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py envelope /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1 --protocol config/collection-v5.json --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/envelope_7c3b0b53.json
+match g2-a-e01-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1
+match g2-a-e03-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1
+match g2-a-e05-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1
+match g2-a-e07-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1
+match g2-b-e02-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1
+match g2-b-e04-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1
+match g2-b-e06-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1
+campaign_report: envelope: 7 session(s), 7 match, 0 mismatch, 0 data error; record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/envelope_7c3b0b53.json
+exit 0

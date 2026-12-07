@@ -1,0 +1,11 @@
+# commit b81deb35cb408e512cd1f8a39d8b7e783f1e7e8a
+# date 2026-12-06T13:48:53Z
+# host debian
+# directory /home/eh/hyptcn3-pytest/g2tab/20261206T134718Z/b81deb3
+# git status --porcelain:
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py restarts /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1 --protocol config/collection-v5.json --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/restarts_pred_b25.json
+vm a: zla_konfiguracia_sluzby 4/4 fit and bounded (4/8 counted), kills 0/0 (0/1 counted), 0 loop(s) elsewhere, 0 period(s) the register does not name
+vm b: zla_konfiguracia_sluzby 3/3 fit and bounded (3/8 counted), kills 0/0 (0/1 counted), 0 loop(s) elsewhere, 0 period(s) the register does not name
+restart_loops_bounded: not met; 5 minimum(s) missing, 0 finding(s)
+campaign_report: restarts: 13 session(s), 7 occurrence(s); record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/restarts_pred_b25.json
+exit 1

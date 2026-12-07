@@ -1,0 +1,157 @@
+{
+ "schema": "hyptcn3/gate-addendum/1",
+ "date": "2026-12-07T00:16:36+00:00",
+ "commit": "df266aaf5ba3d4c46c2096d457ee6e66229574d8",
+ "host": "debian",
+ "guest": "pozri dokazy jednotlivych behov",
+ "command": "bash dokazy/B26/zhoda_beh.sh WORKTREE GENERATOR SEED skratena --vysledky data/results on 9a5002e (nulovy 0, worktree hyptcn3-b26n) and on ca5b6f2 (strukturovany 1); the old runs from dokazy/G1/g1_dokazy.sh on ef3ba90 and 33aa28b",
+ "n": 2,
+ "values": {
+  "stage": "G1",
+  "record": {
+   "path": "gate_G1_20261206T202300Z.json",
+   "sha256": "874aebc9ae54278e202a09544bfaa251d9f316f03588c2e6062eca8383273f52",
+   "measurement_sha256": "c041f5a2540a1a880c9a038e1993295cb5785cb9d7d1fc4c10ac856163990a8f"
+  },
+  "from": "c041f5a2540a1a880c9a038e1993295cb5785cb9d7d1fc4c10ac856163990a8f",
+  "to": "cf2e1ca08bece6aad606a2db225072729c6958c0ba6d21103b71523c88d4e97d",
+  "matches": [
+   {
+    "schema": "hyptcn3/g1-code-match/1",
+    "command": "bash dokazy/B26/zhoda_beh.sh WORKTREE GENERATOR SEED skratena --vysledky data/results on 9a5002e (nulovy 0, worktree hyptcn3-b26n) and on ca5b6f2 (strukturovany 1); the old runs from dokazy/G1/g1_dokazy.sh on ef3ba90 and 33aa28b",
+    "run": "nulovy_0",
+    "generator": "nulovy",
+    "seed": 0,
+    "cesta": "skratena",
+    "chyby": false,
+    "equal": true,
+    "first_difference": null,
+    "compared": [
+     "protocol file",
+     "working copy",
+     "corpus",
+     "alarms of Z4, attachment series",
+     "alarms of Z4, attachment copies",
+     "k1 (I)",
+     "k2a (D)",
+     "k2b (D)"
+    ],
+    "runs": {
+     "stary": {
+      "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_skratena",
+      "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+      "measurement_sha256": "c041f5a2540a1a880c9a038e1993295cb5785cb9d7d1fc4c10ac856163990a8f",
+      "files": {
+       "zaznam": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_skratena/zaznam.json",
+        "sha256": "9dd3e372872a369f1a11cf614ee1d9c89893cc741edcf2583e597a2f39316e9a"
+       },
+       "final": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_skratena/final.json",
+        "sha256": "42fd97979dfb9b30a85abf479312d287f547a6c24a00accd2225da7b832af359"
+       },
+       "generator": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_skratena/generator.json",
+        "sha256": "0641511439a9775f36f7a2dc951e3e1352f217b9a4508637ca1227f15d4907ac"
+       }
+      },
+      "exit_reasons": [],
+      "check_E_now": 0
+     },
+     "novy": {
+      "dir": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/nulovy_0_skratena_9a5002e",
+      "commit": "9a5002e6fe85d0bf519aafc7603bf0dc6b8fc0b4",
+      "measurement_sha256": "cf2e1ca08bece6aad606a2db225072729c6958c0ba6d21103b71523c88d4e97d",
+      "files": {
+       "zaznam": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/nulovy_0_skratena_9a5002e/zaznam.json",
+        "sha256": "9ceecf269e9361ae813ca26ee8f4f6dcb3c6a309a5d33b3c673895133267243b"
+       },
+       "final": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/nulovy_0_skratena_9a5002e/final.json",
+        "sha256": "2620230558e3553093d31509f1d0ad69c85bdd00ffea5fa0e5e1ee2f678a8dc8"
+       },
+       "generator": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/nulovy_0_skratena_9a5002e/generator.json",
+        "sha256": "731679e1c244fde0ed58746f91c93581916ccbefc35cbb5477493195261461fd"
+       }
+      },
+      "exit_reasons": [],
+      "check_E_now": 0
+     }
+    },
+    "rule": "the match of one run on two measurement codes (the lead's answer to Q109, 2026-12-03T20:05Z: the exception from FAMILY_RULE and CODE_RULE only with a proof of match, 'rovnakým testom ako C4b (equal true)'; package B22): python -m tcn.suchy_beh zhoda-kodu --stary A --novy B reads the --out of two runs of beh as RUN_RULE reads them (nacitaj_beh, never changed, so the measurement code of each is that of its commit, CODE_RULE), of one generator, seed and path and both with or both without --chyby, each complete (else refused, exit 2), A on one measurement code and B on another (scripts/gates.py measurement_sha256_at of each run's commit; runs of one measurement code need no exception and are refused), and compares every item of ZHODA_RULE but the commit, in its order and stopping at the first difference, which it names: the protocol file, the working copy, the corpus, the alarms of Z4 by both its variants and I and D, every value exactly; the commits and their measurement hashes are reported beside, with what the runs' records say of their end and of check E now",
+    "exit": 0
+   },
+   {
+    "schema": "hyptcn3/g1-code-match/1",
+    "command": "bash dokazy/B26/zhoda_beh.sh WORKTREE GENERATOR SEED skratena --vysledky data/results on 9a5002e (nulovy 0, worktree hyptcn3-b26n) and on ca5b6f2 (strukturovany 1); the old runs from dokazy/G1/g1_dokazy.sh on ef3ba90 and 33aa28b",
+    "run": "strukturovany_1",
+    "generator": "strukturovany",
+    "seed": 1,
+    "cesta": "skratena",
+    "chyby": false,
+    "equal": true,
+    "first_difference": null,
+    "compared": [
+     "protocol file",
+     "working copy",
+     "corpus",
+     "alarms of Z4, attachment series",
+     "alarms of Z4, attachment copies",
+     "k1 (I)",
+     "k2a (D)",
+     "k2b (D)"
+    ],
+    "runs": {
+     "stary": {
+      "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena",
+      "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+      "measurement_sha256": "c041f5a2540a1a880c9a038e1993295cb5785cb9d7d1fc4c10ac856163990a8f",
+      "files": {
+       "zaznam": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/zaznam.json",
+        "sha256": "8bd4d94767c761595cbbd86615ca040d48714a033b6b7d2040f0090354bbcf17"
+       },
+       "final": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+        "sha256": "4fb060177a4ae6bcd085a0ed6cbf17fb3f37fc4287baf0820bc2fe532d64b5af"
+       },
+       "generator": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/generator.json",
+        "sha256": "338e219ad6506797c3e21ad2092bde9cda674e5abf5cd7e5be238853e05391ed"
+       }
+      },
+      "exit_reasons": [],
+      "check_E_now": 0
+     },
+     "novy": {
+      "dir": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/strukturovany_1_skratena_ca5b6f2",
+      "commit": "ca5b6f23bca606e372312906958ce552acedf7bf",
+      "measurement_sha256": "cf2e1ca08bece6aad606a2db225072729c6958c0ba6d21103b71523c88d4e97d",
+      "files": {
+       "zaznam": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/strukturovany_1_skratena_ca5b6f2/zaznam.json",
+        "sha256": "f1a983d9d0aef583962290725c438f07158ab3c0e320e563fb023349ff33eb7d"
+       },
+       "final": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/strukturovany_1_skratena_ca5b6f2/final.json",
+        "sha256": "53a175f8d8851eb2465faa0dd6255be8aa095563d15542dc890084c96c62f228"
+       },
+       "generator": {
+        "path": "/home/eh/hyptcn3-logs/v5/dokazy/B26/zhoda/behy/strukturovany_1_skratena_ca5b6f2/generator.json",
+        "sha256": "bff1e83860c326814d6167ada33bf9967eaadbd114667ed57ea8f2e6cc784de3"
+       }
+      },
+      "exit_reasons": [],
+      "check_E_now": 0
+     }
+    },
+    "rule": "the match of one run on two measurement codes (the lead's answer to Q109, 2026-12-03T20:05Z: the exception from FAMILY_RULE and CODE_RULE only with a proof of match, 'rovnakým testom ako C4b (equal true)'; package B22): python -m tcn.suchy_beh zhoda-kodu --stary A --novy B reads the --out of two runs of beh as RUN_RULE reads them (nacitaj_beh, never changed, so the measurement code of each is that of its commit, CODE_RULE), of one generator, seed and path and both with or both without --chyby, each complete (else refused, exit 2), A on one measurement code and B on another (scripts/gates.py measurement_sha256_at of each run's commit; runs of one measurement code need no exception and are refused), and compares every item of ZHODA_RULE but the commit, in its order and stopping at the first difference, which it names: the protocol file, the working copy, the corpus, the alarms of Z4 by both its variants and I and D, every value exactly; the commits and their measurement hashes are reported beside, with what the runs' records say of their end and of check E now",
+    "exit": 0
+   }
+  ],
+  "rule": "the lead's answer to Q109 (2026-12-03T20:05Z): the exception from tcn/suchy_beh.py FAMILY_RULE and CODE_RULE only with a proof of match, so that the runs of G1 are not repeated after package B22 changes the measurement code; a record of stage G1 whose one problem is its measurement code holds on the current code when an addendum (addendum_G1_<UTC>.json in the results, written by gates.py addendum G1 and never by hand) names that record by its file name and sha256, its measurement hash as `from` and the current one as `to`, and holds the summaries of tcn.suchy_beh zhoda-kodu, which the command runs itself on the pairs of --out it is given (the old run, the same run on the new code), of seed 0 of the null generator and of a structured run, each by the shortened path without --chyby, each equal (exit 0), its old run on a commit of the code `from` and its new run on one of the code `to` (measurement_sha256_at, read again whenever the addendum is read); a change of the record, of the code or of any other problem of the record ends it (a changed protocol, a criterion not passed, a verification not confirmed stay), and no stage but G1 takes an addendum"
+ },
+ "note": "Doplnok zaznamu stupna podla vynimky veduceho (Q109); nie je to meranie. Platnost pocita scripts/gates.py status."
+}

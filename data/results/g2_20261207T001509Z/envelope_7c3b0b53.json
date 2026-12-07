@@ -1,0 +1,326 @@
+{
+ "schema": "hyptcn3/envelope-check/1",
+ "commit": "b95e4eda8c7dcaf4adff870aef26d5dc5a66b279",
+ "commit_dirty": false,
+ "date": "2026-12-06T13:56:37+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode envelope reads the saved session.json and protocol.json of each session in values and the first line of its two traffic logs; no VM is contacted",
+ "command": "scripts/campaign_report.py envelope /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1 --protocol config/collection-v5.json --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/envelope_7c3b0b53.json",
+ "n": 7,
+ "values": {
+  "protocol": {
+   "path": "/home/eh/hyptcn3-pytest/g2tab/20261206T134718Z/b95e4ed/config/collection-v5.json",
+   "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+  },
+  "generator": {
+   "path": "/home/eh/hyptcn3-pytest/g2tab/20261206T134718Z/b95e4ed/scripts/host_traffic.py",
+   "sha256": "71c8538c17713bcba881c6d627febc6e6802067c3b503ba5aa4fc456c88f63c0"
+  },
+  "exit_code": 0,
+  "counts": {
+   "match": 7,
+   "mismatch": 0,
+   "data_error": 0
+  },
+  "mismatch": [],
+  "data_error": [],
+  "sessions": [
+   {
+    "session_id": "g2-a-e01-1",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1",
+    "result": "match",
+    "reasons": [],
+    "inputs": {
+     "profile": "corp",
+     "scenario": "corp_high",
+     "seed": 12687453235216815726,
+     "dur_s": 3720,
+     "warmup_s": 120,
+     "cycles": 720
+    },
+    "draws": 1,
+    "knots": 119,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/session.json",
+      "bytes": 48028,
+      "sha256": "710689b78ab38cd676b20b2386226697aaabce44a5b043ac6b7177bb6b9971b3"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/protocol.json",
+      "bytes": 75079,
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/traffic_requests.jsonl",
+      "bytes": 95969777,
+      "sha256": "ffce48d3b87dd44f157985c4edf9daf6620fc3662c6de5552e9c24aa4deef4ec"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/traffic_intervals.jsonl",
+      "bytes": 2873190,
+      "sha256": "f8a8a6442f9ec4aa3ef429393985cc8bac0472eb3be48c3393d7810f3e9244e7"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e03-1",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1",
+    "result": "match",
+    "reasons": [],
+    "inputs": {
+     "profile": "eshop",
+     "scenario": "eshop_high",
+     "seed": 14295642960034513349,
+     "dur_s": 3720,
+     "warmup_s": 120,
+     "cycles": 720
+    },
+    "draws": 1,
+    "knots": 122,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/session.json",
+      "bytes": 48141,
+      "sha256": "48ab3d189ec791ab23107bb60390caa98b376d39522214d3c1cd8034cf5f06c0"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/protocol.json",
+      "bytes": 75079,
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/traffic_requests.jsonl",
+      "bytes": 973107005,
+      "sha256": "5f253b38a31bba8b86ae44482c5d68800b2bfbfb7a8e634c4e904e4907c8f29d"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/traffic_intervals.jsonl",
+      "bytes": 10914679,
+      "sha256": "82a00e79aa1cc66e5963e3559e0a0076d1ae905d528b14e704dc14402302c0a5"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e05-1",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1",
+    "result": "match",
+    "reasons": [],
+    "inputs": {
+     "profile": "corp",
+     "scenario": "corp_low",
+     "seed": 13488915895135203681,
+     "dur_s": 3720,
+     "warmup_s": 120,
+     "cycles": 720
+    },
+    "draws": 1,
+    "knots": 120,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/session.json",
+      "bytes": 48126,
+      "sha256": "90c404df2c7851d691a3492cbb51c9e0b5971b98bb2975457942b1e52f917466"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/protocol.json",
+      "bytes": 75079,
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/traffic_requests.jsonl",
+      "bytes": 36101793,
+      "sha256": "f137ae78748e041eb3729e30b067d89f3dc95137bd13444e22ecf851ea46a105"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/traffic_intervals.jsonl",
+      "bytes": 1684940,
+      "sha256": "c468f27b7904789f5996cec8a1c4a4f18f8596f72109a02f8b106fdb71e15b40"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e07-1",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1",
+    "result": "match",
+    "reasons": [],
+    "inputs": {
+     "profile": "eshop",
+     "scenario": "eshop_low",
+     "seed": 15950718773930891801,
+     "dur_s": 3720,
+     "warmup_s": 120,
+     "cycles": 720
+    },
+    "draws": 1,
+    "knots": 118,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/session.json",
+      "bytes": 48130,
+      "sha256": "c3534db5e8fec589ba172191dfc3da662060a0bea5f9f8bd89e9ba04fc0b4bdd"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/protocol.json",
+      "bytes": 75079,
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/traffic_requests.jsonl",
+      "bytes": 300027244,
+      "sha256": "3bd7aaedbf1146067757959e7b8dab1cac1f2d9ccfc266eaeb417ab965797fab"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/traffic_intervals.jsonl",
+      "bytes": 5517337,
+      "sha256": "635d516cf755e990657a4a053030c9f0db87359087b77905855ccf00acdcdbf0"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e02-1",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1",
+    "result": "match",
+    "reasons": [],
+    "inputs": {
+     "profile": "eshop",
+     "scenario": "eshop_high",
+     "seed": 3336416801483007904,
+     "dur_s": 3720,
+     "warmup_s": 120,
+     "cycles": 720
+    },
+    "draws": 1,
+    "knots": 120,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/session.json",
+      "bytes": 48121,
+      "sha256": "01ecdd5520603e001fa45a5a96909c92029f7e02614f63a79497f7a509a0d33e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/protocol.json",
+      "bytes": 75079,
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/traffic_requests.jsonl",
+      "bytes": 716359867,
+      "sha256": "24628ae6475a4d281c392383b2c6c0c7471e0f8e685a26d8de615fd2493c212b"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/traffic_intervals.jsonl",
+      "bytes": 8877190,
+      "sha256": "c7066606ba1b9c85216146afff62837296c68a419e78d2ca0dc48ce916b70e63"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e04-1",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1",
+    "result": "match",
+    "reasons": [],
+    "inputs": {
+     "profile": "corp",
+     "scenario": "corp_low",
+     "seed": 7479216062293414856,
+     "dur_s": 3720,
+     "warmup_s": 120,
+     "cycles": 720
+    },
+    "draws": 1,
+    "knots": 118,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/session.json",
+      "bytes": 48137,
+      "sha256": "b76dad70721f99886150e9b23247edc68a4650be971b680905ac9a9a33538ad0"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/protocol.json",
+      "bytes": 75079,
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/traffic_requests.jsonl",
+      "bytes": 36491532,
+      "sha256": "7fc9b788509c4cd929380c94496e90215c970df4c755ff57bc19e3aa97082c95"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/traffic_intervals.jsonl",
+      "bytes": 1693377,
+      "sha256": "9931d574cf11f704252dfeaaf9029dc964a3d4790653d0421b5a0ee1632d0d95"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e06-1",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1",
+    "result": "match",
+    "reasons": [],
+    "inputs": {
+     "profile": "eshop",
+     "scenario": "eshop_low",
+     "seed": 2224060179217672257,
+     "dur_s": 3720,
+     "warmup_s": 120,
+     "cycles": 720
+    },
+    "draws": 1,
+    "knots": 121,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/session.json",
+      "bytes": 48101,
+      "sha256": "50f1929205a7ff20159525a1eec7acf296c0d59ce2d5a0fda596b6dc9bf94f80"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/protocol.json",
+      "bytes": 75079,
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/traffic_requests.jsonl",
+      "bytes": 277741996,
+      "sha256": "f4234481e8305e9a6f14d1a0012b9145a99a9c8fc37d39324564ebc2a4f84de1"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/traffic_intervals.jsonl",
+      "bytes": 5078705,
+      "sha256": "c60fd057b985224a2565e06f547c520878c35b68cf630a78c5d08dfd3c31e74d"
+     }
+    ]
+   }
+  ],
+  "rule": "The lead's answer to question Q30 (2026-11-24) and point 3 of his comments on B10 (dokazy/B10/PRIPOMIENKY.md): the audit does not redraw the envelope of the traffic (scripts/collection_logs.py says so in its rule); this mode, outside the measurement code, redraws it over the sessions of G2, the sessions of both rehearsals and, after an ending that closes a campaign and before the records are committed, every accepted session. Of each session directory it reads session.json, the sha256 of its protocol.json and the first line of traffic_requests.jsonl and of traffic_intervals.jsonl, the header the generator writes into both (scripts/host_traffic.py SessionRecorder.header), no score; every file it reads is listed with its sha256. It draws the envelope as the generator's v5 run draws it (prepare_v5): host_traffic.draw_envelope with profiles[traffic.profile].arrivals of the protocol, random.Random(traffic.seeds.traffic of session.json), traffic.dur_s and traffic.warmup_s as floats (collection.traffic_command passes them as --dur and --warmup-s) and scenario_rule.min_peak_to_mean of the protocol, after the generator's refusals that decide whether it draws at all, in its order and with its words. Each header must carry exactly that envelope (every knot equal as a number, no tolerance; a boolean is no number) and the protocol's profiles[traffic.profile] as profile_parameters, and agree with session.json on session_id, profile, scenario, the traffic seed (seeds.traffic, config.seed), config.dur and warmup_s (also config.warmup_s). Also bound (the executor's judgment, G2 preparation): the two headers agree with each other on all of these and on run_id; session.json agrees with itself (scenario and seed equal those of its traffic block); and its span is the planned run of the protocol, traffic.dur_s = warmup_s + cycles x interval_s and traffic.warmup_s = warmup_s (collection._v5_traffic). A session is a data error, without a verdict, when a file is missing or unreadable, the first line of a log is not its v5 header, a field of session.json the redraw or a binding reads is absent or not of its type, the protocol is not the session's: its sha256 differs from that of the session's protocol.json, from session.json protocol_sha256 or from the protocol_sha256 of a header (P1 of the G2 preparation), or the generator that draws here is not the session's: the sha256 of scripts/host_traffic.py differs from the one session.json source_sha256 recorded (the executor's judgment, G2 preparation: another generator's envelope says nothing of this one's). Every other difference makes it a mismatch, each named, the generator's refusal of the planned run among them (no header of that run can exist); a session with none is a match (the executor's judgment, G2 preparation). Exit 0: every session matches; 1: at least one mismatch and no data error; 2: a usage error, nothing written, or at least one data error, whose record still names every mismatch (a mismatch in a run that ends 2 is a mismatch as in a run that ends 1; the executor's judgment, G2 preparation). A mismatch is a deviation of the campaign, written in docs/ODCHYLKY_V5.sk.md beside the ending record and naming that record, and a finding for the lead; the campaign code does not call this mode (the lead's reading of Q30, point 3)."
+ },
+ "note": "The traffic envelope of saved sessions drawn again from the protocol (the lead's answer to Q30); no score is read and nothing is detected."
+}

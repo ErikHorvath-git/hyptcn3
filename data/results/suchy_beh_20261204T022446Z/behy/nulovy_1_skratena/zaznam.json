@@ -1,0 +1,1761 @@
+{
+ "schema": "hyptcn3/g1-dry-run/1",
+ "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+ "commit_dirty": false,
+ "date": "2026-11-30T15:54:54+00:00",
+ "host": "debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)",
+ "guest": null,
+ "guest_note": "bez VM: suchý beh G1 (návrh 10.2), syntetické session",
+ "command": "python -m tcn.suchy_beh beh --generator nulovy --seed 1 --out /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena --praca /mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena --cesta skratena",
+ "n": 132,
+ "values": {
+  "status": "complete",
+  "failure": null,
+  "generator": "nulovy",
+  "seed": 1,
+  "cesta": "skratena",
+  "chyby": false,
+  "protocol": {
+   "path": "/home/eh/hyptcn3-c4/config/collection-v5.json",
+   "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d",
+   "g0_stage_sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+   "g1_stage_sha256": "deda881de4eb1e417ca66e1801b31504649554056759a935d143c4f904ff311a"
+  },
+  "copy": {
+   "values": {
+    "scenarios.eshop_low.rate": {
+     "value": 38.4,
+     "origin": "the rate of the protocol file, which G2 wrote (tcn.hodnoty zapis G2, its record data/results/hodnoty_G2_<UTC>.json; the lead's answer to Q72 point 3, 2026-11-25: the copy takes the file's rate where it is not null, so that the dry run runs at the campaign's load)",
+     "file": 38.4
+    },
+    "scenarios.eshop_high.rate": {
+     "value": 102.4,
+     "origin": "the rate of the protocol file, which G2 wrote (tcn.hodnoty zapis G2, its record data/results/hodnoty_G2_<UTC>.json; the lead's answer to Q72 point 3, 2026-11-25: the copy takes the file's rate where it is not null, so that the dry run runs at the campaign's load)",
+     "file": 102.4
+    },
+    "scenarios.corp_low.rate": {
+     "value": 6.7881,
+     "origin": "the rate of the protocol file, which G2 wrote (tcn.hodnoty zapis G2, its record data/results/hodnoty_G2_<UTC>.json; the lead's answer to Q72 point 3, 2026-11-25: the copy takes the file's rate where it is not null, so that the dry run runs at the campaign's load)",
+     "file": 6.7881
+    },
+    "scenarios.corp_high.rate": {
+     "value": 18.1016,
+     "origin": "the rate of the protocol file, which G2 wrote (tcn.hodnoty zapis G2, its record data/results/hodnoty_G2_<UTC>.json; the lead's answer to Q72 point 3, 2026-11-25: the copy takes the file's rate where it is not null, so that the dry run runs at the campaign's load)",
+     "file": 18.1016
+    },
+    "analysis.methods.Z1.grid": {
+     "value": {
+      "moving_average_rows": [
+       2,
+       4,
+       8,
+       16,
+       32
+      ],
+      "cusum_shift": [
+       0.0,
+       0.25,
+       0.5,
+       1.0,
+       2.0
+      ]
+     },
+     "origin": "the executor's judgment, G1 preparation: the full family of candidates G3a will propose (the lead's answer to Q32: never shrunk for time, with the edge members), under the rules of proposal 8.3 (Z1 a threshold per column on its value, first difference, moving average and CUSUM, and on mem_changed_max; Z3 prediction by the last value, the window mean and the EWMA; Z5 linear autoregression, ridge) and the skeleton of B7, section 2 (the free parameters: Z1 the length of the moving average and the shift of the CUSUM, selected by the share of the interventions inserted into dev it detects; Z3 the coefficient of the EWMA and Z5 the strength of the regularization, each selected by the loss on dev): Z1 moving_average_rows every power of two from 2 up to window_rows and window_rows itself (the longest the window holds), cusum_shift 0 (a plain cumulative sum, the edge) to 2 standard deviations; Z3 ewma_alpha over the whole range (0, 1] from 0.02 (close to the window mean) to 1 (the last value); Z5 ridge_alpha from 1e-4 (close to least squares) to 1e4 (the strongest, close to the intercept alone) by factors of 10",
+     "file": null
+    },
+    "analysis.methods.Z3.grid": {
+     "value": {
+      "ewma_alpha": [
+       0.02,
+       0.05,
+       0.1,
+       0.2,
+       0.3,
+       0.5,
+       0.7,
+       0.9,
+       1.0
+      ]
+     },
+     "origin": "the executor's judgment, G1 preparation: the full family of candidates G3a will propose (the lead's answer to Q32: never shrunk for time, with the edge members), under the rules of proposal 8.3 (Z1 a threshold per column on its value, first difference, moving average and CUSUM, and on mem_changed_max; Z3 prediction by the last value, the window mean and the EWMA; Z5 linear autoregression, ridge) and the skeleton of B7, section 2 (the free parameters: Z1 the length of the moving average and the shift of the CUSUM, selected by the share of the interventions inserted into dev it detects; Z3 the coefficient of the EWMA and Z5 the strength of the regularization, each selected by the loss on dev): Z1 moving_average_rows every power of two from 2 up to window_rows and window_rows itself (the longest the window holds), cusum_shift 0 (a plain cumulative sum, the edge) to 2 standard deviations; Z3 ewma_alpha over the whole range (0, 1] from 0.02 (close to the window mean) to 1 (the last value); Z5 ridge_alpha from 1e-4 (close to least squares) to 1e4 (the strongest, close to the intercept alone) by factors of 10",
+     "file": null
+    },
+    "analysis.methods.Z5.grid": {
+     "value": {
+      "ridge_alpha": [
+       0.0001,
+       0.001,
+       0.01,
+       0.1,
+       1.0,
+       10.0,
+       100.0,
+       1000.0,
+       10000.0
+      ]
+     },
+     "origin": "the executor's judgment, G1 preparation: the full family of candidates G3a will propose (the lead's answer to Q32: never shrunk for time, with the edge members), under the rules of proposal 8.3 (Z1 a threshold per column on its value, first difference, moving average and CUSUM, and on mem_changed_max; Z3 prediction by the last value, the window mean and the EWMA; Z5 linear autoregression, ridge) and the skeleton of B7, section 2 (the free parameters: Z1 the length of the moving average and the shift of the CUSUM, selected by the share of the interventions inserted into dev it detects; Z3 the coefficient of the EWMA and Z5 the strength of the regularization, each selected by the loss on dev): Z1 moving_average_rows every power of two from 2 up to window_rows and window_rows itself (the longest the window holds), cusum_shift 0 (a plain cumulative sum, the edge) to 2 standard deviations; Z3 ewma_alpha over the whole range (0, 1] from 0.02 (close to the window mean) to 1 (the last value); Z5 ridge_alpha from 1e-4 (close to least squares) to 1e4 (the strongest, close to the intercept alone) by factors of 10",
+     "file": null
+    },
+    "replacement.max_per_campaign": {
+     "value": 9,
+     "origin": "proposal 7.5: the limit is the smallest number at which the predicted probability of completing the plan is at least 0.95, and its indicative table for 132 sessions and a rehearsal of 30 attempts gives 9 when the rehearsal rejected none (the skeleton of G1, row C3: 9, no rejection); G3b determines it",
+     "file": null
+    },
+    "analysis.columns": {
+     "value": {
+      "mem_changed_ratio": "neural",
+      "mem_bins_active": "neural",
+      "mem_changed_max": "neural",
+      "mem_changed_p95": "neural",
+      "mem_changed_spread": "neural",
+      "mem_entropy_mean": "neural",
+      "mem_entropy_max": "neural",
+      "mem_zero_ratio": "neural",
+      "proc_total": "neural",
+      "proc_user": "neural",
+      "proc_kernel": "neural",
+      "proc_new": "neural",
+      "proc_gone": "neural",
+      "mod_total": "rule",
+      "mod_delta": "rule",
+      "sock_total": "neural",
+      "sock_listen": "rule",
+      "sock_estab": "neural",
+      "proc_wx": "rule",
+      "proc_memfd": "rule"
+     },
+     "origin": "the qualification pass of the run's generator (MASK_RULE; the lead's answer to Q38), kvalifikacia.json values.proposed_columns; G3a determines analysis.columns",
+     "file": null
+    }
+   },
+   "check": {
+    "paths": [
+     "analysis.columns",
+     "analysis.methods.Z1.grid",
+     "analysis.methods.Z3.grid",
+     "analysis.methods.Z5.grid",
+     "replacement.max_per_campaign"
+    ],
+    "stages": {
+     "G0": {
+      "file": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+      "copy": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17"
+     },
+     "G1": {
+      "file": "deda881de4eb1e417ca66e1801b31504649554056759a935d143c4f904ff311a",
+      "copy": "deda881de4eb1e417ca66e1801b31504649554056759a935d143c4f904ff311a"
+     }
+    },
+    "rule": "the working copy of the protocol (the skeleton of G1, sections 0 and 6 point 1; the lead's answer to Q32, 2026-11-24T21:25Z): the real file with the values of later stages the chain needs, scenarios.*.rate (G2; the file's rate where it is not null, else the lab trial's: the lead's answer to Q72 point 3), the grids of Z1, Z3 and Z5 and analysis.columns (G3a) and replacement.max_per_campaign (G3b), each with its origin in zaznam.json; every path in which the copy differs from the file is one that determined_at assigns to a stage after G1 (scripts/gates.py later_paths), else the copy is refused naming the path, and its hashes of stages G0 and G1 (scripts/gates.py stage_binding) are those of the file, else it is refused naming the stage; the command calls scripts/gates.py require of G1 (a valid record of G0) on the file and on the copy"
+   },
+   "rule": "the working copy of the protocol (the skeleton of G1, sections 0 and 6 point 1; the lead's answer to Q32, 2026-11-24T21:25Z): the real file with the values of later stages the chain needs, scenarios.*.rate (G2; the file's rate where it is not null, else the lab trial's: the lead's answer to Q72 point 3), the grids of Z1, Z3 and Z5 and analysis.columns (G3a) and replacement.max_per_campaign (G3b), each with its origin in zaznam.json; every path in which the copy differs from the file is one that determined_at assigns to a stage after G1 (scripts/gates.py later_paths), else the copy is refused naming the path, and its hashes of stages G0 and G1 (scripts/gates.py stage_binding) are those of the file, else it is refused naming the stage; the command calls scripts/gates.py require of G1 (a valid record of G0) on the file and on the copy",
+   "mask_rule": "the column mask of the copy (the skeleton of G1, row C3 and section 6 point 7; the lead's answer to Q38): one qualification pass per generator, always at seed 0 of the generator whatever the run's seed, so that every run of a generator has the same mask (tcn.suchy_beh hranice_m refuses runs whose masks differ): the sessions of roles train and dev of the campaign plan of the copy without the mask, built by suchy_kampan.postav_session (one boot per group, each session in the plan's order one slot of a session's length and kampan_v5.SLOT_GAP_S after the one before), each audited by the real audit (boundary_sessions.audit) and refused by name when the audit refuses it; of every accepted audit the measured rows of its feature archive (features/qualification.py measured) and the offered load of its traffic_intervals.jsonl (offered_load; in the shortened path, which writes no traffic logs, suchy_kampan Ponuka.zataz of its session at the same rows, ZATAZ_RULE, and the audit without its log audit, SKRATENA_RULE), then features/qualification.py qualify in plan mode campaign (its roles train and dev; never from_index, which reads the index of a campaign only at stage final); its proposed_columns are the copy's analysis.columns; the classes by construction of the generator (suchy_generatory.TRIEDY) are written beside them, and a difference is a finding, not a failure",
+   "mask_finding": {}
+  },
+  "gates": [
+   {
+    "results": "/home/eh/hyptcn3-c4/data/results",
+    "protocol": "/home/eh/hyptcn3-c4/config/collection-v5.json",
+    "protocol_sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d",
+    "stage": "G1",
+    "requires": "G0",
+    "g0_stage_sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "passed": true
+   },
+   {
+    "results": "/home/eh/hyptcn3-c4/data/results",
+    "protocol": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/protokol_kopia.json",
+    "protocol_sha256": "94fb66372270867c1bd588145891f470c881e264b4dd30ad649121955e74caf9",
+    "stage": "G1",
+    "requires": "G0",
+    "g0_stage_sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "passed": true
+   }
+  ],
+  "results": "/home/eh/hyptcn3-c4/data/results",
+  "fakes": [
+   {
+    "fake": "lab",
+    "what": "labctl stop, start, reset --seed, pretouch, levels and reboot of the two VMs of the protocol, the guest identity they print (scripts/tests/kampan_v5.py Lab, with the stack manifest of boundary_sessions) and the VM's QEMU process",
+    "why": "no VM in G1 (proposal 10.2)",
+    "patches": [
+     "scripts.collection.lab_json",
+     "scripts.collection.guest_identity",
+     "scripts.collection.qemu_process"
+    ]
+   },
+   {
+    "fake": "host identity and swap",
+    "what": "the runtime identity of the host (vm.swappiness 1), the memory of a QEMU without swap, the identity of the runner's process",
+    "why": "no root and no VM in G1",
+    "patches": [
+     "scripts.campaign.runtime_identity",
+     "scripts.collection.host_memory",
+     "scripts.campaign.process_identity"
+    ]
+   },
+   {
+    "fake": "archive",
+    "what": "the archive mount on the run's working directory (no archive disk), without compression",
+    "why": "no archive disk in G1; the copies of the archiver are real",
+    "patches": [
+     "scripts.campaign.mount_identity",
+     "scripts.campaign.guard_mount"
+    ]
+   },
+   {
+    "fake": "the stages and the self-test of the campaign",
+    "what": "scripts.gates.require and scripts.audit_selftest.require_selftest inside the campaign and its children: recorded, never refused",
+    "why": "a campaign session needs G0 to G4 and a self-test record of G2 rates (scripts/collection.py SESSION_GATES); the command itself calls the real gates.require of G1 on the real file and on the copy",
+    "patches": [
+     "scripts.gates.require",
+     "scripts.audit_selftest.require_selftest"
+    ]
+   },
+   {
+    "fake": "sleep inhibitor",
+    "what": "campaign.hold_sleep_inhibitor and sleep_inhibited",
+    "why": "needs logind",
+    "patches": [
+     "scripts.campaign.hold_sleep_inhibitor",
+     "scripts.campaign.sleep_inhibited"
+    ]
+   },
+   {
+    "fake": "root",
+    "what": "os.geteuid 0, SUDO_USER the account that runs the command (SUDO_UID, SUDO_GID and HYPTCN_COLLECTION_LOCK_FD unset) and a child run as that account as it is (collection.user_command)",
+    "why": "no sudo in G1",
+    "patches": [
+     "os.geteuid",
+     "env SUDO_USER",
+     "env SUDO_UID",
+     "env SUDO_GID",
+     "env HYPTCN_COLLECTION_LOCK_FD",
+     "scripts.collection.user_command"
+    ]
+   },
+   {
+    "fake": "git of the campaign",
+    "what": "git status --porcelain is empty for scripts/campaign.py (init, tree_changes), git rev-parse HEAD the real commit, and the frozen-tree check of a running campaign (verify_frozen) passes",
+    "why": "the run writes its work and its evidence beside the commit it runs on, which init refuses as a dirty tree (the executor's reading, G1 preparation); the real audit records the real commit, which the campaign compares with its frozen one (scripts/campaign.py audit_environment)",
+    "patches": [
+     "scripts.campaign.git",
+     "scripts.campaign.verify_frozen"
+    ]
+   },
+   {
+    "fake": "capture",
+    "what": "collection.run_session: postav_session (suchy_kampan.SESSION_RULE)",
+    "why": "no VM in G1: the skeleton's fake capture",
+    "patches": [
+     "scripts.collection.run_session"
+    ]
+   },
+   {
+    "fake": "the lab's answers and the clock of the traffic generator",
+    "what": "the real scripts/host_traffic.py of the session's command line (scripts/collection.py traffic_command) writes the traffic logs of every session on a clock that jumps from one scheduled time to the next (every request lasts 0 s) with the answers of the lab of suchy_kampan.LAB_RULE, the arrivals of suchy_kampan.PRICHODY_RULE (the counts follow the planned offered load, suchy_generatory.ponukana_zataz); nginx and the services' journal lines follow its requests (suchy_kampan.PREVADZKA_RULE)",
+    "why": "no VM and no lab in G1 (the lead's answer to Q72 point 2: the load Z4 reads is the load the counts follow)",
+    "patches": []
+   },
+   {
+    "fake": "extraction from guest RAM",
+    "what": "collection.audit_session is the real one, whose collection.retazec returns the session's rows of scripts/tests/suchy_generatory.py riadky (boundary_sessions.audit); every other check of the audit and the log audit are real",
+    "why": "the RAM images of a dry run are synthetic",
+    "patches": [
+     "scripts.collection.audit_session"
+    ]
+   },
+   {
+    "fake": "the traffic of the shortened path",
+    "what": "postav_session with prevadzka false (SKRATENA_RULE): the capture writes no traffic, its generator does not run, and the offered load of the session's rows comes from ponuka_relacii (ZATAZ_RULE), the function whose arrivals the full path's generator runs and whose values the full path checks against the offered load of its logs",
+    "why": "the lead's answer to Q73 point 2: the traffic logs of the 22 runs of the shortened path would cost about 35 h of C4",
+    "patches": []
+   },
+   {
+    "fake": "the log audit of the shortened path",
+    "what": "scripts/collection.py audit_logs, the log audit the session audit (collection.audit_session) runs: audit_logov_skratenej, which reads no log and whose record admits the session (SKRATENA_RULE); features/quality.py require_log_audit, in the corpus build of finish_corpus, in the production check of training and in train_bundle, then reads that record and repeats nothing, since the session keeps no logs_manifest.json",
+    "why": "the shortened path writes no traffic logs, which the log audit reads (the lead's answer to Q73 point 2)",
+    "patches": [
+     "scripts.collection.audit_logs"
+    ]
+   }
+  ],
+  "infrastructure": [
+   {
+    "what": "the directories of the run: the collections, the campaigns and the records of the endings",
+    "patches": [
+     "scripts.campaign.COLLECTIONS",
+     "scripts.campaign.BASE",
+     "scripts.campaign.RESULTS"
+    ]
+   },
+   {
+    "what": "the waits of the runners, which the harness drives in turn (kampan_v5 Harness.run)",
+    "patches": [
+     "scripts.campaign.RETRY_PAUSE_S",
+     "scripts.campaign.WAIT_POLL_S",
+     "scripts.campaign.START_GRACE_S"
+    ]
+   },
+   {
+    "what": "the children of the campaign served in this process (kampan_v5 Harness.serve), a forbidden program refused",
+    "patches": [
+     "scripts.campaign.run_child",
+     "subprocess.run",
+     "subprocess.check_output",
+     "subprocess.Popen"
+    ]
+   },
+   {
+    "what": "the run's own ledger (tcn.pecat.KNIHA; the ledger of record ZAZNAM stays the tracked file, so the stage is suchy) and the refusal of a write of the tracked file",
+    "patches": [
+     "tcn.pecat.KNIHA",
+     "tcn.pecat._write"
+    ]
+   },
+   {
+    "what": "spies that record each call and make the real one",
+    "patches": [
+     "scripts.campaign.finish_corpus",
+     "tcn.pecat.kontrola"
+    ]
+   }
+  ],
+  "command_patches": [
+   {
+    "what": "VLAKNA threads of PyTorch and of the native thread pools (threadpoolctl) for the whole run",
+    "patches": [
+     "torch.set_num_threads",
+     "threadpoolctl.threadpool_limits"
+    ]
+   },
+   {
+    "what": "bez_siete: a connection of an internet socket of the process is refused",
+    "patches": [
+     "socket.socket.connect",
+     "socket.socket.connect_ex"
+    ]
+   },
+   {
+    "what": "strazena_kniha: a write of the ledger of record is refused",
+    "patches": [
+     "tcn.pecat._write"
+    ]
+   },
+   {
+    "what": "tcn.pecat vlastna_kniha: the run's ledger is the ledger of the process for the training, the final evaluation and the injected errors (stage suchy)",
+    "patches": [
+     "tcn.pecat.KNIHA"
+    ]
+   },
+   {
+    "what": "vysledky_finalneho: tcn.finalne reads the gate records of --vysledky (GATE_RULE), only when it is not data/results",
+    "patches": [
+     "tcn.finalne.RESULTS"
+    ]
+   },
+   {
+    "what": "skratena_cesta, only with --cesta skratena (SHORT_RULE)",
+    "patches": [
+     "tcn.finalne.fit_methods",
+     "tcn.finalne.diagnostic_fits",
+     "tcn.finalne._variants",
+     "tcn.finalne.control_claims"
+    ]
+   },
+   {
+    "what": "zataz_skratenej_cesty, only with --cesta skratena, for the final evaluation (ZATAZ_FINALNE_RULE): the offered load of every session from suchy_kampan.ZATAZ_RULE",
+    "patches": [
+     "features.qualification.offered_load",
+     "tcn.finalne.check_inputs"
+    ]
+   },
+   {
+    "what": "suchy_kampan bez_auditu_logov, only with --cesta skratena, for the audits of the qualification pass (suchy_kampan.SKRATENA_RULE; the campaign's harness names it under fakes)",
+    "patches": [
+     "scripts.collection.audit_logs"
+    ]
+   }
+  ],
+  "threads": {
+   "torch_threads": 2,
+   "torch_interop_threads": 6,
+   "threadpool_limit": 2,
+   "rule": "VLAKNA (the lead's answer to Q37): fixed by the code, the same in every run"
+  },
+  "steps": [
+   {
+    "step": "1 protokol a stupne",
+    "start": "2026-11-30T14:02:48+00:00",
+    "end": "2026-11-30T14:02:48+00:00",
+    "s": 0.041
+   },
+   {
+    "step": "2 pracovna kopia bez masky",
+    "start": "2026-11-30T14:02:48+00:00",
+    "end": "2026-11-30T14:02:48+00:00",
+    "s": 0.049
+   },
+   {
+    "step": "3 kvalifikacny prechod",
+    "start": "2026-11-30T14:02:48+00:00",
+    "end": "2026-11-30T14:05:22+00:00",
+    "s": 153.642
+   },
+   {
+    "step": "4 pracovna kopia",
+    "start": "2026-11-30T14:05:22+00:00",
+    "end": "2026-11-30T14:05:22+00:00",
+    "s": 0.041
+   },
+   {
+    "step": "5 generalka a kampan",
+    "start": "2026-11-30T14:05:22+00:00",
+    "end": "2026-11-30T15:00:10+00:00",
+    "s": 3287.741
+   },
+   {
+    "step": "6 generator.json",
+    "start": "2026-11-30T15:00:10+00:00",
+    "end": "2026-11-30T15:00:14+00:00",
+    "s": 4.208
+   },
+   {
+    "step": "7 trening M",
+    "start": "2026-11-30T15:00:14+00:00",
+    "end": "2026-11-30T15:35:46+00:00",
+    "s": 2132.17
+   },
+   {
+    "step": "8 finalne vyhodnotenie",
+    "start": "2026-11-30T15:35:46+00:00",
+    "end": "2026-11-30T15:54:06+00:00",
+    "s": 1099.564
+   },
+   {
+    "step": "9 citace znamych odpovedi",
+    "start": "2026-11-30T15:54:06+00:00",
+    "end": "2026-11-30T15:54:06+00:00",
+    "s": 0.279
+   },
+   {
+    "step": "10 sprava kampane",
+    "start": "2026-11-30T15:54:06+00:00",
+    "end": "2026-11-30T15:54:52+00:00",
+    "s": 45.659
+   },
+   {
+    "step": "12 upratanie",
+    "start": "2026-11-30T15:54:52+00:00",
+    "end": "2026-11-30T15:54:53+00:00",
+    "s": 1.493
+   },
+   {
+    "step": "13 kontrola E pred zaznamom",
+    "start": "2026-11-30T15:54:53+00:00",
+    "end": "2026-11-30T15:54:53+00:00",
+    "s": 0.209
+   }
+  ],
+  "files": {
+   "protocol": {
+    "path": "/home/eh/hyptcn3-c4/config/collection-v5.json",
+    "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+   },
+   "copy": {
+    "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/protokol_kopia.json",
+    "sha256": "94fb66372270867c1bd588145891f470c881e264b4dd30ad649121955e74caf9"
+   },
+   "copy_without_mask": {
+    "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/protokol_kopia_bez_masky.json",
+    "sha256": "d12d65f95536246a3e7c44de88a0f08c806e2f2ed8799d6806bd55a1cbbc58c7"
+   },
+   "qualification": {
+    "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/kvalifikacia.json",
+    "sha256": "3eda2ffcead1e06e5fc6d283bc857eb8c7670f16812c9ba8f934a0a6a5c2adeb"
+   },
+   "generator": {
+    "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/generator.json",
+    "sha256": "49cb2601f15380c9369ea3a7b6304da80e50328be530f8680ffbb7f75af87224"
+   },
+   "index": {
+    "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kampan/campaigns/server-normal-v5/corpus.json",
+    "sha256": "f5379069ee93452e0b822e6d1da76a37aaf690324c27a96b235dfc8599c39afe"
+   },
+   "ending": {
+    "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kampan/results/kampan_server-normal-v5_complete_20261130T145944935021Z.json",
+    "sha256": "72e3a4df58ee00aa8828bbf74d4da92c33860bdebc07b0efb897397a23602d28"
+   },
+   "final": {
+    "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+    "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+   },
+   "ledger": {
+    "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kniha/kniha_pecati.json",
+    "sha256": "fce2618c867bd19710474c0d149909964594421186fad48d79fe26d2677b52dc"
+   },
+   "ledger_before_final": {
+    "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kniha_pred_finalnym_behom.json",
+    "sha256": "4222425484afca6133520a545869cd0ff56a32ccc66ae51d1794feb96cf29761"
+   },
+   "endings": {
+    "server-normal-v5-generalka": {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kampan/results/kampan_server-normal-v5-generalka_complete_20261130T141555433604Z.json",
+     "sha256": "4364e01d14d933eb6c8cc716131835a44c706d7dfe7f75119283ae53cf1be562"
+    },
+    "server-normal-v5": {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kampan/results/kampan_server-normal-v5_complete_20261130T145944935021Z.json",
+     "sha256": "72e3a4df58ee00aa8828bbf74d4da92c33860bdebc07b0efb897397a23602d28"
+    }
+   },
+   "bundles": [
+    {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-0/manifest.json",
+     "sha256": "35aef59ff76077b0f59cc18acb4f3922bedc9e530da8a75e2fca79ed701a28a6",
+     "bundle": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-0"
+    },
+    {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-1/manifest.json",
+     "sha256": "7b95789b0d592319c50f7866839a866fd79db37bd75398e72d4042fe31904ea4",
+     "bundle": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-1"
+    },
+    {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-2/manifest.json",
+     "sha256": "6f2eea8f9dde5cd8e263c4d1f7864f493d54ce4acf4a1956b258538bc3ab8335",
+     "bundle": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-2"
+    },
+    {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-3/manifest.json",
+     "sha256": "5af69aaf90b12137f2eb527cc2be8e19fb5dfae9848faf0ad04d5ed4238e821f",
+     "bundle": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-3"
+    },
+    {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-4/manifest.json",
+     "sha256": "d9773bdfed604e9866383a0ce510079341bab2a538054607563d450163394433",
+     "bundle": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/baliky/seed-4"
+    }
+   ],
+   "attachments": {
+    "series": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.series.npz",
+     "sha256": "9636eaa1ea81e53afe62d841de05cbc09cc2313cb3a338a656efe49b535ddaee",
+     "bytes": 2960224,
+     "format": "numpy .npz written by numpy.savez_compressed (the executor's format): arrays of float64 (exact), int64, bool and fixed-width unicode text, none of objects, so that numpy.load(path, allow_pickle=False) reads every array",
+     "contents": {
+      "session_id": "(N,) text: the id of every session of test_benign and test_controls, in the order of the rows",
+      "session_role": "(N,) text: its role",
+      "session_boot": "(N,) text: its boot (the group of the corpus index)",
+      "session_vm": "(N,) text: its VM ('' when the corpus index names none)",
+      "session_scenario": "(N,) text: its scenario",
+      "session_profile": "(N,) text: the protocol profile of its scenario",
+      "session_first_row": "(N,) int64: the index of its first row",
+      "session_rows": "(N,) int64: its rows, one per frame of its feature archive",
+      "row_session": "(R,) int64: the session of each row, an index of session_id",
+      "row_seq": "(R,) int64: the seq of the row",
+      "row_time": "(R,) float64: the time of the row (the timestamp of its frame, unix seconds)",
+      "row_window": "(R,) bool: a window of the evaluation ends at the row",
+      "row_clean": "(R,) bool: that window is clean traffic (tcn/metody.py CLEAN_RULE); false where none ends",
+      "label": "(L,) text: the label of every method and seed",
+      "label_name": "(L,) text: the name of its method",
+      "threshold": "(L,) float64: the matched threshold of every label",
+      "score": "(L, R) float64: the score of the window that ends at the row, NaN where none ends",
+      "exceed": "(L, R) bool: the score lies above the threshold",
+      "up": "(L, R) bool: the alarm k of n is up (tcn/metody.py ALARM_RULE)",
+      "edge": "(L, R) bool: an alarm begins at the row",
+      "replay_seed": "(S,) int64: the seeds of M in the order of analysis.seeds",
+      "replay_threshold": "(S,) float64: the threshold of the bundle of every seed, at which its replay alarms",
+      "replay_score": "(S, R) float64: the score of the row of the replay, NaN where it has none",
+      "replay_alarm": "(S, R) bool: alarm of the row, the union of the channels up",
+      "replay_alarm_event": "(S, R) bool: alarm_event of the row, some channel rises there",
+      "replay_model_alarm": "(S, R) bool: model_alarm of the row, the neural channel up",
+      "replay_rule_alarm": "(S, R) bool: rule_alarm of the row, the rule channel up",
+      "replay_integrity_alarm": "(S, R) bool: integrity_alarm of the row, a finding of the integrity checks",
+      "channels": "(3,) text: the channels of safeguard.runtime CHANNELS",
+      "replay_channel": "(S, R, 3) bool: the channels up at the row (its channel)",
+      "sources": "(3,) text: the sources of safeguard.runtime SOURCES",
+      "replay_sources": "(S, R, 3) bool: the sources that rise at the row (its alarm_sources)",
+      "occurrence_session": "(E,) int64: the session of every event and control, an index of session_id",
+      "occurrence_what": "(E,) text: event or control",
+      "occurrence_type": "(E,) text: the type of the event or the kind of the control",
+      "occurrence_polarity": "(E,) text: the polarity of a control (control or negative), '' for an event",
+      "occurrence_executed": "(E,) bool: it ran (executed true in its record)",
+      "occurrence_host_start_unix": "(E,) float64: host_start_unix of its record, NaN where it has none",
+      "occurrence_host_started_unix": "(E,) float64: host_started_unix of its record, NaN where it has none",
+      "occurrence_host_stop_unix": "(E,) float64: host_stop_unix of its record, NaN where it has none",
+      "occurrence_host_stopped_unix": "(E,) float64: host_stopped_unix of its record, NaN where it has none"
+     },
+     "rule": "the attachment series (the lead's answer to question Q17): every row of every session of test_benign and test_controls, in the order of those roles and of their window sets, by its seq and time; for every method and seed of the evaluation (M at every seed of analysis.seeds, Z0 to Z5 with both variants of Z4, the descriptive methods at their seeds: the labels of values.matched and of opisné.descriptive_methods.matched) its matched threshold (one number, matched.<label>.threshold) and per row the score of the window that ends at the row (NaN where none ends), whether it exceeds the threshold, whether the alarm k of n is up and whether an alarm begins there (tcn/metody.py alarm_states, ALARM_RULE), with whether that window is clean (CLEAN_RULE), so that the alarms that begin in the clean windows of a role are the alarms of its matched rate; M also by the rows of its replays at the bundle threshold (safeguard replay, events.jsonl, read after the check of its sha256 in the replay's record: the score, the alarm of each channel, the alarm, alarm_event, the channels up and the sources that rise); and every event and control of those sessions (events.json, the controls of controls.json) with its type or kind, its polarity, whether it ran and its four host times"
+    },
+    "losses": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.losses.npz",
+     "sha256": "c58dce468ff566d437e5eb1cfbbf8faa4e0975c14a58b67c2b7e9af5f0c20215",
+     "bytes": 1477017,
+     "format": "numpy .npz written by numpy.savez_compressed (the executor's format): arrays of float64 (exact), int64, bool and fixed-width unicode text, none of objects, so that numpy.load(path, allow_pickle=False) reads every array",
+     "contents": {
+      "session_id": "(N,) text: the id of every session of test_benign and test_controls, in the order of the rows",
+      "session_role": "(N,) text: its role",
+      "session_boot": "(N,) text: its boot (the group of the corpus index)",
+      "session_vm": "(N,) text: its VM ('' when the corpus index names none)",
+      "session_scenario": "(N,) text: its scenario",
+      "session_profile": "(N,) text: the protocol profile of its scenario",
+      "session_first_row": "(N,) int64: the index of its first row",
+      "session_rows": "(N,) int64: its rows, one per frame of its feature archive",
+      "row_session": "(R,) int64: the session of each row, an index of session_id",
+      "row_seq": "(R,) int64: the seq of the row",
+      "row_time": "(R,) float64: the time of the row (the timestamp of its frame, unix seconds)",
+      "row_window": "(R,) bool: a window of the evaluation ends at the row",
+      "row_clean": "(R,) bool: that window is clean traffic (tcn/metody.py CLEAN_RULE); false where none ends",
+      "label": "(P,) text: the label of every predictor and seed",
+      "label_name": "(P,) text: the name of its method",
+      "loss": "(P, R) float64: the loss of the window that ends at the row (tcn/metody.py LOSS_FORMULA), NaN where none ends"
+     },
+     "rule": "the attachment losses (the lead's answer to question Q28): the rows of the attachment series; for every predictor of the evaluation (kind predictor: M at every seed, Z3, Z5, the GRU and LSTM predictors at their seeds; the labels of opisné.losses) the loss of the window that ends at each row (tcn/metody.py LOSS_FORMULA; NaN where none ends), with whether that window is clean (CLEAN_RULE): K1 and opisné.losses take the clean windows of test_benign"
+    },
+    "copies": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.copies.npz",
+     "sha256": "ba25d9ebef670cdda2fe41cb9539a2d1067792e399421d7620bd6531421b53ad",
+     "bytes": 994186,
+     "format": "numpy .npz written by numpy.savez_compressed (the executor's format): arrays of float64 (exact), int64, bool and fixed-width unicode text, none of objects, so that numpy.load(path, allow_pickle=False) reads every array",
+     "contents": {
+      "intervention_id": "(I,) text: the id of every placed intervention of K2, in the order of its rows",
+      "intervention_role": "(I,) text: its carrier role",
+      "intervention_class": "(I,) text: its class, C or D",
+      "intervention_length": "(I,) int64: the rows of its block",
+      "intervention_variant": "(I,) text: its order (class C) or its group (class D)",
+      "intervention_boot": "(I,) text: its boot",
+      "intervention_session": "(I,) text: the session it is a copy of",
+      "intervention_status": "(I,) text: evaluable or volume (tcn/zasahy.py VALIDITY_RULE)",
+      "intervention_start_seq": "(I,) int64: the seq of the first row of its block",
+      "intervention_start_time": "(I,) float64: the time of the first row of its block",
+      "intervention_first_row": "(I,) int64: the index of the first row of its copy",
+      "intervention_rows": "(I,) int64: the rows of its copy",
+      "row_intervention": "(R,) int64: the intervention of each row, an index of intervention_id",
+      "row_seq": "(R,) int64: the seq of the row",
+      "row_time": "(R,) float64: the time of the row",
+      "row_block": "(R,) bool: the row lies in the block",
+      "row_window": "(R,) bool: a window of the copy ends at the row",
+      "row_horizon": "(R,) bool: that window lies in the horizon of the intervention (tcn/k2.py DETECTION_RULE)",
+      "label": "(L,) text: the label of every method and seed",
+      "label_name": "(L,) text: the name of its method",
+      "threshold": "(L,) float64: the matched threshold of every label",
+      "score": "(L, R) float64: the score of the window that ends at the row, NaN where none ends",
+      "exceed": "(L, R) bool: the score lies above the threshold",
+      "up": "(L, R) bool: the alarm k of n is up (tcn/metody.py ALARM_RULE)",
+      "edge": "(L, R) bool: an alarm begins at the row"
+     },
+     "rule": "the attachment copies (the lead's answer to question Q28): every placed intervention of the plans of test_benign and test_controls that K2 detects (tcn/zasahy.py, in the order of those roles and of their copies) with its id, role, class, length, order or group, boot, session, start and status, and every row of its copy by its seq and time with whether it lies in the block and whether the window that ends there lies in the horizon of the intervention (tcn/k2.py DETECTION_RULE); for every method and seed of K2 (the labels of k2_values.thresholds) its matched threshold and per row the score of the window that ends there (NaN where none ends), whether it exceeds, whether the alarm k of n is up and whether an alarm begins there, so that a label detects an intervention when an alarm begins in its horizon"
+    }
+   },
+   "replays": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/prehratia",
+   "report": {
+    "directory": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/sprava",
+    "summary": {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/sprava/summary.json",
+     "sha256": "206d8d99a957f2d1fc81dd8711ba8146aa07c4af9fb2c86f235cea0532341efb"
+    },
+    "readme": {
+     "path": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/sprava/README.md",
+     "sha256": "4e8932100a4d5481ee2ba37b0edb242deaf545af3b81edbdd1f23a58f25c8c7b"
+    },
+    "exit": 0,
+    "log": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/sprava.log",
+     "sha256": "a81481dbf8f389b5d0f9a402e9b7bd054b5ff28334d9e3c37baf2972a2712617"
+    }
+   }
+  },
+  "checks": [
+   {
+    "check": "final_record",
+    "holds": true,
+    "detail": "stage suchy, status complete"
+   },
+   {
+    "check": "report",
+    "holds": true,
+    "detail": "exit 0"
+   }
+  ],
+  "shortening": {
+   "rule": "the shortened path of the dry run (the lead's POKYNY_TEMPO_2026-11-25, point 5): the real tcn.finalne evaluate, so that I and D are computed by the same functions as in the full path (tcn/finalne.py k1_claim and k2_claims, tcn/k2.py k2_values, tcn.tvrdenia), with only what the criteria of G1 do not read left out, inside tcn/suchy_beh.py alone (the final command of a campaign has no option to leave anything out): the descriptive methods of analysis.descriptive_methods (tcn.opisne runs nothing in fit_methods), the context truncation of the diagnostics (diagnostic_fits fits none, so opisné.diagnostics.context is empty) and the networks of the diagnostics but those structured_generator reads, the model with shuffled context and the network with random weights, which a run of the structured generator keeps (tcn/finalne.py STRUCTURE_CONTROLS) and a null run leaves out with their claims (opisné.diagnostics.claims names the rule); M at every seed of analysis.seeds, Z0 to Z5, the interventions, K1, K2a, K2b, the threshold-likeness of Z1 to Z3, the other diagnostics (the boot left out of calibration, the alarm rules, the threshold from clean traffic), the replays, the metrics and the attachments are those of the full path; and the traffic (package C4b; the lead's answer to Q73 point 2, 2026-11-25T21:20Z): the sessions of the qualification pass and of the campaign hold no traffic logs and no audit reads them (suchy_kampan.SKRATENA_RULE), the offered load the qualification pass and Z4 read is that of the one function of suchy_kampan.ZATAZ_RULE, whose values the full path checks against its logs, given to the final evaluation by ZATAZ_FINALNE_RULE, and only the Session target of --chyby is built with its traffic (FAULTS_RULE)",
+   "kept_networks": []
+  },
+  "cleanup": {
+   "removed": [
+    "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kampan/collections",
+    "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kvalifikacia/sessions"
+   ],
+   "rule": "after the run and its injected errors (the skeleton of G1, row C3: the session directories are deleted only after --chyby): the session directories of the campaign and of the qualification pass and the copies of the injected errors are deleted; the archive of the campaign (a copy of every session directory), the corpus index (it names the deleted directories), the bundles, the replays, the ledgers, the ending records and the report stay in the working directory, and the run's records in its out"
+  },
+  "rules": {
+   "exit": "exit 0 when the run ended with the record of stage suchy, the report, check E with no finding and, with --chyby, nine of nine errors refused by their expected reasons and every clean target admitted; 1 when the run ended but one of these did not hold (zaznam.json and the log name it); 2 for a refusal or a failure (zaznam.json says which step, with the error)",
+   "faults": "the nine injected errors of proposal 10.2 (scripts/tests/vlozene_chyby.py vsetky, in its order) on the run's own targets (deferred item G [12] of B10: each injection on a copy of its own): Session, the session of the campaign the run captured first with an event and without a tolerated invalid row, attempt 1, built again from generator.json (values.captures, suchy_kampan.postav_session) before its audit, under the campaign's protocol, with its traffic and its log audit by both paths (package C4b: the campaign of the shortened path writes no traffic, suchy_kampan.SKRATENA_RULE, but the error 'an event that did not run' is refused by the log audit, which reads the traffic logs; the Korpus copies are those of the run's corpus as it is); Korpus, the accepted audits of the run's corpus in the order of its index, every session directory copied with its audit record and its feature archive (every path of the session directory in the record, its session_dir, its features and the paths of the log audit's sections, naming the copy, so that the log audit repeated in the copy is the record's, features/quality.py require_log_audit); Pecat, a copy of the run's index and of its ledger after its own final run (the branch 'consumed'), and a new directory; for each error expected = vloz(target) and got = krok(target), equal or not; a clean target of each kind is admitted: a Session copy accepted by krok_audit and a Korpus copy indexed by krok_korpus with no refusal, and of a Pecat the run's own final evaluation on its ledger before it consumed the seal (complete) and the seal letting the replay of an archive of role train through (tcn.pecat kontrola, allowed not_sealed)",
+   "short": "the shortened path of the dry run (the lead's POKYNY_TEMPO_2026-11-25, point 5): the real tcn.finalne evaluate, so that I and D are computed by the same functions as in the full path (tcn/finalne.py k1_claim and k2_claims, tcn/k2.py k2_values, tcn.tvrdenia), with only what the criteria of G1 do not read left out, inside tcn/suchy_beh.py alone (the final command of a campaign has no option to leave anything out): the descriptive methods of analysis.descriptive_methods (tcn.opisne runs nothing in fit_methods), the context truncation of the diagnostics (diagnostic_fits fits none, so opisné.diagnostics.context is empty) and the networks of the diagnostics but those structured_generator reads, the model with shuffled context and the network with random weights, which a run of the structured generator keeps (tcn/finalne.py STRUCTURE_CONTROLS) and a null run leaves out with their claims (opisné.diagnostics.claims names the rule); M at every seed of analysis.seeds, Z0 to Z5, the interventions, K1, K2a, K2b, the threshold-likeness of Z1 to Z3, the other diagnostics (the boot left out of calibration, the alarm rules, the threshold from clean traffic), the replays, the metrics and the attachments are those of the full path; and the traffic (package C4b; the lead's answer to Q73 point 2, 2026-11-25T21:20Z): the sessions of the qualification pass and of the campaign hold no traffic logs and no audit reads them (suchy_kampan.SKRATENA_RULE), the offered load the qualification pass and Z4 read is that of the one function of suchy_kampan.ZATAZ_RULE, whose values the full path checks against its logs, given to the final evaluation by ZATAZ_FINALNE_RULE, and only the Session target of --chyby is built with its traffic (FAULTS_RULE)",
+   "copy": "the working copy of the protocol (the skeleton of G1, sections 0 and 6 point 1; the lead's answer to Q32, 2026-11-24T21:25Z): the real file with the values of later stages the chain needs, scenarios.*.rate (G2; the file's rate where it is not null, else the lab trial's: the lead's answer to Q72 point 3), the grids of Z1, Z3 and Z5 and analysis.columns (G3a) and replacement.max_per_campaign (G3b), each with its origin in zaznam.json; every path in which the copy differs from the file is one that determined_at assigns to a stage after G1 (scripts/gates.py later_paths), else the copy is refused naming the path, and its hashes of stages G0 and G1 (scripts/gates.py stage_binding) are those of the file, else it is refused naming the stage; the command calls scripts/gates.py require of G1 (a valid record of G0) on the file and on the copy",
+   "mask": "the column mask of the copy (the skeleton of G1, row C3 and section 6 point 7; the lead's answer to Q38): one qualification pass per generator, always at seed 0 of the generator whatever the run's seed, so that every run of a generator has the same mask (tcn.suchy_beh hranice_m refuses runs whose masks differ): the sessions of roles train and dev of the campaign plan of the copy without the mask, built by suchy_kampan.postav_session (one boot per group, each session in the plan's order one slot of a session's length and kampan_v5.SLOT_GAP_S after the one before), each audited by the real audit (boundary_sessions.audit) and refused by name when the audit refuses it; of every accepted audit the measured rows of its feature archive (features/qualification.py measured) and the offered load of its traffic_intervals.jsonl (offered_load; in the shortened path, which writes no traffic logs, suchy_kampan Ponuka.zataz of its session at the same rows, ZATAZ_RULE, and the audit without its log audit, SKRATENA_RULE), then features/qualification.py qualify in plan mode campaign (its roles train and dev; never from_index, which reads the index of a campaign only at stage final); its proposed_columns are the copy's analysis.columns; the classes by construction of the generator (suchy_generatory.TRIEDY) are written beside them, and a difference is a finding, not a failure",
+   "session": "a session of the dry run as a capture leaves it, before its audit (the skeleton of G1, row C3): boundary_sessions.build_session of the row (a row of the plan of the working copy in its mode, or its replacement, protocol_v5.replacement, with its attempt), its first snapshot at the time of the clock of the harness, every sidecar at the time of its row; the generator's frame (the events, the controls and the rows of suchy_generatory) starts suchy_generatory.FIRST_ROW_S before the first snapshot, and the measurement with it (end.json measure_start_unix; test_collection_logs.build starts it 1 s after its base and ends it ceil(cycles x interval_s) + 1 s after that), so that the traffic begins warmup_s before the measurement as scripts/collection.py capture_session starts it and suchy_generatory.LOAD_RULE plans it; the traffic of the whole session by the real generator (PREVADZKA_RULE, package C3b: its logs in place of those of test_collection_logs.v5_traffic, which build_session writes first), or in the shortened path no traffic and no seal of the logs (SKRATENA_RULE, package C4b), the offered load of its rows from ZATAZ_RULE in both; session.json with the row's events and controls as the plan states them, the guest identity of the group's boot (the lab's, with the stack manifest of boundary_sessions) and the QEMU process of the group (every sidecar names its pid), and the fields of the capture of kampan_v5 (campaign, attempt, plan mode, commit); events.json the row's events that ran (host_start_unix the start of the generator's frame + start_s, host_stopped_unix 0.1 s after the stop, effect ok, the replies with test_collection_logs.SCRIPT_SHA256), controls.json of a session of test_controls suchy_generatory.controls_json; the evidence sealed again (the full path); the rows of the extraction suchy_generatory.riadky in the run's mode and seed in the generator's frame",
+   "read_error": "the rejection the dry run injects (the skeleton of G1, section 2, chain_end_to_end: one replacement at least, the rejection through Harness.reject): the session of a (group, scenario, attempt) in Harness.reject has one read error in the snapshot in the middle of its first chain, in its sidecar (stats.read_errors 1) and in its row (boundary_sessions.read_error_row, no predecessor after it); the real audit refuses it, the campaign replaces it",
+   "load": "the offered load of a session of the dry run from one function (package C4b; the lead's answer to Q73 point 2, 2026-11-25T21:20Z: 'Z4 dostane ponúkanú záťaž priamo z toho istého agregátora, ktorý z logov počíta host_traffic.py (jedna funkcia)'): ponuka_relacii of the session directory, its row and the times of its rows gives the arrivals of PRICHODY_RULE (prepare_v5 of the session's command line, scripts/collection.py traffic_command, with the traffic block of its session.json, and its arrival plan with the counts placed in the rows' main intervals), counted into the summary intervals of hranice_intervalov as host_traffic.py counts them (SessionRecorder arrival: an arrival at t in the interval [start, end) that holds it), and Ponuka.zataz weighs those counts into the interval (t - interval_s, t] of every row time t as features/qualification.py offered_load weighs the summary intervals of traffic_intervals.jsonl (their start and end as the log writes them, rounded to 1 us, at the header's start_unix, the origin of the generator's clock; every interval adds its offered sessions times the share of its length inside the row's interval; a list, or the reason why there is none, as offered_load returns it); the full path (zapis_prevadzky) runs the generator on the arrivals of that function and checks by name that its traffic_intervals.jsonl holds the function's bounds and counts and that offered_load of it equals Ponuka.zataz at the time of every row (over_zataz_logov), so that the two paths cannot drift apart unseen; the shortened path (SKRATENA_RULE) reads Ponuka.zataz without logs, in the qualification pass of tcn/suchy_beh.py and in its final evaluation (tcn/suchy_beh.py ZATAZ_FINALNE_RULE)",
+   "short_traffic": "a session of the shortened path of the dry run (package C4b; the lead's answer to Q73 point 2, 2026-11-25T21:20Z: 'Skrátená cesta logy prevádzky nepíše ani neaudituje'; only seed 0 of the null generator writes and audits them): postav_session with prevadzka false writes none of what zapis_prevadzky writes for the traffic: the generator does not run, so the session holds no file of TRAFFIC_FILES (those boundary_sessions.build_session wrote with test_collection_logs.build and v5_traffic are removed), end.json no traffic_rc, and the nginx and journal segments no line of a request (the lines of the requests of build and v5_traffic leave them); its logs are not sealed (no logs_manifest.json and no logs_manifest_sha256 in end.json: the seal is read by the log audit, and features/quality.py require_log_audit repeats the log audit only where the session keeps one); session.json keeps the traffic block of scripts/collection.py _v5_traffic, the session's plan of its traffic, which ZATAZ_RULE reads; the session audit (scripts/collection.py audit_session, in the campaign and in the qualification pass) runs without its log audit: audit_logs is audit_logov_skratenej, which reads no log and returns a record of the log audit's schema with not_run naming this rule, its metadata section (the sha256 of session.json and end.json, the measurement's times), no problem, nothing tolerated and accepted, and which refuses a session that holds a file of TRAFFIC_FILES or a logs_manifest.json; the requirements of the corpus (features/quality.py require_log_audit in the corpus build of finish_corpus, in the production check of training and in train_bundle) read that record and repeat nothing (not repeated: no logs_manifest.json); every other part of the session (session.json, end.json but traffic_rc and logs_manifest_sha256, events.json, controls.json, the rows, the snapshots and their sidecars, the guest's states, its segments but the lines of requests, the host monitor, the collector's log and the profile) is that of the full path; the faults' Session target of --chyby is built with its traffic and its log audit in both paths (tcn/suchy_beh.py FAULTS_RULE)",
+   "short_load": "the offered load of the final evaluation of the shortened path (package C4b; the lead's answer to Q73 point 2; the brief of C4b: inside tcn/suchy_beh.py, as SHORT_RULE patches tcn.finalne, the final command has no option): for the length of the final evaluation, tcn/finalne.py takes the offered load of every session of the run from the one function of suchy_kampan.ZATAZ_RULE instead of its traffic_intervals.jsonl, which the shortened path does not write: features/qualification.py offered_load, which tcn/finalne.py load_session imports when it runs, gives Ponuka.zataz of the session at the times of its frames, the session named by the directory of the log it is asked for, and for a session the run did not build without traffic it is the real offered_load, which then names the missing log (LOAD_RULE); tcn/finalne.py check_inputs runs as it is, with only the traffic_intervals.jsonl of exactly those sessions counted as present (tcn.finalne.Path, for the length of the call, a path whose is_file is true for them), so that every other of its checks and its refusal of any other session without the log stay; nothing else of the final evaluation changes"
+  },
+  "claims": {
+   "k1": {
+    "status": "evaluated",
+    "outcome": null,
+    "m": null,
+    "statistic": "I = 1 - loss(M)/loss(Z) per boot",
+    "compare": [
+     "Z3",
+     "Z5"
+    ],
+    "conclusion": "m null: určí G1 z týchto hodnôt",
+    "methods": {
+     "Z3": {
+      "mean": 0.029478141180267325,
+      "interval": [
+       0.028517535704497943,
+       0.030440026836707552
+      ],
+      "boots": 12
+     },
+     "Z5": {
+      "mean": -0.0003861303341797147,
+      "interval": [
+       -0.0006754294144713068,
+       -5.9620476887211613e-05
+      ],
+      "boots": 12
+     }
+    }
+   },
+   "k2a": {
+    "status": "evaluated",
+    "outcome": null,
+    "m": null,
+    "statistic": "D = share of detected interventions of M minus that of Z per boot",
+    "compare": [
+     "Z1",
+     "Z2",
+     "Z4:load",
+     "Z4:residual"
+    ],
+    "conclusion": "m null: určí G1 z týchto hodnôt",
+    "methods": {
+     "Z1": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "boots": 20
+     },
+     "Z2": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "boots": 20
+     },
+     "Z4:load": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "boots": 20
+     },
+     "Z4:residual": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "boots": 20
+     }
+    }
+   },
+   "k2b": {
+    "status": "evaluated",
+    "outcome": null,
+    "m": null,
+    "statistic": "D = share of detected interventions of M minus that of Z per boot",
+    "compare": [
+     "Z3",
+     "Z5"
+    ],
+    "conclusion": "m null: určí G1 z týchto hodnôt",
+    "methods": {
+     "Z3": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "boots": 20
+     },
+     "Z5": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "boots": 20
+     }
+    }
+   }
+  },
+  "known_answers": {
+   "chain_end_to_end": {
+    "record": {
+     "stage": "suchy",
+     "status": "complete",
+     "mark": "suchý beh (návrh 10.2): dokazuje logiku reťazca, nie vedu ani senzor; nikdy v texte práce (kap. 11.1); kniha pečatí mimo data/results"
+    },
+    "group_prefixes": {
+     "campaign": "v5-",
+     "rehearsal": "g5-",
+     "groups": [
+      "g5-calibration-1",
+      "g5-calibration-2",
+      "g5-dev-1",
+      "g5-dev-2",
+      "g5-test_benign-1",
+      "g5-test_benign-2",
+      "g5-test_controls-1",
+      "g5-test_controls-2",
+      "g5-train-1",
+      "g5-train-2",
+      "v5-calibration-1",
+      "v5-calibration-2",
+      "v5-calibration-3",
+      "v5-calibration-4",
+      "v5-calibration-5",
+      "v5-calibration-6",
+      "v5-calibration-7",
+      "v5-calibration-8",
+      "v5-dev-1",
+      "v5-dev-2",
+      "v5-dev-3",
+      "v5-dev-4",
+      "v5-test_benign-1",
+      "v5-test_benign-10",
+      "v5-test_benign-11",
+      "v5-test_benign-12",
+      "v5-test_benign-2",
+      "v5-test_benign-3",
+      "v5-test_benign-4",
+      "v5-test_benign-5",
+      "v5-test_benign-6",
+      "v5-test_benign-7",
+      "v5-test_benign-8",
+      "v5-test_benign-9",
+      "v5-test_controls-1",
+      "v5-test_controls-2",
+      "v5-test_controls-3",
+      "v5-test_controls-4",
+      "v5-test_controls-5",
+      "v5-test_controls-6",
+      "v5-test_controls-7",
+      "v5-test_controls-8",
+      "v5-train-1",
+      "v5-train-10",
+      "v5-train-11",
+      "v5-train-12",
+      "v5-train-2",
+      "v5-train-3",
+      "v5-train-4",
+      "v5-train-5",
+      "v5-train-6",
+      "v5-train-7",
+      "v5-train-8",
+      "v5-train-9"
+     ]
+    },
+    "vms": [
+     "a",
+     "b"
+    ],
+    "events": {
+     "sessions": 72,
+     "occurrences": 216,
+     "types": [
+      "naprazdno",
+      "restart_databazy",
+      "udrzba_zaloha",
+      "zamok_tabulky",
+      "zataz_pamate",
+      "zla_konfiguracia_sluzby"
+     ]
+    },
+    "controls": {
+     "sessions": 24,
+     "occurrences": 70,
+     "kinds": [
+      "kontrola_davka_procesov",
+      "kontrola_modul_jadra",
+      "kontrola_pocuvajuci_soket",
+      "kontrola_wx_memfd",
+      "kontrola_zapisovac_pamate"
+     ]
+    },
+    "tolerated_invalid_rows": {
+     "sessions": {
+      "server-normal-v5_04_b_train_corp_high": [
+       643,
+       644
+      ],
+      "server-normal-v5_39_b_dev_corp_high": [
+       386
+      ],
+      "server-normal-v5_50_a_calibration_eshop_high": [
+       413,
+       414
+      ],
+      "server-normal-v5_95_b_test_benign_eshop_low": [
+       507,
+       508,
+       509
+      ],
+      "server-normal-v5_123_b_test_controls_eshop_low": [
+       122,
+       123,
+       124
+      ]
+     },
+     "rows": 11
+    },
+    "rehearsal": {
+     "campaign": "server-normal-v5-generalka",
+     "ending": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kampan/results/kampan_server-normal-v5-generalka_complete_20261130T141555433604Z.json",
+     "sessions": 30
+    },
+    "campaign": {
+     "campaign": "server-normal-v5",
+     "ending": "/mnt/ssd/hyptcn3-work/c4-praca/nulovy_1_skratena/kampan/results/kampan_server-normal-v5_complete_20261130T145944935021Z.json",
+     "corpus_sessions": 132,
+     "planned_sessions": 132,
+     "accepted_sessions": 132,
+     "rejected_sessions": [
+      {
+       "session": "server-normal-v5_01_a_train_eshop_high",
+       "cause": "audit_rejected",
+       "replacement": "server-normal-v5_01_a_train_eshop_high-r1",
+       "campaign": "server-normal-v5"
+      }
+     ],
+     "replacements_used": 1
+    },
+    "replacement": {
+     "injected": {
+      "campaign": "server-normal-v5",
+      "group": "v5-train-1",
+      "scenario": "eshop_high",
+      "attempt": 1,
+      "rule": "the rejection the dry run injects (the skeleton of G1, section 2, chain_end_to_end: one replacement at least, the rejection through Harness.reject): the session of a (group, scenario, attempt) in Harness.reject has one read error in the snapshot in the middle of its first chain, in its sidecar (stats.read_errors 1) and in its row (boundary_sessions.read_error_row, no predecessor after it); the real audit refuses it, the campaign replaces it"
+     },
+     "rejected": [
+      {
+       "session": "server-normal-v5_01_a_train_eshop_high",
+       "reasons": [
+        "incomplete model inputs under behavioral-inputs-v1",
+        "read errors/fill/missed slots: frame180.vmicd"
+       ],
+       "read_error": true
+      }
+     ],
+     "replaced": [
+      {
+       "session": "server-normal-v5_01_a_train_eshop_high",
+       "cause": "audit_rejected",
+       "replacement": "server-normal-v5_01_a_train_eshop_high-r1",
+       "campaign": "server-normal-v5"
+      }
+     ]
+    },
+    "fakes": [
+     "lab",
+     "host identity and swap",
+     "archive",
+     "the stages and the self-test of the campaign",
+     "sleep inhibitor",
+     "root",
+     "git of the campaign",
+     "capture",
+     "the lab's answers and the clock of the traffic generator",
+     "extraction from guest RAM",
+     "the traffic of the shortened path",
+     "the log audit of the shortened path"
+    ],
+    "check_E": {
+     "exit": 0,
+     "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena su v poriadku",
+     "when": "pred zápisom zaznam.json",
+     "log": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/kontrola_E.log"
+    },
+    "report_exit": 0,
+    "network": {
+     "attempts": [],
+     "rule": "bez_siete: no connection of an internet socket"
+    },
+    "stages_asked_by_the_campaign": 347,
+    "selftests_asked_by_the_campaign": 184
+   },
+   "null_generator": {
+    "applies": true,
+    "claims": {
+     "k1": {
+      "status": "evaluated",
+      "outcome": null,
+      "m": null,
+      "statistic": "I = 1 - loss(M)/loss(Z) per boot",
+      "compare": [
+       "Z3",
+       "Z5"
+      ],
+      "conclusion": "m null: určí G1 z týchto hodnôt",
+      "methods": {
+       "Z3": {
+        "mean": 0.029478141180267325,
+        "interval": [
+         0.028517535704497943,
+         0.030440026836707552
+        ],
+        "boots": 12
+       },
+       "Z5": {
+        "mean": -0.0003861303341797147,
+        "interval": [
+         -0.0006754294144713068,
+         -5.9620476887211613e-05
+        ],
+        "boots": 12
+       }
+      }
+     },
+     "k2a": {
+      "status": "evaluated",
+      "outcome": null,
+      "m": null,
+      "statistic": "D = share of detected interventions of M minus that of Z per boot",
+      "compare": [
+       "Z1",
+       "Z2",
+       "Z4:load",
+       "Z4:residual"
+      ],
+      "conclusion": "m null: určí G1 z týchto hodnôt",
+      "methods": {
+       "Z1": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z2": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z4:load": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z4:residual": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       }
+      }
+     },
+     "k2b": {
+      "status": "evaluated",
+      "outcome": null,
+      "m": null,
+      "statistic": "D = share of detected interventions of M minus that of Z per boot",
+      "compare": [
+       "Z3",
+       "Z5"
+      ],
+      "conclusion": "m null: určí G1 z týchto hodnôt",
+      "methods": {
+       "Z3": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z5": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       }
+      }
+     }
+    },
+    "reader": "tcn.suchy_beh hranice_m, rozhodnutia and bez_jedneho over the records of at least MIN_RUNS null runs (package C4)"
+   },
+   "structured_generator": {
+    "applies": false,
+    "claims": {
+     "k1": {
+      "status": "evaluated",
+      "outcome": null,
+      "m": null,
+      "statistic": "I = 1 - loss(M)/loss(Z) per boot",
+      "compare": [
+       "Z3",
+       "Z5"
+      ],
+      "conclusion": "m null: určí G1 z týchto hodnôt",
+      "methods": {
+       "Z3": {
+        "mean": 0.029478141180267325,
+        "interval": [
+         0.028517535704497943,
+         0.030440026836707552
+        ],
+        "boots": 12
+       },
+       "Z5": {
+        "mean": -0.0003861303341797147,
+        "interval": [
+         -0.0006754294144713068,
+         -5.9620476887211613e-05
+        ],
+        "boots": 12
+       }
+      }
+     },
+     "k2a": {
+      "status": "evaluated",
+      "outcome": null,
+      "m": null,
+      "statistic": "D = share of detected interventions of M minus that of Z per boot",
+      "compare": [
+       "Z1",
+       "Z2",
+       "Z4:load",
+       "Z4:residual"
+      ],
+      "conclusion": "m null: určí G1 z týchto hodnôt",
+      "methods": {
+       "Z1": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z2": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z4:load": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z4:residual": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       }
+      }
+     },
+     "k2b": {
+      "status": "evaluated",
+      "outcome": null,
+      "m": null,
+      "statistic": "D = share of detected interventions of M minus that of Z per boot",
+      "compare": [
+       "Z3",
+       "Z5"
+      ],
+      "conclusion": "m null: určí G1 z týchto hodnôt",
+      "methods": {
+       "Z3": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       },
+       "Z5": {
+        "mean": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "boots": 20
+       }
+      }
+     }
+    },
+    "controls": {
+     "rule": "the controls of the structured generator (proposal 10.2: K1 and K2 come out better, the model with shuffled context and the network with random weights do not; the skeleton of G1, row C2): the networks shuffled context and random weights of the diagnostics (_variants, SEED_RULE) judged by the formulas of K1, K2a and K2b, descriptive (CONFIRMATORY_RULE): K1 I = 1 - loss(network) / loss(Z) per boot over the clean windows of test_benign against every method of analysis.k1.compare (IMPROVEMENT_RULE, hodnoty_k1 of a network of one seed), K2a and K2b D = share(network) - share(Z) per boot against every method of analysis.k2a.compare and analysis.k2b.compare (the network's detection at its matched threshold, tcn/k2.py DIAGNOSTIC_DETECTION_RULE, against the shares of Z of the values of K2, SHARE_RULE and POOL_RULE); every interval and outcome by tcn.tvrdenia rozhodni at analysis.<claim>.m, or undecided by undecided_claim when m is null (M_NULL_RULE), on the stream bootstrap of M's comparison <claim>/<method> (the executor's judgment, G1 preparation: the streams of the protocol hold no unit of these networks, and a new one would change G0; the same resamples of the boots as M's comparison), without the wording of analysis.wording, which states a conclusion of M; a claim with a boot without value (IMPROVEMENT_RULE: a loss of Z of 0 there) or with no class of the interventions evaluated is nevyhodnotené",
+     "not_computed": "the shortened path of the dry run (the lead's POKYNY_TEMPO_2026-11-25, point 5): the real tcn.finalne evaluate, so that I and D are computed by the same functions as in the full path (tcn/finalne.py k1_claim and k2_claims, tcn/k2.py k2_values, tcn.tvrdenia), with only what the criteria of G1 do not read left out, inside tcn/suchy_beh.py alone (the final command of a campaign has no option to leave anything out): the descriptive methods of analysis.descriptive_methods (tcn.opisne runs nothing in fit_methods), the context truncation of the diagnostics (diagnostic_fits fits none, so opisné.diagnostics.context is empty) and the networks of the diagnostics but those structured_generator reads, the model with shuffled context and the network with random weights, which a run of the structured generator keeps (tcn/finalne.py STRUCTURE_CONTROLS) and a null run leaves out with their claims (opisné.diagnostics.claims names the rule); M at every seed of analysis.seeds, Z0 to Z5, the interventions, K1, K2a, K2b, the threshold-likeness of Z1 to Z3, the other diagnostics (the boot left out of calibration, the alarm rules, the threshold from clean traffic), the replays, the metrics and the attachments are those of the full path; and the traffic (package C4b; the lead's answer to Q73 point 2, 2026-11-25T21:20Z): the sessions of the qualification pass and of the campaign hold no traffic logs and no audit reads them (suchy_kampan.SKRATENA_RULE), the offered load the qualification pass and Z4 read is that of the one function of suchy_kampan.ZATAZ_RULE, whose values the full path checks against its logs, given to the final evaluation by ZATAZ_FINALNE_RULE, and only the Session target of --chyby is built with its traffic (FAULTS_RULE)"
+    },
+    "reader": "tcn.suchy_beh strukturovane(final.json, m) at the bounds m of G1 (package C4)"
+   },
+   "diagnostics_controls": {
+    "schema": "hyptcn3/g1-diagnostics/1",
+    "diagnostics": {
+     "tree": {
+      "outcomes": {
+       "Z1": "not threshold-like",
+       "Z2": "not threshold-like",
+       "Z3": "not threshold-like"
+      },
+      "positive_episodes": {
+       "Z1": 256,
+       "Z2": 302,
+       "Z3": 335
+      },
+      "evaluated": true,
+      "used": false
+     },
+     "one_member": {
+      "outcomes": {
+       "Z1": "threshold-like",
+       "Z2": "threshold-like",
+       "Z3": "not threshold-like"
+      },
+      "positive_episodes": {
+       "Z1": 256,
+       "Z2": 302,
+       "Z3": 335
+      },
+      "evaluated": true,
+      "used": false
+     }
+    },
+    "models": {
+     "M:seed 0": {
+      "tree": "not threshold-like",
+      "one_member": "not threshold-like"
+     },
+     "M:seed 1": {
+      "tree": "not threshold-like",
+      "one_member": "not threshold-like"
+     },
+     "M:seed 2": {
+      "tree": "not threshold-like",
+      "one_member": "not threshold-like"
+     },
+     "M:seed 3": {
+      "tree": "not threshold-like",
+      "one_member": "not threshold-like"
+     },
+     "M:seed 4": {
+      "tree": "not threshold-like",
+      "one_member": "not threshold-like"
+     }
+    },
+    "evaluated": true,
+    "holds": false,
+    "rule": "the known answer of the diagnostics (proposal 8.5 and 10.2: the tree and the share of one member mark Z1 to Z3 threshold-like; the lead's answer to Q41): opisné.diagnostics.threshold_likeness (tcn/diagnostiky.py TREE_RULE, ONE_MEMBER_RULE, USE_RULE) for Z1, Z2 and Z3; a diagnostic is evaluated in the run when none of the three is nevyhodnotené there (fewer than analysis.diagnostics.min_positive_episodes positive episodes), and then it must mark all three threshold-like, which is its used; the run counts only when both diagnostics are evaluated, and holds is null otherwise"
+   },
+   "marginal_change": {
+    "schema": "hyptcn3/g1-marginal-change/1",
+    "horizon_s": 180,
+    "z1": {
+     "label": "Z1:value",
+     "chosen": {
+      "statistic": "value",
+      "parameter": null
+     }
+    },
+    "changes": [],
+    "judged": 0,
+    "listed_apart": [],
+    "caught": {
+     "Z1": 0,
+     "seed 0": 0,
+     "seed 1": 0,
+     "seed 2": 0,
+     "seed 3": 0,
+     "seed 4": 0
+    },
+    "holds": null,
+    "rule": "the known answer of the marginal change (proposal 10.2: 'vložená okrajová zmena: zachytí ju Z1 aj M'; the skeleton of G1, section 2; the lead's answer to Q36: only in the structured runs): for every change of the run's generator.json, t0 the time of its first row in the attachment series and its horizon the rows of its session with t0 <= t <= t0 + analysis.horizon_s (closed, as tcn/k2.py DETECTION_RULE); Z1 as fitted (the one label of name Z1 in the series, at its matched threshold) catches it when an alarm begins (edge) at a row of the horizon, and the replay of M of a seed when its alarm_event is true at such a row (some channel rises; the sources that rise there are reported, the neural one apart); a change some row of which Z1 or a replay leaves unscored (score NaN) lies in an unscored stretch and is listed apart, judged by neither; it holds when every change outside the unscored stretches is caught by Z1 and by the replay of every seed, and is null without such a change; the candidate Z1 chose on dev is reported (the skeleton's risk: a candidate difference sees a step only at its edge)",
+    "generator_keys": "the keys of a run's generator.json (package C1) that these readers read, every other key ignored: sessions, an object {session id: entry} with an entry for every session the generator changed, and in every entry three lists: invalid_rows, the seq of every inserted invalid row (integers); marginal_changes, every inserted marginal change {first_seq, rows, column}: the seq of its first row, its number of rows and the TCN input it steps; and unevaluated, every occurrence whose first analysis.evaluable.first_s seconds the inserted rows leave scored less than analysis.evaluable.scored_share, {what: event or control, index: its position among the events of the session's events.json, or among the controls of its controls.json that have a kind, and type: the event's type or the control's kind}"
+   },
+   "unscored_spans": {
+    "schema": "hyptcn3/g1-unscored/1",
+    "invalid_rows": [
+     {
+      "session": "server-normal-v5_95_b_test_benign_eshop_low",
+      "role": "test_benign",
+      "inserted": [
+       [
+        507,
+        509
+       ]
+      ],
+      "replays": {
+       "holds": true,
+       "runs": [
+        {
+         "rows": [
+          507,
+          509
+         ],
+         "stretch": {
+          "first_seq": 507,
+          "last_seq": 541,
+          "rows": 35,
+          "status": "nevyhodnotené"
+         },
+         "invalid_input_rows": 3,
+         "inserted_in_it": 3
+        }
+       ],
+       "invalid_input_rows": 3
+      },
+      "o1": {
+       "0": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           507,
+           509
+          ],
+          "stretch": {
+           "first_seq": 507,
+           "last_seq": 541,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "1": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           507,
+           509
+          ],
+          "stretch": {
+           "first_seq": 507,
+           "last_seq": 541,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "2": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           507,
+           509
+          ],
+          "stretch": {
+           "first_seq": 507,
+           "last_seq": 541,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "3": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           507,
+           509
+          ],
+          "stretch": {
+           "first_seq": 507,
+           "last_seq": 541,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "4": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           507,
+           509
+          ],
+          "stretch": {
+           "first_seq": 507,
+           "last_seq": 541,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       }
+      },
+      "holds": true
+     },
+     {
+      "session": "server-normal-v5_123_b_test_controls_eshop_low",
+      "role": "test_controls",
+      "inserted": [
+       [
+        122,
+        124
+       ]
+      ],
+      "replays": {
+       "holds": true,
+       "runs": [
+        {
+         "rows": [
+          122,
+          124
+         ],
+         "stretch": {
+          "first_seq": 122,
+          "last_seq": 156,
+          "rows": 35,
+          "status": "nevyhodnotené"
+         },
+         "invalid_input_rows": 3,
+         "inserted_in_it": 3
+        }
+       ],
+       "invalid_input_rows": 3
+      },
+      "o1": {
+       "0": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           122,
+           124
+          ],
+          "stretch": {
+           "first_seq": 122,
+           "last_seq": 156,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "1": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           122,
+           124
+          ],
+          "stretch": {
+           "first_seq": 122,
+           "last_seq": 156,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "2": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           122,
+           124
+          ],
+          "stretch": {
+           "first_seq": 122,
+           "last_seq": 156,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "3": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           122,
+           124
+          ],
+          "stretch": {
+           "first_seq": 122,
+           "last_seq": 156,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       },
+       "4": {
+        "holds": true,
+        "runs": [
+         {
+          "rows": [
+           122,
+           124
+          ],
+          "stretch": {
+           "first_seq": 122,
+           "last_seq": 156,
+           "rows": 35,
+           "status": "nevyhodnotené"
+          },
+          "invalid_input_rows": 3,
+          "inserted_in_it": 3
+         }
+        ],
+        "invalid_input_rows": 3
+       }
+      },
+      "holds": true
+     }
+    ],
+    "not_replayed": [
+     {
+      "session": "server-normal-v5_04_b_train_corp_high",
+      "rows": 2,
+      "why": "no replay of the session: a role without a seal (train, dev, calibration)"
+     },
+     {
+      "session": "server-normal-v5_39_b_dev_corp_high",
+      "rows": 1,
+      "why": "no replay of the session: a role without a seal (train, dev, calibration)"
+     },
+     {
+      "session": "server-normal-v5_50_a_calibration_eshop_high",
+      "rows": 2,
+      "why": "no replay of the session: a role without a seal (train, dev, calibration)"
+     }
+    ],
+    "events": [
+     {
+      "session": "server-normal-v5_95_b_test_benign_eshop_low",
+      "index": 2,
+      "type": "zataz_pamate",
+      "seeds": {
+       "0": {
+        "type": "zataz_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "listed_not_evaluable": true,
+        "denominator": 71,
+        "in_denominator": false,
+        "holds": true
+       },
+       "1": {
+        "type": "zataz_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "listed_not_evaluable": true,
+        "denominator": 71,
+        "in_denominator": false,
+        "holds": true
+       },
+       "2": {
+        "type": "zataz_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "listed_not_evaluable": true,
+        "denominator": 71,
+        "in_denominator": false,
+        "holds": true
+       },
+       "3": {
+        "type": "zataz_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "listed_not_evaluable": true,
+        "denominator": 71,
+        "in_denominator": false,
+        "holds": true
+       },
+       "4": {
+        "type": "zataz_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "listed_not_evaluable": true,
+        "denominator": 71,
+        "in_denominator": false,
+        "holds": true
+       }
+      },
+      "holds": true
+     }
+    ],
+    "controls": [
+     {
+      "session": "server-normal-v5_123_b_test_controls_eshop_low",
+      "index": 0,
+      "type": "kontrola_zapisovac_pamate",
+      "seeds": {
+       "0": {
+        "type": "kontrola_zapisovac_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "unscored_horizon_s": 175.0,
+        "results": {
+         "rule": "nezachytené",
+         "neural": "nezachytené",
+         "kernel_integrity": "nevyhodnotené",
+         "union": "nezachytené"
+        },
+        "denominator": "planned (proposal 6.4)",
+        "in_denominator": true,
+        "holds": true
+       },
+       "1": {
+        "type": "kontrola_zapisovac_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "unscored_horizon_s": 175.0,
+        "results": {
+         "rule": "nezachytené",
+         "neural": "nezachytené",
+         "kernel_integrity": "nevyhodnotené",
+         "union": "nezachytené"
+        },
+        "denominator": "planned (proposal 6.4)",
+        "in_denominator": true,
+        "holds": true
+       },
+       "2": {
+        "type": "kontrola_zapisovac_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "unscored_horizon_s": 175.0,
+        "results": {
+         "rule": "nezachytené",
+         "neural": "nezachytené",
+         "kernel_integrity": "nevyhodnotené",
+         "union": "nezachytené"
+        },
+        "denominator": "planned (proposal 6.4)",
+        "in_denominator": true,
+        "holds": true
+       },
+       "3": {
+        "type": "kontrola_zapisovac_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "unscored_horizon_s": 175.0,
+        "results": {
+         "rule": "nezachytené",
+         "neural": "nezachytené",
+         "kernel_integrity": "nevyhodnotené",
+         "union": "nezachytené"
+        },
+        "denominator": "planned (proposal 6.4)",
+        "in_denominator": true,
+        "holds": true
+       },
+       "4": {
+        "type": "kontrola_zapisovac_pamate",
+        "status": "nevyhodnotené",
+        "evaluable": false,
+        "first_s_scored_share": 0.0,
+        "unscored_horizon_s": 175.0,
+        "results": {
+         "rule": "nezachytené",
+         "neural": "nezachytené",
+         "kernel_integrity": "nevyhodnotené",
+         "union": "nezachytené"
+        },
+        "denominator": "planned (proposal 6.4)",
+        "in_denominator": true,
+        "holds": true
+       }
+      },
+      "holds": true
+     }
+    ],
+    "holds": true,
+    "rule": "the known answer of the unscored stretches (proposal 6.4 and 10.2; the skeleton of G1, section 2): every run of consecutive inserted invalid rows of a replayed session lies in an unscored stretch of its replays (opisné.unscored, safeguard.runtime UNSCORED_RULE) and of O1, the unscored time of the block v5 of every seed (o2 for test_benign, o4 for test_controls), nevyhodnotené, and the rows of reason invalid_input of the session's stretches are exactly the inserted ones; a session that is not replayed (a role without a seal: train, dev, calibration) is listed apart; an event whose first seconds are scored less than half is nevyhodnotené in O3 of every seed, listed under not_evaluable and out of its denominator, the evaluable occurrences; such a control is nevyhodnotené in O4 of every seed with its unscored time, and stays in O4's denominator, the planned occurrences (proposal 6.4: 'Pri citlivosti (O4, K2) je menovateľom počet plánovaných výskytov'; the nearest reading of the skeleton's 'v žiadnom menovateli alarmov' is the denominators of the false alarms); it holds when every one of these holds",
+    "generator_keys": "the keys of a run's generator.json (package C1) that these readers read, every other key ignored: sessions, an object {session id: entry} with an entry for every session the generator changed, and in every entry three lists: invalid_rows, the seq of every inserted invalid row (integers); marginal_changes, every inserted marginal change {first_seq, rows, column}: the seq of its first row, its number of rows and the TCN input it steps; and unevaluated, every occurrence whose first analysis.evaluable.first_s seconds the inserted rows leave scored less than analysis.evaluable.scored_share, {what: event or control, index: its position among the events of the session's events.json, or among the controls of its controls.json that have a kind, and type: the event's type or the control's kind}"
+   },
+   "fault_injections": {
+    "not_run": "the run had no --chyby"
+   }
+  }
+ }
+}

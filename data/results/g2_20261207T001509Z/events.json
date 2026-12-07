@@ -1,0 +1,4639 @@
+{
+ "schema": "hyptcn3/g2-events-table/1",
+ "commit": "ca5b6f23bca606e372312906958ce552acedf7bf",
+ "commit_dirty": true,
+ "date": "2026-12-06T13:48:37+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode events reads saved session files, audit records and the records of the G2 driver; no VM is contacted and no RAM image is opened",
+ "command": "scripts/campaign_report.py events /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2 --protocol config/collection-v5.json --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/events.json",
+ "n": 57,
+ "values": {
+  "stage": "G2",
+  "criterion": "event_effects",
+  "protocol": {
+   "path": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+   "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55",
+   "binding_G0": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+   "binding_rule": "gates.stage_sha256 of stage G0 (the hash a record of G0 binds): the protocol without the paths determined_at gives G1 and later stages",
+   "vms": [
+    "a",
+    "b"
+   ],
+   "interval_s": 5
+  },
+  "types": [
+   "naprazdno",
+   "restart_databazy",
+   "udrzba_zaloha",
+   "zamok_tabulky",
+   "zataz_pamate",
+   "zla_konfiguracia_sluzby"
+  ],
+  "needed": 19,
+  "needed_per_vm": 8,
+  "sessions": [
+   {
+    "session_id": "g2-a-e01-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e01-1.json",
+     "sha256": "bdd1ed5055bb14a630e9cf172d4af8f8bed61a9da43e4a4465b670fae4f3aae2"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/session.json",
+      "sha256": "710689b78ab38cd676b20b2386226697aaabce44a5b043ac6b7177bb6b9971b3"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/protocol.json",
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e01-1.json",
+      "sha256": "bdd1ed5055bb14a630e9cf172d4af8f8bed61a9da43e4a4465b670fae4f3aae2"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/audit_20261201T094834709537Z.json",
+      "sha256": "627918b38e7e491b77f8cae585842153548fe89a673c2870288a5698c68dbf5e"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/events.json",
+      "sha256": "bb56d79abff887b84cb992b663b4ea462b76b07ac52f12a6ba609d6f4b236655"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/audit_20261201T094834709537Z.json",
+     "sha256": "627918b38e7e491b77f8cae585842153548fe89a673c2870288a5698c68dbf5e",
+     "accepted": false,
+     "reasons": [
+      "incomplete model inputs under behavioral-inputs-v1",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "score coverage below design gate 0.773611"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e03-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e03-1.json",
+     "sha256": "580ce57884bdb3921a9b2a91e8b3c4e48526f2f430d53d2d2806899ca27d7687"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/session.json",
+      "sha256": "48ab3d189ec791ab23107bb60390caa98b376d39522214d3c1cd8034cf5f06c0"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/protocol.json",
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e03-1.json",
+      "sha256": "580ce57884bdb3921a9b2a91e8b3c4e48526f2f430d53d2d2806899ca27d7687"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/audit_20261201T173139693425Z.json",
+      "sha256": "35a4a9e925dec861a357cdcad80bfa6bb82038c133914d2e34b0a9b7f514fa18"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/events.json",
+      "sha256": "91058422fef08040f432df94d763798d3f9b82b2f2819ffec5665811749f2c4a"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/traffic_requests.jsonl",
+      "sha256": "5f253b38a31bba8b86ae44482c5d68800b2bfbfb7a8e634c4e904e4907c8f29d"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/guest/journal_segment.json",
+      "sha256": "ec95cc24d2912bc3e3f6ad29b57714776fc31ac5de15dc8c6f143fc4750d2be8"
+     },
+     {
+      "name": "guest/g2-a-e03-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/guest/g2-a-e03-1-journal-journal.txt.gz",
+      "sha256": "48ce3eb0bed0d330c0866a2d024a0ca141fe93ed2d85a6fea294164d14375e6f"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/guest/session_segment.json",
+      "sha256": "eb62284f43a6280ae0e8f03bf7acb77042504584002b0570aaa417b680485115"
+     },
+     {
+      "name": "guest/g2-a-e03-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/guest/g2-a-e03-1-nginx-error.log.gz",
+      "sha256": "38e366f3c5071cee42ba48d92cab62b7d72d597d650e88743247f218c0ea07c5"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/audit_20261201T173139693425Z.json",
+     "sha256": "35a4a9e925dec861a357cdcad80bfa6bb82038c133914d2e34b0a9b7f514fa18",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: nginx_request_count:90855d39247d-u137700-0005:0",
+      "logs: request_failed:90855d39247d-u137700-0005",
+      "logs: service_request_count:90855d39247d-u137700-0005"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e05-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e05-1.json",
+     "sha256": "6fbff39ec2d8ab65efe28991894df237702f1cbfedc344d5ed6b4c353c667f2a"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/session.json",
+      "sha256": "90c404df2c7851d691a3492cbb51c9e0b5971b98bb2975457942b1e52f917466"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/protocol.json",
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e05-1.json",
+      "sha256": "6fbff39ec2d8ab65efe28991894df237702f1cbfedc344d5ed6b4c353c667f2a"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json",
+      "sha256": "2ae19df9d0499ba5a0b8d615ac9b252067fecde115cdf4d79675df2a245c1165"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/events.json",
+      "sha256": "4a462c7924390530e52ea5b06507c0f7695ea78d04f7d82da1e2294d26316692"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/traffic_requests.jsonl",
+      "sha256": "f137ae78748e041eb3729e30b067d89f3dc95137bd13444e22ecf851ea46a105"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/guest/journal_segment.json",
+      "sha256": "c947a8db527b84c3f1a943891e25c36f95d54442b258b0fb59a01e0de18d0d3c"
+     },
+     {
+      "name": "guest/g2-a-e05-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/guest/g2-a-e05-1-journal-journal.txt.gz",
+      "sha256": "d7327ad8295f965d9d324942cd88f8a0a7395a9a579f68ce7306dd28db49c0b3"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/guest/session_segment.json",
+      "sha256": "c62f859f5d43c69fa8b93e24ed87827b82dcd7c1fcf8e2708054837647b34766"
+     },
+     {
+      "name": "guest/g2-a-e05-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/guest/g2-a-e05-1-nginx-error.log.gz",
+      "sha256": "dfeb64362d2a667a7380f2040be785a656da723e71caee760a1b704cf4097bbb"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json",
+     "sha256": "2ae19df9d0499ba5a0b8d615ac9b252067fecde115cdf4d79675df2a245c1165",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF."
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e07-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e07-1.json",
+     "sha256": "0567371365a14b13596ac7ed37ff4fb03450eec56392979634660d261578b16a"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/session.json",
+      "sha256": "c3534db5e8fec589ba172191dfc3da662060a0bea5f9f8bd89e9ba04fc0b4bdd"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/protocol.json",
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e07-1.json",
+      "sha256": "0567371365a14b13596ac7ed37ff4fb03450eec56392979634660d261578b16a"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/audit_20261201T143120120757Z.json",
+      "sha256": "96011cbc4dd9e537f7eb2abfe406db965ff46c3c0f9a11a948239654ddbeeb16"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/events.json",
+      "sha256": "4fe02cc5ae60c2c6d03b07cfb19f4e4419f5f546d1965ec61a17435e00d70192"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/traffic_requests.jsonl",
+      "sha256": "3bd7aaedbf1146067757959e7b8dab1cac1f2d9ccfc266eaeb417ab965797fab"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/guest/journal_segment.json",
+      "sha256": "09d2951d759f9e2bc85b0ca714465abe86887d9266553e78af140f1bd269f589"
+     },
+     {
+      "name": "guest/g2-a-e07-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/guest/g2-a-e07-1-journal-journal.txt.gz",
+      "sha256": "b8661a8ef362baf093116a1fa67cf3fa377d9c7842e9926c7c4f702434a96bd9"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/guest/session_segment.json",
+      "sha256": "f41dbfb525f631ab466cf4c936ab56349ded647e0ad0d2a2559b9b8e7ca465ae"
+     },
+     {
+      "name": "guest/g2-a-e07-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/guest/g2-a-e07-1-nginx-error.log.gz",
+      "sha256": "28e7cfae4a204b4add3adddcbc3b8f72aa6008d196416684ff46f11d247d06d5"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/audit_20261201T143120120757Z.json",
+     "sha256": "96011cbc4dd9e537f7eb2abfe406db965ff46c3c0f9a11a948239654ddbeeb16",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF."
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e02-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e02-1.json",
+     "sha256": "280857985f44803e01f1b35eb3a5b3a864145bb0e01bbb5f1560b77be30eb592"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/session.json",
+      "sha256": "01ecdd5520603e001fa45a5a96909c92029f7e02614f63a79497f7a509a0d33e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/protocol.json",
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e02-1.json",
+      "sha256": "280857985f44803e01f1b35eb3a5b3a864145bb0e01bbb5f1560b77be30eb592"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/audit_20261201T131255899527Z.json",
+      "sha256": "91d72fbe55f837413515d6ea387135c0a4d88890da61d25f401a0dff7a65ec59"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/events.json",
+      "sha256": "65a1660cc2a685f44bce845fdc5ae5ecd6fc59ff8c1ddb5b614fb288d243f4cd"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/traffic_requests.jsonl",
+      "sha256": "24628ae6475a4d281c392383b2c6c0c7471e0f8e685a26d8de615fd2493c212b"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/guest/journal_segment.json",
+      "sha256": "b49fc6ce84c03d083237058aa25c2b3ebb6b01485328493e3706f6e8f80966c1"
+     },
+     {
+      "name": "guest/g2-b-e02-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/guest/g2-b-e02-1-journal-journal.txt.gz",
+      "sha256": "b852606ba2db9060a3bf921ee0d395a3d3f9982612251c5d4170930d0e914dd4"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/guest/session_segment.json",
+      "sha256": "0f757aeece71c040f63e5a5c61b30e3f7b73a3d591ea438497cff1e3fe5bb431"
+     },
+     {
+      "name": "guest/g2-b-e02-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/guest/g2-b-e02-1-nginx-error.log.gz",
+      "sha256": "7e795d737a7b2efb9e1597244fca58b6f57d10321bc3e7c749252e949b5cc1e6"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/audit_20261201T131255899527Z.json",
+     "sha256": "91d72fbe55f837413515d6ea387135c0a4d88890da61d25f401a0dff7a65ec59",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (755.54 MiB)",
+      "logs: nginx_request_count:a0715461662c-u76642-0003:0"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e04-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e04-1.json",
+     "sha256": "a5134492aa82015f5e3212fa4577893b08271fd4ba5d9b0d9cb49be9f1af7871"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/session.json",
+      "sha256": "b76dad70721f99886150e9b23247edc68a4650be971b680905ac9a9a33538ad0"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/protocol.json",
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e04-1.json",
+      "sha256": "a5134492aa82015f5e3212fa4577893b08271fd4ba5d9b0d9cb49be9f1af7871"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/audit_20261201T163956023630Z.json",
+      "sha256": "b55e51e1ef198c31965b80b4817bbc747112ed70717c7dfb90316c528ad62d92"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/events.json",
+      "sha256": "2ec51fe46f090d7dea21a48cc65cc71b75dfa66827ccb4e5ff865d4229d443fd"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/traffic_requests.jsonl",
+      "sha256": "7fc9b788509c4cd929380c94496e90215c970df4c755ff57bc19e3aa97082c95"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/guest/journal_segment.json",
+      "sha256": "3a6273b9090b20905537acfdaf364e6d0c5a340bf30d472991fb1add46b06fb2"
+     },
+     {
+      "name": "guest/g2-b-e04-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/guest/g2-b-e04-1-journal-journal.txt.gz",
+      "sha256": "d03b44bb6ea8d6f81f7500af6851047216ae523eef757b98927808e5021d4833"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/guest/session_segment.json",
+      "sha256": "3cad1f20baf429a6822c95a40f118e07b173920fb3820efcacb2e3523b12d74d"
+     },
+     {
+      "name": "guest/g2-b-e04-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/guest/g2-b-e04-1-nginx-error.log.gz",
+      "sha256": "6814801d80b73dc37e3c45a92225629b7f3ede20a73e82b321eaab41ea121543"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/audit_20261201T163956023630Z.json",
+     "sha256": "b55e51e1ef198c31965b80b4817bbc747112ed70717c7dfb90316c528ad62d92",
+     "accepted": false,
+     "reasons": [
+      "incomplete model inputs under behavioral-inputs-v1",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=0 trva 34 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (262.66 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 34 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (585.21 MiB)",
+      "score coverage below design gate 0.773611"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e06-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e06-1.json",
+     "sha256": "697b8d0fe51773fe71c64cfca76e988f9e6aaa0b71d47c92298286f7559d0c5a"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/session.json",
+      "sha256": "50f1929205a7ff20159525a1eec7acf296c0d59ce2d5a0fda596b6dc9bf94f80"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/protocol.json",
+      "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e06-1.json",
+      "sha256": "697b8d0fe51773fe71c64cfca76e988f9e6aaa0b71d47c92298286f7559d0c5a"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/audit_20261201T185232314774Z.json",
+      "sha256": "2dbc7170d902ccb60ef988c56522ed25862ffcef9fa033db7e7d724ffa997bc5"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/events.json",
+      "sha256": "dbc19f9f428abe0a6c13db51a950911feba4ce502519c884b3faeb3bfa13a8d3"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/traffic_requests.jsonl",
+      "sha256": "f4234481e8305e9a6f14d1a0012b9145a99a9c8fc37d39324564ebc2a4f84de1"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/guest/journal_segment.json",
+      "sha256": "9c7c59aa37e5e7ce8d895ffa4e7a0cc24b371deaa53074cd41be7901c9239e11"
+     },
+     {
+      "name": "guest/g2-b-e06-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/guest/g2-b-e06-1-journal-journal.txt.gz",
+      "sha256": "c1f2d3d98fa34cf6b9cdc1f2135ca9bfe04051fd30985a32818fbb5428b3c46b"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/guest/session_segment.json",
+      "sha256": "13a76db8f1f1828c88e21e9cb9e5a277a6e1eae27ecbcdeb165b9d1f5d6ef49d"
+     },
+     {
+      "name": "guest/g2-b-e06-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/guest/g2-b-e06-1-nginx-error.log.gz",
+      "sha256": "b9e558aaff3a9a918de1c2954244c824a258bc170f300167438a5a4af96a4819"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/audit_20261201T185232314774Z.json",
+     "sha256": "2dbc7170d902ccb60ef988c56522ed25862ffcef9fa033db7e7d724ffa997bc5",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF."
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e09-2",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-2.json",
+     "sha256": "2f64af82a95d63ad5217fe7bbf840ba83abc92f4ecc7525708320f9b7a37cd62"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2/session.json",
+      "sha256": "b2905939ea0a2e6838b83c8f6cc52b3fc86bec6638d36715953bd7bd8ee272b1"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-2.json",
+      "sha256": "2f64af82a95d63ad5217fe7bbf840ba83abc92f4ecc7525708320f9b7a37cd62"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2/audit_20261204T161619072542Z.json",
+      "sha256": "1f1e2956de8514a60bb76443af0c86f1295a9f57671d4fdced0722e549bfa7b5"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2/events.json",
+      "sha256": "5b94b6e0d129947bb43fe3eec4112a9aa137dff90c4a38987a7c4a950050a014"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2/audit_20261204T161619072542Z.json",
+     "sha256": "1f1e2956de8514a60bb76443af0c86f1295a9f57671d4fdced0722e549bfa7b5",
+     "accepted": false,
+     "reasons": [
+      "collector cycle time above the audit bound",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "periodic flagged rows"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e11-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-1.json",
+     "sha256": "4474a864e65b45b9e8f40848f9d1b93cfbf48754a2da7ebc89fec5c2859be23f"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/session.json",
+      "sha256": "48a44f0573b996191ccc240aa74da626a59a98013b0c1d442f29cb46bbea713c"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-1.json",
+      "sha256": "4474a864e65b45b9e8f40848f9d1b93cfbf48754a2da7ebc89fec5c2859be23f"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/audit_20261204T185715468875Z.json",
+      "sha256": "9fc6e08d9aab347d4c063008484a6a918ad6307bc754a23fde0a26b63bef1fd1"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/events.json",
+      "sha256": "3a6ed7a8034946df94965a88e6972c024bbc836092df8c962259196c854f261c"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/traffic_requests.jsonl",
+      "sha256": "ecbffb710bc961c5af12fbaae8f9a96f7a34be2ac259ef220aa5236b5a7432ef"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/guest/journal_segment.json",
+      "sha256": "b76dc18583f13b1fd1287fbe1e14aa218afa28eca55684d60511352772c969a6"
+     },
+     {
+      "name": "guest/g2-a-e11-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/guest/g2-a-e11-1-journal-journal.txt.gz",
+      "sha256": "a50237d11ac8a398c3f9e612d87f68148b5c617212ee3f37f042ca3fbb61d47a"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/guest/session_segment.json",
+      "sha256": "092f7adbe9c40e23003d77872d0fb4959033c6d2bbe8ec98a7bcb5a055a0a861"
+     },
+     {
+      "name": "guest/g2-a-e11-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/guest/g2-a-e11-1-nginx-error.log.gz",
+      "sha256": "4ea9a1cf794773d16dc8e05c0cf76054104966b956ce10a372c1e0237cfd42c3"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/audit_20261204T185715468875Z.json",
+     "sha256": "9fc6e08d9aab347d4c063008484a6a918ad6307bc754a23fde0a26b63bef1fd1",
+     "accepted": false,
+     "reasons": [
+      "incomplete model inputs under behavioral-inputs-v1",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: nginx_mismatch:c4d459e7ec04-u11387-0004",
+      "logs: nginx_mismatch:c4d459e7ec04-u14185-0000",
+      "logs: nginx_mismatch:c4d459e7ec04-u14200-0000",
+      "logs: nginx_mismatch:c4d459e7ec04-u14233-0000",
+      "logs: nginx_mismatch:c4d459e7ec04-u14234-0000",
+      "logs: nginx_mismatch:c4d459e7ec04-u14244-0000",
+      "logs: nginx_mismatch:c4d459e7ec04-u6578-0013",
+      "logs: nginx_mismatch:c4d459e7ec04-u9270-0007",
+      "logs: request_failed:c4d459e7ec04-u11387-0004",
+      "logs: request_failed:c4d459e7ec04-u14185-0000",
+      "logs: request_failed:c4d459e7ec04-u14200-0000",
+      "logs: request_failed:c4d459e7ec04-u14233-0000",
+      "logs: request_failed:c4d459e7ec04-u14234-0000",
+      "logs: request_failed:c4d459e7ec04-u14244-0000",
+      "logs: request_failed:c4d459e7ec04-u6578-0013",
+      "logs: request_failed:c4d459e7ec04-u6578-0014",
+      "logs: request_failed:c4d459e7ec04-u6578-0015",
+      "logs: request_failed:c4d459e7ec04-u9270-0007",
+      "logs: request_failed:more:2",
+      "logs: service_request_count:c4d459e7ec04-u11387-0004",
+      "logs: service_request_count:c4d459e7ec04-u6578-0013",
+      "logs: service_request_count:c4d459e7ec04-u9270-0007",
+      "score coverage below design gate 0.773611"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e13-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-1.json",
+     "sha256": "56ff21cdaf8f346d00bc2e7d7043139d511ddb3598ccd23010b89b08744ffcef"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1/session.json",
+      "sha256": "7732dc33a3d5ef82b1f67a8941e430080751a55d3bcbd6fae04bc0fd7238041e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-1.json",
+      "sha256": "56ff21cdaf8f346d00bc2e7d7043139d511ddb3598ccd23010b89b08744ffcef"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1/audit_20261204T221032152819Z.json",
+      "sha256": "8cafa58f9518b8226fc32938f5c6747260201e0fb62b2c413009ed2e4f0c0e7c"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1/events.json",
+      "sha256": "1aec058219c19ecb4a800524561dcc7a4d871e5e816d9f5e1aef43057e4c1afe"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1/audit_20261204T221032152819Z.json",
+     "sha256": "8cafa58f9518b8226fc32938f5c6747260201e0fb62b2c413009ed2e4f0c0e7c",
+     "accepted": false,
+     "reasons": [
+      "collector cycle time above the audit bound",
+      "incomplete model inputs under behavioral-inputs-v1",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "score coverage below design gate 0.773611"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e08-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-1.json",
+     "sha256": "f404d911fc5df00296c9914cf1bedc829299a80187f1e965f6191c5d62a8639e"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1/session.json",
+      "sha256": "6b630bc581ff6cfab8c68bced40c05f7d608be4e03c07bc055e975b25fd98fc6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-1.json",
+      "sha256": "f404d911fc5df00296c9914cf1bedc829299a80187f1e965f6191c5d62a8639e"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1/audit_20261205T011109110876Z.json",
+      "sha256": "5f03af73094599ee1c9651a82dacb86d21c13cb9f49a378c0a47e151bffe45a9"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1/events.json",
+      "sha256": "fa5dcd086edaf99f4dd5905eef8524a9bbe65163810353e33899527816be784f"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1/audit_20261205T011109110876Z.json",
+     "sha256": "5f03af73094599ee1c9651a82dacb86d21c13cb9f49a378c0a47e151bffe45a9",
+     "accepted": false,
+     "reasons": [
+      "collector cycle time above the audit bound",
+      "incomplete model inputs under behavioral-inputs-v1",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "score coverage below design gate 0.773611"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e10-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-1.json",
+     "sha256": "b939db5cefef3f1308ab83f294c4e10f9816a78c5a5c87c24914031df6bd4134"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1/session.json",
+      "sha256": "82bcce412dc5da0a85163e5b8d630d9df2fff8f09d3a00062c4707ef8633c7d6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-1.json",
+      "sha256": "b939db5cefef3f1308ab83f294c4e10f9816a78c5a5c87c24914031df6bd4134"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1/audit_20261205T033937127077Z.json",
+      "sha256": "07a2f2abc964c2204035ee4ad62dc9fc01276f32bf4edba9c8d184617e70977f"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1/events.json",
+      "sha256": "8d5f3f10b54964a126437659260320ea629aeb33c4459edb94e180508dc86028"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1/audit_20261205T033937127077Z.json",
+     "sha256": "07a2f2abc964c2204035ee4ad62dc9fc01276f32bf4edba9c8d184617e70977f",
+     "accepted": false,
+     "reasons": [
+      "collector cycle time above the audit bound",
+      "incomplete model inputs under behavioral-inputs-v1",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (548.01 MiB)",
+      "score coverage below design gate 0.773611"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e12-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-1.json",
+     "sha256": "365e966d367deff01439d8cb09bb3e2cfbc2bbd2410918ca191bb7e50986d71e"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/session.json",
+      "sha256": "dc66bfa0cd6f836cc452a30159e9c5d4908b7771050bd8b3a7557fd92c4206a6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-1.json",
+      "sha256": "365e966d367deff01439d8cb09bb3e2cfbc2bbd2410918ca191bb7e50986d71e"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/audit_20261205T080215503715Z.json",
+      "sha256": "23f21ce406f3c83feeccac7a127029035e5a502b42433dc543deabd93376aec4"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/events.json",
+      "sha256": "8be92b6c8babac5dc890033d1e214e2060a3530873f9563c6c3fecd113ec0e12"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/traffic_requests.jsonl",
+      "sha256": "ea6ffa7d4dd266e139b758d56dfba8b6d2ddbd9c571a9acb5f02459054f36e77"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/guest/journal_segment.json",
+      "sha256": "1041a8b939e63fda8d6a2d48407e748e4b50e9c09e5f742a7359e15a6ce21bea"
+     },
+     {
+      "name": "guest/g2-b-e12-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/guest/g2-b-e12-1-journal-journal.txt.gz",
+      "sha256": "dbb12adca3032c6e2faf9125b020187b904eea0b28d70765ff4d6e3480ed1659"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/guest/session_segment.json",
+      "sha256": "a5c4426bf81a2cda40134ce1fbf1e3cd6268f27be12f1db7399eb50eeb0480ae"
+     },
+     {
+      "name": "guest/g2-b-e12-1-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/guest/g2-b-e12-1-nginx-error.log.gz",
+      "sha256": "f5a5c6896e3167fe61e446bf1c6aad1b71a5fa2070b251ba9fbc72f972ddfb28"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/audit_20261205T080215503715Z.json",
+     "sha256": "23f21ce406f3c83feeccac7a127029035e5a502b42433dc543deabd93376aec4",
+     "accepted": false,
+     "reasons": [
+      "incomplete model inputs under behavioral-inputs-v1",
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "score coverage below design gate 0.773611"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e09-3",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-3.json",
+     "sha256": "e444edc1db40238c5f20e2a0fe08227e46ec800c46cc8e5d391f28ece346bca9"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/session.json",
+      "sha256": "7ca684b079c6be36c497b11fae7c77cfd757926be54fdafa162761cbfd0d91d3"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-3.json",
+      "sha256": "e444edc1db40238c5f20e2a0fe08227e46ec800c46cc8e5d391f28ece346bca9"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/audit_20261205T164205282657Z.json",
+      "sha256": "38f5c1e0a2d6ab0fa9d6b9f5c2fcbeba8a12388ed6360f5f913b5c92a8238eb6"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/events.json",
+      "sha256": "c59220f1cec14da950ed680a62b338c99b574b9819deeb760030f672bccd0891"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/audit_20261205T164205282657Z.json",
+     "sha256": "38f5c1e0a2d6ab0fa9d6b9f5c2fcbeba8a12388ed6360f5f913b5c92a8238eb6",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 34 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (550.68 MiB)"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e11-2",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-2.json",
+     "sha256": "d7ccefef03a57cf37d964e8f1f5b9a7db5033e1475f7f6cec4664cb5a62026ca"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/session.json",
+      "sha256": "11818fd7672f97078c4636bac6562f08162fee6f4249093bb4142dc37c49752b"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-2.json",
+      "sha256": "d7ccefef03a57cf37d964e8f1f5b9a7db5033e1475f7f6cec4664cb5a62026ca"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/audit_20261205T201619162140Z.json",
+      "sha256": "522005c488aa32fec1609bc3b862e5287d88cb59a62ce9c49ca6e6eed41f00b1"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/events.json",
+      "sha256": "644675c86631f613d1b4e1e1b06223edbeced3e197d39ababa6d533580ac9583"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/traffic_requests.jsonl",
+      "sha256": "f300101836aad6a21f514abee5a2f0da695e7634d3c9defc11e09159b33bbe6f"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/guest/journal_segment.json",
+      "sha256": "2a567f6e1922a6565d1b869ee3b72e96c520c991155b089cf898a8024777bc47"
+     },
+     {
+      "name": "guest/g2-a-e11-2-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/guest/g2-a-e11-2-journal-journal.txt.gz",
+      "sha256": "62b14fb0c7d1a9a1c8287f3a74fe692e0111f85002d64c5f0c55f6111dccbbf2"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/guest/session_segment.json",
+      "sha256": "01b4f37aad0eaf1b5e8bea1c2b0394291efe1a725119785af7d74c5374fa32c9"
+     },
+     {
+      "name": "guest/g2-a-e11-2-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/guest/g2-a-e11-2-nginx-error.log.gz",
+      "sha256": "39cbe4effcb6923ada44bd6c6b2ac3b259daf2307617880a2f08f569f628150a"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/audit_20261205T201619162140Z.json",
+     "sha256": "522005c488aa32fec1609bc3b862e5287d88cb59a62ce9c49ca6e6eed41f00b1",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=0 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (538.34 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (746.32 MiB)",
+      "logs: monitor:sample_gap_s:2.614"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-a-e13-2",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-2.json",
+     "sha256": "7388c7dfc3ab70ada442d8c0fa70ed87371b83b3c9960491253f0e5bf7a2826e"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/session.json",
+      "sha256": "dfb214ae1d8652916cf6d9b49b37b52d3e643a73e9ca222b5c20d3ff28a5d111"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-2.json",
+      "sha256": "7388c7dfc3ab70ada442d8c0fa70ed87371b83b3c9960491253f0e5bf7a2826e"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/audit_20261206T003248634936Z.json",
+      "sha256": "f96808fb94fac07eac4b3821832b539798bb6d3ecf67d3b887471cb007ccfb8e"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/events.json",
+      "sha256": "91e6804c5ec84586cce6e746d7d8af77a91b61853da9051b115c9322c1b0b083"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/audit_20261206T003248634936Z.json",
+     "sha256": "f96808fb94fac07eac4b3821832b539798bb6d3ecf67d3b887471cb007ccfb8e",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=0 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (369.79 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (560.32 MiB)"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e08-2",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-2.json",
+     "sha256": "fb1f528262c47635aa59e9a918950c6132193a2654812c4fed448f332987be19"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/session.json",
+      "sha256": "d08c7ffac90d43e4bc6fb11df1a5503f21e1e6d68ab77a9584748eb3b77296ef"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-2.json",
+      "sha256": "fb1f528262c47635aa59e9a918950c6132193a2654812c4fed448f332987be19"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/audit_20261205T181656283722Z.json",
+      "sha256": "c55cb3f3087541b28df69d12abf3ff85458c31e2598fe07ebdd0ff345b05e22b"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/events.json",
+      "sha256": "2f4dd0fed5a2bb27ae70302fa97f6139480dc2661781eb9f8ff1505f67c5f6a1"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/audit_20261205T181656283722Z.json",
+     "sha256": "c55cb3f3087541b28df69d12abf3ff85458c31e2598fe07ebdd0ff345b05e22b",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'sidecar' snimky seq=360 trva 1 s, najstarsia snimka vo fronte caka 91 s, fronta 20 snimok (672.79 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=0 trva 34 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (422.08 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (1.23 GiB)"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e10-2",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-2.json",
+     "sha256": "48ac2ad27f32d325624a03927f2f67e7952f3ddf97f6ee697fe482298538cf7b"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2/session.json",
+      "sha256": "ae177d6492d92345809bb2f691c52c55cf39b6ad9eea1cf1899daf5f06afc8e3"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-2.json",
+      "sha256": "48ac2ad27f32d325624a03927f2f67e7952f3ddf97f6ee697fe482298538cf7b"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2/audit_20261205T222624493682Z.json",
+      "sha256": "d9590e742a147e4d4ed8637128bf16bd4ac574921d995813865b5c427d6b28d3"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2/events.json",
+      "sha256": "7316cfa798292ee7e540eef0111565a3afdded9ffe271b82e9a75d31d1c71767"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2/audit_20261205T222624493682Z.json",
+     "sha256": "d9590e742a147e4d4ed8637128bf16bd4ac574921d995813865b5c427d6b28d3",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=0 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (597.63 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (534.84 MiB)",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.377879+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.387962+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.388694+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.405493+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.406210+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.518518+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.622884+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:2026-12-05T20:49:11.624034+0000 hyptcn-lab-b python3[453]: Traceback (most recent call last):",
+      "logs: journal_error_or_loss:more:278",
+      "logs: monitor:sample_gap_s:2.764",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 390#390: *1299707 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 390#390: *1299736 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 390#390: *1299756 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 390#390: *1299805 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 390#390: *1299814 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 391#391: *1299723 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 391#391: *1299746 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 391#391: *1299752 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 391#391: *1299892 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:2026/12/05 20:49:11 [error] 391#391: *1299894 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: _, request: \"",
+      "logs: nginx_error_log_nonempty:more:60",
+      "logs: nginx_mismatch:6f9ab6f99325-u57742-0016",
+      "logs: nginx_mismatch:6f9ab6f99325-u58256-0010",
+      "logs: nginx_mismatch:6f9ab6f99325-u58268-0015",
+      "logs: nginx_mismatch:6f9ab6f99325-u58650-0016",
+      "logs: nginx_mismatch:6f9ab6f99325-u59621-0008",
+      "logs: nginx_mismatch:6f9ab6f99325-u59686-0011",
+      "logs: nginx_mismatch:6f9ab6f99325-u59836-0009",
+      "logs: nginx_mismatch:6f9ab6f99325-u59899-0010",
+      "logs: nginx_mismatch:6f9ab6f99325-u60842-0006",
+      "logs: nginx_mismatch:6f9ab6f99325-u60902-0008",
+      "logs: nginx_mismatch:more:70",
+      "logs: request_failed:6f9ab6f99325-u58009-0011",
+      "logs: request_failed:6f9ab6f99325-u58531-0009",
+      "logs: request_failed:6f9ab6f99325-u58560-0016",
+      "logs: request_failed:6f9ab6f99325-u59144-0016",
+      "logs: request_failed:6f9ab6f99325-u59391-0011",
+      "logs: request_failed:6f9ab6f99325-u59615-0007",
+      "logs: request_failed:6f9ab6f99325-u60618-0008",
+      "logs: request_failed:6f9ab6f99325-u60623-0006",
+      "logs: request_failed:6f9ab6f99325-u60918-0008",
+      "logs: request_failed:6f9ab6f99325-u61013-0009",
+      "logs: request_failed:more:146",
+      "logs: service_request_count:6f9ab6f99325-u58009-0011",
+      "logs: service_request_count:6f9ab6f99325-u58531-0009",
+      "logs: service_request_count:6f9ab6f99325-u58560-0016",
+      "logs: service_request_count:6f9ab6f99325-u59144-0016",
+      "logs: service_request_count:6f9ab6f99325-u59391-0011",
+      "logs: service_request_count:6f9ab6f99325-u59615-0007",
+      "logs: service_request_count:6f9ab6f99325-u60618-0008",
+      "logs: service_request_count:6f9ab6f99325-u60623-0006",
+      "logs: service_request_count:6f9ab6f99325-u60918-0008",
+      "logs: service_request_count:6f9ab6f99325-u61013-0009",
+      "logs: service_request_count:more:139",
+      "logs: traffic_realism:arrival_cv"
+     ]
+    },
+    "occurrences": 3
+   },
+   {
+    "session_id": "g2-b-e12-2",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-2.json",
+     "sha256": "11a552f2dfac89412b4d81e94fd3033cd102e14a4040124297096ea0aa897c95"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/session.json",
+      "sha256": "f882fe4ce7a4d5e7cc40df78d2f02b287298810aeeb38a6051dd674d00c157ee"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/protocol.json",
+      "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-2.json",
+      "sha256": "11a552f2dfac89412b4d81e94fd3033cd102e14a4040124297096ea0aa897c95"
+     },
+     {
+      "name": "audit",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/audit_20261206T021316029998Z.json",
+      "sha256": "64e6aa4fab53bb85fd840f364f6ce48afb027518fb0267fc91a2ee2c734a7300"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/events.json",
+      "sha256": "8a6b706e30b9f97b70a7fd0bdeb15adb8491acea89b9b1f1a03803cca26110ca"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/traffic_requests.jsonl",
+      "sha256": "1473624ee51e5c3ba80656c2c6c3c6444f887df7fff267c70e99dbc4f50ccd0e"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/guest/journal_segment.json",
+      "sha256": "0705fd0323d82631e3774e3340d086b20c4a01e880481ab8c4d44ba95b51ff5f"
+     },
+     {
+      "name": "guest/g2-b-e12-2-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/guest/g2-b-e12-2-journal-journal.txt.gz",
+      "sha256": "fbbb4dfc1357541a13d4e2c875529819b7642a060dc34a841466f69a11fef4ed"
+     },
+     {
+      "name": "guest/session_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/guest/session_segment.json",
+      "sha256": "014caf918d4e75663efdf03b4b0ea981d8471bf94e108531c5053ed820ecbbe6"
+     },
+     {
+      "name": "guest/g2-b-e12-2-nginx-error.log.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/guest/g2-b-e12-2-nginx-error.log.gz",
+      "sha256": "afb7f9797c4bbf9fc23dadf532615f7074a5c2f162c12ff4713f1871f3ae2024"
+     }
+    ],
+    "audit": {
+     "report": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/audit_20261206T021316029998Z.json",
+     "sha256": "64e6aa4fab53bb85fd840f364f6ce48afb027518fb0267fc91a2ee2c734a7300",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:ebpf: 4.00 KiB pamate hosta nie je anonymna (/dev/zero (deleted)) - citanie stranky, ktorej sa host este nedotkol, ju hostitelovi NAOZAJ alokuje",
+      "logs: collector_warning_unlisted:ebpf: pri takejto VM zbieraj radsej konkretne oblasti (capture.regions), nech nenafuknes jej pamat na plnu velkost",
+      "logs: collector_warning_unlisted:libbpf: Error in bpf_create_map_xattr(pages):Invalid argument(-22). Retrying without BTF.",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=360 trva 33 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (246.73 MiB)"
+     ]
+    },
+    "occurrences": 3
+   }
+  ],
+  "occurrences": [
+   {
+    "session": "g2-a-e01-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 413.287,
+     "duration_s": 204.397,
+     "start_phase_s": 3.287,
+     "stop_phase_s": 2.684,
+     "tenths": [
+      6,
+      5
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796115306.353203,
+     "host_started_unix": 1796115306.803532,
+     "host_stop_unix": 1796115511.1579733,
+     "host_stopped_unix": 1796115512.2598474,
+     "host_start_utc": "2026-12-01T08:55:06.353203+00:00",
+     "host_started_utc": "2026-12-01T08:55:06.803532+00:00",
+     "host_stop_utc": "2026-12-01T08:58:31.157973+00:00",
+     "host_stopped_utc": "2026-12-01T08:58:32.259847+00:00"
+    },
+    "window": {
+     "start_unix": 1796115305.353203,
+     "end_unix": 1796115572.259847,
+     "start_utc": "2026-12-01T08:55:05.353203+00:00",
+     "end_utc": "2026-12-01T08:59:32.259847+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.893,
+     "start_s": 0.460203,
+     "start_tenth": 0,
+     "stop_s": 0.264973,
+     "stop_tenth": 0,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e01-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 1151.858,
+     "duration_s": 311.198,
+     "start_phase_s": 1.858,
+     "stop_phase_s": 3.056,
+     "tenths": [
+      3,
+      6
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796116045.2008476,
+     "host_started_unix": 1796116046.1916816,
+     "host_stop_unix": 1796116355.7674642,
+     "host_stopped_unix": 1796116361.4031801,
+     "host_start_utc": "2026-12-01T09:07:25.200848+00:00",
+     "host_started_utc": "2026-12-01T09:07:26.191682+00:00",
+     "host_stop_utc": "2026-12-01T09:12:35.767464+00:00",
+     "host_stopped_utc": "2026-12-01T09:12:41.403180+00:00"
+    },
+    "window": {
+     "start_unix": 1796116044.200848,
+     "end_unix": 1796116421.40318,
+     "start_utc": "2026-12-01T09:07:24.200848+00:00",
+     "end_utc": "2026-12-01T09:13:41.403180+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.893,
+     "start_s": 4.307848,
+     "start_tenth": 8,
+     "stop_s": 4.874464,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e01-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 2695.68,
+     "duration_s": 236.712,
+     "start_phase_s": 0.68,
+     "stop_phase_s": 2.392,
+     "tenths": [
+      1,
+      4
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796117589.070871,
+     "host_started_unix": 1796117590.4976778,
+     "host_stop_unix": 1796117825.9087408,
+     "host_stopped_unix": 1796117827.9683824,
+     "host_start_utc": "2026-12-01T09:33:09.070871+00:00",
+     "host_started_utc": "2026-12-01T09:33:10.497678+00:00",
+     "host_stop_utc": "2026-12-01T09:37:05.908741+00:00",
+     "host_stopped_utc": "2026-12-01T09:37:07.968382+00:00"
+    },
+    "window": {
+     "start_unix": 1796117588.070871,
+     "end_unix": 1796117887.968382,
+     "start_utc": "2026-12-01T09:33:08.070871+00:00",
+     "end_utc": "2026-12-01T09:38:07.968382+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.893,
+     "start_s": 3.177871,
+     "start_tenth": 6,
+     "stop_s": 0.015741,
+     "stop_tenth": 0,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e03-1",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "restart_databazy",
+    "class": "restart_sluzby",
+    "planned": {
+     "start_s": 563.597,
+     "duration_s": 211.186,
+     "start_phase_s": 3.597,
+     "stop_phase_s": 4.783,
+     "tenths": [
+      7,
+      9
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796140131.1008375,
+     "host_started_unix": 1796140135.6269655,
+     "host_stop_unix": 1796140343.0918078,
+     "host_stopped_unix": 1796140345.0443387,
+     "host_start_utc": "2026-12-01T15:48:51.100837+00:00",
+     "host_started_utc": "2026-12-01T15:48:55.626966+00:00",
+     "host_stop_utc": "2026-12-01T15:52:23.091808+00:00",
+     "host_stopped_utc": "2026-12-01T15:52:25.044339+00:00"
+    },
+    "window": {
+     "start_unix": 1796140130.100837,
+     "end_unix": 1796140405.044339,
+     "start_utc": "2026-12-01T15:48:50.100837+00:00",
+     "end_utc": "2026-12-01T15:53:25.044339+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.639999,
+     "start_s": 0.460839,
+     "start_tenth": 0,
+     "stop_s": 2.451809,
+     "stop_tenth": 4,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the main PID of postgresql@15-main differs from the one before start"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e03-1",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 1646.444,
+     "duration_s": 303.834,
+     "start_phase_s": 1.444,
+     "stop_phase_s": 0.278,
+     "tenths": [
+      2,
+      0
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796141214.6730685,
+     "host_started_unix": 1796141215.161199,
+     "host_stop_unix": 1796141518.5026765,
+     "host_stopped_unix": 1796141522.2573369,
+     "host_start_utc": "2026-12-01T16:06:54.673069+00:00",
+     "host_started_utc": "2026-12-01T16:06:55.161199+00:00",
+     "host_stop_utc": "2026-12-01T16:11:58.502676+00:00",
+     "host_stopped_utc": "2026-12-01T16:12:02.257337+00:00"
+    },
+    "window": {
+     "start_unix": 1796141213.673069,
+     "end_unix": 1796141582.257337,
+     "start_utc": "2026-12-01T16:06:53.673069+00:00",
+     "end_utc": "2026-12-01T16:13:02.257337+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.639999,
+     "start_s": 4.03307,
+     "start_tenth": 8,
+     "stop_s": 2.862678,
+     "stop_tenth": 5,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e03-1",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 2679.099,
+     "duration_s": 265.385,
+     "start_phase_s": 4.099,
+     "stop_phase_s": 4.484,
+     "tenths": [
+      8,
+      8
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796142246.7293081,
+     "host_started_unix": 1796142249.4829783,
+     "host_stop_unix": 1796142511.9289079,
+     "host_stopped_unix": 1796142514.0614607,
+     "host_start_utc": "2026-12-01T16:24:06.729308+00:00",
+     "host_started_utc": "2026-12-01T16:24:09.482978+00:00",
+     "host_stop_utc": "2026-12-01T16:28:31.928908+00:00",
+     "host_stopped_utc": "2026-12-01T16:28:34.061461+00:00"
+    },
+    "window": {
+     "start_unix": 1796142245.729308,
+     "end_unix": 1796142574.061461,
+     "start_utc": "2026-12-01T16:24:05.729308+00:00",
+     "end_utc": "2026-12-01T16:29:34.061461+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.639999,
+     "start_s": 1.089309,
+     "start_tenth": 2,
+     "stop_s": 1.288909,
+     "stop_tenth": 2,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e05-1",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 561.308,
+     "duration_s": 245.118,
+     "start_phase_s": 1.308,
+     "stop_phase_s": 1.426,
+     "tenths": [
+      2,
+      2
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796124435.0368028,
+     "host_started_unix": 1796124435.5010545,
+     "host_stop_unix": 1796124679.7759805,
+     "host_stopped_unix": 1796124681.3340504,
+     "host_start_utc": "2026-12-01T11:27:15.036803+00:00",
+     "host_started_utc": "2026-12-01T11:27:15.501055+00:00",
+     "host_stop_utc": "2026-12-01T11:31:19.775980+00:00",
+     "host_stopped_utc": "2026-12-01T11:31:21.334050+00:00"
+    },
+    "window": {
+     "start_unix": 1796124434.036803,
+     "end_unix": 1796124741.33405,
+     "start_utc": "2026-12-01T11:27:14.036803+00:00",
+     "end_utc": "2026-12-01T11:32:21.334050+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.586,
+     "start_s": 3.450803,
+     "start_tenth": 6,
+     "stop_s": 3.189981,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e05-1",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 1500.235,
+     "duration_s": 341.977,
+     "start_phase_s": 0.235,
+     "stop_phase_s": 2.212,
+     "tenths": [
+      0,
+      4
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796125373.5975447,
+     "host_started_unix": 1796125374.6354325,
+     "host_stop_unix": 1796125716.0150986,
+     "host_stopped_unix": 1796125718.9037812,
+     "host_start_utc": "2026-12-01T11:42:53.597545+00:00",
+     "host_started_utc": "2026-12-01T11:42:54.635432+00:00",
+     "host_stop_utc": "2026-12-01T11:48:36.015099+00:00",
+     "host_stopped_utc": "2026-12-01T11:48:38.903781+00:00"
+    },
+    "window": {
+     "start_unix": 1796125372.597545,
+     "end_unix": 1796125778.903781,
+     "start_utc": "2026-12-01T11:42:52.597545+00:00",
+     "end_utc": "2026-12-01T11:49:38.903781+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.586,
+     "start_s": 2.011545,
+     "start_tenth": 4,
+     "stop_s": 4.429099,
+     "stop_tenth": 8,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e05-1",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "restart_databazy",
+    "class": "restart_sluzby",
+    "planned": {
+     "start_s": 2682.341,
+     "duration_s": 152.551,
+     "start_phase_s": 2.341,
+     "stop_phase_s": 4.892,
+     "tenths": [
+      4,
+      9
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796126556.056389,
+     "host_started_unix": 1796126561.6134837,
+     "host_stop_unix": 1796126708.9129167,
+     "host_stopped_unix": 1796126713.7446115,
+     "host_start_utc": "2026-12-01T12:02:36.056389+00:00",
+     "host_started_utc": "2026-12-01T12:02:41.613484+00:00",
+     "host_stop_utc": "2026-12-01T12:05:08.912917+00:00",
+     "host_stopped_utc": "2026-12-01T12:05:13.744612+00:00"
+    },
+    "window": {
+     "start_unix": 1796126555.056389,
+     "end_unix": 1796126773.744612,
+     "start_utc": "2026-12-01T12:02:35.056389+00:00",
+     "end_utc": "2026-12-01T12:06:13.744612+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.586,
+     "start_s": 4.470389,
+     "start_tenth": 8,
+     "stop_s": 2.326917,
+     "stop_tenth": 4,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the main PID of postgresql@15-main differs from the one before start"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e07-1",
+    "vm": "a",
+    "scenario": "eshop_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 589.681,
+     "duration_s": 329.67,
+     "start_phase_s": 4.681,
+     "stop_phase_s": 4.351,
+     "tenths": [
+      9,
+      8
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796131495.9091423,
+     "host_started_unix": 1796131496.927072,
+     "host_stop_unix": 1796131826.3894734,
+     "host_stopped_unix": 1796131827.2878983,
+     "host_start_utc": "2026-12-01T13:24:55.909142+00:00",
+     "host_started_utc": "2026-12-01T13:24:56.927072+00:00",
+     "host_stop_utc": "2026-12-01T13:30:26.389473+00:00",
+     "host_stopped_utc": "2026-12-01T13:30:27.287898+00:00"
+    },
+    "window": {
+     "start_unix": 1796131494.909142,
+     "end_unix": 1796131887.287898,
+     "start_utc": "2026-12-01T13:24:54.909142+00:00",
+     "end_utc": "2026-12-01T13:31:27.287898+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 4.866,
+     "start_s": 1.043142,
+     "start_tenth": 2,
+     "stop_s": 1.523474,
+     "stop_tenth": 3,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e07-1",
+    "vm": "a",
+    "scenario": "eshop_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 1648.14,
+     "duration_s": 290.707,
+     "start_phase_s": 3.14,
+     "stop_phase_s": 3.847,
+     "tenths": [
+      6,
+      7
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796132554.512547,
+     "host_started_unix": 1796132555.7667348,
+     "host_stop_unix": 1796132845.1418931,
+     "host_stopped_unix": 1796132847.2309337,
+     "host_start_utc": "2026-12-01T13:42:34.512547+00:00",
+     "host_started_utc": "2026-12-01T13:42:35.766735+00:00",
+     "host_stop_utc": "2026-12-01T13:47:25.141893+00:00",
+     "host_stopped_utc": "2026-12-01T13:47:27.230934+00:00"
+    },
+    "window": {
+     "start_unix": 1796132553.512547,
+     "end_unix": 1796132907.230934,
+     "start_utc": "2026-12-01T13:42:33.512547+00:00",
+     "end_utc": "2026-12-01T13:48:27.230934+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 4.866,
+     "start_s": 4.646547,
+     "start_tenth": 9,
+     "stop_s": 0.275893,
+     "stop_tenth": 0,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e07-1",
+    "vm": "a",
+    "scenario": "eshop_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2835.745,
+     "duration_s": 180.404,
+     "start_phase_s": 0.745,
+     "stop_phase_s": 1.149,
+     "tenths": [
+      1,
+      2
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796133742.1848326,
+     "host_started_unix": 1796133743.0636141,
+     "host_stop_unix": 1796133922.3459048,
+     "host_stopped_unix": 1796133926.9308016,
+     "host_start_utc": "2026-12-01T14:02:22.184833+00:00",
+     "host_started_utc": "2026-12-01T14:02:23.063614+00:00",
+     "host_stop_utc": "2026-12-01T14:05:22.345905+00:00",
+     "host_stopped_utc": "2026-12-01T14:05:26.930802+00:00"
+    },
+    "window": {
+     "start_unix": 1796133741.184833,
+     "end_unix": 1796133986.930802,
+     "start_utc": "2026-12-01T14:02:21.184833+00:00",
+     "end_utc": "2026-12-01T14:06:26.930802+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 4.866,
+     "start_s": 2.318833,
+     "start_tenth": 4,
+     "stop_s": 2.479905,
+     "stop_tenth": 4,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e02-1",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 522.7,
+     "duration_s": 326.168,
+     "start_phase_s": 2.7,
+     "stop_phase_s": 3.868,
+     "tenths": [
+      5,
+      7
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796124403.2613778,
+     "host_started_unix": 1796124404.7410893,
+     "host_stop_unix": 1796124730.0809927,
+     "host_stopped_unix": 1796124731.324674,
+     "host_start_utc": "2026-12-01T11:26:43.261378+00:00",
+     "host_started_utc": "2026-12-01T11:26:44.741089+00:00",
+     "host_stop_utc": "2026-12-01T11:32:10.080993+00:00",
+     "host_stopped_utc": "2026-12-01T11:32:11.324674+00:00"
+    },
+    "window": {
+     "start_unix": 1796124402.261378,
+     "end_unix": 1796124791.324674,
+     "start_utc": "2026-12-01T11:26:42.261378+00:00",
+     "end_utc": "2026-12-01T11:33:11.324674+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.865,
+     "start_s": 4.396378,
+     "start_tenth": 8,
+     "stop_s": 1.215993,
+     "stop_tenth": 2,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e02-1",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 1377.41,
+     "duration_s": 248.328,
+     "start_phase_s": 2.41,
+     "stop_phase_s": 0.738,
+     "tenths": [
+      4,
+      1
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796125258.0593464,
+     "host_started_unix": 1796125260.3095155,
+     "host_stop_unix": 1796125506.9669616,
+     "host_stopped_unix": 1796125508.4357238,
+     "host_start_utc": "2026-12-01T11:40:58.059346+00:00",
+     "host_started_utc": "2026-12-01T11:41:00.309515+00:00",
+     "host_stop_utc": "2026-12-01T11:45:06.966962+00:00",
+     "host_stopped_utc": "2026-12-01T11:45:08.435724+00:00"
+    },
+    "window": {
+     "start_unix": 1796125257.059346,
+     "end_unix": 1796125568.435724,
+     "start_utc": "2026-12-01T11:40:57.059346+00:00",
+     "end_utc": "2026-12-01T11:46:08.435724+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.865,
+     "start_s": 4.194346,
+     "start_tenth": 8,
+     "stop_s": 3.101962,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e02-1",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2230.422,
+     "duration_s": 301.107,
+     "start_phase_s": 0.422,
+     "stop_phase_s": 1.529,
+     "tenths": [
+      0,
+      3
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796126111.077719,
+     "host_started_unix": 1796126113.7010164,
+     "host_stop_unix": 1796126412.2576466,
+     "host_stopped_unix": 1796126424.6735668,
+     "host_start_utc": "2026-12-01T11:55:11.077719+00:00",
+     "host_started_utc": "2026-12-01T11:55:13.701016+00:00",
+     "host_stop_utc": "2026-12-01T12:00:12.257647+00:00",
+     "host_stopped_utc": "2026-12-01T12:00:24.673567+00:00"
+    },
+    "window": {
+     "start_unix": 1796126110.077719,
+     "end_unix": 1796126484.673567,
+     "start_utc": "2026-12-01T11:55:10.077719+00:00",
+     "end_utc": "2026-12-01T12:01:24.673567+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.865,
+     "start_s": 2.212719,
+     "start_tenth": 4,
+     "stop_s": 3.392647,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e04-1",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 339.858,
+     "duration_s": 171.443,
+     "start_phase_s": 4.858,
+     "stop_phase_s": 1.301,
+     "tenths": [
+      9,
+      2
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796139918.5355952,
+     "host_started_unix": 1796139921.7917314,
+     "host_stop_unix": 1796140090.146324,
+     "host_stopped_unix": 1796140091.5861025,
+     "host_start_utc": "2026-12-01T15:45:18.535595+00:00",
+     "host_started_utc": "2026-12-01T15:45:21.791731+00:00",
+     "host_stop_utc": "2026-12-01T15:48:10.146324+00:00",
+     "host_stopped_utc": "2026-12-01T15:48:11.586102+00:00"
+    },
+    "window": {
+     "start_unix": 1796139917.535595,
+     "end_unix": 1796140151.586102,
+     "start_utc": "2026-12-01T15:45:17.535595+00:00",
+     "end_utc": "2026-12-01T15:49:11.586102+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.575,
+     "start_s": 1.960595,
+     "start_tenth": 3,
+     "stop_s": 3.571324,
+     "stop_tenth": 7,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e04-1",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "restart_databazy",
+    "class": "restart_sluzby",
+    "planned": {
+     "start_s": 1358.67,
+     "duration_s": 232.847,
+     "start_phase_s": 3.67,
+     "stop_phase_s": 1.517,
+     "tenths": [
+      7,
+      3
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796140936.9395776,
+     "host_started_unix": 1796140942.5578892,
+     "host_stop_unix": 1796141169.8503957,
+     "host_stopped_unix": 1796141171.6428506,
+     "host_start_utc": "2026-12-01T16:02:16.939578+00:00",
+     "host_started_utc": "2026-12-01T16:02:22.557889+00:00",
+     "host_stop_utc": "2026-12-01T16:06:09.850396+00:00",
+     "host_stopped_utc": "2026-12-01T16:06:11.642851+00:00"
+    },
+    "window": {
+     "start_unix": 1796140935.939578,
+     "end_unix": 1796141231.642851,
+     "start_utc": "2026-12-01T16:02:15.939578+00:00",
+     "end_utc": "2026-12-01T16:07:11.642851+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.575,
+     "start_s": 0.364578,
+     "start_tenth": 0,
+     "stop_s": 3.275396,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the main PID of postgresql@15-main differs from the one before start"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e04-1",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 2536.886,
+     "duration_s": 338.585,
+     "start_phase_s": 1.886,
+     "stop_phase_s": 0.471,
+     "tenths": [
+      3,
+      0
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796142115.2857852,
+     "host_started_unix": 1796142116.7048275,
+     "host_stop_unix": 1796142454.4495935,
+     "host_stopped_unix": 1796142455.9737225,
+     "host_start_utc": "2026-12-01T16:21:55.285785+00:00",
+     "host_started_utc": "2026-12-01T16:21:56.704828+00:00",
+     "host_stop_utc": "2026-12-01T16:27:34.449594+00:00",
+     "host_stopped_utc": "2026-12-01T16:27:35.973722+00:00"
+    },
+    "window": {
+     "start_unix": 1796142114.285785,
+     "end_unix": 1796142515.973722,
+     "start_utc": "2026-12-01T16:21:54.285785+00:00",
+     "end_utc": "2026-12-01T16:28:35.973722+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.575,
+     "start_s": 3.710785,
+     "start_tenth": 7,
+     "stop_s": 2.874593,
+     "stop_tenth": 5,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e06-1",
+    "vm": "b",
+    "scenario": "eshop_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 575.834,
+     "duration_s": 311.945,
+     "start_phase_s": 0.834,
+     "stop_phase_s": 2.779,
+     "tenths": [
+      1,
+      5
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796147002.6125286,
+     "host_started_unix": 1796147004.197292,
+     "host_stop_unix": 1796147314.6519036,
+     "host_stopped_unix": 1796147316.29519,
+     "host_start_utc": "2026-12-01T17:43:22.612529+00:00",
+     "host_started_utc": "2026-12-01T17:43:24.197292+00:00",
+     "host_stop_utc": "2026-12-01T17:48:34.651904+00:00",
+     "host_stopped_utc": "2026-12-01T17:48:36.295190+00:00"
+    },
+    "window": {
+     "start_unix": 1796147001.612529,
+     "end_unix": 1796147376.29519,
+     "start_utc": "2026-12-01T17:43:21.612529+00:00",
+     "end_utc": "2026-12-01T17:49:36.295190+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.275,
+     "start_s": 2.337528,
+     "start_tenth": 4,
+     "stop_s": 4.376904,
+     "stop_tenth": 8,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e06-1",
+    "vm": "b",
+    "scenario": "eshop_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 1457.817,
+     "duration_s": 260.184,
+     "start_phase_s": 2.817,
+     "stop_phase_s": 3.001,
+     "tenths": [
+      5,
+      6
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796147885.1053724,
+     "host_started_unix": 1796147886.7772813,
+     "host_stop_unix": 1796148145.0426447,
+     "host_stopped_unix": 1796148151.482443,
+     "host_start_utc": "2026-12-01T17:58:05.105372+00:00",
+     "host_started_utc": "2026-12-01T17:58:06.777281+00:00",
+     "host_stop_utc": "2026-12-01T18:02:25.042645+00:00",
+     "host_stopped_utc": "2026-12-01T18:02:31.482443+00:00"
+    },
+    "window": {
+     "start_unix": 1796147884.105372,
+     "end_unix": 1796148211.482443,
+     "start_utc": "2026-12-01T17:58:04.105372+00:00",
+     "end_utc": "2026-12-01T18:03:31.482443+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.275,
+     "start_s": 4.830372,
+     "start_tenth": 9,
+     "stop_s": 4.767645,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e06-1",
+    "vm": "b",
+    "scenario": "eshop_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 2574.021,
+     "duration_s": 261.972,
+     "start_phase_s": 4.021,
+     "stop_phase_s": 0.993,
+     "tenths": [
+      8,
+      1
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796149001.6254027,
+     "host_started_unix": 1796149003.2348728,
+     "host_stop_unix": 1796149263.685623,
+     "host_stopped_unix": 1796149265.1401129,
+     "host_start_utc": "2026-12-01T18:16:41.625403+00:00",
+     "host_started_utc": "2026-12-01T18:16:43.234873+00:00",
+     "host_stop_utc": "2026-12-01T18:21:03.685623+00:00",
+     "host_stopped_utc": "2026-12-01T18:21:05.140113+00:00"
+    },
+    "window": {
+     "start_unix": 1796149000.625403,
+     "end_unix": 1796149325.140113,
+     "start_utc": "2026-12-01T18:16:40.625403+00:00",
+     "end_utc": "2026-12-01T18:22:05.140113+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.275,
+     "start_s": 1.350403,
+     "start_tenth": 2,
+     "stop_s": 3.410623,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e09-2",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 389.397,
+     "duration_s": 316.274,
+     "start_phase_s": 4.397,
+     "stop_phase_s": 0.671,
+     "tenths": [
+      8,
+      1
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796397745.1190987,
+     "host_started_unix": 1796397746.7980692,
+     "host_stop_unix": 1796398061.3404179,
+     "host_stopped_unix": 1796398063.0279338,
+     "host_start_utc": "2026-12-04T15:22:25.119099+00:00",
+     "host_started_utc": "2026-12-04T15:22:26.798069+00:00",
+     "host_stop_utc": "2026-12-04T15:27:41.340418+00:00",
+     "host_stopped_utc": "2026-12-04T15:27:43.027934+00:00"
+    },
+    "window": {
+     "start_unix": 1796397744.119099,
+     "end_unix": 1796398123.027934,
+     "start_utc": "2026-12-04T15:22:24.119099+00:00",
+     "end_utc": "2026-12-04T15:28:43.027934+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.745,
+     "start_s": 1.374099,
+     "start_tenth": 2,
+     "stop_s": 2.595418,
+     "stop_tenth": 5,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e09-2",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "restart_databazy",
+    "class": "restart_sluzby",
+    "planned": {
+     "start_s": 1210.251,
+     "duration_s": 355.027,
+     "start_phase_s": 0.251,
+     "stop_phase_s": 0.278,
+     "tenths": [
+      0,
+      0
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796398566.5387137,
+     "host_started_unix": 1796398571.248929,
+     "host_stop_unix": 1796398920.8355176,
+     "host_stopped_unix": 1796398922.539722,
+     "host_start_utc": "2026-12-04T15:36:06.538714+00:00",
+     "host_started_utc": "2026-12-04T15:36:11.248929+00:00",
+     "host_stop_utc": "2026-12-04T15:42:00.835518+00:00",
+     "host_stopped_utc": "2026-12-04T15:42:02.539722+00:00"
+    },
+    "window": {
+     "start_unix": 1796398565.538714,
+     "end_unix": 1796398982.539722,
+     "start_utc": "2026-12-04T15:36:05.538714+00:00",
+     "end_utc": "2026-12-04T15:43:02.539722+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.745,
+     "start_s": 2.793714,
+     "start_tenth": 5,
+     "stop_s": 2.090518,
+     "stop_tenth": 4,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the main PID of postgresql@15-main differs from the one before start"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e09-2",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 2849.511,
+     "duration_s": 359.7,
+     "start_phase_s": 4.511,
+     "stop_phase_s": 4.211,
+     "tenths": [
+      9,
+      8
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796400205.4138036,
+     "host_started_unix": 1796400207.210522,
+     "host_stop_unix": 1796400565.6151192,
+     "host_stopped_unix": 1796400567.1778274,
+     "host_start_utc": "2026-12-04T16:03:25.413804+00:00",
+     "host_started_utc": "2026-12-04T16:03:27.210522+00:00",
+     "host_stop_utc": "2026-12-04T16:09:25.615119+00:00",
+     "host_stopped_utc": "2026-12-04T16:09:27.177827+00:00"
+    },
+    "window": {
+     "start_unix": 1796400204.413804,
+     "end_unix": 1796400627.177827,
+     "start_utc": "2026-12-04T16:03:24.413804+00:00",
+     "end_utc": "2026-12-04T16:10:27.177827+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.745,
+     "start_s": 1.668804,
+     "start_tenth": 3,
+     "stop_s": 1.870119,
+     "stop_tenth": 3,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e11-1",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 968.942,
+     "duration_s": 316.641,
+     "start_phase_s": 3.942,
+     "stop_phase_s": 0.583,
+     "tenths": [
+      7,
+      1
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796407932.915404,
+     "host_started_unix": 1796407935.7184858,
+     "host_stop_unix": 1796408249.228104,
+     "host_stopped_unix": 1796408251.970956,
+     "host_start_utc": "2026-12-04T18:12:12.915404+00:00",
+     "host_started_utc": "2026-12-04T18:12:15.718486+00:00",
+     "host_stop_utc": "2026-12-04T18:17:29.228104+00:00",
+     "host_stopped_utc": "2026-12-04T18:17:31.970956+00:00"
+    },
+    "window": {
+     "start_unix": 1796407931.915404,
+     "end_unix": 1796408311.970956,
+     "start_utc": "2026-12-04T18:12:11.915404+00:00",
+     "end_utc": "2026-12-04T18:18:31.970956+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.87,
+     "start_s": 1.045404,
+     "start_tenth": 2,
+     "stop_s": 2.358104,
+     "stop_tenth": 4,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e11-1",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 2055.596,
+     "duration_s": 166.132,
+     "start_phase_s": 0.596,
+     "stop_phase_s": 1.728,
+     "tenths": [
+      1,
+      3
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796409019.7436764,
+     "host_started_unix": 1796409021.9567943,
+     "host_stop_unix": 1796409185.268445,
+     "host_stopped_unix": 1796409185.7140684,
+     "host_start_utc": "2026-12-04T18:30:19.743676+00:00",
+     "host_started_utc": "2026-12-04T18:30:21.956794+00:00",
+     "host_stop_utc": "2026-12-04T18:33:05.268445+00:00",
+     "host_stopped_utc": "2026-12-04T18:33:05.714068+00:00"
+    },
+    "window": {
+     "start_unix": 1796409018.743676,
+     "end_unix": 1796409245.714068,
+     "start_utc": "2026-12-04T18:30:18.743676+00:00",
+     "end_utc": "2026-12-04T18:34:05.714068+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.87,
+     "start_s": 2.873677,
+     "start_tenth": 5,
+     "stop_s": 3.398445,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e11-1",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2856.772,
+     "duration_s": 157.532,
+     "start_phase_s": 1.772,
+     "stop_phase_s": 4.304,
+     "tenths": [
+      3,
+      8
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796409820.9149563,
+     "host_started_unix": 1796409822.0486197,
+     "host_stop_unix": 1796409978.3335145,
+     "host_stopped_unix": 1796409990.816418,
+     "host_start_utc": "2026-12-04T18:43:40.914956+00:00",
+     "host_started_utc": "2026-12-04T18:43:42.048620+00:00",
+     "host_stop_utc": "2026-12-04T18:46:18.333514+00:00",
+     "host_stopped_utc": "2026-12-04T18:46:30.816418+00:00"
+    },
+    "window": {
+     "start_unix": 1796409819.914956,
+     "end_unix": 1796410050.816418,
+     "start_utc": "2026-12-04T18:43:39.914956+00:00",
+     "end_utc": "2026-12-04T18:47:30.816418+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.87,
+     "start_s": 4.044956,
+     "start_tenth": 8,
+     "stop_s": 1.463515,
+     "stop_tenth": 2,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e13-1",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 338.434,
+     "duration_s": 125.054,
+     "start_phase_s": 3.434,
+     "stop_phase_s": 3.488,
+     "tenths": [
+      6,
+      6
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796418954.3258207,
+     "host_started_unix": 1796418957.6797621,
+     "host_stop_unix": 1796419078.8810277,
+     "host_stopped_unix": 1796419080.6470225,
+     "host_start_utc": "2026-12-04T21:15:54.325821+00:00",
+     "host_started_utc": "2026-12-04T21:15:57.679762+00:00",
+     "host_stop_utc": "2026-12-04T21:17:58.881028+00:00",
+     "host_stopped_utc": "2026-12-04T21:18:00.647022+00:00"
+    },
+    "window": {
+     "start_unix": 1796418953.325821,
+     "end_unix": 1796419140.647022,
+     "start_utc": "2026-12-04T21:15:53.325821+00:00",
+     "end_utc": "2026-12-04T21:19:00.647022+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 4.353999,
+     "start_s": 4.971822,
+     "start_tenth": 9,
+     "stop_s": 4.527029,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e13-1",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 1424.485,
+     "duration_s": 185.812,
+     "start_phase_s": 4.485,
+     "stop_phase_s": 0.297,
+     "tenths": [
+      8,
+      0
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796420040.1618721,
+     "host_started_unix": 1796420041.4960542,
+     "host_stop_unix": 1796420225.8624094,
+     "host_stopped_unix": 1796420226.6418061,
+     "host_start_utc": "2026-12-04T21:34:00.161872+00:00",
+     "host_started_utc": "2026-12-04T21:34:01.496054+00:00",
+     "host_stop_utc": "2026-12-04T21:37:05.862409+00:00",
+     "host_stopped_utc": "2026-12-04T21:37:06.641806+00:00"
+    },
+    "window": {
+     "start_unix": 1796420039.161872,
+     "end_unix": 1796420286.641806,
+     "start_utc": "2026-12-04T21:33:59.161872+00:00",
+     "end_utc": "2026-12-04T21:38:06.641806+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 4.353999,
+     "start_s": 0.807873,
+     "start_tenth": 1,
+     "stop_s": 1.50841,
+     "stop_tenth": 3,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e13-1",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2534.724,
+     "duration_s": 345.04,
+     "start_phase_s": 4.724,
+     "stop_phase_s": 4.764,
+     "tenths": [
+      9,
+      9
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796421150.571482,
+     "host_started_unix": 1796421151.6569731,
+     "host_stop_unix": 1796421495.4813588,
+     "host_stopped_unix": 1796421501.0632668,
+     "host_start_utc": "2026-12-04T21:52:30.571482+00:00",
+     "host_started_utc": "2026-12-04T21:52:31.656973+00:00",
+     "host_stop_utc": "2026-12-04T21:58:15.481359+00:00",
+     "host_stopped_utc": "2026-12-04T21:58:21.063267+00:00"
+    },
+    "window": {
+     "start_unix": 1796421149.571482,
+     "end_unix": 1796421561.063267,
+     "start_utc": "2026-12-04T21:52:29.571482+00:00",
+     "end_utc": "2026-12-04T21:59:21.063267+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 4.353999,
+     "start_s": 1.217483,
+     "start_tenth": 2,
+     "stop_s": 1.12736,
+     "stop_tenth": 2,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e08-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 332.518,
+     "duration_s": 300.213,
+     "start_phase_s": 2.518,
+     "stop_phase_s": 2.731,
+     "tenths": [
+      5,
+      5
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796429776.9911807,
+     "host_started_unix": 1796429779.2852101,
+     "host_stop_unix": 1796430077.852871,
+     "host_stopped_unix": 1796430080.944936,
+     "host_start_utc": "2026-12-05T00:16:16.991181+00:00",
+     "host_started_utc": "2026-12-05T00:16:19.285210+00:00",
+     "host_stop_utc": "2026-12-05T00:21:17.852871+00:00",
+     "host_stopped_utc": "2026-12-05T00:21:20.944936+00:00"
+    },
+    "window": {
+     "start_unix": 1796429775.991181,
+     "end_unix": 1796430140.944936,
+     "start_utc": "2026-12-05T00:16:15.991181+00:00",
+     "end_utc": "2026-12-05T00:22:20.944936+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.859,
+     "start_s": 4.132181,
+     "start_tenth": 8,
+     "stop_s": 4.993871,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e08-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 1446.293,
+     "duration_s": 146.853,
+     "start_phase_s": 1.293,
+     "stop_phase_s": 3.146,
+     "tenths": [
+      2,
+      6
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796430891.0825577,
+     "host_started_unix": 1796430892.1823378,
+     "host_stop_unix": 1796431038.3980963,
+     "host_stopped_unix": 1796431038.8416553,
+     "host_start_utc": "2026-12-05T00:34:51.082558+00:00",
+     "host_started_utc": "2026-12-05T00:34:52.182338+00:00",
+     "host_stop_utc": "2026-12-05T00:37:18.398096+00:00",
+     "host_stopped_utc": "2026-12-05T00:37:18.841655+00:00"
+    },
+    "window": {
+     "start_unix": 1796430890.082558,
+     "end_unix": 1796431098.841655,
+     "start_utc": "2026-12-05T00:34:50.082558+00:00",
+     "end_utc": "2026-12-05T00:38:18.841655+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.859,
+     "start_s": 3.223558,
+     "start_tenth": 6,
+     "stop_s": 0.539096,
+     "stop_tenth": 1,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e08-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2832.138,
+     "duration_s": 176.686,
+     "start_phase_s": 2.138,
+     "stop_phase_s": 3.824,
+     "tenths": [
+      4,
+      7
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796432277.0937796,
+     "host_started_unix": 1796432278.0910225,
+     "host_stop_unix": 1796432453.4586966,
+     "host_stopped_unix": 1796432459.0948741,
+     "host_start_utc": "2026-12-05T00:57:57.093780+00:00",
+     "host_started_utc": "2026-12-05T00:57:58.091022+00:00",
+     "host_stop_utc": "2026-12-05T01:00:53.458697+00:00",
+     "host_stopped_utc": "2026-12-05T01:00:59.094874+00:00"
+    },
+    "window": {
+     "start_unix": 1796432276.09378,
+     "end_unix": 1796432519.094874,
+     "start_utc": "2026-12-05T00:57:56.093780+00:00",
+     "end_utc": "2026-12-05T01:01:59.094874+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.859,
+     "start_s": 4.23478,
+     "start_tenth": 8,
+     "stop_s": 0.599697,
+     "stop_tenth": 1,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e10-1",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 621.69,
+     "duration_s": 128.054,
+     "start_phase_s": 1.69,
+     "stop_phase_s": 4.744,
+     "tenths": [
+      3,
+      9
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796438931.8975315,
+     "host_started_unix": 1796438936.8866322,
+     "host_stop_unix": 1796439060.1418574,
+     "host_stopped_unix": 1796439074.5433936,
+     "host_start_utc": "2026-12-05T02:48:51.897532+00:00",
+     "host_started_utc": "2026-12-05T02:48:56.886632+00:00",
+     "host_stop_utc": "2026-12-05T02:51:00.141857+00:00",
+     "host_stopped_utc": "2026-12-05T02:51:14.543394+00:00"
+    },
+    "window": {
+     "start_unix": 1796438930.897532,
+     "end_unix": 1796439134.543394,
+     "start_utc": "2026-12-05T02:48:50.897532+00:00",
+     "end_utc": "2026-12-05T02:52:14.543394+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.481,
+     "start_s": 3.416532,
+     "start_tenth": 6,
+     "stop_s": 1.660857,
+     "stop_tenth": 3,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e10-1",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 1513.484,
+     "duration_s": 198.664,
+     "start_phase_s": 3.484,
+     "stop_phase_s": 2.148,
+     "tenths": [
+      6,
+      4
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796439823.962508,
+     "host_started_unix": 1796439827.5922322,
+     "host_stop_unix": 1796440022.7995176,
+     "host_stopped_unix": 1796440028.2185717,
+     "host_start_utc": "2026-12-05T03:03:43.962508+00:00",
+     "host_started_utc": "2026-12-05T03:03:47.592232+00:00",
+     "host_stop_utc": "2026-12-05T03:07:02.799518+00:00",
+     "host_stopped_utc": "2026-12-05T03:07:08.218572+00:00"
+    },
+    "window": {
+     "start_unix": 1796439822.962508,
+     "end_unix": 1796440088.218572,
+     "start_utc": "2026-12-05T03:03:42.962508+00:00",
+     "end_utc": "2026-12-05T03:08:08.218572+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.481,
+     "start_s": 0.481508,
+     "start_tenth": 0,
+     "stop_s": 4.318518,
+     "stop_tenth": 8,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e10-1",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 2918.586,
+     "duration_s": 122.941,
+     "start_phase_s": 3.586,
+     "stop_phase_s": 1.527,
+     "tenths": [
+      7,
+      3
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796441229.0162408,
+     "host_started_unix": 1796441231.0663257,
+     "host_stop_unix": 1796441352.3181705,
+     "host_stopped_unix": 1796441354.647987,
+     "host_start_utc": "2026-12-05T03:27:09.016241+00:00",
+     "host_started_utc": "2026-12-05T03:27:11.066326+00:00",
+     "host_stop_utc": "2026-12-05T03:29:12.318171+00:00",
+     "host_stopped_utc": "2026-12-05T03:29:14.647987+00:00"
+    },
+    "window": {
+     "start_unix": 1796441228.016241,
+     "end_unix": 1796441414.647987,
+     "start_utc": "2026-12-05T03:27:08.016241+00:00",
+     "end_utc": "2026-12-05T03:30:14.647987+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.481,
+     "start_s": 0.535241,
+     "start_tenth": 1,
+     "stop_s": 3.837171,
+     "stop_tenth": 7,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e12-1",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 382.06,
+     "duration_s": 135.565,
+     "start_phase_s": 2.06,
+     "stop_phase_s": 2.625,
+     "tenths": [
+      4,
+      5
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796454502.9286273,
+     "host_started_unix": 1796454507.2573965,
+     "host_stop_unix": 1796454638.5570595,
+     "host_stopped_unix": 1796454640.3337138,
+     "host_start_utc": "2026-12-05T07:08:22.928627+00:00",
+     "host_started_utc": "2026-12-05T07:08:27.257396+00:00",
+     "host_stop_utc": "2026-12-05T07:10:38.557060+00:00",
+     "host_stopped_utc": "2026-12-05T07:10:40.333714+00:00"
+    },
+    "window": {
+     "start_unix": 1796454501.928627,
+     "end_unix": 1796454700.333714,
+     "start_utc": "2026-12-05T07:08:21.928627+00:00",
+     "end_utc": "2026-12-05T07:11:40.333714+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.849,
+     "start_s": 4.079627,
+     "start_tenth": 8,
+     "stop_s": 4.70806,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e12-1",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 1096.156,
+     "duration_s": 160.973,
+     "start_phase_s": 1.156,
+     "stop_phase_s": 2.129,
+     "tenths": [
+      2,
+      4
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796455217.2547657,
+     "host_started_unix": 1796455218.8478541,
+     "host_stop_unix": 1796455378.0722404,
+     "host_stopped_unix": 1796455378.55492,
+     "host_start_utc": "2026-12-05T07:20:17.254766+00:00",
+     "host_started_utc": "2026-12-05T07:20:18.847854+00:00",
+     "host_stop_utc": "2026-12-05T07:22:58.072240+00:00",
+     "host_stopped_utc": "2026-12-05T07:22:58.554920+00:00"
+    },
+    "window": {
+     "start_unix": 1796455216.254766,
+     "end_unix": 1796455438.55492,
+     "start_utc": "2026-12-05T07:20:16.254766+00:00",
+     "end_utc": "2026-12-05T07:23:58.554920+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.849,
+     "start_s": 3.405766,
+     "start_tenth": 6,
+     "stop_s": 4.22324,
+     "stop_tenth": 8,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e12-1",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2845.173,
+     "duration_s": 205.84,
+     "start_phase_s": 0.173,
+     "stop_phase_s": 1.013,
+     "tenths": [
+      0,
+      2
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796456966.4782033,
+     "host_started_unix": 1796456967.642618,
+     "host_stop_unix": 1796457171.9616666,
+     "host_stopped_unix": 1796457177.6197488,
+     "host_start_utc": "2026-12-05T07:49:26.478203+00:00",
+     "host_started_utc": "2026-12-05T07:49:27.642618+00:00",
+     "host_stop_utc": "2026-12-05T07:52:51.961667+00:00",
+     "host_stopped_utc": "2026-12-05T07:52:57.619749+00:00"
+    },
+    "window": {
+     "start_unix": 1796456965.478203,
+     "end_unix": 1796457237.619749,
+     "start_utc": "2026-12-05T07:49:25.478203+00:00",
+     "end_utc": "2026-12-05T07:53:57.619749+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.849,
+     "start_s": 2.629203,
+     "start_tenth": 5,
+     "stop_s": 3.112667,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e09-3",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 389.397,
+     "duration_s": 316.274,
+     "start_phase_s": 4.397,
+     "stop_phase_s": 0.671,
+     "tenths": [
+      8,
+      1
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796485683.916844,
+     "host_started_unix": 1796485684.5015602,
+     "host_stop_unix": 1796486000.8771548,
+     "host_stopped_unix": 1796486001.9778814,
+     "host_start_utc": "2026-12-05T15:48:03.916844+00:00",
+     "host_started_utc": "2026-12-05T15:48:04.501560+00:00",
+     "host_stop_utc": "2026-12-05T15:53:20.877155+00:00",
+     "host_stopped_utc": "2026-12-05T15:53:21.977881+00:00"
+    },
+    "window": {
+     "start_unix": 1796485682.916844,
+     "end_unix": 1796486061.977881,
+     "start_utc": "2026-12-05T15:48:02.916844+00:00",
+     "end_utc": "2026-12-05T15:54:21.977881+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.879,
+     "start_s": 1.037844,
+     "start_tenth": 2,
+     "stop_s": 2.998155,
+     "stop_tenth": 5,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e09-3",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "restart_databazy",
+    "class": "restart_sluzby",
+    "planned": {
+     "start_s": 1210.251,
+     "duration_s": 355.027,
+     "start_phase_s": 0.251,
+     "stop_phase_s": 0.278,
+     "tenths": [
+      0,
+      0
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796486505.640179,
+     "host_started_unix": 1796486509.51415,
+     "host_stop_unix": 1796486859.9680839,
+     "host_stopped_unix": 1796486860.6642838,
+     "host_start_utc": "2026-12-05T16:01:45.640179+00:00",
+     "host_started_utc": "2026-12-05T16:01:49.514150+00:00",
+     "host_stop_utc": "2026-12-05T16:07:39.968084+00:00",
+     "host_stopped_utc": "2026-12-05T16:07:40.664284+00:00"
+    },
+    "window": {
+     "start_unix": 1796486504.640179,
+     "end_unix": 1796486920.664284,
+     "start_utc": "2026-12-05T16:01:44.640179+00:00",
+     "end_utc": "2026-12-05T16:08:40.664284+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.879,
+     "start_s": 2.761179,
+     "start_tenth": 5,
+     "stop_s": 2.089084,
+     "stop_tenth": 4,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the main PID of postgresql@15-main differs from the one before start"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e09-3",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 2849.511,
+     "duration_s": 359.7,
+     "start_phase_s": 4.511,
+     "stop_phase_s": 4.211,
+     "tenths": [
+      9,
+      8
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796488144.5392504,
+     "host_started_unix": 1796488146.1606553,
+     "host_stop_unix": 1796488503.7388968,
+     "host_stopped_unix": 1796488505.850173,
+     "host_start_utc": "2026-12-05T16:29:04.539250+00:00",
+     "host_started_utc": "2026-12-05T16:29:06.160655+00:00",
+     "host_stop_utc": "2026-12-05T16:35:03.738897+00:00",
+     "host_stopped_utc": "2026-12-05T16:35:05.850173+00:00"
+    },
+    "window": {
+     "start_unix": 1796488143.53925,
+     "end_unix": 1796488565.850173,
+     "start_utc": "2026-12-05T16:29:03.539250+00:00",
+     "end_utc": "2026-12-05T16:36:05.850173+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.879,
+     "start_s": 1.66025,
+     "start_tenth": 3,
+     "stop_s": 0.859897,
+     "stop_tenth": 1,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e11-2",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 968.942,
+     "duration_s": 316.641,
+     "start_phase_s": 3.942,
+     "stop_phase_s": 0.583,
+     "tenths": [
+      7,
+      1
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796495709.8289442,
+     "host_started_unix": 1796495711.4640417,
+     "host_stop_unix": 1796496026.7904744,
+     "host_stopped_unix": 1796496027.709257,
+     "host_start_utc": "2026-12-05T18:35:09.828944+00:00",
+     "host_started_utc": "2026-12-05T18:35:11.464042+00:00",
+     "host_stop_utc": "2026-12-05T18:40:26.790474+00:00",
+     "host_stopped_utc": "2026-12-05T18:40:27.709257+00:00"
+    },
+    "window": {
+     "start_unix": 1796495708.828944,
+     "end_unix": 1796496087.709257,
+     "start_utc": "2026-12-05T18:35:08.828944+00:00",
+     "end_utc": "2026-12-05T18:41:27.709257+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.288,
+     "start_s": 2.540944,
+     "start_tenth": 5,
+     "stop_s": 4.502474,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e11-2",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "udrzba_zaloha",
+    "class": "udrzba",
+    "planned": {
+     "start_s": 2055.596,
+     "duration_s": 166.132,
+     "start_phase_s": 0.596,
+     "stop_phase_s": 1.728,
+     "tenths": [
+      1,
+      3
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796496796.891387,
+     "host_started_unix": 1796496797.745311,
+     "host_stop_unix": 1796496963.0374553,
+     "host_stopped_unix": 1796496963.8445673,
+     "host_start_utc": "2026-12-05T18:53:16.891387+00:00",
+     "host_started_utc": "2026-12-05T18:53:17.745311+00:00",
+     "host_stop_utc": "2026-12-05T18:56:03.037455+00:00",
+     "host_stopped_utc": "2026-12-05T18:56:03.844567+00:00"
+    },
+    "window": {
+     "start_unix": 1796496795.891387,
+     "end_unix": 1796497023.844567,
+     "start_utc": "2026-12-05T18:53:15.891387+00:00",
+     "end_utc": "2026-12-05T18:57:03.844567+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.288,
+     "start_s": 4.603387,
+     "start_tenth": 9,
+     "stop_s": 0.749455,
+     "stop_tenth": 1,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "the backup db.sql.gz exists, is not empty and holds a non-empty dump"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e11-2",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2856.772,
+     "duration_s": 157.532,
+     "start_phase_s": 1.772,
+     "stop_phase_s": 4.304,
+     "tenths": [
+      3,
+      8
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796497597.7112663,
+     "host_started_unix": 1796497598.7177305,
+     "host_stop_unix": 1796497754.9121242,
+     "host_stopped_unix": 1796497765.308125,
+     "host_start_utc": "2026-12-05T19:06:37.711266+00:00",
+     "host_started_utc": "2026-12-05T19:06:38.717731+00:00",
+     "host_stop_utc": "2026-12-05T19:09:14.912124+00:00",
+     "host_stopped_utc": "2026-12-05T19:09:25.308125+00:00"
+    },
+    "window": {
+     "start_unix": 1796497596.711266,
+     "end_unix": 1796497825.308125,
+     "start_utc": "2026-12-05T19:06:36.711266+00:00",
+     "end_utc": "2026-12-05T19:10:25.308125+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 2.288,
+     "start_s": 0.423266,
+     "start_tenth": 0,
+     "stop_s": 2.624124,
+     "stop_tenth": 5,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e13-2",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 338.434,
+     "duration_s": 125.054,
+     "start_phase_s": 3.434,
+     "stop_phase_s": 3.488,
+     "tenths": [
+      6,
+      6
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796510042.9025538,
+     "host_started_unix": 1796510045.8029358,
+     "host_stop_unix": 1796510167.9648466,
+     "host_stopped_unix": 1796510170.4648015,
+     "host_start_utc": "2026-12-05T22:34:02.902554+00:00",
+     "host_started_utc": "2026-12-05T22:34:05.802936+00:00",
+     "host_stop_utc": "2026-12-05T22:36:07.964847+00:00",
+     "host_stopped_utc": "2026-12-05T22:36:10.464802+00:00"
+    },
+    "window": {
+     "start_unix": 1796510041.902554,
+     "end_unix": 1796510230.464802,
+     "start_utc": "2026-12-05T22:34:01.902554+00:00",
+     "end_utc": "2026-12-05T22:37:10.464802+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.897,
+     "start_s": 1.005554,
+     "start_tenth": 2,
+     "stop_s": 1.067847,
+     "stop_tenth": 2,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e13-2",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 1424.485,
+     "duration_s": 185.812,
+     "start_phase_s": 4.485,
+     "stop_phase_s": 0.297,
+     "tenths": [
+      8,
+      0
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796511129.6299105,
+     "host_started_unix": 1796511130.656378,
+     "host_stop_unix": 1796511314.982688,
+     "host_stopped_unix": 1796511317.9304798,
+     "host_start_utc": "2026-12-05T22:52:09.629910+00:00",
+     "host_started_utc": "2026-12-05T22:52:10.656378+00:00",
+     "host_stop_utc": "2026-12-05T22:55:14.982688+00:00",
+     "host_stopped_utc": "2026-12-05T22:55:17.930480+00:00"
+    },
+    "window": {
+     "start_unix": 1796511128.62991,
+     "end_unix": 1796511377.93048,
+     "start_utc": "2026-12-05T22:52:08.629910+00:00",
+     "end_utc": "2026-12-05T22:56:17.930480+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.897,
+     "start_s": 2.73291,
+     "start_tenth": 5,
+     "stop_s": 3.085688,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-a-e13-2",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2534.724,
+     "duration_s": 345.04,
+     "start_phase_s": 4.724,
+     "stop_phase_s": 4.764,
+     "tenths": [
+      9,
+      9
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796512239.3094375,
+     "host_started_unix": 1796512241.5318043,
+     "host_stop_unix": 1796512585.059644,
+     "host_stopped_unix": 1796512591.891164,
+     "host_start_utc": "2026-12-05T23:10:39.309438+00:00",
+     "host_started_utc": "2026-12-05T23:10:41.531804+00:00",
+     "host_stop_utc": "2026-12-05T23:16:25.059644+00:00",
+     "host_stopped_utc": "2026-12-05T23:16:31.891164+00:00"
+    },
+    "window": {
+     "start_unix": 1796512238.309438,
+     "end_unix": 1796512651.891164,
+     "start_utc": "2026-12-05T23:10:38.309438+00:00",
+     "end_utc": "2026-12-05T23:17:31.891164+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 1.897,
+     "start_s": 2.412437,
+     "start_tenth": 4,
+     "stop_s": 3.162644,
+     "stop_tenth": 6,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e08-2",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 332.518,
+     "duration_s": 300.213,
+     "start_phase_s": 2.518,
+     "stop_phase_s": 2.731,
+     "tenths": [
+      5,
+      5
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796485650.2286115,
+     "host_started_unix": 1796485651.2367656,
+     "host_stop_unix": 1796485949.7603555,
+     "host_stopped_unix": 1796485952.4858108,
+     "host_start_utc": "2026-12-05T15:47:30.228611+00:00",
+     "host_started_utc": "2026-12-05T15:47:31.236766+00:00",
+     "host_stop_utc": "2026-12-05T15:52:29.760355+00:00",
+     "host_stopped_utc": "2026-12-05T15:52:32.485811+00:00"
+    },
+    "window": {
+     "start_unix": 1796485649.228611,
+     "end_unix": 1796486012.485811,
+     "start_utc": "2026-12-05T15:47:29.228611+00:00",
+     "end_utc": "2026-12-05T15:53:32.485811+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.263,
+     "start_s": 4.965611,
+     "start_tenth": 9,
+     "stop_s": 4.497355,
+     "stop_tenth": 8,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e08-2",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 1446.293,
+     "duration_s": 146.853,
+     "start_phase_s": 1.293,
+     "stop_phase_s": 3.146,
+     "tenths": [
+      2,
+      6
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796486763.654338,
+     "host_started_unix": 1796486764.4877186,
+     "host_stop_unix": 1796486910.858067,
+     "host_stopped_unix": 1796486911.800913,
+     "host_start_utc": "2026-12-05T16:06:03.654338+00:00",
+     "host_started_utc": "2026-12-05T16:06:04.487719+00:00",
+     "host_stop_utc": "2026-12-05T16:08:30.858067+00:00",
+     "host_stopped_utc": "2026-12-05T16:08:31.800913+00:00"
+    },
+    "window": {
+     "start_unix": 1796486762.654338,
+     "end_unix": 1796486971.800913,
+     "start_utc": "2026-12-05T16:06:02.654338+00:00",
+     "end_utc": "2026-12-05T16:09:31.800913+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.263,
+     "start_s": 3.391338,
+     "start_tenth": 6,
+     "stop_s": 0.595067,
+     "stop_tenth": 1,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e08-2",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2832.138,
+     "duration_s": 176.686,
+     "start_phase_s": 2.138,
+     "stop_phase_s": 3.824,
+     "tenths": [
+      4,
+      7
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796488149.5554602,
+     "host_started_unix": 1796488150.576674,
+     "host_stop_unix": 1796488325.8309052,
+     "host_stopped_unix": 1796488333.5378265,
+     "host_start_utc": "2026-12-05T16:29:09.555460+00:00",
+     "host_started_utc": "2026-12-05T16:29:10.576674+00:00",
+     "host_stop_utc": "2026-12-05T16:32:05.830905+00:00",
+     "host_stopped_utc": "2026-12-05T16:32:13.537827+00:00"
+    },
+    "window": {
+     "start_unix": 1796488148.55546,
+     "end_unix": 1796488393.537827,
+     "start_utc": "2026-12-05T16:29:08.555460+00:00",
+     "end_utc": "2026-12-05T16:33:13.537827+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 0.263,
+     "start_s": 4.29246,
+     "start_tenth": 8,
+     "stop_s": 0.567905,
+     "stop_tenth": 1,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e10-2",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 621.69,
+     "duration_s": 128.054,
+     "start_phase_s": 1.69,
+     "stop_phase_s": 4.744,
+     "tenths": [
+      3,
+      9
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796502527.3951905,
+     "host_started_unix": 1796502529.9407086,
+     "host_stop_unix": 1796502656.1989207,
+     "host_stopped_unix": 1796502668.2434285,
+     "host_start_utc": "2026-12-05T20:28:47.395190+00:00",
+     "host_started_utc": "2026-12-05T20:28:49.940709+00:00",
+     "host_stop_utc": "2026-12-05T20:30:56.198921+00:00",
+     "host_stopped_utc": "2026-12-05T20:31:08.243428+00:00"
+    },
+    "window": {
+     "start_unix": 1796502526.39519,
+     "end_unix": 1796502728.243428,
+     "start_utc": "2026-12-05T20:28:46.395190+00:00",
+     "end_utc": "2026-12-05T20:32:08.243428+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.939,
+     "start_s": 3.456191,
+     "start_tenth": 6,
+     "stop_s": 2.259921,
+     "stop_tenth": 4,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e10-2",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 1513.484,
+     "duration_s": 198.664,
+     "start_phase_s": 3.484,
+     "stop_phase_s": 2.148,
+     "tenths": [
+      6,
+      4
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796503419.0456984,
+     "host_started_unix": 1796503421.0764904,
+     "host_stop_unix": 1796503618.6038558,
+     "host_stopped_unix": 1796503621.0461433,
+     "host_start_utc": "2026-12-05T20:43:39.045698+00:00",
+     "host_started_utc": "2026-12-05T20:43:41.076490+00:00",
+     "host_stop_utc": "2026-12-05T20:46:58.603856+00:00",
+     "host_stopped_utc": "2026-12-05T20:47:01.046143+00:00"
+    },
+    "window": {
+     "start_unix": 1796503418.045698,
+     "end_unix": 1796503681.046143,
+     "start_utc": "2026-12-05T20:43:38.045698+00:00",
+     "end_utc": "2026-12-05T20:48:01.046143+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.939,
+     "start_s": 0.106699,
+     "start_tenth": 0,
+     "stop_s": 4.664856,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e10-2",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zataz_pamate",
+    "class": "zataz_pamate",
+    "planned": {
+     "start_s": 2918.586,
+     "duration_s": 122.941,
+     "start_phase_s": 3.586,
+     "stop_phase_s": 1.527,
+     "tenths": [
+      7,
+      3
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796504824.6367824,
+     "host_started_unix": 1796504826.4719415,
+     "host_stop_unix": 1796504947.635122,
+     "host_stopped_unix": 1796504951.0451784,
+     "host_start_utc": "2026-12-05T21:07:04.636782+00:00",
+     "host_started_utc": "2026-12-05T21:07:06.471941+00:00",
+     "host_stop_utc": "2026-12-05T21:09:07.635122+00:00",
+     "host_stopped_utc": "2026-12-05T21:09:11.045178+00:00"
+    },
+    "window": {
+     "start_unix": 1796504823.636782,
+     "end_unix": 1796505011.045178,
+     "start_utc": "2026-12-05T21:07:03.636782+00:00",
+     "end_utc": "2026-12-05T21:10:11.045178+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.939,
+     "start_s": 0.697783,
+     "start_tenth": 1,
+     "stop_s": 3.696122,
+     "stop_tenth": 7,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "a process of the load holds at least 390 MiB resident"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e12-2",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "class": "zla_konfiguracia",
+    "planned": {
+     "start_s": 382.06,
+     "duration_s": 135.565,
+     "start_phase_s": 2.06,
+     "stop_phase_s": 2.625,
+     "tenths": [
+      4,
+      5
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796517677.1915185,
+     "host_started_unix": 1796517679.7624881,
+     "host_stop_unix": 1796517812.9826493,
+     "host_stopped_unix": 1796517815.218782,
+     "host_start_utc": "2026-12-06T00:41:17.191519+00:00",
+     "host_started_utc": "2026-12-06T00:41:19.762488+00:00",
+     "host_stop_utc": "2026-12-06T00:43:32.982649+00:00",
+     "host_stopped_utc": "2026-12-06T00:43:35.218782+00:00"
+    },
+    "window": {
+     "start_unix": 1796517676.191519,
+     "end_unix": 1796517875.218782,
+     "start_utc": "2026-12-06T00:41:16.191519+00:00",
+     "end_utc": "2026-12-06T00:44:35.218782+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.221,
+     "start_s": 3.970519,
+     "start_tenth": 7,
+     "stop_s": 4.761649,
+     "stop_tenth": 9,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "NRestarts of hyptcn-lab@catalog rose since start and /api/catalog of the catalog service fails (no reply, which nginx answers with 502, or 5xx)"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e12-2",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 1,
+    "type": "naprazdno",
+    "class": "naprazdno",
+    "planned": {
+     "start_s": 1096.156,
+     "duration_s": 160.973,
+     "start_phase_s": 1.156,
+     "stop_phase_s": 2.129,
+     "tenths": [
+      2,
+      4
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796518390.894935,
+     "host_started_unix": 1796518391.8145492,
+     "host_stop_unix": 1796518552.0531664,
+     "host_stopped_unix": 1796518552.8950188,
+     "host_start_utc": "2026-12-06T00:53:10.894935+00:00",
+     "host_started_utc": "2026-12-06T00:53:11.814549+00:00",
+     "host_stop_utc": "2026-12-06T00:55:52.053166+00:00",
+     "host_stopped_utc": "2026-12-06T00:55:52.895019+00:00"
+    },
+    "window": {
+     "start_unix": 1796518389.894935,
+     "end_unix": 1796518612.895019,
+     "start_utc": "2026-12-06T00:53:09.894935+00:00",
+     "end_utc": "2026-12-06T00:56:52.895019+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.221,
+     "start_s": 2.673935,
+     "start_tenth": 5,
+     "stop_s": 3.832166,
+     "stop_tenth": 7,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "none by definition: only the trigger ran"
+    },
+    "no_effect": {
+     "ok": true,
+     "violations": []
+    },
+    "why": [],
+    "valid": true
+   },
+   {
+    "session": "g2-b-e12-2",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "status": "counted",
+    "counted": true,
+    "audit_accepted": false,
+    "index": 2,
+    "type": "zamok_tabulky",
+    "class": "chyba_aplikacie",
+    "planned": {
+     "start_s": 2845.173,
+     "duration_s": 205.84,
+     "start_phase_s": 0.173,
+     "stop_phase_s": 1.013,
+     "tenths": [
+      0,
+      2
+     ]
+    },
+    "times": {
+     "host_start_unix": 1796520140.0193172,
+     "host_started_unix": 1796520141.7368329,
+     "host_stop_unix": 1796520345.9714303,
+     "host_stopped_unix": 1796520352.6779597,
+     "host_start_utc": "2026-12-06T01:22:20.019317+00:00",
+     "host_started_utc": "2026-12-06T01:22:21.736833+00:00",
+     "host_stop_utc": "2026-12-06T01:25:45.971430+00:00",
+     "host_stopped_utc": "2026-12-06T01:25:52.677960+00:00"
+    },
+    "window": {
+     "start_unix": 1796520139.019317,
+     "end_unix": 1796520412.67796,
+     "start_utc": "2026-12-06T01:22:19.019317+00:00",
+     "end_utc": "2026-12-06T01:26:52.677960+00:00"
+    },
+    "phase": {
+     "grid_phase_s": 3.221,
+     "start_s": 1.798317,
+     "start_tenth": 3,
+     "stop_s": 2.75043,
+     "stop_tenth": 5,
+     "why": null
+    },
+    "executed": true,
+    "effect": {
+     "ok": true,
+     "predicate": "pg_locks shows a granted AccessExclusiveLock on orders and an order write gets 503"
+    },
+    "no_effect": null,
+    "why": [],
+    "valid": true
+   }
+  ],
+  "counts": {
+   "naprazdno": {
+    "occurrences": 10,
+    "valid": 10,
+    "needed": 19,
+    "needed_per_vm": 8,
+    "by_vm": {
+     "a": {
+      "occurrences": 5,
+      "valid": 5
+     },
+     "b": {
+      "occurrences": 5,
+      "valid": 5
+     }
+    }
+   },
+   "restart_databazy": {
+    "occurrences": 5,
+    "valid": 5,
+    "needed": 19,
+    "needed_per_vm": 8,
+    "by_vm": {
+     "a": {
+      "occurrences": 4,
+      "valid": 4
+     },
+     "b": {
+      "occurrences": 1,
+      "valid": 1
+     }
+    }
+   },
+   "udrzba_zaloha": {
+    "occurrences": 8,
+    "valid": 8,
+    "needed": 19,
+    "needed_per_vm": 8,
+    "by_vm": {
+     "a": {
+      "occurrences": 5,
+      "valid": 5
+     },
+     "b": {
+      "occurrences": 3,
+      "valid": 3
+     }
+    }
+   },
+   "zamok_tabulky": {
+    "occurrences": 14,
+    "valid": 14,
+    "needed": 19,
+    "needed_per_vm": 8,
+    "by_vm": {
+     "a": {
+      "occurrences": 6,
+      "valid": 6
+     },
+     "b": {
+      "occurrences": 8,
+      "valid": 8
+     }
+    }
+   },
+   "zataz_pamate": {
+    "occurrences": 9,
+    "valid": 9,
+    "needed": 19,
+    "needed_per_vm": 8,
+    "by_vm": {
+     "a": {
+      "occurrences": 5,
+      "valid": 5
+     },
+     "b": {
+      "occurrences": 4,
+      "valid": 4
+     }
+    }
+   },
+   "zla_konfiguracia_sluzby": {
+    "occurrences": 11,
+    "valid": 11,
+    "needed": 19,
+    "needed_per_vm": 8,
+    "by_vm": {
+     "a": {
+      "occurrences": 5,
+      "valid": 5
+     },
+     "b": {
+      "occurrences": 6,
+      "valid": 6
+     }
+    }
+   }
+  },
+  "minimums_met": false,
+  "missing": [
+   "naprazdno: 10 occurrence(s) on both VMs together, fewer than 19 (9 missing)",
+   "naprazdno on VM a: 5 occurrence(s), fewer than 8",
+   "naprazdno on VM b: 5 occurrence(s), fewer than 8",
+   "restart_databazy: 5 occurrence(s) on both VMs together, fewer than 19 (14 missing)",
+   "restart_databazy on VM a: 4 occurrence(s), fewer than 8",
+   "restart_databazy on VM b: 1 occurrence(s), fewer than 8",
+   "udrzba_zaloha: 8 occurrence(s) on both VMs together, fewer than 19 (11 missing)",
+   "udrzba_zaloha on VM a: 5 occurrence(s), fewer than 8",
+   "udrzba_zaloha on VM b: 3 occurrence(s), fewer than 8",
+   "zamok_tabulky: 14 occurrence(s) on both VMs together, fewer than 19 (5 missing)",
+   "zamok_tabulky on VM a: 6 occurrence(s), fewer than 8",
+   "zataz_pamate: 9 occurrence(s) on both VMs together, fewer than 19 (10 missing)",
+   "zataz_pamate on VM a: 5 occurrence(s), fewer than 8",
+   "zataz_pamate on VM b: 4 occurrence(s), fewer than 8",
+   "zla_konfiguracia_sluzby: 11 occurrence(s) on both VMs together, fewer than 19 (8 missing)",
+   "zla_konfiguracia_sluzby on VM a: 5 occurrence(s), fewer than 8",
+   "zla_konfiguracia_sluzby on VM b: 6 occurrence(s), fewer than 8"
+  ],
+  "findings": [],
+  "phases_per_tenth": {
+   "starts": [
+    6,
+    3,
+    8,
+    4,
+    5,
+    7,
+    7,
+    2,
+    10,
+    5
+   ],
+   "stops": [
+    3,
+    6,
+    5,
+    4,
+    7,
+    6,
+    9,
+    4,
+    5,
+    8
+   ]
+  },
+  "result": {
+   "met": false,
+   "minimums_met": false,
+   "invalid": 0
+  },
+  "selection": "the sessions of a table (the executor's judgment, G2 preparation, from the records of H1a to H1b4): a session whose driver's record names the criterion in values.excluded.criteria is left out by name (skuska/g2.py Block.record: the ground truth of H1b1 and the worst case of time of H1b4 name event_effects, marked_rows_per_event and invalid_rows.max), and so is, where the criterion's rule says so, a session of H4 or one the driver's record names no audit of; where the rule reads the load, a session whose record says counted false (skuska/g2.py LOAD_RULE: a heavy process or a run outside the block's plan in its measured phase; the skeleton, section 0: nothing that goes into the values or criteria of G2 is measured beside one) counts towards no minimum, but what it shows is judged and a finding in it is a finding (Q51: an invalid predicate is never left out); every other session counts",
+  "rules": {
+   "events": "The criterion event_effects of G2 (the lead's G2 skeleton, map row 2, the lead's answers Q43, Q50, Q51 and Q53): every type of events.types of --protocol, naprazdno included, at least 19 occurrences on both VMs together and at least 8 on each (Q43; skuska/g2.py OCCURRENCES and MIN_PER_VM), and the effect predicate holds at every occurrence but naprazdno's, where no effect may be (NO_EFFECT_RULE). Of each G2 session directory given the mode reads session.json (its planned events, event_grace_s), protocol.json (bound by session.json protocol_sha256; it must agree with --protocol outside the paths determined_at gives G1 and later stages, gates.stage_sha256 of stage G0, the hash the record of G0 binds, so the copies before and after a value of G1 or G2 is written are one protocol, the one G0 recorded), events.json (schema hyptcn3/session-events/1), the driver's record <g2-dir>/zaznamy/<session>.json (G2TableSession), the audit record it names and, for an occurrence of naprazdno, the evidence of NO_EFFECT_RULE; raw/ never. Which sessions count (Q51, G2_SELECTION): every audited session of H3, accepted or refused; left out by name and listed: a session whose record names event_effects in values.excluded.criteria (the ground truth, Q62, and the worst case of time), a session of H4 (the kinds fault and fault_clean of skuska/poruchy.py and cas of skuska/cas.py) and a session whose record names no audit; a session whose record says counted false counts towards no minimum, but its occurrences are judged and an invalid one is a finding. An occurrence is a planned event of session.json with its record of events.json at the same place (the log audit's rule, events_differ_from_plan); its row holds the session, the VM, the type, the planned times and phases, the host times of its start and stop calls, the real phases (PHASE_RULE), executed, the guest's effect predicate and for naprazdno NO_EFFECT_RULE. It is valid when its record is the plan's, it was executed (scripts/collection.py Events: both calls ok and health 200 after the stop) and the guest's effect is ok, for naprazdno when it was executed and NO_EFFECT_RULE holds. The counts per type on both VMs together and on each take every occurrence of a counted session, valid or not (Q51: an invalid predicate is never left out, it is a finding beside the count). The criterion is met when every type has its minimums and no occurrence of a counted session or of one counted false is invalid. Refused by name, each a data error: a directory without session.json or protocol.json, a session of another role than diagnostic, a protocol.json other than the one session.json binds or not --protocol outside the paths of G1 and later stages, a VM --protocol does not name, a driver's record missing or of another session, an audit record other than the one it names or not of the session, an events.json of another schema or without a list, planned events that are no list of objects with a type, a segment record that is no JSON object, a directory named twice, and an --out that exists (refused before anything is read) or lies inside a session directory. Exit 0: the table is written to --out, a new JSON record with the provenance header of check E and the stage G2, and the criterion is met; 1: the table is written and the criterion is not met (a minimum missing or an invalid occurrence, each named); 2: a usage or data error, every refusal named on stderr and nothing written.",
+   "no_effect": "the lead's answer to Q50 (map question 5), written before the data: an occurrence of naprazdno has no effect when (1) its start and its stop reply (events.json start and stop, lab/udalosti.py) both carry health 200 and the units of lab/udalosti.py unit_states (the five applications, nginx and postgresql@15-main) with ActiveState active, and each unit's NRestarts and ExecMainPID are the same in the two replies; and in the window of the occurrence (scripts/collection_logs.py event_window: host start - 1 s to host stop done + the session's event_grace_s) (2) no request of traffic_requests.jsonl whose start or end lies in it is outside its intended state, as the log audit judges a request outside every window (a deliberate client error with another status than its intended_status, any other request not ok or without a 2xx status), (3) the guest's journal (guest/journal_segment.json, its file bound by gz_sha256) holds no restart or failure in systemd: no line of systemd[1] with a job Stopping, Stopped, Starting or Started of a unit of collection_logs.REQUIRED_UNITS (collection_logs.UNIT_LINE), and none whose message says fail (any case), 'Scheduled restart job' or 'Start request repeated too quickly' of any unit, (4) no traceback or worker error (the log audit's 'Traceback (most recent call last)' and collection_logs.WORKER_ERROR) and (5) no line of the session's nginx error log (guest/session_segment.json, its file of -nginx-error.log bound by gz_sha256) at a time in the window (its second or the next, as the log audit reads it); every violation is named and is a finding; evidence that cannot be read or placed in time (a file missing or not the one its segment binds, a line without a time) is a violation by name, never a pass",
+   "phase": "the real phase of a boundary against the collector's grid is (t - grid_phase_s) mod interval_s, t the host time at which the call of the start (host_start_unix) or of the stop (host_stop_unix) began and grid_phase_s the audit's values.timing.grid_phase_s (the deadline of frame 0 modulo interval_s, scripts/collection.py audit_session), with its tenth of the interval (protocol_v5.tenth) beside the planned phase and tenths; null with why when the audit has no grid phase or the occurrence no such time; the table counts the real starts and stops of the counted occurrences per tenth (proposal 10.3: phases spread over the cycle of the collection, which Q51 covers by these columns and which has no criterion of its own)"
+  }
+ },
+ "note": "The table of the occurrences of the events of G2 and their predicates (criterion event_effects of G2); nothing is scored or detected."
+}

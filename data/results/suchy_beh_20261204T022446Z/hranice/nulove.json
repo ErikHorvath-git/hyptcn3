@@ -1,0 +1,3089 @@
+{
+ "schema": "hyptcn3/g1-null-runs/1",
+ "commit": "564f223bfac7ce2f4ed4a15d1832b132c83d15f0",
+ "commit_dirty": true,
+ "date": "2026-12-04T02:24:56+00:00",
+ "host": "debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)",
+ "guest": null,
+ "guest_note": "bez VM: suchý beh G1 (návrh 10.2), syntetické session",
+ "command": "python -m tcn.suchy_beh hranice --behy /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena --out data/results/suchy_beh_20261204T022446Z/hranice",
+ "n": 20,
+ "values": {
+  "m": {
+   "k1": 0.030188054858001488,
+   "k2a": 0.004166666666666667,
+   "k2b": 0.004166666666666667
+  },
+  "decisions": {
+   "schema": "hyptcn3/g1-decisions/1",
+   "m": {
+    "k1": 0.030188054858001488,
+    "k2a": 0.004166666666666667,
+    "k2b": 0.004166666666666667
+   },
+   "runs": {
+    "nulovy_0": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028083704982671338,
+        0.03005455854608465
+       ],
+       "Z5": [
+        -0.0007687504057753268,
+        -0.0002906286628565518
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        -0.020833333333333332,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_1": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028517535704497943,
+        0.030440026836707552
+       ],
+       "Z5": [
+        -0.0006754294144713068,
+        -5.9620476887211613e-05
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_2": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028572007699772917,
+        0.030314065453196263
+       ],
+       "Z5": [
+        -0.0007075662508532532,
+        -6.692090941895864e-05
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_3": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.02751659273127244,
+        0.02878232760344155
+       ],
+       "Z5": [
+        -0.0008467245183280423,
+        -0.0002780454801213609
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.020833333333333332,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_4": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.02954252578874655,
+        0.030776328827598662
+       ],
+       "Z5": [
+        -0.0006493754203610831,
+        -0.00010958034204271558
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "undecided",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0125
+       ],
+       "Z2": [
+        0.0,
+        0.0125
+       ],
+       "Z4:load": [
+        0.0,
+        0.0125
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0125
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "undecided",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0125
+       ],
+       "Z5": [
+        0.0,
+        0.0125
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_5": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.029421400580191128,
+        0.030590214639704887
+       ],
+       "Z5": [
+        -0.0006123221690955046,
+        1.6084310838124256e-06
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_6": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028860986131989088,
+        0.02972495715182655
+       ],
+       "Z5": [
+        -0.0008386462726361078,
+        -0.00022441853752732535
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "undecided",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.0125,
+        0.0125
+       ],
+       "Z2": [
+        0.0,
+        0.0125
+       ],
+       "Z4:load": [
+        0.0,
+        0.0125
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0125
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_7": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028756177033214363,
+        0.02988393821397338
+       ],
+       "Z5": [
+        -0.0005653612687294309,
+        7.017826796255596e-06
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_8": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0288320534947995,
+        0.030472987845534087
+       ],
+       "Z5": [
+        -0.0006947080217868354,
+        -0.00014802182791907151
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        -0.0125,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_9": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028813249909873637,
+        0.03021112149883182
+       ],
+       "Z5": [
+        -0.000787967093064385,
+        -0.000122506536706313
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.0125,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_10": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028377638501516783,
+        0.03046303669451589
+       ],
+       "Z5": [
+        -0.0007270605086915159,
+        -0.00018465435150467316
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_11": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028800659803263285,
+        0.03064322578139843
+       ],
+       "Z5": [
+        -0.0006747769297754827,
+        -0.0001545037710933101
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_12": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.029286509228853817,
+        0.031247947517999985
+       ],
+       "Z5": [
+        -0.0006741670811418637,
+        -0.00022728643529336263
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_13": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.02879508521660846,
+        0.030057695627807746
+       ],
+       "Z5": [
+        -0.0007205941536133923,
+        -0.0003062542858831836
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_14": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028493028640233616,
+        0.030120593420833775
+       ],
+       "Z5": [
+        -0.0008818280830964582,
+        -0.0005040535323431231
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "undecided",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.0125,
+        0.0125
+       ],
+       "Z2": [
+        -0.0125,
+        0.0125
+       ],
+       "Z4:load": [
+        0.0,
+        0.0125
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0125
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0125
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_15": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.02912979996649861,
+        0.03052944162274123
+       ],
+       "Z5": [
+        -0.0006411162808460972,
+        -0.00028980449060799916
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "undecided",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.029166666666666667,
+        0.008333333333333333
+       ],
+       "Z2": [
+        0.0,
+        0.0125
+       ],
+       "Z4:load": [
+        0.0,
+        0.0125
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0125
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0125
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_16": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028044348746649756,
+        0.02955995011786294
+       ],
+       "Z5": [
+        -0.0006724414066693842,
+        -9.879706064996106e-05
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.0125,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_17": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.02880328832820187,
+        0.03046036157962421
+       ],
+       "Z5": [
+        -0.0005205152210702663,
+        -0.0001282790695586105
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.020833333333333332,
+        0.0
+       ],
+       "Z2": [
+        -0.020833333333333332,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_18": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.02869857425954076,
+        0.030197266764230797
+       ],
+       "Z5": [
+        -0.0006711918285400468,
+        -0.00015634909257930107
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        -0.04583333333333334,
+        -0.008333333333333333
+       ],
+       "Z2": [
+        -0.0125,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    },
+    "nulovy_19": {
+     "k1": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.028287441299451,
+        0.030033399135421777
+       ],
+       "Z5": [
+        -0.000736494287958084,
+        -0.0001837694999637771
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2a": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z1": [
+        0.0,
+        0.0
+       ],
+       "Z2": [
+        0.0,
+        0.0
+       ],
+       "Z4:load": [
+        0.0,
+        0.0
+       ],
+       "Z4:residual": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     },
+     "k2b": {
+      "outcome": "not_better",
+      "status": "evaluated",
+      "intervals": {
+       "Z3": [
+        0.0,
+        0.0
+       ],
+       "Z5": [
+        0.0,
+        0.0
+       ]
+      },
+      "record_m": null,
+      "record_outcome": null
+     }
+    }
+   },
+   "claims": {
+    "k1": {
+     "counts": {
+      "better": 0,
+      "not_better": 20,
+      "undecided": 0,
+      "nevyhodnotené": 0
+     },
+     "exceptions": []
+    },
+    "k2a": {
+     "counts": {
+      "better": 0,
+      "not_better": 16,
+      "undecided": 4,
+      "nevyhodnotené": 0
+     },
+     "exceptions": []
+    },
+    "k2b": {
+     "counts": {
+      "better": 0,
+      "not_better": 19,
+      "undecided": 1,
+      "nevyhodnotené": 0
+     },
+     "exceptions": []
+    }
+   },
+   "rule": "the outcome of a claim of a run at a bound m (proposal 8.4; tcn/finalne.py M_NULL_RULE): tcn.tvrdenia vysledok of the intervals its record writes for the methods of analysis.<claim>.compare, which is the decision a run at that m writes; a claim nevyhodnotené in the record (no class of the interventions evaluated) stays nevyhodnotené with outcome null; a record decided at the same m whose outcome is not that vysledok is refused by name; per claim the count of every outcome and the exceptions, the runs whose outcome is neither not_better nor undecided (proposal 10.2: the null generator gives 'nie lepší' or 'nerozhodnuté' with at most one exception of 20)"
+  },
+  "leave_one_out": {
+   "schema": "hyptcn3/g1-leave-one-out/1",
+   "runs": {
+    "nulovy_0": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028083704982671338,
+         0.03005455854608465
+        ],
+        "Z5": [
+         -0.0007687504057753268,
+         -0.0002906286628565518
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         -0.020833333333333332,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_1": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028517535704497943,
+         0.030440026836707552
+        ],
+        "Z5": [
+         -0.0006754294144713068,
+         -5.9620476887211613e-05
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_2": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028572007699772917,
+         0.030314065453196263
+        ],
+        "Z5": [
+         -0.0007075662508532532,
+         -6.692090941895864e-05
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_3": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.02751659273127244,
+         0.02878232760344155
+        ],
+        "Z5": [
+         -0.0008467245183280423,
+         -0.0002780454801213609
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.020833333333333332,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_4": {
+     "m": {
+      "k1": 0.030065386078308377,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.02954252578874655,
+         0.030776328827598662
+        ],
+        "Z5": [
+         -0.0006493754203610831,
+         -0.00010958034204271558
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "undecided",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0125
+        ],
+        "Z2": [
+         0.0,
+         0.0125
+        ],
+        "Z4:load": [
+         0.0,
+         0.0125
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0125
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "undecided",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0125
+        ],
+        "Z5": [
+         0.0,
+         0.0125
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_5": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.029421400580191128,
+         0.030590214639704887
+        ],
+        "Z5": [
+         -0.0006123221690955046,
+         1.6084310838124256e-06
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_6": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028860986131989088,
+         0.02972495715182655
+        ],
+        "Z5": [
+         -0.0008386462726361078,
+         -0.00022441853752732535
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "undecided",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.0125,
+         0.0125
+        ],
+        "Z2": [
+         0.0,
+         0.0125
+        ],
+        "Z4:load": [
+         0.0,
+         0.0125
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0125
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_7": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028756177033214363,
+         0.02988393821397338
+        ],
+        "Z5": [
+         -0.0005653612687294309,
+         7.017826796255596e-06
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_8": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0288320534947995,
+         0.030472987845534087
+        ],
+        "Z5": [
+         -0.0006947080217868354,
+         -0.00014802182791907151
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         -0.0125,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_9": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028813249909873637,
+         0.03021112149883182
+        ],
+        "Z5": [
+         -0.000787967093064385,
+         -0.000122506536706313
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.0125,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_10": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028377638501516783,
+         0.03046303669451589
+        ],
+        "Z5": [
+         -0.0007270605086915159,
+         -0.00018465435150467316
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_11": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028800659803263285,
+         0.03064322578139843
+        ],
+        "Z5": [
+         -0.0006747769297754827,
+         -0.0001545037710933101
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_12": {
+     "m": {
+      "k1": 0.030054774097491323,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.029286509228853817,
+         0.031247947517999985
+        ],
+        "Z5": [
+         -0.0006741670811418637,
+         -0.00022728643529336263
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_13": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.02879508521660846,
+         0.030057695627807746
+        ],
+        "Z5": [
+         -0.0007205941536133923,
+         -0.0003062542858831836
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_14": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028493028640233616,
+         0.030120593420833775
+        ],
+        "Z5": [
+         -0.0008818280830964582,
+         -0.0005040535323431231
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "undecided",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.0125,
+         0.0125
+        ],
+        "Z2": [
+         -0.0125,
+         0.0125
+        ],
+        "Z4:load": [
+         0.0,
+         0.0125
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0125
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0125
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_15": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.02912979996649861,
+         0.03052944162274123
+        ],
+        "Z5": [
+         -0.0006411162808460972,
+         -0.00028980449060799916
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "undecided",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.029166666666666667,
+         0.008333333333333333
+        ],
+        "Z2": [
+         0.0,
+         0.0125
+        ],
+        "Z4:load": [
+         0.0,
+         0.0125
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0125
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0125
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_16": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028044348746649756,
+         0.02955995011786294
+        ],
+        "Z5": [
+         -0.0006724414066693842,
+         -9.879706064996106e-05
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.0125,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_17": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.02880328832820187,
+         0.03046036157962421
+        ],
+        "Z5": [
+         -0.0005205152210702663,
+         -0.0001282790695586105
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.020833333333333332,
+         0.0
+        ],
+        "Z2": [
+         -0.020833333333333332,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_18": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.02869857425954076,
+         0.030197266764230797
+        ],
+        "Z5": [
+         -0.0006711918285400468,
+         -0.00015634909257930107
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         -0.04583333333333334,
+         -0.008333333333333333
+        ],
+        "Z2": [
+         -0.0125,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    },
+    "nulovy_19": {
+     "m": {
+      "k1": 0.030193360848410015,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "claims": {
+      "k1": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.028287441299451,
+         0.030033399135421777
+        ],
+        "Z5": [
+         -0.000736494287958084,
+         -0.0001837694999637771
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2a": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z1": [
+         0.0,
+         0.0
+        ],
+        "Z2": [
+         0.0,
+         0.0
+        ],
+        "Z4:load": [
+         0.0,
+         0.0
+        ],
+        "Z4:residual": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      },
+      "k2b": {
+       "outcome": "not_better",
+       "status": "evaluated",
+       "intervals": {
+        "Z3": [
+         0.0,
+         0.0
+        ],
+        "Z5": [
+         0.0,
+         0.0
+        ]
+       },
+       "record_m": null,
+       "record_outcome": null
+      }
+     }
+    }
+   },
+   "claims": {
+    "k1": {
+     "counts": {
+      "better": 0,
+      "not_better": 20,
+      "undecided": 0,
+      "nevyhodnotené": 0
+     },
+     "exceptions": []
+    },
+    "k2a": {
+     "counts": {
+      "better": 0,
+      "not_better": 16,
+      "undecided": 4,
+      "nevyhodnotené": 0
+     },
+     "exceptions": []
+    },
+    "k2b": {
+     "counts": {
+      "better": 0,
+      "not_better": 19,
+      "undecided": 1,
+      "nevyhodnotené": 0
+     },
+     "exceptions": []
+    }
+   },
+   "rule": "the check out of sample of the lead's answer to Q33: for every null run the bound of every claim from the other runs alone (BOUND_RULE on every run but that one, 19 of 20) and that run's outcome at it (DECISION_RULE), with the exceptions per claim; the criterion null_generator is read from this table and from the decisions at the bounds of all the runs, each with at most one exception"
+  },
+  "reading": {
+   "runs": 20,
+   "claims": {
+    "k1": {
+     "exceptions_at_m": [],
+     "exceptions_leave_one_out": [],
+     "holds": true
+    },
+    "k2a": {
+     "exceptions_at_m": [],
+     "exceptions_leave_one_out": [],
+     "holds": true
+    },
+    "k2b": {
+     "exceptions_at_m": [],
+     "exceptions_leave_one_out": [],
+     "holds": true
+    }
+   },
+   "holds": true,
+   "rule": "the reading of null_generator (proposal 10.2 and the skeleton of G1, section 2, with the lead's answer to Q33): at least MIN_RUNS (20) null runs, and every claim (K1, K2a, K2b) not_better or undecided in all of them but one at most, both in the decisions at the bounds m of all the runs (DECISION_RULE) and in the table without one run (LEAVE_ONE_OUT_RULE); a claim nevyhodnotené in a run is an exception"
+  },
+  "hranice_m": {
+   "path": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hranice_m.json",
+   "sha256": "64790c6ca074383bfdbff4a60fce74d020f72d689dd0a457c6b8a614db6afe91"
+  },
+  "values_file": {
+   "path": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hodnoty_G1.vstup",
+   "sha256": "7425ab6ba83c2149faea8357853c6b41c7130456ae9ae87d22c7177231b1aa18"
+  },
+  "runs_files": {
+   "nulovy_0": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna",
+    "generator": "nulovy",
+    "seed": 0,
+    "cesta": "plna",
+    "chyby": true,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "sha256": "8eaf5d5d6d90bebdae7bb28991171157af042262b9e881dceabab412cbc286b5"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "sha256": "244dd9b445e3d151c3f2b0c89fab853f0e5d7d641c5c7b4733a812bb33d5c824"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/generator.json",
+      "sha256": "73f02513af3616a3eb51f18e0104b3a811393e461e7f5af11d96cb73722342ad"
+     },
+     "faults": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/vlozene_chyby.json",
+      "sha256": "25fc36ada1d39b42d8fa0b122a879fb4ddd738bfd8e6f9960307a2659518bf89"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_1": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena",
+    "generator": "nulovy",
+    "seed": 1,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "sha256": "5606e0b9a8778986604aeae9930fe46424f696532eea7c5992a6af8cff7f82e8"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/generator.json",
+      "sha256": "49cb2601f15380c9369ea3a7b6304da80e50328be530f8680ffbb7f75af87224"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_2": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena",
+    "generator": "nulovy",
+    "seed": 2,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "sha256": "9eb5fa8382049e8ccdba412b66b81e7f604deee62ee6f39c12ab99a4f7ccc4f1"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "sha256": "a5b2dad4184983ceb646933867959d2137fefc4084426fddea04ca1c021076c0"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/generator.json",
+      "sha256": "7124ec9006a2fc2801539903e096d2b1989bdba1540da4c0ee53c290824f8521"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_3": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena",
+    "generator": "nulovy",
+    "seed": 3,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "sha256": "92581b198fe5d6be62e8126cc7b570939cc8f0ba6b4dcf8e8f2cdd5c483c0413"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "sha256": "6ba1ade955bb15343b464e1cfbb3de761a4005d51e294eefcdf78c1552cb9f47"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/generator.json",
+      "sha256": "f13cb0eba85e314349a98584d6bc3c5fee380d0364d1216bb1f04e62e8f1c42d"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_4": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena",
+    "generator": "nulovy",
+    "seed": 4,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "sha256": "dd974f4d3202284eb865f36a05856dcff52f5464e0b247ecfdda08a60abc8120"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "sha256": "cadc1391f2787fa995374002e89f6ef5560541d25958021d7d6c23d70946f6a2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/generator.json",
+      "sha256": "f5dd194cbcb366652c7adfd9cd14b5cc233fc4f916db27f965a9884db5dcbb0e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_5": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena",
+    "generator": "nulovy",
+    "seed": 5,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "sha256": "dd3d719ed43531da0eb9b0be3b19e8fe0c7514eb5c404cee26175f093bf4395d"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "sha256": "af771102c966d6a67041d0b347f71bde4dd14586a29acb6efb11241d9a5fdcab"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/generator.json",
+      "sha256": "f24d46fae0e7bba8d55d7110f6040af3c118a75983e5c66b6ec8b38efe8bfd24"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_6": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena",
+    "generator": "nulovy",
+    "seed": 6,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "sha256": "2ce2406b847be3274b2a4ec0e536754dae54dae0e95293a51bb9c49eda9d0758"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "sha256": "b80f4a7354662868e168ee0713d8532db3f2f17368b6d9e30959f11fb8bb29c2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/generator.json",
+      "sha256": "d753ecc553df90d42f706a36321090c5a3eea9cc9d54ba03ff7cc3635df00150"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_7": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena",
+    "generator": "nulovy",
+    "seed": 7,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "sha256": "5be1611ca5624db3b3c098beb988469a37c8c74c9327c53111fb462a72bda869"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "sha256": "201ea3bc07fb5cd3034d2328b6859caf9433d29d9c15b200c0059bf6af4610f8"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/generator.json",
+      "sha256": "83899db76f1974e62d1dfd2c06214a4502058364b11c23fc073550055c868620"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_8": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena",
+    "generator": "nulovy",
+    "seed": 8,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "sha256": "679af7e9b32f72b502b24c594ab5d863bc70ff4dc5c6e01e7cddc6a4bd55b9a9"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "sha256": "88480778615d444b7226e10fe5aa5cbb22861dc81af591c4a3f7d8e6a7ea4afe"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/generator.json",
+      "sha256": "981b8f801f060098fd7659988746784e2a2b37c735ae50e82f235729f52cd603"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_9": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena",
+    "generator": "nulovy",
+    "seed": 9,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "sha256": "a1e96b354432ac7c7b231e6c7a1e26851e9195e9305585e63d249839aa3d03d2"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "sha256": "26a6cf663d846b6c6e11d73569a5ad2079eddae2d9db0e861a74e498dcc7fcbc"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/generator.json",
+      "sha256": "e7ba16881ae0e7d4568a955642d756a75bd936a22ac24b9bc75f3f816d80c45e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_10": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena",
+    "generator": "nulovy",
+    "seed": 10,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "sha256": "9aa3c8f9f08c71643ac922af11494290c5ed7ed70b4b40b837116482d5f6978a"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "sha256": "5628c5626d80e0c01f865f783897c16d4bcd4386d07cd7f6c243eed670b71d67"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/generator.json",
+      "sha256": "4656572a35bf67ac3c0b634e4d0a08855427c2b82b64e30607c50ac89067bb88"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_11": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena",
+    "generator": "nulovy",
+    "seed": 11,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "sha256": "3aa518c17235bec215305bf6d3bea9fad31bed843d0716f3a3e473c85812abbf"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "sha256": "21bc0cc3a490900f42910383f4e421965e26fe948cbcd4891b73bfb96befc444"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/generator.json",
+      "sha256": "086d221c96989f57c2df4ab80a0ff17f6c7df7867729e7059a0150eb8302382b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_12": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena",
+    "generator": "nulovy",
+    "seed": 12,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "sha256": "9796c24e63fce28d3e626e76fd698daac3b11ed0074c42138bcf21e5bf473eaa"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "sha256": "2c1a40853f27c1866a806e10848d9a1202b8da3e6bb22c2f6c4a1dee21dcc753"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/generator.json",
+      "sha256": "025fb31d122f128f7f91f338bf6af9581f44a83ef004a573325da593b005177b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_13": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena",
+    "generator": "nulovy",
+    "seed": 13,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "sha256": "694fd914c789c4bd064f3fc0f57df756356eb086d54b82946d4bf755a325b523"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "sha256": "502d6e1816b8ac87d93a1ada959052974817bb2375f6bf8873ae282e3d9a370c"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/generator.json",
+      "sha256": "b46489c58fc9bb66b094fea1b7b46ad75da12f64919151bada6631650e6ddd9c"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_14": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena",
+    "generator": "nulovy",
+    "seed": 14,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "sha256": "438bd347de0ed7dc7bff3de8ce04a1a5f90af2fb669b89ffa31027ba5c5f0240"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "sha256": "138aa93c55ef365238f9effcba0d2de39f60c3989edfd18beb588036d3015d11"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/generator.json",
+      "sha256": "62d34f35473203dbdffd599d7984fe489176f443e9ae3bbb8f1085b47d66f7db"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_15": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena",
+    "generator": "nulovy",
+    "seed": 15,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "sha256": "e8c6d8ffbbb873932067c469d172ed278325179d808d7055d6bc7b0c505f952f"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "sha256": "35cffce64931066642d7d33bda6dde4488b525dbae595edc43dcd15d8288fb27"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/generator.json",
+      "sha256": "8d69120867441431f1771d3177b9503167c5ea7da0913a50251e6624cef09ad6"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_16": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena",
+    "generator": "nulovy",
+    "seed": 16,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "sha256": "002445821a4c55be39341ba7cbb0027e3cc64f816c5b7ecf8c1d3a3b73073596"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "sha256": "c14b720ed795ad98ad08b046baa1c875ecf885c41b1e438fbf48dad5a8d3b923"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/generator.json",
+      "sha256": "2e10e723aebad4fe6a9d47bdf8c6cd890aca3ff0f808667450aeddf4984b082f"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_17": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena",
+    "generator": "nulovy",
+    "seed": 17,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "sha256": "5b4b345fd47ddd17c81912e27428bdf84919ae0b53063bff5835bc66393ca528"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "sha256": "b0c02080dedd1b262c6218aff157416b66db84cf577f514f04af5555904019fb"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/generator.json",
+      "sha256": "17dfb32e9751d4a8fe057083bf5c425e5068967076906fcf629e13f7e490d414"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_18": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena",
+    "generator": "nulovy",
+    "seed": 18,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "sha256": "d570b06064793da1008f71bfba5bb17e8e07b108ad5db70905f09cceee84fe35"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "sha256": "91f37a03e4b330d10d50fa55d6ad6feee6314ab23c51b0359036b525467f47b4"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/generator.json",
+      "sha256": "00a542c0aaec436e95316f9165cacf4592c0349034d9c0c6dd9e7b4d9d867671"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_19": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena",
+    "generator": "nulovy",
+    "seed": 19,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "sha256": "2ef3a9985fcb3b4a7ce5d9dbc6ea070edfe39de80efe00a4731ba243494833a7"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "sha256": "e88aeee55e93ec5e83a9c34988544ab791724baa7b5328ce11173d4f1da23ca6"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/generator.json",
+      "sha256": "b775f323cdb05c60a1788b9cb671c7b2bbcbd38a606ca406f91f79d8d7d788ec"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   }
+  }
+ }
+}

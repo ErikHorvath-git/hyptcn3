@@ -1,0 +1,2903 @@
+{
+ "schema": "hyptcn3/g1-marginal-change-runs/1",
+ "commit": "564f223bfac7ce2f4ed4a15d1832b132c83d15f0",
+ "commit_dirty": true,
+ "date": "2026-12-04T02:25:05+00:00",
+ "host": "debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)",
+ "guest": null,
+ "guest_note": "bez VM: suchý beh G1 (návrh 10.2), syntetické session",
+ "command": "python -m tcn.suchy_beh tabulka --behy /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena --hranice data/results/suchy_beh_20261204T022446Z/hranice/hranice_m.json --out data/results/suchy_beh_20261204T022446Z/tabulka",
+ "n": 23,
+ "values": {
+  "hranice_m": {
+   "path": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hranice_m.json",
+   "sha256": "64790c6ca074383bfdbff4a60fce74d020f72d689dd0a457c6b8a614db6afe91"
+  },
+  "runs": {
+   "nulovy_0": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna",
+    "generator": "nulovy",
+    "seed": 0,
+    "cesta": "plna",
+    "chyby": true,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "sha256": "8eaf5d5d6d90bebdae7bb28991171157af042262b9e881dceabab412cbc286b5"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "sha256": "244dd9b445e3d151c3f2b0c89fab853f0e5d7d641c5c7b4733a812bb33d5c824"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/generator.json",
+      "sha256": "73f02513af3616a3eb51f18e0104b3a811393e461e7f5af11d96cb73722342ad"
+     },
+     "faults": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/vlozene_chyby.json",
+      "sha256": "25fc36ada1d39b42d8fa0b122a879fb4ddd738bfd8e6f9960307a2659518bf89"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_1": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena",
+    "generator": "nulovy",
+    "seed": 1,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "sha256": "5606e0b9a8778986604aeae9930fe46424f696532eea7c5992a6af8cff7f82e8"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/generator.json",
+      "sha256": "49cb2601f15380c9369ea3a7b6304da80e50328be530f8680ffbb7f75af87224"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_2": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena",
+    "generator": "nulovy",
+    "seed": 2,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "sha256": "9eb5fa8382049e8ccdba412b66b81e7f604deee62ee6f39c12ab99a4f7ccc4f1"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "sha256": "a5b2dad4184983ceb646933867959d2137fefc4084426fddea04ca1c021076c0"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/generator.json",
+      "sha256": "7124ec9006a2fc2801539903e096d2b1989bdba1540da4c0ee53c290824f8521"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_3": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena",
+    "generator": "nulovy",
+    "seed": 3,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "sha256": "92581b198fe5d6be62e8126cc7b570939cc8f0ba6b4dcf8e8f2cdd5c483c0413"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "sha256": "6ba1ade955bb15343b464e1cfbb3de761a4005d51e294eefcdf78c1552cb9f47"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/generator.json",
+      "sha256": "f13cb0eba85e314349a98584d6bc3c5fee380d0364d1216bb1f04e62e8f1c42d"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_4": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena",
+    "generator": "nulovy",
+    "seed": 4,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "sha256": "dd974f4d3202284eb865f36a05856dcff52f5464e0b247ecfdda08a60abc8120"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "sha256": "cadc1391f2787fa995374002e89f6ef5560541d25958021d7d6c23d70946f6a2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/generator.json",
+      "sha256": "f5dd194cbcb366652c7adfd9cd14b5cc233fc4f916db27f965a9884db5dcbb0e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_5": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena",
+    "generator": "nulovy",
+    "seed": 5,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "sha256": "dd3d719ed43531da0eb9b0be3b19e8fe0c7514eb5c404cee26175f093bf4395d"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "sha256": "af771102c966d6a67041d0b347f71bde4dd14586a29acb6efb11241d9a5fdcab"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/generator.json",
+      "sha256": "f24d46fae0e7bba8d55d7110f6040af3c118a75983e5c66b6ec8b38efe8bfd24"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_6": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena",
+    "generator": "nulovy",
+    "seed": 6,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "sha256": "2ce2406b847be3274b2a4ec0e536754dae54dae0e95293a51bb9c49eda9d0758"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "sha256": "b80f4a7354662868e168ee0713d8532db3f2f17368b6d9e30959f11fb8bb29c2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/generator.json",
+      "sha256": "d753ecc553df90d42f706a36321090c5a3eea9cc9d54ba03ff7cc3635df00150"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_7": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena",
+    "generator": "nulovy",
+    "seed": 7,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "sha256": "5be1611ca5624db3b3c098beb988469a37c8c74c9327c53111fb462a72bda869"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "sha256": "201ea3bc07fb5cd3034d2328b6859caf9433d29d9c15b200c0059bf6af4610f8"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/generator.json",
+      "sha256": "83899db76f1974e62d1dfd2c06214a4502058364b11c23fc073550055c868620"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_8": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena",
+    "generator": "nulovy",
+    "seed": 8,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "sha256": "679af7e9b32f72b502b24c594ab5d863bc70ff4dc5c6e01e7cddc6a4bd55b9a9"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "sha256": "88480778615d444b7226e10fe5aa5cbb22861dc81af591c4a3f7d8e6a7ea4afe"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/generator.json",
+      "sha256": "981b8f801f060098fd7659988746784e2a2b37c735ae50e82f235729f52cd603"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_9": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena",
+    "generator": "nulovy",
+    "seed": 9,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "sha256": "a1e96b354432ac7c7b231e6c7a1e26851e9195e9305585e63d249839aa3d03d2"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "sha256": "26a6cf663d846b6c6e11d73569a5ad2079eddae2d9db0e861a74e498dcc7fcbc"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/generator.json",
+      "sha256": "e7ba16881ae0e7d4568a955642d756a75bd936a22ac24b9bc75f3f816d80c45e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_10": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena",
+    "generator": "nulovy",
+    "seed": 10,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "sha256": "9aa3c8f9f08c71643ac922af11494290c5ed7ed70b4b40b837116482d5f6978a"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "sha256": "5628c5626d80e0c01f865f783897c16d4bcd4386d07cd7f6c243eed670b71d67"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/generator.json",
+      "sha256": "4656572a35bf67ac3c0b634e4d0a08855427c2b82b64e30607c50ac89067bb88"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_11": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena",
+    "generator": "nulovy",
+    "seed": 11,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "sha256": "3aa518c17235bec215305bf6d3bea9fad31bed843d0716f3a3e473c85812abbf"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "sha256": "21bc0cc3a490900f42910383f4e421965e26fe948cbcd4891b73bfb96befc444"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/generator.json",
+      "sha256": "086d221c96989f57c2df4ab80a0ff17f6c7df7867729e7059a0150eb8302382b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_12": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena",
+    "generator": "nulovy",
+    "seed": 12,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "sha256": "9796c24e63fce28d3e626e76fd698daac3b11ed0074c42138bcf21e5bf473eaa"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "sha256": "2c1a40853f27c1866a806e10848d9a1202b8da3e6bb22c2f6c4a1dee21dcc753"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/generator.json",
+      "sha256": "025fb31d122f128f7f91f338bf6af9581f44a83ef004a573325da593b005177b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_13": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena",
+    "generator": "nulovy",
+    "seed": 13,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "sha256": "694fd914c789c4bd064f3fc0f57df756356eb086d54b82946d4bf755a325b523"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "sha256": "502d6e1816b8ac87d93a1ada959052974817bb2375f6bf8873ae282e3d9a370c"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/generator.json",
+      "sha256": "b46489c58fc9bb66b094fea1b7b46ad75da12f64919151bada6631650e6ddd9c"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_14": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena",
+    "generator": "nulovy",
+    "seed": 14,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "sha256": "438bd347de0ed7dc7bff3de8ce04a1a5f90af2fb669b89ffa31027ba5c5f0240"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "sha256": "138aa93c55ef365238f9effcba0d2de39f60c3989edfd18beb588036d3015d11"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/generator.json",
+      "sha256": "62d34f35473203dbdffd599d7984fe489176f443e9ae3bbb8f1085b47d66f7db"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_15": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena",
+    "generator": "nulovy",
+    "seed": 15,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "sha256": "e8c6d8ffbbb873932067c469d172ed278325179d808d7055d6bc7b0c505f952f"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "sha256": "35cffce64931066642d7d33bda6dde4488b525dbae595edc43dcd15d8288fb27"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/generator.json",
+      "sha256": "8d69120867441431f1771d3177b9503167c5ea7da0913a50251e6624cef09ad6"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_16": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena",
+    "generator": "nulovy",
+    "seed": 16,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "sha256": "002445821a4c55be39341ba7cbb0027e3cc64f816c5b7ecf8c1d3a3b73073596"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "sha256": "c14b720ed795ad98ad08b046baa1c875ecf885c41b1e438fbf48dad5a8d3b923"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/generator.json",
+      "sha256": "2e10e723aebad4fe6a9d47bdf8c6cd890aca3ff0f808667450aeddf4984b082f"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_17": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena",
+    "generator": "nulovy",
+    "seed": 17,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "sha256": "5b4b345fd47ddd17c81912e27428bdf84919ae0b53063bff5835bc66393ca528"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "sha256": "b0c02080dedd1b262c6218aff157416b66db84cf577f514f04af5555904019fb"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/generator.json",
+      "sha256": "17dfb32e9751d4a8fe057083bf5c425e5068967076906fcf629e13f7e490d414"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_18": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena",
+    "generator": "nulovy",
+    "seed": 18,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "sha256": "d570b06064793da1008f71bfba5bb17e8e07b108ad5db70905f09cceee84fe35"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "sha256": "91f37a03e4b330d10d50fa55d6ad6feee6314ab23c51b0359036b525467f47b4"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/generator.json",
+      "sha256": "00a542c0aaec436e95316f9165cacf4592c0349034d9c0c6dd9e7b4d9d867671"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_19": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena",
+    "generator": "nulovy",
+    "seed": 19,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "sha256": "2ef3a9985fcb3b4a7ce5d9dbc6ea070edfe39de80efe00a4731ba243494833a7"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "sha256": "e88aeee55e93ec5e83a9c34988544ab791724baa7b5328ce11173d4f1da23ca6"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/generator.json",
+      "sha256": "b775f323cdb05c60a1788b9cb671c7b2bbcbd38a606ca406f91f79d8d7d788ec"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "strukturovany_0": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena",
+    "generator": "strukturovany",
+    "seed": 0,
+    "cesta": "skratena",
+    "chyby": true,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/zaznam.json",
+      "sha256": "e22de443b8596b80ab5026ed4053eb8adea72350c687d7b3c0ff1a5367ae5650"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.json",
+      "sha256": "53a1e9cd998b3f42d8fe0fd8d3763c3c85b5212ad1f8b7f45580c588e5df9b7e"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/generator.json",
+      "sha256": "561247c7d7a01e8ca6dcb98b420445d23d83c7c596b899ac758baffa47a5ce66"
+     },
+     "faults": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/vlozene_chyby.json",
+      "sha256": "979120244bcb537148013d1143842ed9f864e338f65ce4a3bbe3bd93c52f493c"
+     }
+    },
+    "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "strukturovany_1": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena",
+    "generator": "strukturovany",
+    "seed": 1,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/zaznam.json",
+      "sha256": "8bd4d94767c761595cbbd86615ca040d48714a033b6b7d2040f0090354bbcf17"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+      "sha256": "4fb060177a4ae6bcd085a0ed6cbf17fb3f37fc4287baf0820bc2fe532d64b5af"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/generator.json",
+      "sha256": "338e219ad6506797c3e21ad2092bde9cda674e5abf5cd7e5be238853e05391ed"
+     }
+    },
+    "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "strukturovany_2": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena",
+    "generator": "strukturovany",
+    "seed": 2,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/zaznam.json",
+      "sha256": "c0fe64ae6f9f4f59f562a669ed1d6ee85d0a82f4b25d5377131fc63f3e69b0fb"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.json",
+      "sha256": "9570e7d20f98e0ae0bbfc60c3a9dc6f5a234faeb999145f693b5309f0c073402"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/generator.json",
+      "sha256": "2be11e7e78f5c1a81cbc8a0fc313e555e05b87dd33d0bc59f3f36495ed50ffff"
+     }
+    },
+    "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+    "check_E_now": {
+     "exit": 0
+    }
+   }
+  },
+  "structured": {
+   "strukturovany_0": {
+    "schema": "hyptcn3/g1-marginal-change/1",
+    "horizon_s": 180,
+    "z1": {
+     "label": "Z1:cusum(2.0)",
+     "chosen": {
+      "statistic": "cusum",
+      "parameter": 2.0
+     }
+    },
+    "changes": [
+     {
+      "session": "server-normal-v5_75_b_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700397640.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_81_a_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700419840.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_85_a_test_benign_corp_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700427240.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_89_b_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700438340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_96_b_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700475340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_100_a_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700482740.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_105_a_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700501240.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_110_b_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700516040.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_115_b_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700538240.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_119_a_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700549340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 0.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_126_a_test_benign_corp_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700578940.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 5.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 5.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 5.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 5.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 5.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_131_b_test_benign_corp_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700593740.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     }
+    ],
+    "judged": 12,
+    "listed_apart": [],
+    "caught": {
+     "Z1": 12,
+     "seed 0": 12,
+     "seed 1": 12,
+     "seed 2": 12,
+     "seed 3": 12,
+     "seed 4": 12
+    },
+    "holds": true,
+    "rule": "the known answer of the marginal change (proposal 10.2: 'vložená okrajová zmena: zachytí ju Z1 aj M'; the skeleton of G1, section 2; the lead's answer to Q36: only in the structured runs): for every change of the run's generator.json, t0 the time of its first row in the attachment series and its horizon the rows of its session with t0 <= t <= t0 + analysis.horizon_s (closed, as tcn/k2.py DETECTION_RULE); Z1 as fitted (the one label of name Z1 in the series, at its matched threshold) catches it when an alarm begins (edge) at a row of the horizon, and the replay of M of a seed when its alarm_event is true at such a row (some channel rises; the sources that rise there are reported, the neural one apart); a change some row of which Z1 or a replay leaves unscored (score NaN) lies in an unscored stretch and is listed apart, judged by neither; it holds when every change outside the unscored stretches is caught by Z1 and by the replay of every seed, and is null without such a change; the candidate Z1 chose on dev is reported (the skeleton's risk: a candidate difference sees a step only at its edge)",
+    "generator_keys": "the keys of a run's generator.json (package C1) that these readers read, every other key ignored: sessions, an object {session id: entry} with an entry for every session the generator changed, and in every entry three lists: invalid_rows, the seq of every inserted invalid row (integers); marginal_changes, every inserted marginal change {first_seq, rows, column}: the seq of its first row, its number of rows and the TCN input it steps; and unevaluated, every occurrence whose first analysis.evaluable.first_s seconds the inserted rows leave scored less than analysis.evaluable.scored_share, {what: event or control, index: its position among the events of the session's events.json, or among the controls of its controls.json that have a kind, and type: the event's type or the control's kind}"
+   },
+   "strukturovany_1": {
+    "schema": "hyptcn3/g1-marginal-change/1",
+    "horizon_s": 180,
+    "z1": {
+     "label": "Z1:value",
+     "chosen": {
+      "statistic": "value",
+      "parameter": null
+     }
+    },
+    "changes": [
+     {
+      "session": "server-normal-v5_75_b_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700397640.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_80_a_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700412440.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_86_a_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700434640.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_90_b_test_benign_corp_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700445740.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_96_b_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700475340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_100_a_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700482740.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_104_a_test_benign_corp_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700497540.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_110_b_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700516040.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_115_b_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700538240.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_119_a_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700549340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_125_a_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700571540.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_130_b_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700586340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     }
+    ],
+    "judged": 12,
+    "listed_apart": [],
+    "caught": {
+     "Z1": 12,
+     "seed 0": 12,
+     "seed 1": 12,
+     "seed 2": 12,
+     "seed 3": 12,
+     "seed 4": 12
+    },
+    "holds": true,
+    "rule": "the known answer of the marginal change (proposal 10.2: 'vložená okrajová zmena: zachytí ju Z1 aj M'; the skeleton of G1, section 2; the lead's answer to Q36: only in the structured runs): for every change of the run's generator.json, t0 the time of its first row in the attachment series and its horizon the rows of its session with t0 <= t <= t0 + analysis.horizon_s (closed, as tcn/k2.py DETECTION_RULE); Z1 as fitted (the one label of name Z1 in the series, at its matched threshold) catches it when an alarm begins (edge) at a row of the horizon, and the replay of M of a seed when its alarm_event is true at such a row (some channel rises; the sources that rise there are reported, the neural one apart); a change some row of which Z1 or a replay leaves unscored (score NaN) lies in an unscored stretch and is listed apart, judged by neither; it holds when every change outside the unscored stretches is caught by Z1 and by the replay of every seed, and is null without such a change; the candidate Z1 chose on dev is reported (the skeleton's risk: a candidate difference sees a step only at its edge)",
+    "generator_keys": "the keys of a run's generator.json (package C1) that these readers read, every other key ignored: sessions, an object {session id: entry} with an entry for every session the generator changed, and in every entry three lists: invalid_rows, the seq of every inserted invalid row (integers); marginal_changes, every inserted marginal change {first_seq, rows, column}: the seq of its first row, its number of rows and the TCN input it steps; and unevaluated, every occurrence whose first analysis.evaluable.first_s seconds the inserted rows leave scored less than analysis.evaluable.scored_share, {what: event or control, index: its position among the events of the session's events.json, or among the controls of its controls.json that have a kind, and type: the event's type or the control's kind}"
+   },
+   "strukturovany_2": {
+    "schema": "hyptcn3/g1-marginal-change/1",
+    "horizon_s": 180,
+    "z1": {
+     "label": "Z1:value",
+     "chosen": {
+      "statistic": "value",
+      "parameter": null
+     }
+    },
+    "changes": [
+     {
+      "session": "server-normal-v5_73_b_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700382840.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_79_a_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700405040.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_89_b_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700438340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_87_a_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700442040.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_94_b_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700460540.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_100_a_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700482740.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_103_a_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700493840.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_110_b_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700516040.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_115_b_test_benign_eshop_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700538240.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_120_a_test_benign_eshop_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700556740.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_126_a_test_benign_corp_low",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700578940.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     },
+     {
+      "session": "server-normal-v5_130_b_test_benign_corp_high",
+      "first_seq": 348,
+      "rows": 12,
+      "column": "mem_changed_max",
+      "start_unix": 1700586340.0,
+      "horizon_rows": 37,
+      "z1": {
+       "caught": true,
+       "first_edge_s": 10.0,
+       "scored": true
+      },
+      "replays": {
+       "0": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "1": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "2": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "3": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       },
+       "4": {
+        "caught": true,
+        "first_edge_s": 10.0,
+        "sources": [
+         "model_anomaly"
+        ],
+        "neural": true,
+        "scored": true
+       }
+      },
+      "in_unscored_stretch": false
+     }
+    ],
+    "judged": 12,
+    "listed_apart": [],
+    "caught": {
+     "Z1": 12,
+     "seed 0": 12,
+     "seed 1": 12,
+     "seed 2": 12,
+     "seed 3": 12,
+     "seed 4": 12
+    },
+    "holds": true,
+    "rule": "the known answer of the marginal change (proposal 10.2: 'vložená okrajová zmena: zachytí ju Z1 aj M'; the skeleton of G1, section 2; the lead's answer to Q36: only in the structured runs): for every change of the run's generator.json, t0 the time of its first row in the attachment series and its horizon the rows of its session with t0 <= t <= t0 + analysis.horizon_s (closed, as tcn/k2.py DETECTION_RULE); Z1 as fitted (the one label of name Z1 in the series, at its matched threshold) catches it when an alarm begins (edge) at a row of the horizon, and the replay of M of a seed when its alarm_event is true at such a row (some channel rises; the sources that rise there are reported, the neural one apart); a change some row of which Z1 or a replay leaves unscored (score NaN) lies in an unscored stretch and is listed apart, judged by neither; it holds when every change outside the unscored stretches is caught by Z1 and by the replay of every seed, and is null without such a change; the candidate Z1 chose on dev is reported (the skeleton's risk: a candidate difference sees a step only at its edge)",
+    "generator_keys": "the keys of a run's generator.json (package C1) that these readers read, every other key ignored: sessions, an object {session id: entry} with an entry for every session the generator changed, and in every entry three lists: invalid_rows, the seq of every inserted invalid row (integers); marginal_changes, every inserted marginal change {first_seq, rows, column}: the seq of its first row, its number of rows and the TCN input it steps; and unevaluated, every occurrence whose first analysis.evaluable.first_s seconds the inserted rows leave scored less than analysis.evaluable.scored_share, {what: event or control, index: its position among the events of the session's events.json, or among the controls of its controls.json that have a kind, and type: the event's type or the control's kind}"
+   }
+  },
+  "null_runs_changes": {
+   "nulovy_0": 0,
+   "nulovy_1": 0,
+   "nulovy_2": 0,
+   "nulovy_3": 0,
+   "nulovy_4": 0,
+   "nulovy_5": 0,
+   "nulovy_6": 0,
+   "nulovy_7": 0,
+   "nulovy_8": 0,
+   "nulovy_9": 0,
+   "nulovy_10": 0,
+   "nulovy_11": 0,
+   "nulovy_12": 0,
+   "nulovy_13": 0,
+   "nulovy_14": 0,
+   "nulovy_15": 0,
+   "nulovy_16": 0,
+   "nulovy_17": 0,
+   "nulovy_18": 0,
+   "nulovy_19": 0
+  },
+  "holds": true,
+  "rule": "the known answer of the marginal change (proposal 10.2: 'vložená okrajová zmena: zachytí ju Z1 aj M'; the skeleton of G1, section 2; the lead's answer to Q36: only in the structured runs): for every change of the run's generator.json, t0 the time of its first row in the attachment series and its horizon the rows of its session with t0 <= t <= t0 + analysis.horizon_s (closed, as tcn/k2.py DETECTION_RULE); Z1 as fitted (the one label of name Z1 in the series, at its matched threshold) catches it when an alarm begins (edge) at a row of the horizon, and the replay of M of a seed when its alarm_event is true at such a row (some channel rises; the sources that rise there are reported, the neural one apart); a change some row of which Z1 or a replay leaves unscored (score NaN) lies in an unscored stretch and is listed apart, judged by neither; it holds when every change outside the unscored stretches is caught by Z1 and by the replay of every seed, and is null without such a change; the candidate Z1 chose on dev is reported (the skeleton's risk: a candidate difference sees a step only at its edge)",
+  "no_change_rule": "nothing is inserted into the null runs from which m is computed (the lead's answer to Q36, 2026-11-24T21:25Z: the marginal change only in the structured runs): a null run whose generator.json holds a marginal change is refused"
+ }
+}

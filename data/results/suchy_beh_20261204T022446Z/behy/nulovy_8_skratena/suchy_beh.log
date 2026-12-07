@@ -1,0 +1,36 @@
+# commit ef3ba90db22caad581d9e778d8d0fd4d425a071e
+# date 2026-11-30T19:38:22+00:00
+# host debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)
+# git status --porcelain: (none)
+# command python -m tcn.suchy_beh beh --generator nulovy --seed 8 --out /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena --praca /mnt/ssd/hyptcn3-work/c4-praca/nulovy_8_skratena --cesta skratena
+2026-11-30T19:38:24+00:00 krok 1 protokol a stupne: začiatok
+2026-11-30T19:38:24+00:00 krok 1 protokol a stupne: koniec (0.081 s)
+2026-11-30T19:38:24+00:00 krok 2 pracovna kopia bez masky: začiatok
+2026-11-30T19:38:26+00:00 krok 2 pracovna kopia bez masky: koniec (2.215 s)
+2026-11-30T19:38:26+00:00 krok 3 kvalifikacny prechod: začiatok
+2026-11-30T19:40:35+00:00 krok 3 kvalifikacny prechod: koniec (129.015 s)
+2026-11-30T19:40:35+00:00 krok 4 pracovna kopia: začiatok
+2026-11-30T19:40:35+00:00 krok 4 pracovna kopia: koniec (0.041 s)
+2026-11-30T19:40:35+00:00 krok 5 generalka a kampan: začiatok
+2026-11-30T20:34:05+00:00 krok 5 generalka a kampan: koniec (3210.383 s)
+2026-11-30T20:34:05+00:00 krok 6 generator.json: začiatok
+2026-11-30T20:34:10+00:00 krok 6 generator.json: koniec (4.171 s)
+2026-11-30T20:34:10+00:00 krok 7 trening M: začiatok
+2026-11-30T21:11:22+00:00 krok 7 trening M: koniec (2232.744 s)
+2026-11-30T21:11:22+00:00 krok 8 finalne vyhodnotenie: začiatok
+2026-11-30T21:29:30+00:00 kontrola final_record: platí (stage suchy, status complete)
+2026-11-30T21:29:30+00:00 krok 8 finalne vyhodnotenie: koniec (1087.934 s)
+2026-11-30T21:29:30+00:00 krok 9 citace znamych odpovedi: začiatok
+2026-11-30T21:29:30+00:00 krok 9 citace znamych odpovedi: koniec (0.264 s)
+2026-11-30T21:29:30+00:00 krok 10 sprava kampane: začiatok
+2026-11-30T21:30:22+00:00 kontrola report: platí (exit 0)
+2026-11-30T21:30:22+00:00 krok 10 sprava kampane: koniec (51.583 s)
+2026-11-30T21:30:22+00:00 krok 12 upratanie: začiatok
+2026-11-30T21:30:23+00:00 krok 12 upratanie: koniec (1.377 s)
+2026-11-30T21:30:23+00:00 krok 13 kontrola E pred zaznamom: začiatok
+2026-11-30T21:30:24+00:00 krok 13 kontrola E pred zaznamom: koniec (0.397 s)
+2026-11-30T21:30:24+00:00 krok 14 zaznam: začiatok
+2026-11-30T21:30:24+00:00 krok 14 zaznam: koniec (0.211 s)
+2026-11-30T21:30:24+00:00 krok 15 kontrola E: začiatok
+2026-11-30T21:30:24+00:00 kontrola check_E: platí (exit 0 before and 0 after zaznam.json (kontrola_E.log))
+2026-11-30T21:30:24+00:00 krok 15 kontrola E: koniec (0.129 s)

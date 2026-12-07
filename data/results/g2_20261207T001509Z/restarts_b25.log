@@ -1,0 +1,12 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T13:48:37Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+#   ?? data/results/g0_20261206T132834Z/
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py restarts /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2 --protocol config/collection-v5.json --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/restarts_b25.json
+vm a: zla_konfiguracia_sluzby 1/1 fit and bounded (1/8 counted), kills 0/0 (0/1 counted), 0 loop(s) elsewhere, 0 period(s) the register does not name
+vm b: zla_konfiguracia_sluzby 3/3 fit and bounded (3/8 counted), kills 0/0 (0/1 counted), 0 loop(s) elsewhere, 0 period(s) the register does not name
+restart_loops_bounded: not met; 5 minimum(s) missing, 0 finding(s)
+campaign_report: restarts: 6 session(s), 4 occurrence(s); record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/restarts_b25.json
+exit 1

@@ -1,0 +1,205 @@
+{
+ "schema": "hyptcn3/g1-copy/1",
+ "commit": "975b2d804ecfce1ff04c885037a1f7f880525df5",
+ "date": "2026-12-06T20:22:54+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G1 record",
+ "command": "dokazy/G1/overenie.py overenie/vysledok.json overenie.json data/results/overenie_G1_20261206T202254Z.json",
+ "n": 7,
+ "source": "overenie/vysledok.json",
+ "source_sha256": "2a91f3a872a6745dc00a4246558f01179a4e3239e3d82d83e99a9eff74d543e1",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "chain_end_to_end": "confirmed",
+   "null_generator": "confirmed",
+   "structured_generator": "confirmed",
+   "diagnostics_controls": "confirmed",
+   "marginal_change": "confirmed",
+   "unscored_spans": "confirmed",
+   "fault_injections": "confirmed"
+  },
+  "findings": [
+   {
+    "criterion": "diagnostics_controls",
+    "severity": "should_fix",
+    "what": "dokazy/G1/kriteria_g1.py q112_why is looser than the reading of Q112 on one point. The reading says 'diagnostiky su vyhodnotene' and Q41 says the diagnostics must at least be evaluated in the structured runs. The script never checks that an outcome is evaluated: it accepts nevyhodnotene as long as use.failed names it. It does correctly fail a run whose record does not name an unused diagnostic, one that says used true, one with a partial failed, another rule, a missing or duplicated Z row, and a table where another row also fails.",
+    "evidence": "A mutation probe on a fake root (copies only) made Z1 nevyhodnotene, named in failed, in all three structured runs; diagnostics_controls still passed. The probes noname, used_true, partial, rule, norow, dup and second_row all failed as they should, and second_row also failed chain_end_to_end. The verdict stands because all 3 structured runs are evaluated for both diagnostics (tabulka/diagnostiky.json structured_not_evaluated []; my own read of opisne.diagnostics.threshold_likeness agrees). Rerunning the script on /home/eh/hyptcn3-g1z reproduced kriteria.json byte for byte."
+   },
+   {
+    "criterion": "diagnostics_controls",
+    "severity": "should_fix",
+    "what": "Draft row 38 (odchylka38_koncept.md) states the F1 and share ranges correctly but leaves out that the diagnostics are not evaluated for Z1 in nulovy_3. There Z1:moving_average(32) has 10 positive episodes, so both the tree and the share of one member are nevyhodnotene. 'Z1 a Z2 maju z definicie 1,000' is therefore not true in every run; the diagnostics are evaluated in 22 of 23 runs, as Q112 itself said. The row is also numbered 38 while docs/ODCHYLKY_V5.sk.md now ends at 36.",
+    "evidence": "My own scan of the 23 final.json gives: tree F1 Z1 0.007-0.762, Z2 0.041-0.556, Z3 0.180-0.388; share of one member Z3 0.013-0.112, Z1 and Z2 1.000 wherever evaluated; nothing marked threshold-like by the tree; USE_RULE failed names every not threshold-like or nevyhodnotene reference in all runs. nulovy_3 has tree and one_member Z1 'nevyhodnotene', positive_episodes 10. My seed-20 run shows the same pattern."
+   },
+   {
+    "criterion": "null_generator",
+    "severity": "should_fix",
+    "what": "kriteria.json names seven absolute evidence paths that do not exist now. They point under /home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/ (hranice/hranice_m.json, hranice/nulove.json, tabulka/strukturovane.json, diagnostiky.json, okrajova_zmena.json, neskorovane.json, vlozene_chyby.json) and come from the table rows' 'files'. They appear in null_generator, structured_generator, diagnostics_controls, marginal_change, unscored_spans and fault_injections. The same files exist with their manifest sha256 under the relative path data/results/suchy_beh_20261204T022446Z/ of the worktree the record is written from. gates.py does not read evidence paths, so the record still passes; the paths come right again only once the evidence directory is back in the main tree. Naming the relative path would avoid a dangling reference.",
+    "evidence": "Of 113 paths named in kriteria.json, these 7 are missing; every other path exists, matches MANIFEST.log, and every named JSON carries check E's header."
+   },
+   {
+    "criterion": "diagnostics_controls",
+    "severity": "note",
+    "what": "q112_why reads each run's final.json at the path the table names without checking the sha256 the table records. The manifest covers this; I verified every sha256 independently.",
+    "evidence": "MANIFEST.log check: the evidence copy, the moved directory /home/eh/hyptcn3-logs/v5/dokazy/G1/suchy_beh_20261204T022446Z and the 338 run files in dokazy/G1/behy all match; the only file not in the manifest is MANIFEST.log itself."
+   },
+   {
+    "criterion": "unscored_spans",
+    "severity": "note",
+    "what": "In O4, the control made unevaluable by the inserted invalid rows has occurrence status nevyhodnotene, evaluable false and its unscored horizon recorded, and it stays in the planned denominator (proposal 6.4). Its per-output result, however, is counted in the O4 totals as zachytene, nezachytene or 'nezachytene, senzor neskoroval', depending on the run; the totals have no count of nevyhodnotene. This matches UNSCORED_RULE's reading and 6.4. A reader of the totals alone cannot tell this occurrence apart, though.",
+    "evidence": "strukturovany_1 O4 seed 0: the control of session 123_b has status nevyhodnotene, first_s_scored_share 0.0 and unscored_horizon_s 175, with outputs 'nezachytene'; total.rule.nevyhodnotene is 0. Across the runs the union result is zachytene in some runs, nezachytene in others, and 'nezachytene, senzor neskoroval' in nulovy_3."
+   },
+   {
+    "criterion": "null_generator",
+    "severity": "note",
+    "what": "K2 on null data: M and every Z method detect almost no intervention, so D is 0 in most boots and m(K2a) = m(K2b) = 1/240 = 0.004167, coarse because D is granular. This is the design's known answer, but it bounds K2 only weakly. For K1 the seed-20 run's Z3 upper bound, 0.030185, is only 3e-6 below m. The outcome not_better is robust anyway, because Z5's upper bound, -0.00022, is far below m.",
+    "evidence": "m_recomputed; the K2 shares of nulovy_4 (M share 0.083 in one boot, 0 elsewhere); the seed-20 intervals below."
+   },
+   {
+    "criterion": "chain_end_to_end",
+    "severity": "note",
+    "what": "The brief's 'tabulka/nulove.json' is hranice/nulove.json; the table directory has no nulove.json. The JSON headers of the table and the bounds say commit_dirty true only because the untracked evidence directory was being written. Every log's git status shows only '?? data/results/suchy_beh_20261204T022446Z/' at 564f223.",
+    "evidence": "selfcheck_*.log, hranice.log, zhoda.log, tabulka.log, pytest.log (6905 passed, 41 skipped, exit 0) and check_claims.log (clean, 294 files, exit 0). tabulka.log ends with exit 1 because only diagnostics_controls failed; hranice.log ends with exit 3 because of the K1 spread 0.0305 > 0.02 (Q99)."
+   },
+   {
+    "criterion": "fault_injections",
+    "severity": "note",
+    "what": "For 'chybajuci_events_json' the expected reason depends on the path. In the full run nulovy_0_plna the session keeps its logs, so the reason is 'log audit differs from the record'. In the shortened strukturovany_0 it is 'protocol with events but session has no events.json: <dir>'. Both are constants of the error in vsetky(), so this is consistent with its docstring. The two runs together cover both branches.",
+    "evidence": "My own check of both vlozene_chyby.json: 9 of 9 in vsetky() order; every 'got' equals 'expected', is non-empty and fully matches a template of the module's constants (DRUHE_FINALNE, PREHRATIE with PREHRATIE_PO_BEHU included); each step and target is the module's; each constant occurs in the production code (features/dataset.py, features/quality.py, features/acceptance.py, scripts/collection.py, scripts/collection_logs.py, tcn/pecat.py). Clean targets admitted: Session server-normal-v5_04_b_train_corp_high, Korpus 132 audits, Pecat final run complete and train replay not_sealed."
+   }
+  ],
+  "m_recomputed": {
+   "k1": 0.030188054858001488,
+   "k2a": 0.004166666666666667,
+   "k2b": 0.004166666666666667,
+   "per_method": {
+    "k1": {
+     "Z3": 0.030188054858001488,
+     "Z5": -0.0003192927847707018
+    },
+    "k2a": {
+     "Z1": 0.0002083333333333363,
+     "Z2": 0.004166666666666667,
+     "Z4:load": 0.004166666666666667,
+     "Z4:residual": 0.004166666666666667
+    },
+    "k2b": {
+     "Z3": 0.004166666666666667,
+     "Z5": 0.0002083333333333363
+    }
+   },
+   "pooled_per_boot_p95_beside": {
+    "k1": {
+     "Z3": 0.032094099386326486,
+     "Z5": 0.00046276792690972865
+    },
+    "k2a": 0.0,
+    "k2b": 0.0
+   },
+   "equal_to": "config/collection-v5.json at 564f223 and hranice/hranice_m.json values.m (exactly); the 20 point estimates equal hranice_m.json point_estimates; I per boot recomputed from median-over-seeds losses equal the recorded values; every interval recomputed from the recorded bootstrap stream seeds",
+   "decisions_null_at_m": {
+    "k1": {
+     "not_better": 20
+    },
+    "k2a": {
+     "not_better": 16,
+     "undecided": 4
+    },
+    "k2b": {
+     "not_better": 19,
+     "undecided": 1
+    }
+   },
+   "leave_one_out": "identical outcomes and m per run as hranice/nulove.json leave_one_out; 0 exceptions",
+   "structured": "K1, K2a and K2b better in all 3 runs; shuffled context K1 not_better, K2a and K2b undecided; random weights not_better in all; my rule 8.4 equals strukturovane.json and the records"
+  },
+  "seed20": {
+   "command": "python -B -m tcn.suchy_beh beh --generator nulovy --seed 20 --out /mnt/ssd/hyptcn3-work/overenie-g1/nulovy_20_skratena --praca /mnt/ssd/hyptcn3-work/overenie-g1/praca_nulovy_20 --cesta skratena",
+   "tree": "my clone at 564f223 (m written), clean before and after; data/results and docs unchanged",
+   "start": "2026-12-06T17:45:38Z",
+   "end": "2026-12-06T19:50:02Z",
+   "exit": 0,
+   "checks": {
+    "final_record": true,
+    "report": true,
+    "check_E": true
+   },
+   "outcomes_at_m": {
+    "k1": "not_better",
+    "k2a": "not_better",
+    "k2b": "not_better"
+   },
+   "recorded_outcomes_equal_mine": true,
+   "intervals": {
+    "k1": {
+     "Z3": [
+      0.02875390118525342,
+      0.030185267803072444
+     ],
+     "Z5": [
+      -0.0008277867534176821,
+      -0.00022118063652354776
+     ]
+    },
+    "k2a": {
+     "Z1": [
+      0.0,
+      0.0
+     ],
+     "Z2": [
+      0.0,
+      0.0
+     ],
+     "Z4:load": [
+      0.0,
+      0.0
+     ],
+     "Z4:residual": [
+      0.0,
+      0.0
+     ]
+    },
+    "k2b": {
+     "Z3": [
+      0.0,
+      0.0
+     ],
+     "Z5": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "copy": "protokol_kopia.json sha 45cd3b33 (= the structured runs' copy), G0 fc50f389, G1 51d131ee = the file at 564f223",
+   "chain": "rehearsal and campaign complete, 1 replacement, 12 tolerated invalid rows, 216 events, 70 controls; unscored spans read correctly; Z1 diagnostics nevyhodnotene (as nulovy_3)"
+  },
+  "other_checks": {
+   "stage_hashes": "real file G0 fc50f389 at ef3ba90, 33aa28b and 564f223; G1 deda881d at ef3ba90 (null runs), 51d131ee at 33aa28b and 564f223 (structured runs); every one of the 24 runs records its commit's file hashes, and its copy's G0 and G1 equal them; independently recomputed for the kept copy of nulovy_0_plna (sha 94fb6637; it differs from the file only in analysis.columns, the Z1, Z3 and Z5 grids and replacement.max_per_campaign)",
+   "protocol_diff": "git diff ef3ba90 564f223 -- config/collection-v5.json changes exactly analysis.k1.m, analysis.k2a.m and analysis.k2b.m",
+   "measurement": "gates.measurement_sha256 is c041f5a2 at ef3ba90, 33aa28b and 564f223; no measurement file in git diff ef3ba90..564f223; gate_G0_20261129T022917Z valid (status G0 passed at 564f223)",
+   "record_probe": "gates.py record G1 from my tree into a scratch results directory with kriteria.json: passed true, problems []; selfcheck --stage G1 passes in both modes; require G1 ok",
+   "small_protocol": "python -m tcn.suchy_beh beh on the small v5 protocol of scripts/tests/test_suchy_beh.py: nulovy skratena 75 s, strukturovany skratena --chyby 77 s, nulovy plna --chyby 179 s; all exit 0, record complete at null m, faults 9 of 9 with clean targets admitted, check E clean",
+   "chain_per_run": "my own read of all 24 zaznam.json, final.json and kontrola_E.log: complete without failure, stage suchy, two VMs, g5- and v5- prefixes, events, controls, tolerated invalid rows, rehearsal and campaign complete, 1 rejection replaced, report exit 0, both check E blocks exit 0, no network, commit not dirty",
+   "marginal_change": "my own read of the series attachment and generator.json of strukturovany_0 and strukturovany_1: 12 changes of 12 rows at seq 348 (band before the full snapshot at 360) in test_benign, Z1 edge and all 5 replays' alarm_event (model_anomaly) within 180 s at every one, none up before t0; base rate in random 180 s test_benign windows 0 to 0.017; no change in any null run",
+   "unscored_spans": "my own read of all 23 runs: inserted invalid rows of test_benign and test_controls lie in nevyhodnotene stretches of the replays and of O1 for every seed, with invalid_input counts equal; rows in train, dev and calibration are listed apart; the event is nevyhodnotene, listed in not_evaluable and out of O3's evaluable denominator; the control is nevyhodnotene with its unscored time"
+  },
+  "commands": [
+   "sha256sum -c of MANIFEST.log against /home/eh/hyptcn3-g1z/data/results/suchy_beh_20261204T022446Z, /home/eh/hyptcn3-logs/v5/dokazy/G1/suchy_beh_20261204T022446Z and dokazy/G1/behy",
+   "nice -n 19 python -I praca/skripty/m_prepocet.py (own m, rule 8.4, leave-one-out, interval recomputation)",
+   "nice -n 19 python -I praca/skripty/kontroly_struk.py (control networks of the structured runs)",
+   "nice -n 19 python -B praca/skripty/chyby.py nulovy_0_plna strukturovany_0_skratena (reasons against the constants)",
+   "git show {ef3ba90,33aa28b,564f223}:config/collection-v5.json; python -B praca/skripty/hashe.py (gates.stage_sha256 per commit and per run)",
+   "git diff ef3ba90 564f223 -- config/collection-v5.json; git diff --name-only ef3ba90 564f223",
+   "git worktree add (scratch, removed) at ef3ba90 and 33aa28b; python -B -c 'gates.measurement_sha256()' in each",
+   "python -B scripts/gates.py status --protocol config/collection-v5.json (my tree)",
+   "python -B scripts/collection.py --protocol config/collection-v5.json selfcheck --mode {campaign,rehearsal} --stage G1",
+   "python -B scripts/gates.py record G1 --results praca/zaznam_sonda/results --criteria dokazy/G1/kriteria.json --verification praca/zaznam_sonda/overenie.json --command probe",
+   "python -B dokazy/G1/kriteria_g1.py data/results/suchy_beh_20261204T022446Z praca/krit/kriteria_moje.json /home/eh/hyptcn3-g1z; cmp with kriteria.json",
+   "python -B praca/skripty/mutanty_krit.py (9 mutation probes of kriteria_g1.py on fake roots)",
+   "python -B praca/skripty/diag.py; praca/skripty/okraj.py; praca/skripty/neskor.py; praca/skripty/retaz.py (independent reads of the readings)",
+   "python -B praca/skripty/maly.py + python -m tcn.suchy_beh beh on the small protocol (3 runs)",
+   "python -B -m tcn.suchy_beh beh --generator nulovy --seed 20 --cesta skratena (out and praca under /mnt/ssd/hyptcn3-work/overenie-g1)"
+  ]
+ }
+}

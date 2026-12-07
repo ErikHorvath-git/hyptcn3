@@ -1,0 +1,1095 @@
+{
+ "schema": "hyptcn3/g1-bounds-file/1",
+ "commit": "564f223bfac7ce2f4ed4a15d1832b132c83d15f0",
+ "commit_dirty": true,
+ "date": "2026-12-04T02:24:56+00:00",
+ "host": "debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)",
+ "guest": null,
+ "guest_note": "bez VM: suchý beh G1 (návrh 10.2), syntetické session",
+ "command": "python -m tcn.suchy_beh hranice --behy /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena --out data/results/suchy_beh_20261204T022446Z/hranice",
+ "n": 20,
+ "values": {
+  "m": {
+   "k1": 0.030188054858001488,
+   "k2a": 0.004166666666666667,
+   "k2b": 0.004166666666666667
+  },
+  "bounds": {
+   "schema": "hyptcn3/g1-bounds/1",
+   "m": {
+    "k1": 0.030188054858001488,
+    "k2a": 0.004166666666666667,
+    "k2b": 0.004166666666666667
+   },
+   "runs": [
+    "nulovy_0",
+    "nulovy_1",
+    "nulovy_2",
+    "nulovy_3",
+    "nulovy_4",
+    "nulovy_5",
+    "nulovy_6",
+    "nulovy_7",
+    "nulovy_8",
+    "nulovy_9",
+    "nulovy_10",
+    "nulovy_11",
+    "nulovy_12",
+    "nulovy_13",
+    "nulovy_14",
+    "nulovy_15",
+    "nulovy_16",
+    "nulovy_17",
+    "nulovy_18",
+    "nulovy_19"
+   ],
+   "claims": {
+    "k1": {
+     "m": 0.030188054858001488,
+     "set_by": [
+      "Z3"
+     ],
+     "compare": [
+      "Z3",
+      "Z5"
+     ],
+     "statistic": "I = 1 - loss(M)/loss(Z) per boot",
+     "methods": {
+      "Z3": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": 0.029084734549651364,
+        "nulovy_1": 0.029478141180267325,
+        "nulovy_2": 0.02941613982037038,
+        "nulovy_3": 0.028238942504843628,
+        "nulovy_4": 0.03018274886759296,
+        "nulovy_5": 0.030040554678591142,
+        "nulovy_6": 0.029254742788034038,
+        "nulovy_7": 0.029317728702038765,
+        "nulovy_8": 0.02967624762872269,
+        "nulovy_9": 0.02945154469923253,
+        "nulovy_10": 0.029407290358548877,
+        "nulovy_11": 0.02965129499912859,
+        "nulovy_12": 0.03028886867576348,
+        "nulovy_13": 0.02941977782435611,
+        "nulovy_14": 0.029295922037016853,
+        "nulovy_15": 0.02981516764412771,
+        "nulovy_16": 0.02880436288551333,
+        "nulovy_17": 0.02966195584672776,
+        "nulovy_18": 0.029432109235517433,
+        "nulovy_19": 0.029192526334278723
+       },
+       "percentile": 0.030188054858001488,
+       "mean": 0.029455540063016185,
+       "sd": 0.00046033863190447603,
+       "mean_plus_1645_sd": 0.030212797112499048,
+       "pooled_boot_values": {
+        "count": 240,
+        "percentile": 0.032094099386326486
+       }
+      },
+      "Z5": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": -0.0005181124533809959,
+        "nulovy_1": -0.0003861303341797147,
+        "nulovy_2": -0.0004333013911219467,
+        "nulovy_3": -0.0005635774880086245,
+        "nulovy_4": -0.00040865524752339843,
+        "nulovy_5": -0.0003204583237383836,
+        "nulovy_6": -0.0005453477371367144,
+        "nulovy_7": -0.00029714754438474783,
+        "nulovy_8": -0.0004417590016105681,
+        "nulovy_9": -0.0004924661628735264,
+        "nulovy_10": -0.0004663580648571845,
+        "nulovy_11": -0.0004160157758807126,
+        "nulovy_12": -0.0004692881098463664,
+        "nulovy_13": -0.0005277636556328588,
+        "nulovy_14": -0.0006849991266107783,
+        "nulovy_15": -0.0004710390835156823,
+        "nulovy_16": -0.00039445800615946675,
+        "nulovy_17": -0.0003323838028226704,
+        "nulovy_18": -0.00044159019620905,
+        "nulovy_19": -0.0004778036290620698
+       },
+       "percentile": -0.0003192927847707018,
+       "mean": -0.000454432756727773,
+       "sd": 9.049348449717738e-05,
+       "mean_plus_1645_sd": -0.0003055709747299162,
+       "pooled_boot_values": {
+        "count": 240,
+        "percentile": 0.00046276792690972865
+       }
+      }
+     },
+     "pooled_boot_percentile": 0.032094099386326486,
+     "mean_plus_1645_sd": 0.030212797112499048,
+     "spread": 0.03050734764277219,
+     "spread_bound": 0.02,
+     "spread_flag": true
+    },
+    "k2a": {
+     "m": 0.004166666666666667,
+     "set_by": [
+      "Z2",
+      "Z4:load",
+      "Z4:residual"
+     ],
+     "compare": [
+      "Z1",
+      "Z2",
+      "Z4:load",
+      "Z4:residual"
+     ],
+     "statistic": "D = share of detected interventions of M minus that of Z per boot",
+     "methods": {
+      "Z1": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": 0.0,
+        "nulovy_1": 0.0,
+        "nulovy_2": 0.0,
+        "nulovy_3": -0.008333333333333333,
+        "nulovy_4": 0.004166666666666667,
+        "nulovy_5": 0.0,
+        "nulovy_6": 0.0,
+        "nulovy_7": 0.0,
+        "nulovy_8": 0.0,
+        "nulovy_9": -0.004166666666666667,
+        "nulovy_10": 0.0,
+        "nulovy_11": 0.0,
+        "nulovy_12": 0.0,
+        "nulovy_13": 0.0,
+        "nulovy_14": 0.0,
+        "nulovy_15": -0.008333333333333335,
+        "nulovy_16": -0.004166666666666667,
+        "nulovy_17": -0.008333333333333333,
+        "nulovy_18": -0.024999999999999998,
+        "nulovy_19": 0.0
+       },
+       "percentile": 0.0002083333333333363,
+       "mean": -0.0027083333333333334,
+       "sd": 0.006235362977565003,
+       "mean_plus_1645_sd": 0.007548838764761097,
+       "pooled_boot_values": {
+        "count": 400,
+        "percentile": 0.0
+       }
+      },
+      "Z2": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": 0.0,
+        "nulovy_1": 0.0,
+        "nulovy_2": 0.0,
+        "nulovy_3": 0.0,
+        "nulovy_4": 0.004166666666666667,
+        "nulovy_5": 0.0,
+        "nulovy_6": 0.004166666666666667,
+        "nulovy_7": 0.0,
+        "nulovy_8": -0.004166666666666667,
+        "nulovy_9": 0.0,
+        "nulovy_10": 0.0,
+        "nulovy_11": 0.0,
+        "nulovy_12": 0.0,
+        "nulovy_13": 0.0,
+        "nulovy_14": 0.0,
+        "nulovy_15": 0.004166666666666667,
+        "nulovy_16": 0.0,
+        "nulovy_17": -0.008333333333333333,
+        "nulovy_18": -0.004166666666666667,
+        "nulovy_19": 0.0
+       },
+       "percentile": 0.004166666666666667,
+       "mean": -0.00020833333333333324,
+       "sd": 0.002859719754805249,
+       "mean_plus_1645_sd": 0.004495905663321301,
+       "pooled_boot_values": {
+        "count": 400,
+        "percentile": 0.0
+       }
+      },
+      "Z4:load": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": 0.0,
+        "nulovy_1": 0.0,
+        "nulovy_2": 0.0,
+        "nulovy_3": 0.0,
+        "nulovy_4": 0.004166666666666667,
+        "nulovy_5": 0.0,
+        "nulovy_6": 0.004166666666666667,
+        "nulovy_7": 0.0,
+        "nulovy_8": 0.0,
+        "nulovy_9": 0.0,
+        "nulovy_10": 0.0,
+        "nulovy_11": 0.0,
+        "nulovy_12": 0.0,
+        "nulovy_13": 0.0,
+        "nulovy_14": 0.004166666666666667,
+        "nulovy_15": 0.004166666666666667,
+        "nulovy_16": 0.0,
+        "nulovy_17": 0.0,
+        "nulovy_18": 0.0,
+        "nulovy_19": 0.0
+       },
+       "percentile": 0.004166666666666667,
+       "mean": 0.0008333333333333333,
+       "sd": 0.0017099639201419237,
+       "mean_plus_1645_sd": 0.0036462239819667975,
+       "pooled_boot_values": {
+        "count": 400,
+        "percentile": 0.0
+       }
+      },
+      "Z4:residual": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": 0.0,
+        "nulovy_1": 0.0,
+        "nulovy_2": 0.0,
+        "nulovy_3": 0.0,
+        "nulovy_4": 0.004166666666666667,
+        "nulovy_5": 0.0,
+        "nulovy_6": 0.004166666666666667,
+        "nulovy_7": 0.0,
+        "nulovy_8": 0.0,
+        "nulovy_9": 0.0,
+        "nulovy_10": 0.0,
+        "nulovy_11": 0.0,
+        "nulovy_12": 0.0,
+        "nulovy_13": 0.0,
+        "nulovy_14": 0.004166666666666667,
+        "nulovy_15": 0.004166666666666667,
+        "nulovy_16": 0.0,
+        "nulovy_17": 0.0,
+        "nulovy_18": 0.0,
+        "nulovy_19": 0.0
+       },
+       "percentile": 0.004166666666666667,
+       "mean": 0.0008333333333333333,
+       "sd": 0.0017099639201419237,
+       "mean_plus_1645_sd": 0.0036462239819667975,
+       "pooled_boot_values": {
+        "count": 400,
+        "percentile": 0.0
+       }
+      }
+     },
+     "pooled_boot_percentile": 0.0,
+     "mean_plus_1645_sd": 0.007548838764761097,
+     "spread": 0.00395833333333333,
+     "spread_bound": 0.05,
+     "spread_flag": false
+    },
+    "k2b": {
+     "m": 0.004166666666666667,
+     "set_by": [
+      "Z3"
+     ],
+     "compare": [
+      "Z3",
+      "Z5"
+     ],
+     "statistic": "D = share of detected interventions of M minus that of Z per boot",
+     "methods": {
+      "Z3": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": -0.008333333333333333,
+        "nulovy_1": 0.0,
+        "nulovy_2": 0.0,
+        "nulovy_3": 0.0,
+        "nulovy_4": 0.004166666666666667,
+        "nulovy_5": 0.0,
+        "nulovy_6": 0.0,
+        "nulovy_7": 0.0,
+        "nulovy_8": 0.0,
+        "nulovy_9": 0.0,
+        "nulovy_10": 0.0,
+        "nulovy_11": 0.0,
+        "nulovy_12": 0.0,
+        "nulovy_13": 0.0,
+        "nulovy_14": 0.004166666666666667,
+        "nulovy_15": 0.004166666666666667,
+        "nulovy_16": 0.0,
+        "nulovy_17": 0.0,
+        "nulovy_18": 0.0,
+        "nulovy_19": 0.0
+       },
+       "percentile": 0.004166666666666667,
+       "mean": 0.00020833333333333337,
+       "sd": 0.002520022161788747,
+       "mean_plus_1645_sd": 0.004353769789475822,
+       "pooled_boot_values": {
+        "count": 400,
+        "percentile": 0.0
+       }
+      },
+      "Z5": {
+       "count": 20,
+       "point_estimates": {
+        "nulovy_0": 0.0,
+        "nulovy_1": 0.0,
+        "nulovy_2": 0.0,
+        "nulovy_3": 0.0,
+        "nulovy_4": 0.004166666666666667,
+        "nulovy_5": 0.0,
+        "nulovy_6": 0.0,
+        "nulovy_7": 0.0,
+        "nulovy_8": 0.0,
+        "nulovy_9": 0.0,
+        "nulovy_10": 0.0,
+        "nulovy_11": 0.0,
+        "nulovy_12": 0.0,
+        "nulovy_13": 0.0,
+        "nulovy_14": 0.0,
+        "nulovy_15": 0.0,
+        "nulovy_16": 0.0,
+        "nulovy_17": 0.0,
+        "nulovy_18": 0.0,
+        "nulovy_19": 0.0
+       },
+       "percentile": 0.0002083333333333363,
+       "mean": 0.00020833333333333332,
+       "sd": 0.0009316949906249125,
+       "mean_plus_1645_sd": 0.0017409715929113145,
+       "pooled_boot_values": {
+        "count": 400,
+        "percentile": 0.0
+       }
+      }
+     },
+     "pooled_boot_percentile": 0.0,
+     "mean_plus_1645_sd": 0.004353769789475822,
+     "spread": 0.00395833333333333,
+     "spread_bound": 0.05,
+     "spread_flag": false
+    }
+   },
+   "flag": {
+    "raised": true,
+    "claims": [
+     "k1"
+    ],
+    "rule": "the flag of the spread between the methods of a claim (the lead's answer to Q33): raised when the percentiles of the methods of one claim differ by more than SPREAD_BOUND (K1 0.02, K2a and K2b 0.05; the lead's numbers), that is when the largest minus the smallest of them is above it; the coordinator reads it before m is written into the protocol, since the maximum over the methods then judges the comparison with the weaker bound"
+   },
+   "grids": {
+    "Z1": {
+     "moving_average_rows": [
+      2,
+      4,
+      8,
+      16,
+      32
+     ],
+     "cusum_shift": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    "Z3": {
+     "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+     ]
+    },
+    "Z5": {
+     "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+     ]
+    }
+   },
+   "columns": {
+    "mem_changed_ratio": "neural",
+    "mem_bins_active": "neural",
+    "mem_changed_max": "neural",
+    "mem_changed_p95": "neural",
+    "mem_changed_spread": "neural",
+    "mem_entropy_mean": "neural",
+    "mem_entropy_max": "neural",
+    "mem_zero_ratio": "neural",
+    "proc_total": "neural",
+    "proc_user": "neural",
+    "proc_kernel": "neural",
+    "proc_new": "neural",
+    "proc_gone": "neural",
+    "mod_total": "rule",
+    "mod_delta": "rule",
+    "sock_total": "neural",
+    "sock_listen": "rule",
+    "sock_estab": "neural",
+    "proc_wx": "rule",
+    "proc_memfd": "rule"
+   },
+   "rules": {
+    "bound": "the bound m of a claim (proposal 8.4 and 10.9: the 95th percentile on at least 20 runs of the generator without structure; the lead's answer to Q33, 2026-11-24T21:25Z: the unit of the percentile is the run, not the boot): for every method of analysis.<claim>.compare the 95th percentile (numpy quantile 0.95, method linear) of its point estimates, one per null run, each the mean over the run's boots of its values per boot, the statistic around which tcn/tvrdenia.py builds the interval (K1: I, M by the median of its seeds; K2a and K2b: D); m of the claim the maximum over its methods, and set_by the methods that reach it; at least MIN_RUNS complete dry runs of stage suchy whose records name the same methods, the same grids of Z1, Z3 and Z5 and the same column mask (the lead's answer to Q32: m depends on what M is compared with), which the bounds write beside them; a claim that is nevyhodnotené in a run has no point estimate there, and the bound is refused by name",
+    "beside": "beside every bound, with no effect on it (the lead's answer to Q33): the percentile of every method on its own, the 95th percentile of the values per boot pooled over the runs and its maximum over the methods (the skeleton's earlier reading), the mean + 1.645 standard deviations of the point estimates and its maximum over the methods (1.645 the lead's number; the standard deviation with ddof 1, the executor's judgment, G1 preparation), and the point estimates themselves, by run",
+    "spread": "the flag of the spread between the methods of a claim (the lead's answer to Q33): raised when the percentiles of the methods of one claim differ by more than SPREAD_BOUND (K1 0.02, K2a and K2b 0.05; the lead's numbers), that is when the largest minus the smallest of them is above it; the coordinator reads it before m is written into the protocol, since the maximum over the methods then judges the comparison with the weaker bound"
+   },
+   "numpy": "2.3.5"
+  },
+  "for_the_lead": [
+   {
+    "claim": "k1",
+    "spread": 0.03050734764277219,
+    "spread_bound": 0.02,
+    "percentiles": {
+     "Z3": 0.030188054858001488,
+     "Z5": -0.0003192927847707018
+    },
+    "m": 0.030188054858001488,
+    "set_by": [
+     "Z3"
+    ]
+   }
+  ],
+  "lead_check": {
+   "raised": true,
+   "exit": 3,
+   "rule": "the lead's check before m is written (his answer to Q33, 2026-11-24T21:25Z: 'Ak sa percentily metód jedného tvrdenia líšia o viac než 0,02 (K1) alebo 0,05 (K2), napíš mi to pred zápisom m do súboru'): every claim whose flag of SPREAD_RULE is raised (the largest minus the smallest percentile of its methods above SPREAD_BOUND) is named under for_the_lead with the percentile of every method; the command then writes all its files and exits 3, so that m is not written into the protocol (python -m tcn.hodnoty zapis G1) before the lead has seen it"
+  },
+  "runs": {
+   "nulovy_0": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna",
+    "generator": "nulovy",
+    "seed": 0,
+    "cesta": "plna",
+    "chyby": true,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "sha256": "8eaf5d5d6d90bebdae7bb28991171157af042262b9e881dceabab412cbc286b5"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "sha256": "244dd9b445e3d151c3f2b0c89fab853f0e5d7d641c5c7b4733a812bb33d5c824"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/generator.json",
+      "sha256": "73f02513af3616a3eb51f18e0104b3a811393e461e7f5af11d96cb73722342ad"
+     },
+     "faults": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/vlozene_chyby.json",
+      "sha256": "25fc36ada1d39b42d8fa0b122a879fb4ddd738bfd8e6f9960307a2659518bf89"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_1": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena",
+    "generator": "nulovy",
+    "seed": 1,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "sha256": "5606e0b9a8778986604aeae9930fe46424f696532eea7c5992a6af8cff7f82e8"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/generator.json",
+      "sha256": "49cb2601f15380c9369ea3a7b6304da80e50328be530f8680ffbb7f75af87224"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_2": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena",
+    "generator": "nulovy",
+    "seed": 2,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "sha256": "9eb5fa8382049e8ccdba412b66b81e7f604deee62ee6f39c12ab99a4f7ccc4f1"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "sha256": "a5b2dad4184983ceb646933867959d2137fefc4084426fddea04ca1c021076c0"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/generator.json",
+      "sha256": "7124ec9006a2fc2801539903e096d2b1989bdba1540da4c0ee53c290824f8521"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_3": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena",
+    "generator": "nulovy",
+    "seed": 3,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "sha256": "92581b198fe5d6be62e8126cc7b570939cc8f0ba6b4dcf8e8f2cdd5c483c0413"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "sha256": "6ba1ade955bb15343b464e1cfbb3de761a4005d51e294eefcdf78c1552cb9f47"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/generator.json",
+      "sha256": "f13cb0eba85e314349a98584d6bc3c5fee380d0364d1216bb1f04e62e8f1c42d"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_4": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena",
+    "generator": "nulovy",
+    "seed": 4,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "sha256": "dd974f4d3202284eb865f36a05856dcff52f5464e0b247ecfdda08a60abc8120"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "sha256": "cadc1391f2787fa995374002e89f6ef5560541d25958021d7d6c23d70946f6a2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/generator.json",
+      "sha256": "f5dd194cbcb366652c7adfd9cd14b5cc233fc4f916db27f965a9884db5dcbb0e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_5": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena",
+    "generator": "nulovy",
+    "seed": 5,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "sha256": "dd3d719ed43531da0eb9b0be3b19e8fe0c7514eb5c404cee26175f093bf4395d"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "sha256": "af771102c966d6a67041d0b347f71bde4dd14586a29acb6efb11241d9a5fdcab"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/generator.json",
+      "sha256": "f24d46fae0e7bba8d55d7110f6040af3c118a75983e5c66b6ec8b38efe8bfd24"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_6": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena",
+    "generator": "nulovy",
+    "seed": 6,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "sha256": "2ce2406b847be3274b2a4ec0e536754dae54dae0e95293a51bb9c49eda9d0758"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "sha256": "b80f4a7354662868e168ee0713d8532db3f2f17368b6d9e30959f11fb8bb29c2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/generator.json",
+      "sha256": "d753ecc553df90d42f706a36321090c5a3eea9cc9d54ba03ff7cc3635df00150"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_7": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena",
+    "generator": "nulovy",
+    "seed": 7,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "sha256": "5be1611ca5624db3b3c098beb988469a37c8c74c9327c53111fb462a72bda869"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "sha256": "201ea3bc07fb5cd3034d2328b6859caf9433d29d9c15b200c0059bf6af4610f8"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/generator.json",
+      "sha256": "83899db76f1974e62d1dfd2c06214a4502058364b11c23fc073550055c868620"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_8": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena",
+    "generator": "nulovy",
+    "seed": 8,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "sha256": "679af7e9b32f72b502b24c594ab5d863bc70ff4dc5c6e01e7cddc6a4bd55b9a9"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "sha256": "88480778615d444b7226e10fe5aa5cbb22861dc81af591c4a3f7d8e6a7ea4afe"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/generator.json",
+      "sha256": "981b8f801f060098fd7659988746784e2a2b37c735ae50e82f235729f52cd603"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_9": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena",
+    "generator": "nulovy",
+    "seed": 9,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "sha256": "a1e96b354432ac7c7b231e6c7a1e26851e9195e9305585e63d249839aa3d03d2"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "sha256": "26a6cf663d846b6c6e11d73569a5ad2079eddae2d9db0e861a74e498dcc7fcbc"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/generator.json",
+      "sha256": "e7ba16881ae0e7d4568a955642d756a75bd936a22ac24b9bc75f3f816d80c45e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_10": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena",
+    "generator": "nulovy",
+    "seed": 10,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "sha256": "9aa3c8f9f08c71643ac922af11494290c5ed7ed70b4b40b837116482d5f6978a"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "sha256": "5628c5626d80e0c01f865f783897c16d4bcd4386d07cd7f6c243eed670b71d67"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/generator.json",
+      "sha256": "4656572a35bf67ac3c0b634e4d0a08855427c2b82b64e30607c50ac89067bb88"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_11": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena",
+    "generator": "nulovy",
+    "seed": 11,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "sha256": "3aa518c17235bec215305bf6d3bea9fad31bed843d0716f3a3e473c85812abbf"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "sha256": "21bc0cc3a490900f42910383f4e421965e26fe948cbcd4891b73bfb96befc444"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/generator.json",
+      "sha256": "086d221c96989f57c2df4ab80a0ff17f6c7df7867729e7059a0150eb8302382b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_12": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena",
+    "generator": "nulovy",
+    "seed": 12,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "sha256": "9796c24e63fce28d3e626e76fd698daac3b11ed0074c42138bcf21e5bf473eaa"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "sha256": "2c1a40853f27c1866a806e10848d9a1202b8da3e6bb22c2f6c4a1dee21dcc753"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/generator.json",
+      "sha256": "025fb31d122f128f7f91f338bf6af9581f44a83ef004a573325da593b005177b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_13": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena",
+    "generator": "nulovy",
+    "seed": 13,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "sha256": "694fd914c789c4bd064f3fc0f57df756356eb086d54b82946d4bf755a325b523"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "sha256": "502d6e1816b8ac87d93a1ada959052974817bb2375f6bf8873ae282e3d9a370c"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/generator.json",
+      "sha256": "b46489c58fc9bb66b094fea1b7b46ad75da12f64919151bada6631650e6ddd9c"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_14": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena",
+    "generator": "nulovy",
+    "seed": 14,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "sha256": "438bd347de0ed7dc7bff3de8ce04a1a5f90af2fb669b89ffa31027ba5c5f0240"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "sha256": "138aa93c55ef365238f9effcba0d2de39f60c3989edfd18beb588036d3015d11"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/generator.json",
+      "sha256": "62d34f35473203dbdffd599d7984fe489176f443e9ae3bbb8f1085b47d66f7db"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_15": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena",
+    "generator": "nulovy",
+    "seed": 15,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "sha256": "e8c6d8ffbbb873932067c469d172ed278325179d808d7055d6bc7b0c505f952f"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "sha256": "35cffce64931066642d7d33bda6dde4488b525dbae595edc43dcd15d8288fb27"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/generator.json",
+      "sha256": "8d69120867441431f1771d3177b9503167c5ea7da0913a50251e6624cef09ad6"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_16": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena",
+    "generator": "nulovy",
+    "seed": 16,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "sha256": "002445821a4c55be39341ba7cbb0027e3cc64f816c5b7ecf8c1d3a3b73073596"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "sha256": "c14b720ed795ad98ad08b046baa1c875ecf885c41b1e438fbf48dad5a8d3b923"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/generator.json",
+      "sha256": "2e10e723aebad4fe6a9d47bdf8c6cd890aca3ff0f808667450aeddf4984b082f"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_17": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena",
+    "generator": "nulovy",
+    "seed": 17,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "sha256": "5b4b345fd47ddd17c81912e27428bdf84919ae0b53063bff5835bc66393ca528"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "sha256": "b0c02080dedd1b262c6218aff157416b66db84cf577f514f04af5555904019fb"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/generator.json",
+      "sha256": "17dfb32e9751d4a8fe057083bf5c425e5068967076906fcf629e13f7e490d414"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_18": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena",
+    "generator": "nulovy",
+    "seed": 18,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "sha256": "d570b06064793da1008f71bfba5bb17e8e07b108ad5db70905f09cceee84fe35"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "sha256": "91f37a03e4b330d10d50fa55d6ad6feee6314ab23c51b0359036b525467f47b4"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/generator.json",
+      "sha256": "00a542c0aaec436e95316f9165cacf4592c0349034d9c0c6dd9e7b4d9d867671"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_19": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena",
+    "generator": "nulovy",
+    "seed": 19,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "sha256": "2ef3a9985fcb3b4a7ce5d9dbc6ea070edfe39de80efe00a4731ba243494833a7"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "sha256": "e88aeee55e93ec5e83a9c34988544ab791724baa7b5328ce11173d4f1da23ca6"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/generator.json",
+      "sha256": "b775f323cdb05c60a1788b9cb671c7b2bbcbd38a606ca406f91f79d8d7d788ec"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   }
+  },
+  "family": {
+   "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+   "protocol": {
+    "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d",
+    "g0_stage_sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "g1_stage_sha256": "deda881de4eb1e417ca66e1801b31504649554056759a935d143c4f904ff311a"
+   },
+   "mask": {
+    "mem_changed_ratio": "neural",
+    "mem_bins_active": "neural",
+    "mem_changed_max": "neural",
+    "mem_changed_p95": "neural",
+    "mem_changed_spread": "neural",
+    "mem_entropy_mean": "neural",
+    "mem_entropy_max": "neural",
+    "mem_zero_ratio": "neural",
+    "proc_total": "neural",
+    "proc_user": "neural",
+    "proc_kernel": "neural",
+    "proc_new": "neural",
+    "proc_gone": "neural",
+    "mod_total": "rule",
+    "mod_delta": "rule",
+    "sock_total": "neural",
+    "sock_listen": "rule",
+    "sock_estab": "neural",
+    "proc_wx": "rule",
+    "proc_memfd": "rule"
+   },
+   "copy": {
+    "sha256": "94fb66372270867c1bd588145891f470c881e264b4dd30ad649121955e74caf9",
+    "values": {
+     "scenarios.eshop_low.rate": 38.4,
+     "scenarios.eshop_high.rate": 102.4,
+     "scenarios.corp_low.rate": 6.7881,
+     "scenarios.corp_high.rate": 18.1016,
+     "analysis.methods.Z1.grid": {
+      "moving_average_rows": [
+       2,
+       4,
+       8,
+       16,
+       32
+      ],
+      "cusum_shift": [
+       0.0,
+       0.25,
+       0.5,
+       1.0,
+       2.0
+      ]
+     },
+     "analysis.methods.Z3.grid": {
+      "ewma_alpha": [
+       0.02,
+       0.05,
+       0.1,
+       0.2,
+       0.3,
+       0.5,
+       0.7,
+       0.9,
+       1.0
+      ]
+     },
+     "analysis.methods.Z5.grid": {
+      "ridge_alpha": [
+       0.0001,
+       0.001,
+       0.01,
+       0.1,
+       1.0,
+       10.0,
+       100.0,
+       1000.0,
+       10000.0
+      ]
+     },
+     "replacement.max_per_campaign": 9,
+     "analysis.columns": {
+      "mem_changed_ratio": "neural",
+      "mem_bins_active": "neural",
+      "mem_changed_max": "neural",
+      "mem_changed_p95": "neural",
+      "mem_changed_spread": "neural",
+      "mem_entropy_mean": "neural",
+      "mem_entropy_max": "neural",
+      "mem_zero_ratio": "neural",
+      "proc_total": "neural",
+      "proc_user": "neural",
+      "proc_kernel": "neural",
+      "proc_new": "neural",
+      "proc_gone": "neural",
+      "mod_total": "rule",
+      "mod_delta": "rule",
+      "sock_total": "neural",
+      "sock_listen": "rule",
+      "sock_estab": "neural",
+      "proc_wx": "rule",
+      "proc_memfd": "rule"
+     }
+    }
+   }
+  },
+  "values_file": {
+   "path": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hodnoty_G1.vstup",
+   "writer": "python -m tcn.hodnoty zapis G1 --protocol config/collection-v5.json --values /home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hodnoty_G1.vstup --record 'data/results/hodnoty_G1_<YYYYMMDDTHHMMSSZ>.json'",
+   "rule": "the values file hodnoty_G1.vstup is the input of the one writer of the values of a stage (python -m tcn.hodnoty zapis G1; the lead's answer to Q66): exactly {stage, values, note} as tcn/hodnoty.py read_values takes it, for each of analysis.k1.m, analysis.k2a.m and analysis.k2b.m its value (hranice_m.json values.m), its sources (hranice_m.json and the zaznam.json and final.json of every null run, by their absolute paths) and its derivation; it holds no header of check E, which read_values refuses, and so it is not named *.json, the files check E reads as results (its provenance is the record of tcn.hodnoty, which names its sha256, and hranice_m.json, which names it); the command never writes the protocol"
+  },
+  "rules": {
+   "run": "a run is the --out of one python -m tcn.suchy_beh beh, read and never changed: its zaznam.json (schema hyptcn3/g1-dry-run/1) names the run, <generator>_<seed>, and the sha256 of its final.json, generator.json and, with --chyby, vlozene_chyby.json, which the command reads from the same directory and refuses by name when missing or of another sha256 (so a moved --out is read where it lies, and the attachments of final.json are read at the paths the record names, sha256 checked, tcn/finalne.py ATTACHMENT_RULE); the run must be complete (zaznam.json status complete without failure, final.json a complete record of stage suchy, generator.json of the run's generator and seed); one run per name, the same seed of a generator twice is refused (twenty copies of one run are one run)",
+   "exit_reading": "a run ended with exit 0 (EXIT_RULE of beh, whose exit code no file holds) when its records show it: zaznam.json complete, without failure, with the checks final_record and report (and fault_injections with --chyby) and every check it holds true, its check E before zaznam.json (known_answers.chain_end_to_end.check_E) exit 0, and its kontrola_E.log exactly the two blocks of beh, 'pred zápisom zaznam.json' and 'po zápise zaznam.json, nad každým JSON v --out', each exit 0 (the last check of beh, check_E, runs after zaznam.json is written); check E is clean when, besides, scripts/check_claims.sh --json-hlavicky over the run's --out finds nothing now (run again by the command, which writes nothing there)",
+   "code": "the code of a run: one commit named by its zaznam.json, its final.json (the header and values.tree, tcn.eval _git_stav) and the S2 header of its suchy_beh.log, else refused; its measurement code (scripts/collection.py is_measurement, the code gates.measurement_sha256 hashes) is that of the commit when no changed path of git status --porcelain at its start (S2 header) and at its final evaluation (final.json values.tree.changed) is measurement code (a rename names both paths; an untracked directory under a directory of measurement code counts), else refused: zaznam.json of beh names no measurement_sha256, so equal commits of such runs are equal measurement hashes; runs on two commits (the structured runs after the commit that writes m) have the same measurement code when git diff --name-only between the commits names no measurement code, else refused",
+   "family": "the null runs of the bounds are one family: the same commit (CODE_RULE: so the same measurement code), the same protocol file (sha256 and the hashes of stages G0 and G1, zaznam.json values.protocol), the same column mask (analysis.columns of the copy, MASK_RULE) and the same working copy (its sha256 and every value it fills, COPY_RULE), and the final record of every run computed under its copy (final.json values.corpus.protocol_sha256 is the copy's sha256); the first difference is refused by name, the two runs and both values named; the structured runs of the table are one family by the same rule among themselves, and with the null runs share the measurement code, the hash of stage G0 of the protocol and every value the copy fills but analysis.columns (each generator has its own qualification pass, the lead's answer to Q38; the structured runs run under the file with m filled, whose hash of stage G1 is another)",
+   "no_change": "nothing is inserted into the null runs from which m is computed (the lead's answer to Q36, 2026-11-24T21:25Z: the marginal change only in the structured runs): a null run whose generator.json holds a marginal change is refused",
+   "lead": "the lead's check before m is written (his answer to Q33, 2026-11-24T21:25Z: 'Ak sa percentily metód jedného tvrdenia líšia o viac než 0,02 (K1) alebo 0,05 (K2), napíš mi to pred zápisom m do súboru'): every claim whose flag of SPREAD_RULE is raised (the largest minus the smallest percentile of its methods above SPREAD_BOUND) is named under for_the_lead with the percentile of every method; the command then writes all its files and exits 3, so that m is not written into the protocol (python -m tcn.hodnoty zapis G1) before the lead has seen it",
+   "exit": "hranice exits 0 when it wrote its files and check E over its --out is clean, 3 when the lead's check fired (LEAD_RULE), 1 when check E over its --out is not clean (before the lead's check: the files are defective), and 2 for a refusal, before --out is created"
+  }
+ }
+}

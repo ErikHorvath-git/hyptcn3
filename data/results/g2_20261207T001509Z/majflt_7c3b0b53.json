@@ -1,0 +1,118 @@
+{
+ "schema": "hyptcn3/collector-majflt-bound/1",
+ "commit": "ca5b6f23bca606e372312906958ce552acedf7bf",
+ "commit_dirty": true,
+ "date": "2026-12-06T13:56:38+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode majflt reads saved audit records and the session.json the audit of each read; no VM is contacted",
+ "command": "scripts/campaign_report.py majflt /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/audit_20261201T143120120757Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/audit_20261201T185232314774Z.json --protocol /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/collection-v5_7c3b0b53.json --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/majflt_7c3b0b53.json",
+ "n": 3,
+ "values": {
+  "protocol": {
+   "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/collection-v5_7c3b0b53.json",
+   "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d",
+   "audit.collector_majflt_max": null,
+   "vms": {
+    "a": "hyptcn-lab-a",
+    "b": "hyptcn-lab-b"
+   },
+   "full_every": 360
+  },
+  "records": [
+   {
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json",
+    "sha256": "2ae19df9d0499ba5a0b8d615ac9b252067fecde115cdf4d79675df2a245c1165",
+    "session": "g2-a-e05-1",
+    "session_dir": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1",
+    "session_json_sha256": "90c404df2c7851d691a3492cbb51c9e0b5971b98bb2975457942b1e52f917466",
+    "vm": "a",
+    "collector_majflt": {
+     "max": 0,
+     "max_seq": 0,
+     "sum": 0,
+     "cycles": 720
+    },
+    "cycle": "full",
+    "accepted_by": "warnings_only"
+   },
+   {
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/audit_20261201T143120120757Z.json",
+    "sha256": "96011cbc4dd9e537f7eb2abfe406db965ff46c3c0f9a11a948239654ddbeeb16",
+    "session": "g2-a-e07-1",
+    "session_dir": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1",
+    "session_json_sha256": "c3534db5e8fec589ba172191dfc3da662060a0bea5f9f8bd89e9ba04fc0b4bdd",
+    "vm": "a",
+    "collector_majflt": {
+     "max": 0,
+     "max_seq": 0,
+     "sum": 0,
+     "cycles": 720
+    },
+    "cycle": "full",
+    "accepted_by": "warnings_only"
+   },
+   {
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/audit_20261201T185232314774Z.json",
+    "sha256": "2dbc7170d902ccb60ef988c56522ed25862ffcef9fa033db7e7d724ffa997bc5",
+    "session": "g2-b-e06-1",
+    "session_dir": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1",
+    "session_json_sha256": "50f1929205a7ff20159525a1eec7acf296c0d59ce2d5a0fda596b6dc9bf94f80",
+    "vm": "b",
+    "collector_majflt": {
+     "max": 0,
+     "max_seq": 0,
+     "sum": 0,
+     "cycles": 720
+    },
+    "cycle": "full",
+    "accepted_by": "warnings_only"
+   }
+  ],
+  "by_vm": {
+   "a": {
+    "max": 0,
+    "record": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json",
+    "session": "g2-a-e05-1",
+    "session_dir": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1",
+    "seq": 0,
+    "cycle": "full",
+    "sessions": 2,
+    "cycles": 1440
+   },
+   "b": {
+    "max": 0,
+    "record": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/audit_20261201T185232314774Z.json",
+    "session": "g2-b-e06-1",
+    "session_dir": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1",
+    "seq": 0,
+    "cycle": "full",
+    "sessions": 1,
+    "cycles": 720
+   }
+  },
+  "largest": {
+   "vm": "a",
+   "max": 0,
+   "record": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json",
+   "session": "g2-a-e05-1",
+   "session_dir": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1",
+   "seq": 0,
+   "cycle": "full",
+   "sessions": 3,
+   "cycles": 2160
+  },
+  "warnings_only": [
+   "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json",
+   "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/audit_20261201T143120120757Z.json",
+   "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/audit_20261201T185232314774Z.json"
+  ],
+  "proposal": {
+   "key": "audit.collector_majflt_max",
+   "value": 0,
+   "rule": "The rule, written before the data: the largest count per cycle observed in the error-free runs of G2 on both VMs; at zero the bound is 0.",
+   "note": "The bound of the collector's major faults per cycle (the lead's answer to question Q29, 2026-11-24; risk capture R4 of the code audit data/results/audit_kodu_v5_20261120.json, whose protocol control asked for collector majflt 0). The count is capture.rusage.majflt of every sidecar, the major faults of the collector's sampling thread during that cycle (getrusage RUSAGE_THREAD, vmicollect/src/collector.c). The audit of every session of schema 3 records and prints the largest count of one cycle, its seq, the sum and the cycles counted (scripts/collection.py majflt_record, values.collector_majflt); a sidecar whose count is missing or no integer of at least 0 is a reason, never 0. collector_majflt_max is null until G2 (determined_at, proposal 10.9): until then the counts are recorded and printed and never a reason. The rule, written before the data: the largest count per cycle observed in the error-free runs of G2 on both VMs; at zero the bound is 0. From G2 on the audit rejects a session with a cycle above the bound, and the audit self-test builds the case of one cycle at the bound + 1 (scripts/tests/audit_cases.py cases)."
+  },
+  "rule": "The lead's answer to question Q29 (2026-11-24) and audit.collector_majflt_note of the protocol: the bound audit.collector_majflt_max is null until G2, which sets it by the rule written before the data, the largest count per cycle observed in the error-free runs of G2 on both VMs, and 0 when every count is 0 (row P2 of dokazy/B10/odlozene_B10.md). This mode, outside the measurement code, proposes that value from saved audit records and never writes the protocol. It does not decide which runs are error-free: the G2 record states that, names the records it counts and gives them here, each once. scripts/collection.py audit (audit_session) writes the record of a session into the session's directory as audit_<UTC stamp>.json, or to the file its --out names. Of each record the mode reads schema and values.protocol_sha256, accepted, reasons, collector_majflt (majflt_record: max, the largest count of one cycle; max_seq, the seq of the first cycle with it; sum; cycles, the cycles counted), session_dir and session_sha256. The record names no VM, and the directory of a G2 session, a diagnostic run, need not name one either; so the VM is the session's: vm of the session.json in values.session_dir, read only when its sha256 is values.session_sha256 (the file the audit read) and only when the protocol's vms give that VM the domain it names (the executor's judgment, G2 preparation). Nothing else is read: no RAM, no archive member, no score. Refused by name, each a data error: a record that cannot be read or is no audit record of scripts/collection.py (schema hyptcn3/collection-audit/1 with values); one that is no audit of the protocol (its values.protocol_sha256 is not the sha256 of the protocol, which must be of schema 3); one whose verdict is not accepted (values.accepted not true), unless every one of its reasons is a collector warning outside the allowed patterns (logs: collector_warning_unlisted; audit.warnings_allowed is null until G2, so every warning refuses a session, and the lead's answer to Q60, 2026-11-24, counts such a session; the record lists it under values.warnings_only and its entry says accepted_by warnings_only); one without values.collector_majflt (absent or null) or with one not of its shape (four integers of at least 0, at least one cycle); a session.json missing, unreadable, not the one the audit read, or naming no VM of the protocol with its domain; a record named twice, and two records of one session (values.session_dir; a session counts once, the executor's judgment, G2 preparation). Per VM of the protocol: the largest max over its records, with its record, session (session_id), seq (max_seq) and cycle (full when the seq is a multiple of full_every, the cadence the audit holds an accepted session to, else delta; at a largest count of 0 every cycle has it and the seq is the first, 0), and the sessions and cycles counted; then the largest over the VMs, with all sessions and cycles. Equal counts go to the first record given, and over the VMs to the first VM of the protocol's vms (the executor's judgment, G2 preparation). The proposal for audit.collector_majflt_max is that largest count, so 0 when every count is 0. It is refused by name when a VM of the protocol has no record (the rule needs both VMs). The protocol is refused before any record is read when it is not of schema 3, lacks audit.collector_majflt_max or audit.collector_majflt_note, has a note that does not state this rule, has a bound that is not null (an audit under a bound accepts no cycle above it, so its records cannot show the largest count the rule asks for; the executor's judgment, G2 preparation), or names fewer than two VMs. Exit 0: the proposal is made, printed after one line per VM with the rule quoted from the note, and recorded in --out, a new file (refused before anything is read when it exists, and refused inside the session directory of a record); 2: a usage or data error, every refusal named on stderr and nothing written."
+ },
+ "note": "The bound of the collector's major faults per cycle proposed from saved audit records (the lead's answer to Q29); the protocol is not written, no score is read and nothing is detected."
+}

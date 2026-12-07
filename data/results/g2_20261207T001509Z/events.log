@@ -1,0 +1,16 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T13:47:23Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+#   ?? data/results/g0_20261206T132834Z/
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py events /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2 --protocol config/collection-v5.json --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/events.json
+naprazdno: 10/19 (a 5/8, b 5/8), 0 invalid
+restart_databazy: 5/19 (a 4/8, b 1/8), 0 invalid
+udrzba_zaloha: 8/19 (a 5/8, b 3/8), 0 invalid
+zamok_tabulky: 14/19 (a 6/8, b 8/8), 0 invalid
+zataz_pamate: 9/19 (a 5/8, b 4/8), 0 invalid
+zla_konfiguracia_sluzby: 11/19 (a 5/8, b 6/8), 0 invalid
+event_effects: not met; 17 minimum(s) missing, 0 finding(s)
+campaign_report: events: 19 session(s), 57 occurrence(s); record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/events.json
+exit 1

@@ -1,0 +1,9 @@
+# commit 564f223bfac7ce2f4ed4a15d1832b132c83d15f0
+# date 2026-12-04T02:24:56+00:00
+# host debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)
+# git status --porcelain:
+#   ?? data/results/suchy_beh_20261204T022446Z/
+# command VMIC_RESULTS_DIR=/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice bash /home/eh/projects/hyptcn3/scripts/check_claims.sh --json-hlavicky
+# when nad --out príkazu hranice
+check_claims.sh: hlavicky JSON v /home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice su v poriadku
+exit 0

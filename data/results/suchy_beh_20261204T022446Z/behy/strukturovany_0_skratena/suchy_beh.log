@@ -1,0 +1,48 @@
+# commit 33aa28b9218d64fd7cc22b444391e700670aaacd
+# date 2026-12-03T19:41:10+00:00
+# host debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)
+# git status --porcelain: (none)
+# command python -m tcn.suchy_beh beh --generator strukturovany --seed 0 --out /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena --praca /mnt/ssd/hyptcn3-work/c4-praca/strukturovany_0_skratena --cesta skratena --chyby
+2026-12-03T19:41:13+00:00 krok 1 protokol a stupne: začiatok
+2026-12-03T19:41:14+00:00 krok 1 protokol a stupne: koniec (0.332 s)
+2026-12-03T19:41:14+00:00 krok 2 pracovna kopia bez masky: začiatok
+2026-12-03T19:41:14+00:00 krok 2 pracovna kopia bez masky: koniec (0.101 s)
+2026-12-03T19:41:14+00:00 krok 3 kvalifikacny prechod: začiatok
+2026-12-03T19:56:00+00:00 krok 3 kvalifikacny prechod: koniec (886.603 s)
+2026-12-03T19:56:00+00:00 krok 4 pracovna kopia: začiatok
+2026-12-03T19:56:00+00:00 krok 4 pracovna kopia: koniec (0.042 s)
+2026-12-03T19:56:00+00:00 krok 5 generalka a kampan: začiatok
+2026-12-03T20:59:37+00:00 krok 5 generalka a kampan: koniec (3816.608 s)
+2026-12-03T20:59:37+00:00 krok 6 generator.json: začiatok
+2026-12-03T20:59:44+00:00 krok 6 generator.json: koniec (6.592 s)
+2026-12-03T20:59:44+00:00 krok 7 trening M: začiatok
+2026-12-03T22:07:11+00:00 krok 7 trening M: koniec (4047.779 s)
+2026-12-03T22:07:11+00:00 krok 8 finalne vyhodnotenie: začiatok
+2026-12-03T22:53:53+00:00 kontrola final_record: platí (stage suchy, status complete)
+2026-12-03T22:53:53+00:00 krok 8 finalne vyhodnotenie: koniec (2801.691 s)
+2026-12-03T22:53:53+00:00 krok 9 citace znamych odpovedi: začiatok
+2026-12-03T22:53:53+00:00 krok 9 citace znamych odpovedi: koniec (0.279 s)
+2026-12-03T22:53:53+00:00 krok 10 sprava kampane: začiatok
+2026-12-03T22:56:18+00:00 kontrola report: platí (exit 0)
+2026-12-03T22:56:18+00:00 krok 10 sprava kampane: koniec (144.314 s)
+2026-12-03T22:56:18+00:00 krok 11 vlozene chyby: začiatok
+2026-12-03T22:58:58+00:00 vložená chyba boot_v_dvoch_rolach: rovnaký dôvod
+2026-12-03T23:00:23+00:00 vložená chyba chybajuci_events_json: rovnaký dôvod
+2026-12-03T23:01:35+00:00 vložená chyba neplatny_riadok_navyse: rovnaký dôvod
+2026-12-03T23:02:08+00:00 vložená chyba zmeskany_slot: rovnaký dôvod
+2026-12-03T23:02:45+00:00 vložená chyba cudzia_identita_vm: rovnaký dôvod
+2026-12-03T23:02:46+00:00 vložená chyba druhe_finalne_vyhodnotenie: rovnaký dôvod
+2026-12-03T23:02:46+00:00 vložená chyba prehratie_zapecatenej_roly: rovnaký dôvod
+2026-12-03T23:03:21+00:00 vložená chyba neprebehnuta_udalost: rovnaký dôvod
+2026-12-03T23:03:56+00:00 vložená chyba zastarany_hash_hosta: rovnaký dôvod
+2026-12-03T23:07:01+00:00 kontrola fault_injections: platí (9 of 9 refused by their expected reasons, clean targets admitted True)
+2026-12-03T23:07:01+00:00 krok 11 vlozene chyby: koniec (643.729 s)
+2026-12-03T23:07:01+00:00 krok 12 upratanie: začiatok
+2026-12-03T23:07:11+00:00 krok 12 upratanie: koniec (9.807 s)
+2026-12-03T23:07:11+00:00 krok 13 kontrola E pred zaznamom: začiatok
+2026-12-03T23:07:12+00:00 krok 13 kontrola E pred zaznamom: koniec (0.417 s)
+2026-12-03T23:07:12+00:00 krok 14 zaznam: začiatok
+2026-12-03T23:07:17+00:00 krok 14 zaznam: koniec (4.939 s)
+2026-12-03T23:07:17+00:00 krok 15 kontrola E: začiatok
+2026-12-03T23:07:17+00:00 kontrola check_E: platí (exit 0 before and 0 after zaznam.json (kontrola_E.log))
+2026-12-03T23:07:17+00:00 krok 15 kontrola E: koniec (0.138 s)

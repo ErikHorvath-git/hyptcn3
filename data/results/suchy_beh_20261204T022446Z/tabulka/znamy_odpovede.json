@@ -1,0 +1,2044 @@
+{
+ "schema": "hyptcn3/g1-known-answers/1",
+ "commit": "564f223bfac7ce2f4ed4a15d1832b132c83d15f0",
+ "commit_dirty": true,
+ "date": "2026-12-04T02:25:05+00:00",
+ "host": "debian (Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41)",
+ "guest": null,
+ "guest_note": "bez VM: suchý beh G1 (návrh 10.2), syntetické session",
+ "command": "python -m tcn.suchy_beh tabulka --behy /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena --hranice data/results/suchy_beh_20261204T022446Z/hranice/hranice_m.json --out data/results/suchy_beh_20261204T022446Z/tabulka",
+ "n": 23,
+ "values": {
+  "hranice_m": {
+   "path": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hranice_m.json",
+   "sha256": "64790c6ca074383bfdbff4a60fce74d020f72d689dd0a457c6b8a614db6afe91"
+  },
+  "runs": {
+   "nulovy_0": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna",
+    "generator": "nulovy",
+    "seed": 0,
+    "cesta": "plna",
+    "chyby": true,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+      "sha256": "8eaf5d5d6d90bebdae7bb28991171157af042262b9e881dceabab412cbc286b5"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+      "sha256": "244dd9b445e3d151c3f2b0c89fab853f0e5d7d641c5c7b4733a812bb33d5c824"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/generator.json",
+      "sha256": "73f02513af3616a3eb51f18e0104b3a811393e461e7f5af11d96cb73722342ad"
+     },
+     "faults": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/vlozene_chyby.json",
+      "sha256": "25fc36ada1d39b42d8fa0b122a879fb4ddd738bfd8e6f9960307a2659518bf89"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_1": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena",
+    "generator": "nulovy",
+    "seed": 1,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+      "sha256": "5606e0b9a8778986604aeae9930fe46424f696532eea7c5992a6af8cff7f82e8"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+      "sha256": "c3e6b18a74520b0b4dc3a2fffbfa4b380b8c17c3e4a48cc6a779eae97a0f69b9"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/generator.json",
+      "sha256": "49cb2601f15380c9369ea3a7b6304da80e50328be530f8680ffbb7f75af87224"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_2": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena",
+    "generator": "nulovy",
+    "seed": 2,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+      "sha256": "9eb5fa8382049e8ccdba412b66b81e7f604deee62ee6f39c12ab99a4f7ccc4f1"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+      "sha256": "a5b2dad4184983ceb646933867959d2137fefc4084426fddea04ca1c021076c0"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/generator.json",
+      "sha256": "7124ec9006a2fc2801539903e096d2b1989bdba1540da4c0ee53c290824f8521"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_3": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena",
+    "generator": "nulovy",
+    "seed": 3,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+      "sha256": "92581b198fe5d6be62e8126cc7b570939cc8f0ba6b4dcf8e8f2cdd5c483c0413"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+      "sha256": "6ba1ade955bb15343b464e1cfbb3de761a4005d51e294eefcdf78c1552cb9f47"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/generator.json",
+      "sha256": "f13cb0eba85e314349a98584d6bc3c5fee380d0364d1216bb1f04e62e8f1c42d"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_4": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena",
+    "generator": "nulovy",
+    "seed": 4,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+      "sha256": "dd974f4d3202284eb865f36a05856dcff52f5464e0b247ecfdda08a60abc8120"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+      "sha256": "cadc1391f2787fa995374002e89f6ef5560541d25958021d7d6c23d70946f6a2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/generator.json",
+      "sha256": "f5dd194cbcb366652c7adfd9cd14b5cc233fc4f916db27f965a9884db5dcbb0e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_5": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena",
+    "generator": "nulovy",
+    "seed": 5,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+      "sha256": "dd3d719ed43531da0eb9b0be3b19e8fe0c7514eb5c404cee26175f093bf4395d"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+      "sha256": "af771102c966d6a67041d0b347f71bde4dd14586a29acb6efb11241d9a5fdcab"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/generator.json",
+      "sha256": "f24d46fae0e7bba8d55d7110f6040af3c118a75983e5c66b6ec8b38efe8bfd24"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_6": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena",
+    "generator": "nulovy",
+    "seed": 6,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+      "sha256": "2ce2406b847be3274b2a4ec0e536754dae54dae0e95293a51bb9c49eda9d0758"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+      "sha256": "b80f4a7354662868e168ee0713d8532db3f2f17368b6d9e30959f11fb8bb29c2"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/generator.json",
+      "sha256": "d753ecc553df90d42f706a36321090c5a3eea9cc9d54ba03ff7cc3635df00150"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_7": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena",
+    "generator": "nulovy",
+    "seed": 7,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+      "sha256": "5be1611ca5624db3b3c098beb988469a37c8c74c9327c53111fb462a72bda869"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+      "sha256": "201ea3bc07fb5cd3034d2328b6859caf9433d29d9c15b200c0059bf6af4610f8"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/generator.json",
+      "sha256": "83899db76f1974e62d1dfd2c06214a4502058364b11c23fc073550055c868620"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_8": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena",
+    "generator": "nulovy",
+    "seed": 8,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+      "sha256": "679af7e9b32f72b502b24c594ab5d863bc70ff4dc5c6e01e7cddc6a4bd55b9a9"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+      "sha256": "88480778615d444b7226e10fe5aa5cbb22861dc81af591c4a3f7d8e6a7ea4afe"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/generator.json",
+      "sha256": "981b8f801f060098fd7659988746784e2a2b37c735ae50e82f235729f52cd603"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_9": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena",
+    "generator": "nulovy",
+    "seed": 9,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+      "sha256": "a1e96b354432ac7c7b231e6c7a1e26851e9195e9305585e63d249839aa3d03d2"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+      "sha256": "26a6cf663d846b6c6e11d73569a5ad2079eddae2d9db0e861a74e498dcc7fcbc"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/generator.json",
+      "sha256": "e7ba16881ae0e7d4568a955642d756a75bd936a22ac24b9bc75f3f816d80c45e"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_10": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena",
+    "generator": "nulovy",
+    "seed": 10,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+      "sha256": "9aa3c8f9f08c71643ac922af11494290c5ed7ed70b4b40b837116482d5f6978a"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+      "sha256": "5628c5626d80e0c01f865f783897c16d4bcd4386d07cd7f6c243eed670b71d67"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/generator.json",
+      "sha256": "4656572a35bf67ac3c0b634e4d0a08855427c2b82b64e30607c50ac89067bb88"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_11": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena",
+    "generator": "nulovy",
+    "seed": 11,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+      "sha256": "3aa518c17235bec215305bf6d3bea9fad31bed843d0716f3a3e473c85812abbf"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+      "sha256": "21bc0cc3a490900f42910383f4e421965e26fe948cbcd4891b73bfb96befc444"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/generator.json",
+      "sha256": "086d221c96989f57c2df4ab80a0ff17f6c7df7867729e7059a0150eb8302382b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_12": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena",
+    "generator": "nulovy",
+    "seed": 12,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+      "sha256": "9796c24e63fce28d3e626e76fd698daac3b11ed0074c42138bcf21e5bf473eaa"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+      "sha256": "2c1a40853f27c1866a806e10848d9a1202b8da3e6bb22c2f6c4a1dee21dcc753"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/generator.json",
+      "sha256": "025fb31d122f128f7f91f338bf6af9581f44a83ef004a573325da593b005177b"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_13": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena",
+    "generator": "nulovy",
+    "seed": 13,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+      "sha256": "694fd914c789c4bd064f3fc0f57df756356eb086d54b82946d4bf755a325b523"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+      "sha256": "502d6e1816b8ac87d93a1ada959052974817bb2375f6bf8873ae282e3d9a370c"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/generator.json",
+      "sha256": "b46489c58fc9bb66b094fea1b7b46ad75da12f64919151bada6631650e6ddd9c"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_14": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena",
+    "generator": "nulovy",
+    "seed": 14,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+      "sha256": "438bd347de0ed7dc7bff3de8ce04a1a5f90af2fb669b89ffa31027ba5c5f0240"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+      "sha256": "138aa93c55ef365238f9effcba0d2de39f60c3989edfd18beb588036d3015d11"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/generator.json",
+      "sha256": "62d34f35473203dbdffd599d7984fe489176f443e9ae3bbb8f1085b47d66f7db"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_15": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena",
+    "generator": "nulovy",
+    "seed": 15,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+      "sha256": "e8c6d8ffbbb873932067c469d172ed278325179d808d7055d6bc7b0c505f952f"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+      "sha256": "35cffce64931066642d7d33bda6dde4488b525dbae595edc43dcd15d8288fb27"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/generator.json",
+      "sha256": "8d69120867441431f1771d3177b9503167c5ea7da0913a50251e6624cef09ad6"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_16": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena",
+    "generator": "nulovy",
+    "seed": 16,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+      "sha256": "002445821a4c55be39341ba7cbb0027e3cc64f816c5b7ecf8c1d3a3b73073596"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+      "sha256": "c14b720ed795ad98ad08b046baa1c875ecf885c41b1e438fbf48dad5a8d3b923"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/generator.json",
+      "sha256": "2e10e723aebad4fe6a9d47bdf8c6cd890aca3ff0f808667450aeddf4984b082f"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_17": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena",
+    "generator": "nulovy",
+    "seed": 17,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+      "sha256": "5b4b345fd47ddd17c81912e27428bdf84919ae0b53063bff5835bc66393ca528"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+      "sha256": "b0c02080dedd1b262c6218aff157416b66db84cf577f514f04af5555904019fb"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/generator.json",
+      "sha256": "17dfb32e9751d4a8fe057083bf5c425e5068967076906fcf629e13f7e490d414"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_18": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena",
+    "generator": "nulovy",
+    "seed": 18,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+      "sha256": "d570b06064793da1008f71bfba5bb17e8e07b108ad5db70905f09cceee84fe35"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+      "sha256": "91f37a03e4b330d10d50fa55d6ad6feee6314ab23c51b0359036b525467f47b4"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/generator.json",
+      "sha256": "00a542c0aaec436e95316f9165cacf4592c0349034d9c0c6dd9e7b4d9d867671"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "nulovy_19": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena",
+    "generator": "nulovy",
+    "seed": 19,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+      "sha256": "2ef3a9985fcb3b4a7ce5d9dbc6ea070edfe39de80efe00a4731ba243494833a7"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+      "sha256": "e88aeee55e93ec5e83a9c34988544ab791724baa7b5328ce11173d4f1da23ca6"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/generator.json",
+      "sha256": "b775f323cdb05c60a1788b9cb671c7b2bbcbd38a606ca406f91f79d8d7d788ec"
+     }
+    },
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "strukturovany_0": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena",
+    "generator": "strukturovany",
+    "seed": 0,
+    "cesta": "skratena",
+    "chyby": true,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/zaznam.json",
+      "sha256": "e22de443b8596b80ab5026ed4053eb8adea72350c687d7b3c0ff1a5367ae5650"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.json",
+      "sha256": "53a1e9cd998b3f42d8fe0fd8d3763c3c85b5212ad1f8b7f45580c588e5df9b7e"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/generator.json",
+      "sha256": "561247c7d7a01e8ca6dcb98b420445d23d83c7c596b899ac758baffa47a5ce66"
+     },
+     "faults": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/vlozene_chyby.json",
+      "sha256": "979120244bcb537148013d1143842ed9f864e338f65ce4a3bbe3bd93c52f493c"
+     }
+    },
+    "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "strukturovany_1": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena",
+    "generator": "strukturovany",
+    "seed": 1,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/zaznam.json",
+      "sha256": "8bd4d94767c761595cbbd86615ca040d48714a033b6b7d2040f0090354bbcf17"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+      "sha256": "4fb060177a4ae6bcd085a0ed6cbf17fb3f37fc4287baf0820bc2fe532d64b5af"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/generator.json",
+      "sha256": "338e219ad6506797c3e21ad2092bde9cda674e5abf5cd7e5be238853e05391ed"
+     }
+    },
+    "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+    "check_E_now": {
+     "exit": 0
+    }
+   },
+   "strukturovany_2": {
+    "dir": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena",
+    "generator": "strukturovany",
+    "seed": 2,
+    "cesta": "skratena",
+    "chyby": false,
+    "files": {
+     "zaznam": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/zaznam.json",
+      "sha256": "c0fe64ae6f9f4f59f562a669ed1d6ee85d0a82f4b25d5377131fc63f3e69b0fb"
+     },
+     "final": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.json",
+      "sha256": "9570e7d20f98e0ae0bbfc60c3a9dc6f5a234faeb999145f693b5309f0c073402"
+     },
+     "generator": {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/generator.json",
+      "sha256": "2be11e7e78f5c1a81cbc8a0fc313e555e05b87dd33d0bc59f3f36495ed50ffff"
+     }
+    },
+    "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+    "check_E_now": {
+     "exit": 0
+    }
+   }
+  },
+  "rows": [
+   {
+    "criterion": "chain_end_to_end",
+    "reading": "one command on the real file (a copy with the hashes of stages G0 and G1 of the file, both gates of G1 passed) from the plan to the report and check E, exit 0, a record of stage suchy; the group prefixes of the rehearsal and the campaign, two VMs, events, controls, tolerated invalid rows, the rehearsal and the campaign to their complete ending, a replacement at least once (the rejection injected through Harness.reject), the report exit 0, check E clean then and now (EXIT_READING_RULE); in every run, from its zaznam.json (known_answers.chain_end_to_end) and kontrola_E.log",
+    "verdict": "passed",
+    "passed": true,
+    "files": [
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/kontrola_E.log",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/zaznam.json"
+    ],
+    "detail": {
+     "runs": {
+      "nulovy_0": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_1": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_2": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_3": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_4": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_5": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_6": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_7": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_8": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_9": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_10": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_11": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_12": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_13": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_14": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_15": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_16": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_17": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_18": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "nulovy_19": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "strukturovany_0": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "strukturovany_1": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      },
+      "strukturovany_2": {
+       "conditions": {
+        "exit_0": true,
+        "check_E_now": true,
+        "record_of_stage_suchy": true,
+        "copy_with_the_hashes_of_the_file": true,
+        "gates_of_g1_passed": true,
+        "two_vms": true,
+        "group_prefixes": true,
+        "events": true,
+        "controls": true,
+        "tolerated_invalid_rows": true,
+        "rehearsal_and_campaign": true,
+        "replacement": true,
+        "report": true
+       },
+       "holds": true,
+       "exit_reasons": [],
+       "check_E_now": {
+        "exit": 0,
+        "output": "check_claims.sh: hlavicky JSON v /home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena su v poriadku",
+        "when": "nad --out behu, príkazom hranice alebo tabulka",
+        "log": null
+       }
+      }
+     }
+    }
+   },
+   {
+    "criterion": "null_generator",
+    "reading": "the reading of null_generator (proposal 10.2 and the skeleton of G1, section 2, with the lead's answer to Q33): at least MIN_RUNS (20) null runs, and every claim (K1, K2a, K2b) not_better or undecided in all of them but one at most, both in the decisions at the bounds m of all the runs (DECISION_RULE) and in the table without one run (LEAVE_ONE_OUT_RULE); a claim nevyhodnotené in a run is an exception; m by proposal 10.9 as the lead reads it (Q33): the 95th percentile of the point estimates, one per run, the maximum over the methods of the claim; the null runs of hranice_m.json",
+    "verdict": "passed",
+    "passed": true,
+    "files": [
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/zaznam.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hranice_m.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/nulove.json"
+    ],
+    "detail": {
+     "reading": {
+      "runs": 20,
+      "claims": {
+       "k1": {
+        "exceptions_at_m": [],
+        "exceptions_leave_one_out": [],
+        "holds": true
+       },
+       "k2a": {
+        "exceptions_at_m": [],
+        "exceptions_leave_one_out": [],
+        "holds": true
+       },
+       "k2b": {
+        "exceptions_at_m": [],
+        "exceptions_leave_one_out": [],
+        "holds": true
+       }
+      },
+      "holds": true,
+      "rule": "the reading of null_generator (proposal 10.2 and the skeleton of G1, section 2, with the lead's answer to Q33): at least MIN_RUNS (20) null runs, and every claim (K1, K2a, K2b) not_better or undecided in all of them but one at most, both in the decisions at the bounds m of all the runs (DECISION_RULE) and in the table without one run (LEAVE_ONE_OUT_RULE); a claim nevyhodnotené in a run is an exception"
+     },
+     "m": {
+      "k1": 0.030188054858001488,
+      "k2a": 0.004166666666666667,
+      "k2b": 0.004166666666666667
+     },
+     "for_the_lead": [
+      {
+       "claim": "k1",
+       "spread": 0.03050734764277219,
+       "spread_bound": 0.02,
+       "percentiles": {
+        "Z3": 0.030188054858001488,
+        "Z5": -0.0003192927847707018
+       },
+       "m": 0.030188054858001488,
+       "set_by": [
+        "Z3"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "criterion": "structured_generator",
+    "reading": "K1, K2a and K2b better in every structured run, and no claim of the model with shuffled context or of the network with random weights better (STRUCTURED_RULE), at the m of hranice_m.json; at least three structured runs (the lead's answer to Q35)",
+    "verdict": "passed",
+    "passed": true,
+    "files": [
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/zaznam.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/hranice/hranice_m.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/strukturovane.json"
+    ],
+    "detail": {
+     "strukturovany_0": {
+      "holds": true,
+      "claims": {
+       "k1": "better",
+       "k2a": "better",
+       "k2b": "better"
+      },
+      "controls": {
+       "shuffled context": {
+        "k1": "not_better",
+        "k2a": "undecided",
+        "k2b": "undecided"
+       },
+       "random weights": {
+        "k1": "not_better",
+        "k2a": "not_better",
+        "k2b": "not_better"
+       }
+      }
+     },
+     "strukturovany_1": {
+      "holds": true,
+      "claims": {
+       "k1": "better",
+       "k2a": "better",
+       "k2b": "better"
+      },
+      "controls": {
+       "shuffled context": {
+        "k1": "not_better",
+        "k2a": "undecided",
+        "k2b": "undecided"
+       },
+       "random weights": {
+        "k1": "not_better",
+        "k2a": "not_better",
+        "k2b": "not_better"
+       }
+      }
+     },
+     "strukturovany_2": {
+      "holds": true,
+      "claims": {
+       "k1": "better",
+       "k2a": "better",
+       "k2b": "better"
+      },
+      "controls": {
+       "shuffled context": {
+        "k1": "not_better",
+        "k2a": "undecided",
+        "k2b": "undecided"
+       },
+       "random weights": {
+        "k1": "not_better",
+        "k2a": "not_better",
+        "k2b": "not_better"
+       }
+      }
+     }
+    }
+   },
+   {
+    "criterion": "diagnostics_controls",
+    "reading": "the tree and the share of one member mark Z1, Z2 and Z3 threshold-like (used) in every run where both are evaluated (DIAGNOSTICS_RULE: at least analysis.diagnostics.min_positive_episodes positive episodes), and they are evaluated in every structured run; one not evaluated there is a finding for the lead, not a passed criterion (the lead's answer to Q41); every run",
+    "verdict": "not passed",
+    "passed": false,
+    "files": [
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/diagnostiky.json"
+    ],
+    "detail": {
+     "runs": {
+      "nulovy_0": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_1": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_2": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_3": {
+       "evaluated": false,
+       "holds": null
+      },
+      "nulovy_4": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_5": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_6": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_7": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_8": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_9": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_10": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_11": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_12": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_13": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_14": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_15": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_16": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_17": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_18": {
+       "evaluated": true,
+       "holds": false
+      },
+      "nulovy_19": {
+       "evaluated": true,
+       "holds": false
+      },
+      "strukturovany_0": {
+       "evaluated": true,
+       "holds": false
+      },
+      "strukturovany_1": {
+       "evaluated": true,
+       "holds": false
+      },
+      "strukturovany_2": {
+       "evaluated": true,
+       "holds": false
+      }
+     },
+     "structured_not_evaluated": []
+    }
+   },
+   {
+    "criterion": "marginal_change",
+    "reading": "the marginal change (+8 standard deviations of the role train in one input column of the TCN, in the band before the first full snapshot of one session of every group of test_benign) only in the structured runs (the lead's answer to Q36): in every structured run Z1 as fitted and the replay of M of every seed give an alarm edge within analysis.horizon_s at every change outside an unscored stretch, which is listed apart (MARGINAL_RULE), with one change judged at least; no null run holds a change (NO_CHANGE_RULE)",
+    "verdict": "passed",
+    "passed": true,
+    "files": [
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.series.npz",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.series.npz",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.series.npz",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/generator.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/okrajova_zmena.json"
+    ],
+    "detail": {
+     "structured": {
+      "strukturovany_0": {
+       "holds": true,
+       "judged": 12,
+       "listed_apart": 0,
+       "caught": {
+        "Z1": 12,
+        "seed 0": 12,
+        "seed 1": 12,
+        "seed 2": 12,
+        "seed 3": 12,
+        "seed 4": 12
+       },
+       "z1": {
+        "label": "Z1:cusum(2.0)",
+        "chosen": {
+         "statistic": "cusum",
+         "parameter": 2.0
+        }
+       }
+      },
+      "strukturovany_1": {
+       "holds": true,
+       "judged": 12,
+       "listed_apart": 0,
+       "caught": {
+        "Z1": 12,
+        "seed 0": 12,
+        "seed 1": 12,
+        "seed 2": 12,
+        "seed 3": 12,
+        "seed 4": 12
+       },
+       "z1": {
+        "label": "Z1:value",
+        "chosen": {
+         "statistic": "value",
+         "parameter": null
+        }
+       }
+      },
+      "strukturovany_2": {
+       "holds": true,
+       "judged": 12,
+       "listed_apart": 0,
+       "caught": {
+        "Z1": 12,
+        "seed 0": 12,
+        "seed 1": 12,
+        "seed 2": 12,
+        "seed 3": 12,
+        "seed 4": 12
+       },
+       "z1": {
+        "label": "Z1:value",
+        "chosen": {
+         "statistic": "value",
+         "parameter": null
+        }
+       }
+      }
+     },
+     "null_runs_changes": {
+      "nulovy_0": 0,
+      "nulovy_1": 0,
+      "nulovy_2": 0,
+      "nulovy_3": 0,
+      "nulovy_4": 0,
+      "nulovy_5": 0,
+      "nulovy_6": 0,
+      "nulovy_7": 0,
+      "nulovy_8": 0,
+      "nulovy_9": 0,
+      "nulovy_10": 0,
+      "nulovy_11": 0,
+      "nulovy_12": 0,
+      "nulovy_13": 0,
+      "nulovy_14": 0,
+      "nulovy_15": 0,
+      "nulovy_16": 0,
+      "nulovy_17": 0,
+      "nulovy_18": 0,
+      "nulovy_19": 0
+     }
+    }
+   },
+   {
+    "criterion": "unscored_spans",
+    "reading": "the inserted invalid rows lie in the replays and in O1 as unscored stretches with their seq and number of rows, an event and a control whose first analysis.evaluable.first_s seconds are scored less than half are nevyhodnotené in O3 and O4 and out of the denominators of the false alarms (UNSCORED_RULE, proposal 6.4); holds in every run",
+    "verdict": "passed",
+    "passed": true,
+    "files": [
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_10_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_11_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_12_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_13_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_14_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_15_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_16_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_17_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_18_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_19_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_1_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_2_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_3_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_4_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_5_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_6_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_7_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_8_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_9_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_1_skratena/generator.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/final.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_2_skratena/generator.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/neskorovane.json"
+    ],
+    "detail": {
+     "runs": {
+      "nulovy_0": true,
+      "nulovy_1": true,
+      "nulovy_2": true,
+      "nulovy_3": true,
+      "nulovy_4": true,
+      "nulovy_5": true,
+      "nulovy_6": true,
+      "nulovy_7": true,
+      "nulovy_8": true,
+      "nulovy_9": true,
+      "nulovy_10": true,
+      "nulovy_11": true,
+      "nulovy_12": true,
+      "nulovy_13": true,
+      "nulovy_14": true,
+      "nulovy_15": true,
+      "nulovy_16": true,
+      "nulovy_17": true,
+      "nulovy_18": true,
+      "nulovy_19": true,
+      "strukturovany_0": true,
+      "strukturovany_1": true,
+      "strukturovany_2": true
+     }
+    }
+   },
+   {
+    "criterion": "fault_injections",
+    "reading": "the nine errors of scripts/tests/vlozene_chyby.py vsetky, in its order, each refused by exactly its expected reasons, and every clean target admitted (FAULTS_RULE); in every run with --chyby, of which one null run and one structured run at least",
+    "verdict": "passed",
+    "passed": true,
+    "files": [
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/vlozene_chyby.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/nulovy_0_plna/zaznam.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/vlozene_chyby.json",
+     "/home/eh/hyptcn3-logs/v5/dokazy/G1/behy/strukturovany_0_skratena/zaznam.json",
+     "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/vlozene_chyby.json"
+    ],
+    "detail": {
+     "runs": {
+      "nulovy_0": {
+       "refused_as_expected": 9,
+       "of": 9,
+       "clean_admitted": true,
+       "holds": true
+      },
+      "strukturovany_0": {
+       "refused_as_expected": 9,
+       "of": 9,
+       "clean_admitted": true,
+       "holds": true
+      }
+     },
+     "runs_with_faults": {
+      "nulovy": [
+       "nulovy_0"
+      ],
+      "strukturovany": [
+       "strukturovany_0"
+      ]
+     }
+    }
+   }
+  ],
+  "passed": false,
+  "criteria": [
+   "chain_end_to_end",
+   "null_generator",
+   "structured_generator",
+   "diagnostics_controls",
+   "marginal_change",
+   "unscored_spans",
+   "fault_injections"
+  ],
+  "m": {
+   "k1": 0.030188054858001488,
+   "k2a": 0.004166666666666667,
+   "k2b": 0.004166666666666667
+  },
+  "families": {
+   "null": {
+    "commit": "ef3ba90db22caad581d9e778d8d0fd4d425a071e",
+    "protocol": {
+     "sha256": "7c3b0b53b69ebe3b9754f4a944a242263a226c23154e3490dfa6fbd4a3ae647d",
+     "g0_stage_sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+     "g1_stage_sha256": "deda881de4eb1e417ca66e1801b31504649554056759a935d143c4f904ff311a"
+    },
+    "mask": {
+     "mem_changed_ratio": "neural",
+     "mem_bins_active": "neural",
+     "mem_changed_max": "neural",
+     "mem_changed_p95": "neural",
+     "mem_changed_spread": "neural",
+     "mem_entropy_mean": "neural",
+     "mem_entropy_max": "neural",
+     "mem_zero_ratio": "neural",
+     "proc_total": "neural",
+     "proc_user": "neural",
+     "proc_kernel": "neural",
+     "proc_new": "neural",
+     "proc_gone": "neural",
+     "mod_total": "rule",
+     "mod_delta": "rule",
+     "sock_total": "neural",
+     "sock_listen": "rule",
+     "sock_estab": "neural",
+     "proc_wx": "rule",
+     "proc_memfd": "rule"
+    },
+    "copy": {
+     "sha256": "94fb66372270867c1bd588145891f470c881e264b4dd30ad649121955e74caf9",
+     "values": {
+      "scenarios.eshop_low.rate": 38.4,
+      "scenarios.eshop_high.rate": 102.4,
+      "scenarios.corp_low.rate": 6.7881,
+      "scenarios.corp_high.rate": 18.1016,
+      "analysis.methods.Z1.grid": {
+       "moving_average_rows": [
+        2,
+        4,
+        8,
+        16,
+        32
+       ],
+       "cusum_shift": [
+        0.0,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+       ]
+      },
+      "analysis.methods.Z3.grid": {
+       "ewma_alpha": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.7,
+        0.9,
+        1.0
+       ]
+      },
+      "analysis.methods.Z5.grid": {
+       "ridge_alpha": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0
+       ]
+      },
+      "replacement.max_per_campaign": 9,
+      "analysis.columns": {
+       "mem_changed_ratio": "neural",
+       "mem_bins_active": "neural",
+       "mem_changed_max": "neural",
+       "mem_changed_p95": "neural",
+       "mem_changed_spread": "neural",
+       "mem_entropy_mean": "neural",
+       "mem_entropy_max": "neural",
+       "mem_zero_ratio": "neural",
+       "proc_total": "neural",
+       "proc_user": "neural",
+       "proc_kernel": "neural",
+       "proc_new": "neural",
+       "proc_gone": "neural",
+       "mod_total": "rule",
+       "mod_delta": "rule",
+       "sock_total": "neural",
+       "sock_listen": "rule",
+       "sock_estab": "neural",
+       "proc_wx": "rule",
+       "proc_memfd": "rule"
+      }
+     }
+    }
+   },
+   "structured": {
+    "commit": "33aa28b9218d64fd7cc22b444391e700670aaacd",
+    "protocol": {
+     "sha256": "97c650d5ffb47b700ec654c9ade406a2135151b6375791025da13ee5469aed55",
+     "g0_stage_sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+     "g1_stage_sha256": "51d131ee22db77a1ad5599ed84924828ae03bb56efb8e3785c072d6153d3e82c"
+    },
+    "mask": {
+     "mem_changed_ratio": "neural",
+     "mem_bins_active": "neural",
+     "mem_changed_max": "neural",
+     "mem_changed_p95": "neural",
+     "mem_changed_spread": "neural",
+     "mem_entropy_mean": "neural",
+     "mem_entropy_max": "neural",
+     "mem_zero_ratio": "neural",
+     "proc_total": "neural",
+     "proc_user": "neural",
+     "proc_kernel": "neural",
+     "proc_new": "neural",
+     "proc_gone": "neural",
+     "mod_total": "rule",
+     "mod_delta": "rule",
+     "sock_total": "neural",
+     "sock_listen": "rule",
+     "sock_estab": "neural",
+     "proc_wx": "rule",
+     "proc_memfd": "rule"
+    },
+    "copy": {
+     "sha256": "45cd3b331eac9535080de6db0046bbd5093dcdc38b582ceb260f4a2e0aa1f683",
+     "values": {
+      "scenarios.eshop_low.rate": 38.4,
+      "scenarios.eshop_high.rate": 102.4,
+      "scenarios.corp_low.rate": 6.7881,
+      "scenarios.corp_high.rate": 18.1016,
+      "analysis.methods.Z1.grid": {
+       "moving_average_rows": [
+        2,
+        4,
+        8,
+        16,
+        32
+       ],
+       "cusum_shift": [
+        0.0,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+       ]
+      },
+      "analysis.methods.Z3.grid": {
+       "ewma_alpha": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.7,
+        0.9,
+        1.0
+       ]
+      },
+      "analysis.methods.Z5.grid": {
+       "ridge_alpha": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0
+       ]
+      },
+      "replacement.max_per_campaign": 9,
+      "analysis.columns": {
+       "mem_changed_ratio": "neural",
+       "mem_bins_active": "neural",
+       "mem_changed_max": "neural",
+       "mem_changed_p95": "neural",
+       "mem_changed_spread": "neural",
+       "mem_entropy_mean": "neural",
+       "mem_entropy_max": "neural",
+       "mem_zero_ratio": "neural",
+       "proc_total": "neural",
+       "proc_user": "neural",
+       "proc_kernel": "neural",
+       "proc_new": "neural",
+       "proc_gone": "neural",
+       "mod_total": "rule",
+       "mod_delta": "rule",
+       "sock_total": "neural",
+       "sock_listen": "rule",
+       "sock_estab": "neural",
+       "proc_wx": "rule",
+       "proc_memfd": "rule"
+      }
+     }
+    }
+   }
+  },
+  "files": {
+   "strukturovane.json": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/strukturovane.json",
+   "diagnostiky.json": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/diagnostiky.json",
+   "okrajova_zmena.json": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/okrajova_zmena.json",
+   "neskorovane.json": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/neskorovane.json",
+   "vlozene_chyby.json": "/home/eh/projects/hyptcn3/data/results/suchy_beh_20261204T022446Z/tabulka/vlozene_chyby.json"
+  },
+  "rules": {
+   "table": "the table of known answers (proposal 10.2; the skeleton of G1, section 2, with the lead's answers to Q33, Q35, Q36 and Q41): one row per criterion of scripts/gates.py CRITERIA['G1'], in its order, with its reading (READINGS), its verdict (passed true or false, from the files the command wrote and the runs' records) and the paths of the files it was read from; it reads the null runs of hranice_m.json exactly (by name and the sha256 of their zaznam.json and final.json), refuses a hranice_m.json or a nulove.json beside it that is not what hranice computes from those runs, and at least MIN_STRUCTURED (3) structured runs, decided at the m of hranice_m.json (a structured run decided at another m is refused by name); a run that ended with exit 1 is read and its rows show what did not hold",
+   "run": "a run is the --out of one python -m tcn.suchy_beh beh, read and never changed: its zaznam.json (schema hyptcn3/g1-dry-run/1) names the run, <generator>_<seed>, and the sha256 of its final.json, generator.json and, with --chyby, vlozene_chyby.json, which the command reads from the same directory and refuses by name when missing or of another sha256 (so a moved --out is read where it lies, and the attachments of final.json are read at the paths the record names, sha256 checked, tcn/finalne.py ATTACHMENT_RULE); the run must be complete (zaznam.json status complete without failure, final.json a complete record of stage suchy, generator.json of the run's generator and seed); one run per name, the same seed of a generator twice is refused (twenty copies of one run are one run)",
+   "exit_reading": "a run ended with exit 0 (EXIT_RULE of beh, whose exit code no file holds) when its records show it: zaznam.json complete, without failure, with the checks final_record and report (and fault_injections with --chyby) and every check it holds true, its check E before zaznam.json (known_answers.chain_end_to_end.check_E) exit 0, and its kontrola_E.log exactly the two blocks of beh, 'pred zápisom zaznam.json' and 'po zápise zaznam.json, nad každým JSON v --out', each exit 0 (the last check of beh, check_E, runs after zaznam.json is written); check E is clean when, besides, scripts/check_claims.sh --json-hlavicky over the run's --out finds nothing now (run again by the command, which writes nothing there)",
+   "code": "the code of a run: one commit named by its zaznam.json, its final.json (the header and values.tree, tcn.eval _git_stav) and the S2 header of its suchy_beh.log, else refused; its measurement code (scripts/collection.py is_measurement, the code gates.measurement_sha256 hashes) is that of the commit when no changed path of git status --porcelain at its start (S2 header) and at its final evaluation (final.json values.tree.changed) is measurement code (a rename names both paths; an untracked directory under a directory of measurement code counts), else refused: zaznam.json of beh names no measurement_sha256, so equal commits of such runs are equal measurement hashes; runs on two commits (the structured runs after the commit that writes m) have the same measurement code when git diff --name-only between the commits names no measurement code, else refused",
+   "family": "the null runs of the bounds are one family: the same commit (CODE_RULE: so the same measurement code), the same protocol file (sha256 and the hashes of stages G0 and G1, zaznam.json values.protocol), the same column mask (analysis.columns of the copy, MASK_RULE) and the same working copy (its sha256 and every value it fills, COPY_RULE), and the final record of every run computed under its copy (final.json values.corpus.protocol_sha256 is the copy's sha256); the first difference is refused by name, the two runs and both values named; the structured runs of the table are one family by the same rule among themselves, and with the null runs share the measurement code, the hash of stage G0 of the protocol and every value the copy fills but analysis.columns (each generator has its own qualification pass, the lead's answer to Q38; the structured runs run under the file with m filled, whose hash of stage G1 is another)",
+   "exit": "tabulka exits 0 when it wrote its files, every row of the table passed and check E over its --out is clean, 1 when a row did not pass or check E is not clean, and 2 for a refusal, before --out is created"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T13:56:21Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+#   ?? data/results/g0_20261206T132834Z/
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py envelope /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2 --protocol config/collection-v5.json --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/envelope.json
+match g2-a-e09-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2
+match g2-a-e11-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1
+match g2-a-e13-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1
+match g2-b-e08-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1
+match g2-b-e10-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1
+match g2-b-e12-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1
+match g2-a-e09-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3
+match g2-a-e11-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2
+match g2-a-e13-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2
+match g2-b-e08-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2
+match g2-b-e10-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2
+match g2-b-e12-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2
+campaign_report: envelope: 12 session(s), 12 match, 0 mismatch, 0 data error; record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/envelope.json
+exit 0

@@ -1,0 +1,17 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T13:49:25Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+#   ?? data/results/g0_20261206T132834Z/
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py marked /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/audit_20261205T164205282657Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/audit_20261205T201619162140Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/audit_20261206T003248634936Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/audit_20261205T181656283722Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2/audit_20261205T222624493682Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/audit_20261206T021316029998Z.json --protocol config/collection-v5.json --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/marked.json
+naprazdno: 2 occurrence(s) (VM a 1, VM b 1); rows at the start/stop: invalid processes 0/0, invalid other 0/0, rule closed 0/0; per boundary 0.0
+restart_databazy: 1 occurrence(s) (VM a 1, VM b 0); rows at the start/stop: invalid processes 0/0, invalid other 0/0, rule closed 0/0; per boundary 0.0
+udrzba_zaloha: 2 occurrence(s) (VM a 2, VM b 0); rows at the start/stop: invalid processes 0/0, invalid other 0/0, rule closed 1/1; per boundary 0.0
+zamok_tabulky: 5 occurrence(s) (VM a 2, VM b 3); rows at the start/stop: invalid processes 0/1, invalid other 0/0, rule closed 0/0; per boundary 0.1
+zataz_pamate: 4 occurrence(s) (VM a 2, VM b 2); rows at the start/stop: invalid processes 0/0, invalid other 0/0, rule closed 3/0; per boundary 0.0
+zla_konfiguracia_sluzby: 4 occurrence(s) (VM a 1, VM b 3); rows at the start/stop: invalid processes 0/0, invalid other 0/0, rule closed 0/0; per boundary 0.0
+invalid_rows.max proposal: 2 (lambda 0.0277778 over 36 boundaries, N ~ Poisson(0.166667), P(N > 2) = 0.000681297); min_score_coverage 0.8194444444 (590/720 windows)
+marked_rows_per_event minimums: missing: naprazdno: 2 of 19 occurrences counted on both VMs together (17 missing); naprazdno: 1 of 8 occurrences counted on VM a (7 missing); naprazdno: 1 of 8 occurrences counted on VM b (7 missing); restart_databazy: 1 of 19 occurrences counted on both VMs together (18 missing); restart_databazy: 1 of 8 occurrences counted on VM a (7 missing); restart_databazy: 0 of 8 occurrences counted on VM b (8 missing); udrzba_zaloha: 2 of 19 occurrences counted on both VMs together (17 missing); udrzba_zaloha: 2 of 8 occurrences counted on VM a (6 missing); udrzba_zaloha: 0 of 8 occurrences counted on VM b (8 missing); zamok_tabulky: 5 of 19 occurrences counted on both VMs together (14 missing); zamok_tabulky: 2 of 8 occurrences counted on VM a (6 missing); zamok_tabulky: 3 of 8 occurrences counted on VM b (5 missing); zataz_pamate: 4 of 19 occurrences counted on both VMs together (15 missing); zataz_pamate: 2 of 8 occurrences counted on VM a (6 missing); zataz_pamate: 2 of 8 occurrences counted on VM b (6 missing); zla_konfiguracia_sluzby: 4 of 19 occurrences counted on both VMs together (15 missing); zla_konfiguracia_sluzby: 1 of 8 occurrences counted on VM a (7 missing); zla_konfiguracia_sluzby: 3 of 8 occurrences counted on VM b (5 missing); 6 of 6 session(s) counted, 3 finding(s)
+campaign_report: marked: 6 audit(s), 18 occurrence(s); record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/marked.json
+exit 1

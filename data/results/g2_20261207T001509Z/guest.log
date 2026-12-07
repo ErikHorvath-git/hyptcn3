@@ -1,0 +1,29 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T13:47:22Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+#   ?? data/results/g0_20261206T132834Z/
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py guest /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2 --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/guest.json
+g2-a-e01-1 vm a commit ef3ba90db22caad581d9e778d8d0fd4d425a071e: matches
+g2-a-e03-1 vm a commit b95e4eda8c7dcaf4adff870aef26d5dc5a66b279: matches
+g2-a-e05-1 vm a commit ef3ba90db22caad581d9e778d8d0fd4d425a071e: matches
+g2-a-e07-1 vm a commit ef3ba90db22caad581d9e778d8d0fd4d425a071e: matches
+g2-b-e02-1 vm b commit ef3ba90db22caad581d9e778d8d0fd4d425a071e: matches
+g2-b-e04-1 vm b commit b95e4eda8c7dcaf4adff870aef26d5dc5a66b279: matches
+g2-b-e06-1 vm b commit b95e4eda8c7dcaf4adff870aef26d5dc5a66b279: matches
+g2-a-e09-2 vm a commit b81deb35cb408e512cd1f8a39d8b7e783f1e7e8a: matches
+g2-a-e11-1 vm a commit b81deb35cb408e512cd1f8a39d8b7e783f1e7e8a: matches
+g2-a-e13-1 vm a commit b81deb35cb408e512cd1f8a39d8b7e783f1e7e8a: matches
+g2-b-e08-1 vm b commit b81deb35cb408e512cd1f8a39d8b7e783f1e7e8a: matches
+g2-b-e10-1 vm b commit b81deb35cb408e512cd1f8a39d8b7e783f1e7e8a: matches
+g2-b-e12-1 vm b commit b81deb35cb408e512cd1f8a39d8b7e783f1e7e8a: matches
+g2-a-e09-3 vm a commit 6310c03d3d846aeb36adaaefaa727c71a4fdf631: matches
+g2-a-e11-2 vm a commit 6310c03d3d846aeb36adaaefaa727c71a4fdf631: matches
+g2-a-e13-2 vm a commit 6310c03d3d846aeb36adaaefaa727c71a4fdf631: matches
+g2-b-e08-2 vm b commit 6310c03d3d846aeb36adaaefaa727c71a4fdf631: matches
+g2-b-e10-2 vm b commit 6310c03d3d846aeb36adaaefaa727c71a4fdf631: matches
+g2-b-e12-2 vm b commit 6310c03d3d846aeb36adaaefaa727c71a4fdf631: matches
+guest_matches_repository: met; 19 session(s), 0 left out, 0 finding(s)
+campaign_report: guest: 19 session(s); record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/guest.json
+exit 0

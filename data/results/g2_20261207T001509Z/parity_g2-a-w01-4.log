@@ -1,0 +1,9 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T13:56:38Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+#   ?? data/results/g0_20261206T132834Z/
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py parity /home/eh/hyptcn3-logs/v5/dokazy/G2/parita/g2-a-w01-4/watch /home/eh/hyptcn3-logs/v5/dokazy/G2/parita/g2-a-w01-4/replay --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/parity_g2-a-w01-4.json
+live_archive_parity g2-a-w01-4: 627 finding(s): only_replay 622, scored_on_one_path 1, alarm_field 4; 98 rows compared, alarms watch 89 rows (2 events), replay 695 rows (7 events); record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/parity_g2-a-w01-4.json
+exit 1

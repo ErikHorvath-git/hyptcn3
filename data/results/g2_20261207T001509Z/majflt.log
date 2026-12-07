@@ -1,0 +1,12 @@
+# commit ca5b6f23bca606e372312906958ce552acedf7bf
+# date 2026-12-06T13:56:37Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+#   ?? data/results/g0_20261206T132834Z/
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py majflt /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/audit_20261205T164205282657Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/audit_20261206T003248634936Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/audit_20261205T181656283722Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/audit_20261206T021316029998Z.json --protocol config/collection-v5.json --out /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/majflt.json
+vm a: max 0 in session g2-a-e09-3 seq 0 (full cycle), record /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/audit_20261205T164205282657Z.json; 2 session(s), 1440 cycle(s) counted
+vm b: max 0 in session g2-b-e08-2 seq 0 (full cycle), record /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/audit_20261205T181656283722Z.json; 2 session(s), 1440 cycle(s) counted
+proposal: audit.collector_majflt_max = 0 (vm a, session g2-a-e09-3 seq 0, full cycle, record /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/audit_20261205T164205282657Z.json; 4 session(s), 2880 cycle(s) on 2 VMs); the rule of audit.collector_majflt_note: "The rule, written before the data: the largest count per cycle observed in the error-free runs of G2 on both VMs; at zero the bound is 0."
+campaign_report: majflt: 4 record(s), proposal audit.collector_majflt_max = 0; record /home/eh/hyptcn3-logs/v5/dokazy/G2/zaznam_g2/tabulky_20261206T134718Z/majflt.json
+exit 0

@@ -1,0 +1,92 @@
+{
+ "schema": "hyptcn3/g2-copy/1",
+ "commit": "df266aaf5ba3d4c46c2096d457ee6e66229574d8",
+ "date": "2026-12-07T00:29:16+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G2 record",
+ "command": "dokazy/G2/overenie.py /home/eh/hyptcn3-logs/v5/dokazy/G2/overenie/vysledok.json /home/eh/hyptcn3-logs/v5/dokazy/G2/overenie.json data/results/overenie_G2_20261207T002916Z.json",
+ "n": 11,
+ "source": "/home/eh/hyptcn3-logs/v5/dokazy/G2/overenie/vysledok.json",
+ "source_sha256": "294571b7f2ca277460eb62e8a1b1a8713c6d34afad984f2ccb58c97bce2010ff",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "guest_matches_repository": "confirmed",
+   "event_effects": "confirmed",
+   "restart_loops_bounded": "confirmed",
+   "marked_rows_per_event": "confirmed",
+   "profiles_load": "confirmed",
+   "traffic_realism": "confirmed",
+   "ground_truth_under_load": "not_evaluated",
+   "controls_paired": "not_evaluated",
+   "live_fault_injections": "not_evaluated",
+   "worst_case_timing": "confirmed",
+   "live_archive_parity": "confirmed"
+  },
+  "findings": [
+   {
+    "criterion": "traffic_realism",
+    "severity": "should_fix",
+    "kind": "record",
+    "summary": "The record, the draft of ODCHYLKY row 37 (f) and Q128 tie e10-2's arrival_cv 1.321796 to the swap to the HDD at 20:49Z (seq 360 beside a's audit; Q128 says the failure waves 'raised the spread of arrivals'). The request log does not support that. The whole excess comes from one host stall at 20:18:27-20:18:37Z: the start of b's capture (seq 0), 1.5 s into the measure phase, beside the audit of g2-a-e11-2 (20:16:19-21:51:01Z). This is the Q124/START_RULE case, the same event as the monitor gap of 2.764 s. Minute 20:49 has no arrival gap. Without the 20:18:26-44 stretch the CV is 1.0030. Without 20:49 it stays 1.328. The host fault holds for both episodes, so the criterion and the lead's option (a) stand. Only the stated mechanism and time are wrong. It also shows that a seq-0 swap beside the other VM's audit did harm the session, which Q126 says it did not ('rovnaký swap pri seq0 hosťovi neuškodil').",
+    "evidence": "praca/v4.py (streams traffic_requests.jsonl arrivals and rescales them with traffic_log.Envelope as traffic_log.realism does): measure arrivals 125990, cv all 1.3217957 (= the audit's value); largest gap 9.407 s 20:18:27.115Z -> 20:18:36.522Z; per-minute cv 20:18 = 9.03, all other minutes <= 1.045; cv without 20:18:26-20:18:44 = 1.003004; cv without 20:49 = 1.328115; largest arrival gaps 20:48-20:50 <= 0.225 s. traffic_intervals.jsonl: 20:18:25/30/35 offered 60/0/432 vs planned 160/161/162 (stall then catch-up), dropped 0; 20:49:00/05 offered 164/158 vs planned 158/157, timeouts 45/34 (client 10 s), i.e. the failures at 20:49 are server-side timeouts with arrivals on schedule. host_monitor.jsonl 20:18:27-37Z: pswpout 128-1759 pages/s, sdb (HDD of the VM disks and swap) util 100 %, PSI memory 10.7 -> 58.3 %, QEMU b CPU 6 %, traffic generator CPU 4-9 % (its swap_kb 0), sample gap 2.764 s at 20:18:29.4 -> 20:18:32.2; 20:48:51-20:49:18Z: pswpout up to 5848 pages/s, sdb 100 %, QEMU b CPU 102 % -> 20 % (20:49:05) -> 178 %.",
+    "suggested_fix": "In kriteria_g2.json (traffic_realism), in ODCHYLKY row 37 (f) and in the note on Q128, state two host episodes beside a's audit. The arrival_cv excursion is the stall at capture start (seq 0, 20:18:27-37Z, the monitor gap of Q124). The failed requests at 20:49Z are the seq 360 swap of Q126. Name START_RULE (B26) beside swapoff as the campaign's guard against the first. Tell the lead that the seq 0 swap was not harmless to the session (correcting Q126)."
+   },
+   {
+    "criterion": "worst_case_timing",
+    "severity": "should_fix",
+    "kind": "record",
+    "summary": "The item names what the shortened G2 left out: the timing sessions, the shifted mode of Q58 and zataz_pamate across a full snapshot. It does not name a minimum of the skeleton that also never happened: a capture while the other VM's session is archived ('kým sa session druhej VM audituje a archivuje'). The executor listed it in Q125 ('zber počas archívu druhej VM'). No B25 capture overlapped an archive of the other VM. ODCHYLKY row 37 (a) omits it too.",
+    "evidence": "Run/audit/archive times from dokazy/G2/zaznamy/g2-*.json steps: every B25 capture starts after the other VM's archive has ended (e.g. ARCH e09-3 17:40:31-18:16:46, RUN e11-2 18:16:52; ARCH e08-2 19:44:14-20:16:12, RUN e10-2 20:16:18; ARCH e11-2 21:51:01-22:26:10, RUN e13-2 22:26:16; ARCH e10-2 23:58:53-00:32:40, RUN e12-2 00:32:47). Captures overlap only audits. Delta/full maxima recomputed from the six audits: 922.557-1223.346 ms and 2127.326-2847.176 ms, lateness <= 0.007441 s, majflt 0, as the item states.",
+    "suggested_fix": "Add 'a capture beside the other VM's archive (none ran)' to the not-evaluated part of worst_case_timing and to ODCHYLKY row 37 (a)."
+   },
+   {
+    "criterion": "audit.warnings_allowed (value of G2)",
+    "severity": "should_fix",
+    "kind": "value",
+    "summary": "The value is right, but its derivation in hodnoty_G2_20261206T173239Z.json argues from the wrong basis. It says every warning of the 19 counted deck sessions fullmatches the four patterns. The rule (skeleton point 4, Q60) is every pattern observed in faultless runs. The 19 include sessions with faults (e10-2, e11-1, e02-1, e04-1, e10-1...). My recomputation from the archived collect.log files gives the same four patterns from the 7 faultless sessions alone, every alternation included: zapis and sidecar, seq 0 and 360, MiB and GiB. No pattern stems from a faulty run only. The text '15 warnings, 33 to 91 s' mixes write durations (1 to 34 s) with queue waits (31 to 91 s).",
+    "evidence": "praca/v1.py over raw/collect.log of all 22 archives: faultless set (audit rejected only for collector_warning_unlisted, deck): e05-1, e07-1, e06-1, e09-3, e13-2, e08-2, e12-2 -> unmatched 0; zapisovac lines there: e09-3 seq=360 34 s; e13-2 seq=0 33 s, seq=360 33 s; e08-2 seq=0 34 s, seq=360 33 s (1.23 GiB), 'sidecar' seq=360 trva 1 s caka 91 s; e12-2 seq=360 33 s. libbpf and both ebpf lines in every session. 15 zapisovac warnings over the 19 counted. w01-3 (parity) has 5 unmatched (seq=171 30/91/155 s, planovac). Faulty sessions add no unmatched line.",
+    "suggested_fix": "No change of the value. In the G2 record, or in the derivation where it is quoted, state the basis as the seven faultless runs (Q60), each pattern with a faultless session that shows it, and the duration and wait ranges apart."
+   },
+   {
+    "criterion": "scenarios.corp_high.rate (value of G2)",
+    "severity": "should_fix",
+    "kind": "record",
+    "summary": "In Q122 the lead asked for the share 18.1016 / T as a finding both in ODCHYLKY and in the G2 record ('Podiel 18,1016 / T zapíš do ODCHYLKY a do záznamu G2 ako nález'). The draft of row 37 (b) has it (0.7336). Neither kriteria_g2.json nor the values record's derivation names it. The derivation gives only 'throughput 24.675 at or below the lead's threshold 25.86'.",
+    "evidence": "skuska_20261206T045911Z.json saturation.corp: a 24.675 (failed at 26.908), b 24.675, combined 24.675; 18.1016/24.675 = 0.7336; grep of kriteria_g2.json finds no 0.733/24.675.",
+    "suggested_fix": "Add the share 0.7336 (T = 24.675, threshold 25.86, Q122) to the G2 record, for example in profiles_load or a note, as Q122 asks."
+   }
+  ],
+  "e10_2": {
+   "host_fault": true,
+   "evidence": "Both of e10-2's failures come from the host, beside the audit of g2-a-e11-2 (20:16:19-21:51:01Z), and not from an error of the generator. The two failures are separate episodes. (1) arrival_cv 1.321796: one stall of the whole host at 20:18:27-37Z, the start of b's capture (seq 0), 1.5 s after the measure phase began. Evidence: swap-out to sdb (the HDD of the VM disks), HDD 100 %, memory PSI up to 58 %, QEMU b CPU 6 %, monitor gap 2.764 s, generator CPU 4-9 % without its own swap. The generator's scheduler offered 60, 0 and 432 user sessions against a plan of about 160 per 5 s, then caught up. Without these 18 s the CV is 1.003. The generator's own record shows worker_errors 0, dropped 0, log_backpressure_s 0, and arrivals = admitted = 127946 planned. P1 (envelope) matches. (2) The failed requests at 20:49Z (155 not intended non-ok in that minute, client timeouts of 10 s at 20:49:00-05) fall in the swap at seq 360. Evidence: pswpout up to 5848 pages/s, sdb 100 %, QEMU b CPU 102 % -> 20 %. Arrivals stayed on plan (offered 164/158 vs planned 158/157, largest gap 0.225 s), so the server side stalled and the generator did not. The record ties the arrival_cv to 20:49Z, which is wrong (finding 1)."
+  },
+  "random_sessions": [
+   "g2-a-e09-2",
+   "g2-a-e07-1",
+   "g2-b-e12-2"
+  ],
+  "checked": [
+   "Draw: random.Random(20261207).sample(sorted 19 counted deck sessions, 3) -> e09-2 (b81deb3, 97c650d5), e07-1 (ef3ba90, 7c3b0b53), e12-2 (B25 6310c03). For each: sha256(session.json) = record session_json_sha256 = audit session_sha256; capture.json 720 snapshots exit 0, collect.log 'koniec: 720 snimok, 0 chyb, 0 zmeskanych slotov', 720 sidecars, collector_sha256 = session's; host monitor clean end, about 3740 samples, max gap 1.0 s; audit sha256 = record, reasons identical, protocol as session, majflt 0; rows present in guest, events, load, realism, envelope (or envelope_7c3b0b53), restarts_pred_b25 or restarts_b25, marked and majflt tables as their generation requires",
+   "invalid_rows.max and min_score_coverage recomputed (praca/v2.py) from the six B25 audits (quality.invalid_input_seq), sidecar timestamp_unix of each invalid row, events.json windows [host_start_unix - 1, host_stopped_unix + grace_s 60]: invalid rows 5 (e11-2 64, 610; e13-2 395; e12-2 277, 437), inside a window 1 (e11-2 seq 610, zamok_tabulky), 18 windowed occurrences, 36 boundaries, lambda 1/36, mu 1/6, P(N>1) 0.01244, P(N>2) 0.000681 -> max 2; ideal 656, interval (557/720, 590/720], upper end 590/720 = 0.819444 (map row 15, Q49), equal to the protocol",
+   "audit.collector_majflt_max recomputed from capture.rusage.majflt of every sidecar of all 22 archives (praca/v1.py): 0 in every cycle, of the 7 faultless runs as of every other session, so 0; majflt tables use exactly the 7 faultless runs, no parity session",
+   "audit.warnings_allowed: every collector WARN/ERROR line of the 7 faultless runs fullmatches one of the 4 patterns and each pattern and alternation occurs in them; the stall of w01-3 (seq 171, planovac) stays unmatched",
+   "Carried values: rates equal hodnoty_G2_20261129T065044Z (Zápis 1), caps and controls.baseline equal hodnoty_G2_20261129T123018Z (Zápis 2), unchanged bd15496 -> 975b2d8 -> df266aa; Q122 throughput 24.675 on both VMs <= 25.86; the values record's new values equal config/collection-v5.json at df266aa, protocol_sha256_after fb4d12e4 = sha256 of the file; git diff bd15496 975b2d8 changes only the four G2 paths",
+   "Evidence directory g2_20261207T001509Z: MANIFEST.sha256 32/32 OK; every file of tabulky_20261206T134718Z either byte-identical or its exact text in vstupy_g2.json with matching sha256 (8 inputs), nothing extra, nothing lost; every JSON has the HONESTY ch. 4 keys; kopia_g2_20261206T202406Z equals the original; kriteria_g2.json (regenerated 00:19Z) differs from the earlier version only in evidence paths",
+   "Tables from other commits: session.json source_sha256 of scripts/host_traffic.py is 71c8538c for the 7 oldest (e01-1, e05-1, e07-1, e02-1 on ef3ba90; e03-1, e04-1, e06-1 on b95e4ed; ef3ba90..b95e4ed changes only docs/ODCHYLKY_V5.sk.md) = b95e4ed's blob; lab_sha256 lab/periods.json b0d7b8a2 for all 13 pre-B25 = b81deb3's blob, 4c223e2c for the 6 B25 = HEAD's; from a df266aa tree restarts refuses e05-1 ('run this mode from the session's commit', exit 2) and envelope refuses e07-1 (generator 9443fb1f vs recorded 71c8538c, and the protocol, data_error, exit 2)",
+   "Not evaluated: skuska/g2.py has only the subcommands deck and block; all 27 G2 session records are kind deck (20) or parita (7); no poruchy/pravda/kontroly/cas path or session directory exists; the three items carry passed null and not_evaluated equal to gates.NOT_EVALUATED_RULE (gates.not_evaluated true) and claim nothing",
+   "Each evaluated item names the minimums of the full G2 it misses (Q43 19/8, 8 per scenario, killed service, shifted mode), except the archive case of worst_case_timing (finding 2); event counts recomputed from events.json: 57, per type 10/5/8/14/9/11, every one executed with its effect ok",
+   "Parity: live path compared 98 and 99 rows; the only differences are on the SIGTERM row (seq 97, 98: scored_on_one_path and alarm fields), catch-up holds on 720 rows of both sessions",
+   "gates.py on a df266aa clone with gate_G0, gate_G1, addendum_G1_20261207T001636Z and audit_selftest_20261206T173659Z in a scratch results dir: stage_sha256 of G0 (fc50f389...) and G1 (51d131ee...) equal before (bd15496 protocol 97c650d5) and after (fb4d12e4) and equal the records; measurement_sha256 cf2e1ca0 at bd15496, 975b2d8, df266aa; status G0 and G1 (by the addendum) valid; require_selftest accepts fb4d12e4 (247 cases, passed); write_record G2 with kriteria_g2.json and verdicts as here gives problems [] (binding 33801080...); a confirmed verdict on a not-evaluated criterion and a not_evaluated item on another criterion are refused; the simulated record was deleted",
+   "Q133 test change 975b2d8..df266aa: only 4 test files, none in audit_selftest.CASE_FILES (require_selftest with the current cases_sha256 accepts the record of Zápis 3); assertions 111->113, 56->56, 47->50, 127->127, tests unchanged in number; the changes pin the pre-Zápis-3 values in copies and assert the written values exactly (bound 0 int, four patterns, determined_at G2), nothing loosened; the 4 files run on the clone: 687 passed; suite_df266aa.log: HEAD df266aa, 7012 passed, 41 skipped, exit 0, guard exit 0",
+   "ODCHYLKY rows 29 to 36 read; row 35 matches NOT_EVALUATED_RULE; the check_claims PRIRUCKA finding is deferred until after the record by the lead's answer to Q134 point 3"
+  ],
+  "unverified": [
+   "guest_matches_repository: I did not recompute the per-file hashes of the deployed guest stacks (dfc23e79 before B25, 7b75f23c on B25) against the repository. Only the guest table, its log and the session records' stack_sha256 were read",
+   "restart_loops_bounded: the journal period analysis of the 11 occurrences was not redone independently. Only the table logs and the commit binding of lab/periods.json were checked",
+   "traffic_realism requirements other than arrival_cv (think_time, order_share and the rest) for the 18 sessions: taken from realism.json and its log, not recomputed",
+   "Collector logs of the 5 sessions without an archive (e09-1, w01-1, w01-2, w02-1, w02-2) were not read. None is counted or used for values",
+   "The heavy-process load samples (zataz/*.jsonl) behind 'counted' were not re-read"
+  ]
+ }
+}
