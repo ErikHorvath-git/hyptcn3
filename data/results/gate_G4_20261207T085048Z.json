@@ -1,0 +1,120 @@
+{
+ "schema": "hyptcn3/gate-record/1",
+ "date": "2026-12-07T08:50:48+00:00",
+ "commit": "da84614bf30a9291de356fc925298442cb15db53",
+ "host": "debian",
+ "guest": "pozri dokazy jednotlivych kriterii",
+ "command": "dokazy/G4/kriteria_g4.py data/campaigns/20261207T082923846959Z_server-normal-v5 v5-g4-freeze dokazy/G4/kriteria_g4.json data/results/nalezy_G4_20261207T084555Z.json on da84614 (tag v5-g4-freeze, annotated, pushed; da84614 adds only docs/PREDREGISTRACIA_V5.sk.md to 1975ff9, which the preregistration names); preregistration by dokazy/G4/predregistracia.py over the campaign init froze (dokazy/G4/init_20261207T082918Z.log); the findings that deviation row 39 (a), (b) and (e) promise this record are data/results/nalezy_G4_20261207T084555Z.json (dokazy/G4/nalezy_g4.py, sha256 cbb6e632), cited by deviation_log_open; in its finding (a) the flag found_in_rule of 'Z5 the strongest regularization' is not a check (an empty word list), the strongest regularization of Z5 is the executor's judgment; verification: a new agent without the executor's context, also the second reader of 11.9, answer dokazy/G4/overenie/vysledok.json (data/results/overenie_G4_20261207T085034Z.json), all four confirmed, no must_fix; its open should_fix findings 1, 2, 3, 6 and 7 go to deviation rows 41 to 45 after this record (Q137)",
+ "n": 4,
+ "values": {
+  "stage": "G4",
+  "protocol": "config/collection-v5.json",
+  "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+  "protocol_hash_rule": "sha256 of the file bytes",
+  "measurement_sha256": "cf2e1ca08bece6aad606a2db225072729c6958c0ba6d21103b71523c88d4e97d",
+  "harness_sha256": "480616b3f4367111474a7c46aff2b58507e1c9c935affb0ae8c3f5349ac9b846",
+  "criteria": {
+   "tag": {
+    "passed": true,
+    "evidence": "git rev-parse v5-g4-freeze^{commit} = da84614bf30a9291de356fc925298442cb15db53; HEAD da84614bf30a9291de356fc925298442cb15db53; git ls-remote origin v5-g4-freeze: da84614bf30a9291de356fc925298442cb15db53"
+   },
+   "protocol_and_plan_hashed": {
+    "passed": true,
+    "evidence": "/home/eh/projects/hyptcn3/data/campaigns/20261207T082923846959Z_server-normal-v5; config/collection-v5.json; protocol a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3; campaign.json c5cb2b86c7dd8d914f347d6e0d937973da6d95f9ed3bc613b65754acbd53304b; plan.json aece8dee1a169da658699bfbefdcd6108132fbb63332fab5cf535282b2a5e4ec; protocol.json a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3; docs/PREDREGISTRACIA_V5.sk.md"
+   },
+   "preregistration_pushed": {
+    "passed": true,
+    "evidence": "docs/PREDREGISTRACIA_V5.sk.md at v5-g4-freeze (sha256 723d4fda68461a14d65e05b397bd23b6245cf9f98ef0e79bd294b84aa25548fa); generator /home/eh/hyptcn3-logs/v5/dokazy/G4/predregistracia.py; v5-protocol of origin (git ls-remote: da84614bf30a9291de356fc925298442cb15db53) contains v5-g4-freeze"
+   },
+   "deviation_log_open": {
+    "passed": true,
+    "evidence": "docs/ODCHYLKY_V5.sk.md at v5-g4-freeze: rows 1 to 40; 29 earlier commits of the file, every row unchanged; the findings that row 39 (a), (b) and (e) promise the record of G4: data/results/nalezy_G4_20261207T084555Z.json (sha256 cbb6e632cc0ae664afb2b64148433f9b2ddc71ddccb3acfa4077a381ca9d473a; 39a: no difference from G1; every member R0 names is held by the rule of its method or by its grid; the one judgment is the strongest regularization of Z5; 39b: over all 19 sessions the mask would drop ['mem_changed_ratio', 'proc_new', 'sock_estab'], over the six of B25 []; 23 sources, each with its stated sha256; 39e: the rates over B25 and over all 19 by the formula (the marked rows of the type + 1) / its occurrences (the lead's answer to Q130, 2026-12-06T14:20Z))"
+   }
+  },
+  "verification": {
+   "independent": true,
+   "by": "claude-opus-5-5, a new agent without the executor's context (docs/HARNESS_V5.sk.md, chapter 1); its answer is in data/results/overenie_G4_20261207T085034Z.json (values; the answer's sha256 bb3b7b940c3ddecf1ab992c85e79894063b38f98a9031d049490ab6c77a096a5)",
+   "verdicts": {
+    "tag": "confirmed",
+    "protocol_and_plan_hashed": "confirmed",
+    "preregistration_pushed": "confirmed",
+    "deviation_log_open": "confirmed"
+   }
+  },
+  "campaign": {
+   "id": "20261207T082923846959Z_server-normal-v5",
+   "directory": "/home/eh/projects/hyptcn3/data/campaigns/20261207T082923846959Z_server-normal-v5",
+   "campaign_sha256": "c5cb2b86c7dd8d914f347d6e0d937973da6d95f9ed3bc613b65754acbd53304b",
+   "plan_sha256": "aece8dee1a169da658699bfbefdcd6108132fbb63332fab5cf535282b2a5e4ec",
+   "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+   "archive_roots": [
+    {
+     "name": "usb",
+     "root": "/mnt/archiv/campaigns",
+     "mount": {
+      "target": "/mnt/archiv",
+      "fstype": "ext4",
+      "uuid": "9d312cdd-e508-49c5-b2c7-8c74bb06d4d6"
+     },
+     "reserve_bytes": 32212254720,
+     "dir": "/mnt/archiv/campaigns/campaigns/20261207T082923846959Z_server-normal-v5"
+    },
+    {
+     "name": "hdd",
+     "root": "/home/eh/hyptcn3-archiv",
+     "mount": {
+      "target": "/",
+      "fstype": "ext4",
+      "uuid": "c9d694b9-61a8-4918-aa6d-6379cd1b8b03",
+      "system_disk": true
+     },
+     "reserve_bytes": 107374182400,
+     "dir": "/home/eh/hyptcn3-archiv/campaigns/20261207T082923846959Z_server-normal-v5"
+    }
+   ],
+   "rule": "the lead's answer to Q121 (2026-12-05T14:45Z: the record of G4 names the paths, identities and reserves of the archive roots and the hash of campaign.json) and Q123 (scripts/campaign.py init of mode campaign stands on G0 to G2, so the campaign exists before the record of G4): a record of stage G4 names the campaign it freezes in values.campaign, which record G4 --campaign DIR reads from that campaign's directory, never typed by hand: its id and directory, the sha256 of campaign.json, plan.json and protocol.json, and the archive roots campaign.json froze; record refuses G4 without --campaign, --campaign beside another stage, a directory without those files, a campaign of another mode than campaign or without archive roots, and one whose protocol.json differs in its bytes from the protocol of the record; require_campaign, which scripts/campaign.py launch and run ask in mode campaign, refuses a campaign that is not the one the valid record of G4 names and does not continue it (campaign.json continues, every link of the chain checked by the sha256 its successor froze)"
+  },
+  "owner_information": {
+   "early_stop_model": {
+    "kind": "a model of Poisson counts at one rate of marked rows per occurrence and event type, not a measurement",
+    "premise": {
+     "occurrences_per_type": 36,
+     "types": 6,
+     "rates_per_occurrence": [
+      0.01,
+      3
+     ],
+     "level": 0.99,
+     "rates_note": "the range of rates the executor's model examined (judgment: the real rates are set at G3b from G2 and G3b together, proposal 10.9)",
+     "plan": "the campaign plan of config/collection-v5.json without replacements (protocol_v5.plan, mode campaign: 36 occurrences of each of its 6 event types)",
+     "checked": "after every audit, so after every occurrence of each type"
+    },
+    "per_comparison_max": 0.01,
+    "false_stops_per_type": [
+     0.02,
+     0.05
+    ],
+    "false_stops_per_campaign": [
+     0.12,
+     0.28
+    ],
+    "per_session_reading": [
+     0.23,
+     0.88
+    ],
+    "caveats": [
+     "replacements add occurrences beyond the 36 per type of the plan, and every one more comparison",
+     "overdispersion of the marked rows per occurrence against the Poisson model raises the false-stop rates (G3b checks the dispersion, dokazy/B9/odlozene_B9b.md)",
+     "every restart after an early stop starts a new count, the premise again",
+     "the count of a continuation runs on from the paused campaign, so a pause and its continuation keep one count (package B11)"
+    ],
+    "source": "the executor's exact model of Q24 (dokazy/B9/navrh/skore_zastavenie_model.py and its .txt), confirmed by the verifier's Monte Carlo of 40000 campaigns with poisson_quantile (dokazy/B9/overenie_B9b, F5)"
+   },
+   "source": "features/audit_policy.py EARLY_STOP_MODEL",
+   "note": "the lead's answer to Q24 (2026-11-24): the numbers of the model of the early stop, a model and not a measurement, for the decision to start the campaign (the owner's on G3b until package B26, the lead's štart kampane on G4 since, Q118); information, no criterion"
+  },
+  "passed": true,
+  "problems": []
+ },
+ "note": "Zaznam stupna pripravenosti protokolu v5; nie je to meranie. Platnost pocita scripts/gates.py status."
+}

@@ -1,0 +1,407 @@
+{
+ "schema": "hyptcn3/g4-findings/1",
+ "commit": "da84614bf30a9291de356fc925298442cb15db53",
+ "date": "2026-12-07T08:45:58+00:00",
+ "host": "debian",
+ "guest": "none: read from the protocol, the evidence of G1, G3 and the audit records of the G2 sessions",
+ "command": "PYTHONPATH=. .venv/bin/python -B dokazy/G4/nalezy_g4.py data/results/nalezy_G4_20261207T084555Z.json",
+ "n": 3,
+ "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+ "sources": {
+  "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474",
+  "/home/eh/hyptcn3-logs/v5/dokazy/G3a/kostra/KOSTRA.md": "d8696b7dbfe53d4082b918a256b9e152f32d89e227cd4bb7090f73f4c503a4e6",
+  "/home/eh/hyptcn3-logs/v5/dokazy/G3/zapis_20261207T014848Z/stlpce_b25.json": "d0c4cb268b1b320959935784960a910e47210334f5bc17eba9848179aba43b71",
+  "/home/eh/hyptcn3-logs/v5/dokazy/G3/stlpce_skuska.json": "4b2bb60369dc17a11ed313f6b076edc2c4dfb46e68fd69b81e1c3db8727fddfa",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-3/audit_20261205T164205282657Z.json": "38f5c1e0a2d6ab0fa9d6b9f5c2fcbeba8a12388ed6360f5f913b5c92a8238eb6",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-2/audit_20261205T201619162140Z.json": "522005c488aa32fec1609bc3b862e5287d88cb59a62ce9c49ca6e6eed41f00b1",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-2/audit_20261206T003248634936Z.json": "f96808fb94fac07eac4b3821832b539798bb6d3ecf67d3b887471cb007ccfb8e",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-2/audit_20261205T181656283722Z.json": "c55cb3f3087541b28df69d12abf3ff85458c31e2598fe07ebdd0ff345b05e22b",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-2/audit_20261205T222624493682Z.json": "d9590e742a147e4d4ed8637128bf16bd4ac574921d995813865b5c427d6b28d3",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-2/audit_20261206T021316029998Z.json": "64e6aa4fab53bb85fd840f364f6ce48afb027518fb0267fc91a2ee2c734a7300",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e01-1/audit_20261201T094834709537Z.json": "627918b38e7e491b77f8cae585842153548fe89a673c2870288a5698c68dbf5e",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e03-1/audit_20261201T173139693425Z.json": "35a4a9e925dec861a357cdcad80bfa6bb82038c133914d2e34b0a9b7f514fa18",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e05-1/audit_20261201T121815275604Z.json": "2ae19df9d0499ba5a0b8d615ac9b252067fecde115cdf4d79675df2a245c1165",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e07-1/audit_20261201T143120120757Z.json": "96011cbc4dd9e537f7eb2abfe406db965ff46c3c0f9a11a948239654ddbeeb16",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-2/audit_20261204T161619072542Z.json": "1f1e2956de8514a60bb76443af0c86f1295a9f57671d4fdced0722e549bfa7b5",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-1/audit_20261204T185715468875Z.json": "9fc6e08d9aab347d4c063008484a6a918ad6307bc754a23fde0a26b63bef1fd1",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-1/audit_20261204T221032152819Z.json": "8cafa58f9518b8226fc32938f5c6747260201e0fb62b2c413009ed2e4f0c0e7c",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e02-1/audit_20261201T131255899527Z.json": "91d72fbe55f837413515d6ea387135c0a4d88890da61d25f401a0dff7a65ec59",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e04-1/audit_20261201T163956023630Z.json": "b55e51e1ef198c31965b80b4817bbc747112ed70717c7dfb90316c528ad62d92",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e06-1/audit_20261201T185232314774Z.json": "2dbc7170d902ccb60ef988c56522ed25862ffcef9fa033db7e7d724ffa997bc5",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-1/audit_20261205T011109110876Z.json": "5f03af73094599ee1c9651a82dacb86d21c13cb9f49a378c0a47e151bffe45a9",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-1/audit_20261205T033937127077Z.json": "07a2f2abc964c2204035ee4ad62dc9fc01276f32bf4edba9c8d184617e70977f",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-1/audit_20261205T080215503715Z.json": "23f21ce406f3c83feeccac7a127029035e5a502b42433dc543deabd93376aec4"
+ },
+ "values": {
+  "39a_grids": {
+   "r0": "| R0 | **Mriežky Z1, Z3, Z5 vopred**, z pravidiel 8.3 a kostry B7: rodiny kandidátov vrátane okrajových členov (Z3 posledná hodnota, priemer okna aj EWMA cez celý rozsah koeficientu; Z5 aj najsilnejšia regularizácia; Z1 všetky štyri štatistiky a prah na `mem_changed_max`). Zapíšu sa do pracovnej kópie pred prvým behom; meniť ich smie iba zapísaná zmena s dôvodom, ktorý nie je výsledok tvrdenia. Porovnaj ich s mriežkami pracovnej kópie G1 (Q32); rozdiel je riadok hlásenia. | mriežky v kópii, `selfcheck --stage G3a` prejde na nich | G2 |",
+   "grids_protocol": {
+    "Z1": {
+     "moving_average_rows": [
+      2,
+      4,
+      8,
+      16,
+      32
+     ],
+     "cusum_shift": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    "Z3": {
+     "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+     ]
+    },
+    "Z5": {
+     "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+     ]
+    }
+   },
+   "grids_g1": {
+    "Z1": {
+     "moving_average_rows": [
+      2,
+      4,
+      8,
+      16,
+      32
+     ],
+     "cusum_shift": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    "Z3": {
+     "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+     ]
+    },
+    "Z5": {
+     "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+     ]
+    }
+   },
+   "protocol_equals_g1": true,
+   "r0_members": [
+    {
+     "member": "Z1 all four statistics",
+     "found_in_rule": true,
+     "where": "Z1_RULE builds the four statistics of every column; the grid gives the widths of the moving average and the shifts of the CUSUM"
+    },
+    {
+     "member": "Z1 threshold on mem_changed_max",
+     "found_in_rule": true,
+     "where": "Z1_RULE scores mem_changed_max alone"
+    },
+    {
+     "member": "Z3 last value",
+     "found_in_rule": true,
+     "where": "Z3_RULE predicts by the last value; ewma_alpha 1.0 is the same predictor"
+    },
+    {
+     "member": "Z3 window mean",
+     "found_in_rule": true,
+     "where": "Z3_RULE predicts by the window mean, beside the grid"
+    },
+    {
+     "member": "Z3 EWMA over the whole range of the coefficient",
+     "found_in_rule": true,
+     "where": "Z3_RULE runs the EWMA over analysis.methods.Z3.grid.ewma_alpha [0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0]"
+    },
+    {
+     "member": "Z5 the strongest regularization",
+     "found_in_rule": true,
+     "where": "the largest ridge_alpha of the grid, 10000.0; whether it is 'the strongest' is the executor's judgment, the code sets no upper bound"
+    }
+   ],
+   "differences": [],
+   "reading": "no difference from G1; every member R0 names is held by the rule of its method or by its grid; the one judgment is the strongest regularization of Z5"
+  },
+  "39b_columns": {
+   "written_over_b25": {
+    "n": 6,
+    "sessions": [
+     "g2-a-e09-3",
+     "g2-a-e11-2",
+     "g2-a-e13-2",
+     "g2-b-e08-2",
+     "g2-b-e10-2",
+     "g2-b-e12-2"
+    ],
+    "differences_from_g1": {
+     "proc_user": {
+      "g1": "neural",
+      "g2": "differenced"
+     },
+     "proc_wx": {
+      "g1": "rule",
+      "g2": "neural"
+     },
+     "sock_listen": {
+      "g1": "rule",
+      "g2": "neural"
+     }
+    },
+    "neural_in_g1_dropped": []
+   },
+   "over_all_19": {
+    "n": 19,
+    "sessions": [
+     "g2-a-e01-1",
+     "g2-a-e03-1",
+     "g2-a-e05-1",
+     "g2-a-e07-1",
+     "g2-a-e09-2",
+     "g2-a-e09-3",
+     "g2-a-e11-1",
+     "g2-a-e11-2",
+     "g2-a-e13-1",
+     "g2-a-e13-2",
+     "g2-b-e02-1",
+     "g2-b-e04-1",
+     "g2-b-e06-1",
+     "g2-b-e08-1",
+     "g2-b-e08-2",
+     "g2-b-e10-1",
+     "g2-b-e10-2",
+     "g2-b-e12-1",
+     "g2-b-e12-2"
+    ],
+    "differences_from_g1": {
+     "mem_changed_ratio": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "proc_new": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "proc_user": {
+      "g1": "neural",
+      "g2": "differenced"
+     },
+     "proc_wx": {
+      "g1": "rule",
+      "g2": "neural"
+     },
+     "sock_estab": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "sock_listen": {
+      "g1": "rule",
+      "g2": "rule_differenced"
+     },
+     "sock_total": {
+      "g1": "neural",
+      "g2": "differenced"
+     }
+    },
+    "neural_in_g1_dropped": [
+     "mem_changed_ratio",
+     "proc_new",
+     "sock_estab"
+    ]
+   },
+   "g1_columns": {
+    "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+    "columns": {
+     "mem_changed_ratio": "neural",
+     "mem_bins_active": "neural",
+     "mem_changed_max": "neural",
+     "mem_changed_p95": "neural",
+     "mem_changed_spread": "neural",
+     "mem_entropy_mean": "neural",
+     "mem_entropy_max": "neural",
+     "mem_zero_ratio": "neural",
+     "proc_total": "neural",
+     "proc_user": "neural",
+     "proc_kernel": "neural",
+     "proc_new": "neural",
+     "proc_gone": "neural",
+     "mod_total": "rule",
+     "mod_delta": "rule",
+     "sock_total": "neural",
+     "sock_listen": "rule",
+     "sock_estab": "neural",
+     "proc_wx": "rule",
+     "proc_memfd": "rule"
+    }
+   }
+  },
+  "39e_rates": {
+   "formula": "(the marked rows of the type + 1) / its occurrences (the lead's answer to Q130, 2026-12-06T14:20Z)",
+   "over_b25_written": {
+    "sessions": [
+     "a/g2-a-e09-3",
+     "a/g2-a-e11-2",
+     "a/g2-a-e13-2",
+     "b/g2-b-e08-2",
+     "b/g2-b-e10-2",
+     "b/g2-b-e12-2"
+    ],
+    "table": {
+     "naprazdno": {
+      "marked_rows": 0,
+      "occurrences": 2,
+      "rate": 0.5,
+      "rows_per_occurrence": 0.0,
+      "formula": "(0 + 1) / 2"
+     },
+     "restart_databazy": {
+      "marked_rows": 0,
+      "occurrences": 1,
+      "rate": 1.0,
+      "rows_per_occurrence": 0.0,
+      "formula": "(0 + 1) / 1"
+     },
+     "udrzba_zaloha": {
+      "marked_rows": 2,
+      "occurrences": 2,
+      "rate": 1.5,
+      "rows_per_occurrence": 1.0,
+      "formula": "(2 + 1) / 2"
+     },
+     "zamok_tabulky": {
+      "marked_rows": 1,
+      "occurrences": 5,
+      "rate": 0.4,
+      "rows_per_occurrence": 0.2,
+      "formula": "(1 + 1) / 5"
+     },
+     "zataz_pamate": {
+      "marked_rows": 3,
+      "occurrences": 4,
+      "rate": 1.0,
+      "rows_per_occurrence": 0.75,
+      "formula": "(3 + 1) / 4"
+     },
+     "zla_konfiguracia_sluzby": {
+      "marked_rows": 0,
+      "occurrences": 4,
+      "rate": 0.25,
+      "rows_per_occurrence": 0.0,
+      "formula": "(0 + 1) / 4"
+     }
+    }
+   },
+   "over_all_19": {
+    "sessions": [
+     "a/g2-a-e01-1",
+     "a/g2-a-e03-1",
+     "a/g2-a-e05-1",
+     "a/g2-a-e07-1",
+     "a/g2-a-e09-2",
+     "a/g2-a-e09-3",
+     "a/g2-a-e11-1",
+     "a/g2-a-e11-2",
+     "a/g2-a-e13-1",
+     "a/g2-a-e13-2",
+     "b/g2-b-e02-1",
+     "b/g2-b-e04-1",
+     "b/g2-b-e06-1",
+     "b/g2-b-e08-1",
+     "b/g2-b-e08-2",
+     "b/g2-b-e10-1",
+     "b/g2-b-e10-2",
+     "b/g2-b-e12-1",
+     "b/g2-b-e12-2"
+    ],
+    "table": {
+     "naprazdno": {
+      "marked_rows": 21,
+      "occurrences": 10,
+      "rate": 2.2,
+      "rows_per_occurrence": 2.1,
+      "formula": "(21 + 1) / 10"
+     },
+     "restart_databazy": {
+      "marked_rows": 8,
+      "occurrences": 5,
+      "rate": 1.8,
+      "rows_per_occurrence": 1.6,
+      "formula": "(8 + 1) / 5"
+     },
+     "udrzba_zaloha": {
+      "marked_rows": 22,
+      "occurrences": 8,
+      "rate": 2.875,
+      "rows_per_occurrence": 2.75,
+      "formula": "(22 + 1) / 8"
+     },
+     "zamok_tabulky": {
+      "marked_rows": 12,
+      "occurrences": 14,
+      "rate": 0.9285714285714286,
+      "rows_per_occurrence": 0.8571428571428571,
+      "formula": "(12 + 1) / 14"
+     },
+     "zataz_pamate": {
+      "marked_rows": 15,
+      "occurrences": 9,
+      "rate": 1.7777777777777777,
+      "rows_per_occurrence": 1.6666666666666667,
+      "formula": "(15 + 1) / 9"
+     },
+     "zla_konfiguracia_sluzby": {
+      "marked_rows": 11,
+      "occurrences": 11,
+      "rate": 1.0909090909090908,
+      "rows_per_occurrence": 1.0,
+      "formula": "(11 + 1) / 11"
+     }
+    }
+   },
+   "ratio_19_to_b25": {
+    "naprazdno": 4.4,
+    "restart_databazy": 1.8,
+    "udrzba_zaloha": 1.917,
+    "zamok_tabulky": 2.321,
+    "zataz_pamate": 1.778,
+    "zla_konfiguracia_sluzby": 4.364
+   }
+  }
+ }
+}

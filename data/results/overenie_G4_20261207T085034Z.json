@@ -1,0 +1,115 @@
+{
+ "schema": "hyptcn3/g4-copy/1",
+ "commit": "da84614bf30a9291de356fc925298442cb15db53",
+ "date": "2026-12-07T08:50:34+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G4 record and second reader (11.9)",
+ "command": "dokazy/G4/overenie.py /home/eh/hyptcn3-logs/v5/dokazy/G4/overenie/vysledok.json /home/eh/hyptcn3-logs/v5/dokazy/G4/overenie.json data/results/overenie_G4_20261207T085034Z.json",
+ "n": 4,
+ "source": "/home/eh/hyptcn3-logs/v5/dokazy/G4/overenie/vysledok.json",
+ "source_sha256": "bb3b7b940c3ddecf1ab992c85e79894063b38f98a9031d049490ab6c77a096a5",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "tag": "confirmed",
+   "protocol_and_plan_hashed": "confirmed",
+   "preregistration_pushed": "confirmed",
+   "deviation_log_open": "confirmed"
+  },
+  "findings": [
+   {
+    "criterion": "preregistration_pushed",
+    "severity": "should_fix",
+    "kind": "preregistration",
+    "summary": "The frozen protocol says the preregistration carries the linkage table (VO1 to VO6), but docs/PREDREGISTRACIA_V5.sk.md does not. It also leaves out analysis.descriptive_methods (zscore, iforest, gru, lstm; design 8.3) and analysis.metrics. All three are bound only through the hash of the analysis section. Still open: the coordinator says a deviation row after the G4 record will handle it.",
+    "evidence": "config/collection-v5.json analysis.linkage.note: 'The record of the final command and the pre-registration document carry the table (design B7c 1.2 and 1.4)'. Searching the 63-line PREDREGISTRACIA_V5.sk.md finds no VO1, no linkage, no descriptive_methods and no metrics.",
+    "suggested_fix": "Add a deviation row stating that the preregistration binds these only through the analysis hash 32556d0f…. Do not move the pushed tag."
+   },
+   {
+    "criterion": "preregistration_pushed",
+    "severity": "should_fix",
+    "kind": "preregistration",
+    "summary": "The preregistration lists 'note' as an attachment ('series, losses, copies, note'). The code writes only series, losses and copies. Still open: a deviation row is planned.",
+    "evidence": "scripts/protocol_v5.py:89 and :325 (ATTACHMENTS plus a note); tcn/finalne.py:35 'analysis.attachments: series, losses, copies'.",
+    "suggested_fix": "Add a deviation row stating that the attachments are series, losses and copies."
+   },
+   {
+    "criterion": "protocol_and_plan_hashed",
+    "severity": "should_fix",
+    "kind": "preregistration",
+    "summary": "exceptions.invalid_rows.expected = 3, but invalid_rows.max = 2. Under the frozen code the observed count can never exceed 2: an accepted session has at most 2 tolerated rows, and a rejected one counts 0. So the 'over' flag of this exception can never fire, and 3 is not 'the largest count in one accepted session' (design 10.9). Still open: a deviation row is planned.",
+    "evidence": "features/quality.py:156 over_max; features/acceptance.py:262 tolerated_invalid_seq None on failure; scripts/collection.py:1670 tolerate(counts, 'invalid_rows', len(... or [])).",
+    "suggested_fix": "Add a deviation row stating the source of 3, that max 2 makes it unreachable, and that it is printed only."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "RESOLVED: Row 39 (a), (b) and (e) promised the record of G4 findings that are now in data/results/nalezy_G4_20261207T084555Z.json, cited by deviation_log_open. I recomputed (b) and (e) with the frozen code and they agree with the file; (a) states its sources correctly.",
+    "evidence": "sha256 of the findings file is cbb6e632…, unchanged. (e) recomputed from the audit records: the B25 rates equal the protocol (0.5, 1.0, 1.5, 0.4, 1.0, 0.25), and the 19-session ends are 12/14 and 22/8 as in row 39(e). (b) recomputed with features.qualification.qualify at the tag on the npz archives: the 6 B25 sessions give the protocol's analysis.columns; the 19 sessions drop mem_changed_ratio, proc_new and sock_estab. (a) agrees with hranice_m.json, KOSTRA.md R0 and tcn/metody.py.",
+    "suggested_fix": "None."
+   },
+   {
+    "criterion": "preregistration_pushed",
+    "severity": "should_fix",
+    "kind": "criterion",
+    "summary": "RESOLVED: kriteria_g4.py tests ancestry against the commit that git ls-remote origin refs/heads/v5-protocol returns (da84614). Criterion tag's evidence names the tag.",
+    "evidence": "kriteria_g4.json preregistration_pushed: 'v5-protocol of origin (git ls-remote: da84614…) contains v5-g4-freeze'. My own ls-remote gives the same.",
+    "suggested_fix": "None."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "The harness says the owner confirms G4 (kap. 1, 4 and 7). No deviation row says that the lead's 'štart kampane' replaces it. Still open: a deviation row is planned.",
+    "evidence": "docs/HARNESS_V5.sk.md lines 12, 91 and 144; scripts/gates.py OWNER_NOTE.",
+    "suggested_fix": "Put the owner's confirmation on record, or add a deviation row saying who confirms G4."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "Design 10.9 sets the cap on rule-closed rows as the Poisson 99th percentile. Row 39(d) gives 8, which equals the observed maximum, without stating the rule. Still open: a deviation row is planned.",
+    "evidence": "audit.rule_closed_rows_max 8 equals exceptions.rule_closed_rows.expected 8.",
+    "suggested_fix": "Add to the deviation log (new row) how 8 was obtained."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "criterion",
+    "summary": "RESOLVED: kriteria_g4.py now reads written_over_b25.neural_in_g1_dropped from the findings file. It checks every entry of 'sources' against its stated sha256, and fails deviation_log_open when 'sources' is empty or an entry is missing or changed.",
+    "evidence": "diff kriteria_g4_pred_zdrojmi.py kriteria_g4.py: changed = [path for path, digest in findings['sources'].items() if not Path(path).is_file() or sha(path) != digest]; if not sources or changed: why.append(...), on the same why list as deviation_log_open. The evidence now prints columns['written_over_b25']['neural_in_g1_dropped'] (= []) and '23 sources'. Rerun kriteria_g4.json (sha256 681146ba…): all four criteria passed. My own check found the 23 sources and their hashes intact.",
+    "suggested_fix": "None."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "In the findings file, (a) r0_members says found_in_rule true for 'Z5 the strongest regularization' by construction (empty word list), and the other members are checked only by substrings. Open until the G4 record is written: the coordinator plans to state in the record's command text that the Z5 flag is not a check.",
+    "evidence": "nalezy_g4.py: (\"Z5 the strongest regularization\", \"Z5\", [], …) with found_in_rule = all(word in rules[z] for word in words); all([]) is True.",
+    "suggested_fix": "As planned: state it in the G4 record's command text."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "The findings file the G4 record cites by sha256 is untracked in the main repository. Open until done: it is planned to be committed and pushed with the G4 record.",
+    "evidence": "git ls-files --error-unmatch data/results/nalezy_G4_20261207T084555Z.json fails.",
+    "suggested_fix": "As planned: commit and push it with the G4 gate record."
+   }
+  ],
+  "second_reading": "The campaign is 132 one-hour sessions (720 cycles of 5 s), 44 groups of 3, on VMs a and b, 66 each. Roles: train 12, dev 4, calibration 8, test_benign 12, test_controls 8 groups; in every block of 4 groups each scenario appears 3 times, once per position.\nThe order is train, dev, calibration, then test_benign and test_controls alternating. Events: 3 per session except one event-free session per group; 6 types, 12 occurrences per type in train and test_benign. test_controls holds 5 kinds x 7 controls and 7 paired negatives.\nThe first 14 groups (train 1-12, dev 1-2, 42 sessions) are the inline G3b. The 7th rejection for invalid rows outside event windows stops the campaign; any other ending before they finish fails G3b.\nAcceptance: at most 2 invalid rows and coverage of at least 590/720. Rule-closed rows are capped at 8, periodicity rejects. Early stop: the campaign count of marked rows per type above the Poisson 99th percentile of rate x occurrences. The rates are (rows+1)/occurrences over the 6 B25 sessions (0.25 to 1.5); over all 19 G2 sessions they would be 0.93 to 2.88.\nReplacements: at most 20, keeping VM, role, group, position, scenario and event types. Archive goes to usb (30 GiB reserve), then hdd (100 GiB floor); below both floors only features are kept.\nFinal evaluation: K1 (I vs Z3 and Z5, m 0.0302), K2a (D vs Z1, Z2, Z4:load, Z4:residual, m 1/240), K2b (D vs Z3 and Z5, m 1/240). M enters as the median of seeds 0-4; bootstrap at level 0.95 and a sign-flip test. 'Better' only when the lower bound exceeds m against every method.\nColumn mask from B25: 16 neural, 3 rule, 1 differenced (proc_user). Grids equal G1's.",
+  "checked": [
+   "All earlier checks stand: plan recomputed equal, hashes recomputed, generator reproducible, selfcheck G4 in both modes, tag and push, deviation log append-only, test_gates.py 50 passed, test_campaign_b26.py 28 passed, findings (b) and (e) recomputed.",
+   "This change: diff kriteria_g4_pred_zdrojmi.py against kriteria_g4.py. The sources check appends to deviation_log_open's why, so a missing or changed source fails the criterion. The B25 list is now read from the file.",
+   "Rerun kriteria_g4.json (sha256 681146ba…): all four passed; deviation_log_open evidence shows 'over the six of B25 []' and '23 sources'.",
+   "The findings file is still cbb6e632…; its 23 sources still match their stated sha256 (my own check)."
+  ],
+  "unverified": [
+   "Whether the 19 deck sessions and the 6 B25 sessions are the right 'counted' sets (the G2 record that defines them was not read).",
+   "Session metadata of the qualification taken from the qualification records; session.json was not read.",
+   "The derivation of the other G1/G2/G3-determined values, and the validity of the G0, G1 and G2 records.",
+   "The G4 gate record itself: its command text about the Z5 flag, and the commit and push of the findings file with it."
+  ]
+ }
+}
