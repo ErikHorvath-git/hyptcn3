@@ -220,7 +220,9 @@ def k2a_without_z4(doc):
 
 
 def null_outside(doc):
-    """Package B6a renamed analysis.column_mask to analysis.columns (design B6a 1.1); it stays null until G3a."""
+    """Package B6a renamed analysis.column_mask to analysis.columns (design B6a 1.1); it stays null until G3a. G3a
+    wrote it into the file, so the case sets it null in its copy, as the file had it before G3a."""
+    doc["analysis"]["columns"] = None
     doc["determined_at"]["G3a"].remove("analysis.columns")
     return {"analysis": ["null outside determined_at: analysis.columns"]}
 
@@ -266,7 +268,9 @@ def grid_of_a_method_without_parameters(doc):
 
 def grid_of_z3_outside_determined_at(doc):
     """Only the grids of Z1, Z3 and Z5 wait for G3a, each by its own path: without its path the null grid of Z3 lies
-    outside determined_at."""
+    outside determined_at. G3a wrote the grid into the file, so the case sets it null in its copy, as the file had it
+    before G3a."""
+    doc["analysis"]["methods"]["Z3"]["grid"] = None
     doc["determined_at"]["G3a"].remove("analysis.methods.Z3.grid")
     return {"analysis": ["null outside determined_at: analysis.methods.Z3.grid"]}
 
@@ -1892,9 +1896,13 @@ def test_only_the_grids_of_z1_z3_and_z5_wait_for_g3a():
     """Design B7a 1.6: Z0, Z2, Z4 and M have no free parameter (grid {} from G0 on), so at stage G3a exactly the grids
     of Z1, Z3 and Z5 must hold a value (determined_at names their paths instead of analysis.methods.*.grid); filled
     with the parameters of GRID_PARAMETERS (merge of B7a), they load and nothing of analysis.methods is missing at
-    G3a."""
+    G3a. G3a wrote the three grids into the file, which therefore misses nothing of analysis.methods at G3a; the nulls
+    are those of a copy that sets the three grids null, as the file had them before G3a."""
     from scripts import protocol_v5
     doc = json.loads(V5.read_text())
+    assert [r for r in protocol_v5.check_analysis(doc, stage="G3a") if ".methods." in r] == []
+    for name in ("Z1", "Z3", "Z5"):
+        doc["analysis"]["methods"][name]["grid"] = None
     assert [r for r in protocol_v5.check_analysis(doc, stage="G3a") if ".methods." in r] == [
         f"null at analysis.methods.{name}.grid determined at G3a (stage G3a)" for name in ("Z1", "Z3", "Z5")]
     grids = {"Z1": {"moving_average_rows": [6, 12], "cusum_shift": [.5, 1]}, "Z3": {"ewma_alpha": [.1, .3]},

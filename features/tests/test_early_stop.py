@@ -27,6 +27,15 @@ def v5(**rates):
     return doc
 
 
+def before_g3b(**rates):
+    """v5(**rates) on a copy whose rates of early stop are first all null, as config/collection-v5.json had them until
+    G3b wrote them (determined_at G3b): a test of a null rate pins the null in its copy, not in the file."""
+    doc = json.loads(V5.read_text())
+    doc["audit"]["early_stop"]["marked_rows_rate_per_type"] = dict.fromkeys(doc["events"]["types"])
+    doc["audit"]["early_stop"]["marked_rows_rate_per_type"].update(rates)
+    return doc
+
+
 def values(codes=(), run=None):
     """The values of an audit record as far as early_stop reads them: the codes of its verdict and the longest periodic
     run (scripts/collection.py audit_session)."""
@@ -58,19 +67,27 @@ def test_the_v5_file_states_one_null_rate_per_event_type_until_g3b():
     """Design B9b 1.3 and F5 of its verification (Q24): audit.early_stop holds one rate of marked rows per occurrence
     for every event type of events.types, each null until G3b (determined_at), the stop for periodicity and a note
     with the rule of proposal 10.9 and Q24; the self-check of stage G0 finds no null outside determined_at, the one of
-    stage G3b names every null rate."""
+    stage G3b names every null rate. G3b wrote the rates into the file (commit 33a2f4a, tcn.hodnoty): the file holds
+    exactly the written rates and the self-check of G3b finds no null in it; the nulls the self-check of G3b names are
+    those of a copy before G3b (before_g3b)."""
     from features.audit_policy import audit_bounds
     from scripts import protocol_v5
     doc = v5()
     rule = audit_bounds(doc)["early_stop"]
     types = sorted(doc["events"]["types"])
     assert set(rule) == {"marked_rows_rate_per_type", "periodicity_stops", "note"}
-    assert (rule["marked_rows_rate_per_type"], rule["periodicity_stops"]) == (dict.fromkeys(types), True)
+    assert (rule["marked_rows_rate_per_type"], rule["periodicity_stops"]) == (
+        {"naprazdno": 0.5, "restart_databazy": 1.0, "udrzba_zaloha": 1.5, "zamok_tabulky": 0.4, "zataz_pamate": 1.0,
+         "zla_konfiguracia_sluzby": 0.25}, True)
     assert all(text in rule["note"] for text in ("7.5", "10.9", "Q24", "99th percentile of the Poisson distribution",
                                                  "rate_T x n_T", "G2 and G3b together", "judgment", "null until then"))
     assert "audit.early_stop.marked_rows_rate_per_type.*" in doc["determined_at"]["G3b"]
     assert protocol_v5.check_analysis(doc) == []
-    assert [r for r in protocol_v5.check_analysis(doc, stage="G3b") if "early_stop" in r] == [
+    assert [r for r in protocol_v5.check_analysis(doc, stage="G3b") if "early_stop" in r] == []
+    before = before_g3b()
+    assert audit_bounds(before)["early_stop"]["marked_rows_rate_per_type"] == dict.fromkeys(types)
+    assert protocol_v5.check_analysis(before) == []
+    assert [r for r in protocol_v5.check_analysis(before, stage="G3b") if "early_stop" in r] == [
         f"null at audit.early_stop.marked_rows_rate_per_type.{t} determined at G3b (stage G3b)" for t in types]
 
 
@@ -108,14 +125,16 @@ def test_a_malformed_early_stop_is_refused_with_its_name(change, key):
 
 def test_a_schema_3_protocol_needs_the_early_stop_and_takes_rates_of_g3b():
     """Without the key the audit section is refused as a whole (no silent default); a rate is any finite number of at
-    least 0, a fraction or a whole number (G3b), and a protocol without an events section has no event type to rate."""
+    least 0, a fraction or a whole number (G3b), a null rate (the file before G3b) is taken as null, and a protocol
+    without an events section has no event type to rate. The file holds its rates since G3b, so the null rate is set
+    in the copy."""
     from features.audit_policy import audit_bounds
     doc = v5()
     del doc["audit"]["early_stop"]
     with pytest.raises(ValueError) as error:
         audit_bounds(doc)
     assert str(error.value) == "invalid audit bounds"
-    rates = audit_bounds(v5(naprazdno=0, restart_databazy=0.25, zamok_tabulky=3))["early_stop"][
+    rates = audit_bounds(v5(naprazdno=0, restart_databazy=0.25, zamok_tabulky=3, zataz_pamate=None))["early_stop"][
         "marked_rows_rate_per_type"]
     assert (rates["naprazdno"], rates["restart_databazy"], rates["zamok_tabulky"], rates["zataz_pamate"]) == (
         0, 0.25, 3, None)
@@ -202,19 +221,20 @@ def test_a_null_rate_does_not_stop_and_a_set_rate_needs_its_count():
     """Skeleton row skoré zastavenie: while a rate is null its count stops nothing (the runner prints it), also with
     no count at all; a set rate whose count or occurrences the campaign's count does not hold as counts is refused by
     name, never taken as 0; so is an audit record without the codes of its verdict. A protocol of schema 2 has no
-    early stop."""
+    early stop. The file holds its rates since G3b, so every protocol here is a copy before G3b (before_g3b), all
+    rates null but the one set."""
     from features.audit_policy import early_stop
-    assert early_stop(values(), v5(), totals(**{TYPE: (10 ** 6, 1)})) is None
-    assert early_stop(values(), v5(), {}) is None
+    assert early_stop(values(), before_g3b(), totals(**{TYPE: (10 ** 6, 1)})) is None
+    assert early_stop(values(), before_g3b(), {}) is None
     broken = (totals(**{TYPE: (None, 1)}), totals(**{TYPE: (1, -1)}), {"zamok_tabulky": {"marked": 0,
                                                                                         "occurrences": 0}}, None)
     for count in broken:
         with pytest.raises(ValueError) as error:
-            early_stop(values(), v5(**{TYPE: 0.5}), count)
+            early_stop(values(), before_g3b(**{TYPE: 0.5}), count)
         assert str(error.value) == ("early stop: the campaign's count holds no marked rows and occurrences of event "
                                     f"type {TYPE} (scripts/campaign.py early_stop_check), whose rate is 0.5")
     with pytest.raises(ValueError) as error:
-        early_stop({"accepted": False}, v5(), totals())
+        early_stop({"accepted": False}, before_g3b(), totals())
     assert str(error.value) == "early stop: the audit record holds no acceptance codes (values.acceptance.codes)"
     assert early_stop(values(["periodicity"]), {"schema": "hyptcn3/collection-protocol/2"}, None) is None
 

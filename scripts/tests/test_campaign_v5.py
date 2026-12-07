@@ -521,8 +521,9 @@ def test_a_failing_step_of_the_start_of_a_group_rejects_before_the_measured_phas
 #            groups it took over.
 #   stops    the operator's stop request during the first capture (stopped), the campaign run again and closed by the
 #            operator (closed); an error of the runner (stopped); a failed start of a group (stopped).
-#   counted  a complete campaign whose audits count marked rows of an event type under the null bound of the file,
-#            rows the register tolerates, and two sessions of the two VMs that run at the same time.
+#   counted  a complete campaign whose audits count marked rows of an event type under the null bound of the file
+#            (before G3b wrote the rates: null in the campaign's protocol), rows the register tolerates, and two
+#            sessions of the two VMs that run at the same time.
 #
 # The tests of early stop, of the pause that ends the wait of the other runner, of the mirrored drift and of
 # finish_corpus without its record run campaigns of their own.
@@ -1000,14 +1001,17 @@ def stops(scenario, tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def counted(scenario, tmp_path_factory):
-    """The campaign counted of the comment above (limit 1, the bounds of early stop null as in the file): marked rows
-    of TYPE in the first session of v5-dev-1, over the bound a test sets elsewhere; tolerated invalid rows 1 in the
-    first session of v5-train-1 and 3 in the first session of v5-train-2 against the expected count 1 of the register;
-    tolerated requests inside an event window 2 in the first session of v5-calibration-1 against the null expected
-    count; the second session of v5-train-2 (VM b) starts 2.5 s after the second session of v5-train-1 (VM a), so the
-    two run at once with grid phases 0 and 2.5 s."""
+    """The campaign counted of the comment above (limit 1, the bounds of early stop null as in the file before G3b,
+    which wrote them: the protocol sets every rate null, as scripts/tests/boundary_sessions.py early_stop_bounds copies
+    the file's): marked rows of TYPE in the first session of v5-dev-1, over the bound a test sets elsewhere; tolerated
+    invalid rows 1 in the first session of v5-train-1 and 3 in the first session of v5-train-2 against the expected
+    count 1 of the register; tolerated requests inside an event window 2 in the first session of v5-calibration-1
+    against the null expected count; the second session of v5-train-2 (VM b) starts 2.5 s after the second session of
+    v5-train-1 (VM a), so the two run at once with grid phases 0 and 2.5 s."""
     def edit(doc):
         doc["exceptions"]["invalid_rows"]["expected"] = 1
+        rates = doc["audit"]["early_stop"]["marked_rows_rate_per_type"]
+        doc["audit"]["early_stop"]["marked_rows_rate_per_type"] = dict.fromkeys(rates)  # As before G3b.
     with pytest.MonkeyPatch.context() as mp:
         h = Harness(tmp_path_factory.mktemp("pocty"), mp)
         protocol = h.protocol("protocol-pocty", limit=1, edit=edit)
@@ -1232,8 +1236,9 @@ def test_early_stop_stops_the_campaign(scenario, tmp_path, monkeypatch, rule):
 def test_a_null_bound_prints_the_count_and_does_not_stop(counted):
     """Skeleton section 4, test 4 (design 1.3, skeleton row skoré zastavenie: null until G3b, printed, no stop): the
     audit of the first session of v5-dev-1 counts marked rows of an event type over any small bound, but the
-    protocol's bound is null as in the file; the count is printed (the runner's output or its state) and the campaign
-    runs to its end with the one record of the ending úplná and no stopped ending."""
+    protocol's bound is null as in the file before G3b (the fixture counted sets it null); the count is printed (the
+    runner's output or its state) and the campaign runs to its end with the one record of the ending úplná and no
+    stopped ending."""
     s, h = counted, counted.h
     assert s.p["audit"]["early_stop"]["marked_rows_rate_per_type"][TYPE] is None
     assert {vm: state["status"] for vm, state in s.states.items()} == dict.fromkeys(VMS, "complete")

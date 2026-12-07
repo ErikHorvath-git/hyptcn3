@@ -146,14 +146,18 @@ class Bundle:
 def window_sets(records, roles):
     """Window sets of the wrapper (tcn.metody.Okna.from_sessions) of each (session, role) of `roles` from the
     archives of `records`, under one normalizer fitted on the first (all columns neural: the diagnostic rule of the v5
-    file, whose analysis.columns is null until G3a)."""
+    file, whose analysis.columns is null until G3a). G3a wrote analysis.columns into the file, with a differenced
+    column, so the rule is taken from a copy with analysis.columns null, as the file had it before G3a: the windows
+    stay unanchored."""
     from safeguard.features import FeatureNormalizer, NormalizationRule, feature_contract, frames_from_archive
     from tcn.metody import Okna
     frames = {}
     for ident, _ in roles:
         with np.load(records[ident]["features"], allow_pickle=False) as data:
             frames[ident] = frames_from_archive(data, ident)
-    rule = NormalizationRule.from_protocol(protocol(), diagnostic=True)
+    before_g3a = protocol()
+    before_g3a["analysis"]["columns"] = None
+    rule = NormalizationRule.from_protocol(before_g3a, diagnostic=True)
     first = frames[roles[0][0]]
     normalizer = FeatureNormalizer.fit([f for f in first if f.measured], rule)
     contract = feature_contract(first[0], WINDOW, GAP)

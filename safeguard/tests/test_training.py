@@ -425,9 +425,11 @@ def test_analysis_parameters_come_from_the_plan_and_overrides_are_recorded():
 def test_normalization_rule_is_named_or_refused(schema, diagnostic, expected):
     """Contract 1.1: while analysis.columns is null (until G3a) production is refused by name and a diagnostic
     training takes all_neural_diagnostic; schemas 1 and 2 take legacy_schema_2. Every column is neural in both. Since
-    the merge with agent N the rule is safeguard.features.NormalizationRule.from_protocol, which training calls."""
+    the merge with agent N the rule is safeguard.features.NormalizationRule.from_protocol, which training calls. G3a
+    wrote analysis.columns into the file, so the protocol of schema 3 is a copy with analysis.columns null, as the
+    file had it before G3a."""
     from safeguard.features import NormalizationRule
-    protocol = v5_protocol() if schema == 3 else {"schema": "hyptcn3/collection-protocol/2"}
+    protocol = v5_protocol({"columns": None}) if schema == 3 else {"schema": "hyptcn3/collection-protocol/2"}
     if expected.startswith("normalization rule:"):
         with refused(expected):
             NormalizationRule.from_protocol(protocol, diagnostic=diagnostic)

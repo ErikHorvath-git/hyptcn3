@@ -156,8 +156,11 @@ def test_the_record_gives_the_largest_count_and_the_sessions_over_the_expected_c
     """The skeleton's addendum on Q2 (design 1.1, values.exceptions): per register id the largest count in one accepted
     session and the number of accepted sessions over the expected count, judged by features/audit_policy.py
     exceptions_record against the protocol's register; a null expected count (until G3a) gives 0 over. An audit
-    without values.exceptions is not recorded, by name, never 0, and so is one with an id the register lacks."""
+    without values.exceptions is not recorded, by name, never 0, and so is one with an id the register lacks. G3a
+    wrote the expected counts into the file, so the register here is a copy with every expected count null, as the
+    file had it before G3a, but that of invalid_rows."""
     p = collection.protocol(c.ROOT / "config/collection-v5.json")
+    p["exceptions"] = {name: dict(e, expected=None) for name, e in p["exceptions"].items()}
     p["exceptions"]["invalid_rows"] = dict(p["exceptions"]["invalid_rows"], expected=expected)
     summary = c.exceptions_summary(p, [entry("s1", observed(invalid_rows=1)), entry("s2", observed(invalid_rows=3)),
                                        entry("s3", None), entry("s4", {**observed(), "unregistered": {"observed": 1}})])

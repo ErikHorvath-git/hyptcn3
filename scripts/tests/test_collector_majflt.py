@@ -281,20 +281,24 @@ def test_the_self_test_builds_the_case_of_the_bound_only_once_the_bound_is_a_num
     reason. Under a copy with a bound (0, or 7, a number of this test only) the list holds the case of one cycle at
     bound + 1 right after the RAM cases, the real audit refuses it with exactly the bound's reason, UNREACHABLE no
     longer names it, and require_selftest asks a record for that list. With the cap of rule-closed rows set too, the
-    case of the cap comes first. The v5 file itself, with the bound 0 that Zápis 3 wrote, lists the case as well."""
+    case of the cap comes first. The v5 file itself, with the bound 0 that Zápis 3 wrote, lists the case as well,
+    after the case of the cap 8 that G3b wrote (commit 33a2f4a). The file before Zápis 3 had no cap either (it was null
+    until G3b), so the test sets the cap null in the copy of before_zapis_3 too."""
     from scripts import audit_selftest, collection
     from scripts.tests import audit_cases
     p, _ = small
-    for null in (p, collection.protocol(before_zapis_3(tmp_path / "before.json"))):
+    before = collection.protocol(before_zapis_3(tmp_path / "before.json"))
+    before["audit"]["rule_closed_rows_max"] = None  # As before G3b.
+    for null in (p, before):
         assert null["audit"]["collector_majflt_max"] is None
         assert (audit_cases.cases(null), BOUND in audit_cases.unreachable(null)) == (audit_cases.CASES, True)
     assert CASE_ID not in [case.id for case in audit_cases.CASES]
     capped, path = bounded(p, tmp_path, bound)
     ram, logs = [case.id for case in audit_cases.RAM_CASES], [case.id for case in audit_cases.LOG_CASES]
     written = collection.protocol(V5)
-    assert written["audit"]["collector_majflt_max"] == 0
+    assert (written["audit"]["collector_majflt_max"], written["audit"]["rule_closed_rows_max"]) == (0, 8)
     assert ([case.id for case in audit_cases.cases(written)], BOUND in audit_cases.unreachable(written)) == (
-        ram + [CASE_ID] + logs, False)
+        ram + ["rule_closed_above_cap", CASE_ID] + logs, False)
     listed = audit_cases.cases(capped)
     assert [case.id for case in listed] == ram + [CASE_ID] + logs
     assert BOUND not in audit_cases.unreachable(capped)

@@ -33,6 +33,15 @@ def protocol(**rates):
     return doc
 
 
+def before_g3b(**rates):
+    """protocol(**rates) on a copy whose rates of early stop are first all null, as config/collection-v5.json had them
+    until G3b wrote them (determined_at G3b): a test of a null rate pins the null in its copy, not in the file."""
+    doc = json.loads(V5.read_text())
+    doc["audit"]["early_stop"]["marked_rows_rate_per_type"] = dict.fromkeys(TYPES)
+    doc["audit"]["early_stop"]["marked_rows_rate_per_type"].update(rates)
+    return doc
+
+
 @pytest.fixture
 def directory(tmp_path, monkeypatch):
     """A campaign directory (with events/ for its states) and RESULTS, the directory of the records of its endings."""
@@ -235,8 +244,9 @@ def test_a_paused_campaign_that_cannot_be_counted_is_an_error_by_name(directory,
 def test_a_null_rate_prints_the_count_and_does_not_stop(directory):
     """Skeleton row skoré zastavenie: a null rate (the file until G3b) stops nothing, and the campaign's count C_T and
     n_T stay printed in the runner's state and message, with the bound of every type whose rate is set; the restart
-    point and the sessions counted beside them."""
-    p = protocol(zamok_tabulky=0.5)
+    point and the sessions counted beside them. The file holds its rates since G3b, so the nulls are those of the copy
+    (before_g3b)."""
+    p = before_g3b(zamok_tabulky=0.5)
     assert check(directory, "a", "kampan_01_a", p, 5, 1) is None
     shown = state(directory, "a")
     assert shown["marked_rows_counts"][TYPE] == {"marked": 5, "occurrences": 1, "rate": None, "bound": None}
@@ -266,8 +276,9 @@ def test_the_cause_names_the_type_the_count_the_occurrences_the_rate_and_the_bou
 def test_an_early_stop_that_cannot_be_decided_is_an_error_by_name(directory):
     """EARLY_STOP_RULE: a session whose audit did not tell its marked rows by type cannot be counted; while every rate
     is null it is printed as uncounted, and once a rate is set the early stop cannot be decided, an error by name,
-    never no stop; a count file that is no such count is refused by name."""
-    assert check(directory, "a", "kampan_01_a", protocol(), None) is None
+    never no stop; a count file that is no such count is refused by name. Every rate null is a copy of the file before
+    G3b (before_g3b), as the file holds its rates since G3b."""
+    assert check(directory, "a", "kampan_01_a", before_g3b(), None) is None
     assert state(directory, "a")["marked_rows_uncounted"] == ["kampan_01_a"]
     with pytest.raises(ValueError) as error:
         check(directory, "b", "kampan_02_b", protocol(**{TYPE: RATE}), 0, 0)
@@ -276,7 +287,7 @@ def test_an_early_stop_that_cannot_be_decided_is_an_error_by_name(directory):
                                 "EARLY_STOP_RULE)")
     (directory / "marked" / "kampan_01_a.json").write_text(json.dumps({"schema": "another/1"}))
     with pytest.raises(ValueError) as error:
-        check(directory, "b", "kampan_03_b", protocol(), 0, 0)
+        check(directory, "b", "kampan_03_b", before_g3b(), 0, 0)
     assert str(error.value) == (f"the early stop after the audit of kampan_03_b cannot be decided: "
                                 f"{directory / 'marked' / 'kampan_01_a.json'} is no count of the early stop "
                                 f"({camp.MARKED_SCHEMA}) (scripts/campaign.py EARLY_STOP_RULE)")
