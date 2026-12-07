@@ -36,7 +36,7 @@
     "note": "Preliminary until G2 (POKYNY 2026-11-22 section 4): max 3 and the gate 557/720 above, bound by the inequality (ideal - 33 (max + 1)) / cycles < gate <= (ideal - 33 max) / cycles; G2 determines max by the formula of proposal 10.9 (at most 6) and the gate follows from it."
   },
   "replacement": {
-    "max_per_campaign": null,
+    "max_per_campaign": 20,
     "same": [
       "vm",
       "role",
@@ -465,17 +465,17 @@
       "ebpf: pri takejto VM zbieraj radsej konkretne oblasti \\(capture\\.regions\\), nech nenafuknes jej pamat na plnu velkost",
       "zapisovac: '(zapis|sidecar)' snimky seq=(0|360) trva [0-9]{1,2} s, najstarsia snimka vo fronte caka [0-9]{1,2} s, fronta [0-9]+ snimok \\([0-9]+\\.[0-9]{2} (MiB|GiB)\\)"
     ],
-    "rule_closed_rows_max": null,
+    "rule_closed_rows_max": 8,
     "collector_majflt_max": 0,
     "collector_majflt_note": "The bound of the collector's major faults per cycle (the lead's answer to question Q29, 2026-11-24; risk capture R4 of the code audit data/results/audit_kodu_v5_20261120.json, whose protocol control asked for collector majflt 0). The count is capture.rusage.majflt of every sidecar, the major faults of the collector's sampling thread during that cycle (getrusage RUSAGE_THREAD, vmicollect/src/collector.c). The audit of every session of schema 3 records and prints the largest count of one cycle, its seq, the sum and the cycles counted (scripts/collection.py majflt_record, values.collector_majflt); a sidecar whose count is missing or no integer of at least 0 is a reason, never 0. collector_majflt_max is null until G2 (determined_at, proposal 10.9): until then the counts are recorded and printed and never a reason. The rule, written before the data: the largest count per cycle observed in the error-free runs of G2 on both VMs; at zero the bound is 0. From G2 on the audit rejects a session with a cycle above the bound, and the audit self-test builds the case of one cycle at the bound + 1 (scripts/tests/audit_cases.py cases).",
     "early_stop": {
       "marked_rows_rate_per_type": {
-        "naprazdno": null,
-        "restart_databazy": null,
-        "udrzba_zaloha": null,
-        "zamok_tabulky": null,
-        "zataz_pamate": null,
-        "zla_konfiguracia_sluzby": null
+        "naprazdno": 0.5,
+        "restart_databazy": 1.0,
+        "udrzba_zaloha": 1.5,
+        "zamok_tabulky": 0.4,
+        "zataz_pamate": 1.0,
+        "zla_konfiguracia_sluzby": 0.25
       },
       "periodicity_stops": true,
       "note": "The early stop of a campaign (proposal 7.5 and 10.9; the lead's skeleton B9 row skor\u00e9 zastavenie, package B9b and its fix, question Q24): after every audit the campaign stops when the session was rejected for periodicity (periodicity_stops; one session suffices, the lead's judgment in the skeleton's section 5) or when the campaign's count of marked rows at an event type is above its bound. The marked rows are the invalid rows and the rows a parser rule closed (as features/acceptance.py marks them) whose time lies in the event window of an occurrence of that type, the window of the session's log audit (features/acceptance.py MARKED_ROWS_RULE). The count C_T sums them, and n_T the occurrences of the type, over the audited sessions of both VMs since the count's restart point (the start of the campaign, or its latest recorded ending with an early-stop trigger, which a written analysis answers before the campaign runs again; a continuation counts on from the paused campaign it continues until its own first ending with an early-stop trigger: the accepted text of Q24, 's n\u00e1hradami aj s pokra\u010dovan\u00edm'; question Q24 accepted by the lead 2026-11-24, package B11). The bound is the 99th percentile of the Poisson distribution at rate_T x n_T, rate_T the rate of marked rows per occurrence in marked_rows_rate_per_type, determined at G3b from G2 and G3b together (proposal 10.9); null until then, so the count is printed in the runner's state and stops nothing (features/audit_policy.py EARLY_STOP_RULE, with the false-stop rates of the executor's Poisson model, a model and not a measurement)."
@@ -506,57 +506,57 @@
     "invalid_rows": {
       "cause": "rows invalid only because a named traversal did not close",
       "decision": "invalid_rows rule of the protocol (owner 2026-11-17): at most max such rows, never scored",
-      "expected": null
+      "expected": 3
     },
     "rule_closed_rows": {
       "cause": "process lists a parser rule closed (prev, tail, meet)",
       "decision": "complete lists, only reported; rule_closed_rows_max caps them from G3b",
-      "expected": null
+      "expected": 8
     },
     "unconfirmed_findings": {
       "cause": "cross-view differences seen in one snapshot only",
       "decision": "a difference of the live read is a finding once the next snapshot confirms it",
-      "expected": null
+      "expected": 8
     },
     "inconclusive_integrity": {
       "cause": "integrity checks that could not conclude",
       "decision": "integrity availability is no behaviour input (features/quality.py)",
-      "expected": null
+      "expected": 720
     },
     "collector_warnings": {
       "cause": "collector warnings that match an allowed pattern",
       "decision": "audit.warnings_allowed, determined in G2; null allows none",
-      "expected": null
+      "expected": 6
     },
     "event_traffic_exit": {
       "cause": "traffic generator exit code 1 in an event session",
       "decision": "failed requests inside an event window are evidence of the event",
-      "expected": null
+      "expected": 0
     },
     "event_unit_restarts": {
       "cause": "units an event type restarts by design (EVENT_UNITS)",
       "decision": "any other restart stays a problem",
-      "expected": null
+      "expected": 6
     },
     "event_window_requests": {
       "cause": "requests inside an event window",
       "decision": "inside [host start - 1 s, host stop done + grace] failures are expected",
-      "expected": null
+      "expected": 313624
     },
     "event_window_health_checks": {
       "cause": "health polls without request id inside a window",
       "decision": "lab/udalosti.py polls health without a request id, inside an event window and inside the start and stop calls of a control (package B8)",
-      "expected": null
+      "expected": 13
     },
     "event_window_journal": {
       "cause": "tracebacks and worker errors inside a window",
       "decision": "outside every window they reject the session",
-      "expected": null
+      "expected": 3693
     },
     "event_window_nginx_errors": {
       "cause": "nginx error lines inside a window",
       "decision": "outside every window they reject the session",
-      "expected": null
+      "expected": 1866
     }
   },
   "analysis": {
@@ -601,7 +601,22 @@
       },
       "Z1": {
         "what": "a threshold per column on its value, first difference, rolling mean and CUSUM; also a threshold on mem_changed_max",
-        "grid": null
+        "grid": {
+          "moving_average_rows": [
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "cusum_shift": [
+            0.0,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ]
+        }
       },
       "Z2": {
         "what": "some count differs from its mode",
@@ -609,7 +624,19 @@
       },
       "Z3": {
         "what": "prediction by the last value, the window mean and EWMA, with the EWMA coefficient as its free parameter (skeleton B7 section 2)",
-        "grid": null
+        "grid": {
+          "ewma_alpha": [
+            0.02,
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.5,
+            0.7,
+            0.9,
+            1.0
+          ]
+        }
       },
       "Z4": {
         "what": "a threshold on the offered load (variant load); the residual of a regression of the features on the load (variant residual); each variant is a comparison of its own in K2a, and 'better' needs M to beat both (the lead's answer to question Q13, 2026-11-24)",
@@ -617,7 +644,19 @@
       },
       "Z5": {
         "what": "linear autoregression (ridge) on the same window",
-        "grid": null
+        "grid": {
+          "ridge_alpha": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ]
+        }
       },
       "M": {
         "what": "the TCN of architecture, seeds 0 to 4",
@@ -688,7 +727,28 @@
       ],
       "note": "Proposal 8.1 and the lead's skeleton dokazy/B6/kostra/KOSTRA.md section 3, with the lead's answers of 2026-11-24 to questions Q7, Q8 and Q25 (package B11); features/qualification.py applies them and proposes analysis.columns. The rows are those of the roles of the plan mode, the same for every check (the executor's reading of Q7): in G3a every role of the rehearsal (30 sessions; in a rehearsal nothing is sealed), on the repetition on the campaign train and dev; in a session of test_controls the rows of every control and of its paired negative are left out, from host_start_unix to max(host_stop_unix, host_start_unix + controls.horizon_s), and the rows of the events stay (Q25; the record states the rows left out per session). near_constant_share 0.01 (a column with fewer than 1 % of its rows off the mode is near-constant, the rule channel) and identity_auc 0.75 (a column fails when max(AUC, 1 - AUC) of its value alone exceeds it when VM a is told from VM b, the first half of the session order from the second, or one group with all its sessions from the other groups, over all sessions, after the additive effect of scenario and position, fitted by least squares on the session means, is subtracted from every row; no strata, the lead's change of Q7 after finding F2 of the verification of B6a: a systematic shift between VMs or in time carries over from training to test as an error, while a random level of one session is ordinary variability, which the predictor sees in the window's context) are the lead's judgment (skeleton section 3, proposal 10.9). The adjusted values are rounded to 1e-6 x analysis.scale.floor of the column, so that the float residue of the fit breaks no exact tie, and of equal scores the worst comparison named is the first in the order vm, order, then the groups by name (both judgment, package B11). A failing level column is judged again by its first difference by the whole qualification: rule_differenced when that is constant or near-constant (the rule channel judges the column's change since the session's first measured row; Q8, accepted by the lead 2026-11-24), else differenced or dropped by the identity test of the first difference; any other failing column is dropped. duplicate_tolerance 1e-9 is the smallest singular value over the largest at or below which the rank test of the standardized columns takes a column for an exact linear combination of those kept before it (judgment: the float64 round-off of that test is of order rows x 2.2e-16, 2.2e-11 at 1e5 rows, while a column one unit off an exact combination in one row of 1e6 leaves about 1e-3, so 1e-9 lies orders of magnitude from both). level_columns are the columns that state the level of a state rather than the change in one interval, replaced by their first difference when they fail the identity test (judgment from their definitions in features/snapshot.py): the counts of processes, modules, sockets and processes with W+X or memfd pages, and mem_zero_ratio, the share of zero pages of the whole memory (the collector counts them over every page it reads, vmicollect/src/perbin.c and writer_delta.c; proposal 2.2 calls it a level column; accepted by the lead 2026-11-24 in his answer to Q7); proc_new, proc_gone, mod_delta and the other memory columns are changes within the interval."
     },
-    "columns": null,
+    "columns": {
+      "mem_changed_ratio": "neural",
+      "mem_bins_active": "neural",
+      "mem_changed_max": "neural",
+      "mem_changed_p95": "neural",
+      "mem_changed_spread": "neural",
+      "mem_entropy_mean": "neural",
+      "mem_entropy_max": "neural",
+      "mem_zero_ratio": "neural",
+      "proc_total": "neural",
+      "proc_user": "differenced",
+      "proc_kernel": "neural",
+      "proc_new": "neural",
+      "proc_gone": "neural",
+      "mod_total": "rule",
+      "mod_delta": "rule",
+      "sock_total": "neural",
+      "sock_listen": "neural",
+      "sock_estab": "neural",
+      "proc_wx": "neural",
+      "proc_memfd": "rule"
+    },
     "scale": {
       "per_bin": true,
       "min_bin_pages": 1024,
