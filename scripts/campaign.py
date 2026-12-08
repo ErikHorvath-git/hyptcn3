@@ -287,8 +287,10 @@ def frozen_commit(commit, frozen):
         return True
     if type(commit) is not str or not commit or type(frozen) is not str or not frozen:
         return False
-    try:
-        git("merge-base", "--is-ancestor", frozen, commit)
+    try:  # The merge base must be the frozen commit itself, named in full; an empty or other answer refuses.
+        full = git("rev-parse", "--verify", "--quiet", frozen + "^{commit}")
+        if not full or git("merge-base", frozen, commit) != full:
+            return False
         changed = [name for name in git("diff", "--name-only", frozen, commit).splitlines() if name]
     except subprocess.CalledProcessError:
         return False
