@@ -264,10 +264,37 @@ FROZEN_TREE_RULE = (
     "design B9a 1.3 item 8 and design B9b 1.1: the frozen tree admits the seal ledger " + LEDGER + " modified in "
     "place (tcn.pecat checks its content on every read) and, under protocol schema 3, the records of the endings this "
     "campaign wrote, data/results/kampan_<its id>_<ending>_<stamp>.json, new or modified, each with the sha256 its "
-    "endings/ names (ENDING_RULE); HEAD stays the frozen commit and any other change refuses; git status runs under "
+    "endings/ names (ENDING_RULE); HEAD stays the frozen commit or a descendant POST_INIT_RULE admits, and any other "
+    "change refuses; git status runs under "
     "the lock of data/results (tcn/pecat.py _locked), under which the ledger and the records are written, so a write "
     "in progress is not a change; after the campaign the records and the ledger are committed and pushed together "
     "(stage final of tcn.finalne requires the ledger at HEAD)")
+POST_INIT_PATHS = ("docs/", "data/results/")
+POST_INIT_RULE = (
+    "package F (ZADANIE_F F2.4, after Q139): the record of G4 names the campaign by the sha256 of its campaign.json, so "
+    "it, its findings, the preregistration and the deviation rows can only be committed after init; HEAD then is no "
+    "longer the commit init froze. A commit counts as the frozen one when it is that commit or a descendant of it "
+    "whose difference from it lies only under " + ", ".join(POST_INIT_PATHS) + " (records and documents, no "
+    "source, no protocol, no lab); the measurement code and the lab stay pinned file by file (FROZEN_MAPS, "
+    "INVALID_RULE), the protocol and the campaign's files by their sha256, and the tree must still be clean "
+    "(FROZEN_TREE_RULE). The same test holds for HEAD at a launch or run, for the commit a session records and for "
+    "the commit of its audit")
+
+
+def frozen_commit(commit, frozen):
+    """POST_INIT_RULE: whether `commit` counts as the campaign's frozen commit `frozen`."""
+    if commit == frozen:
+        return True
+    if type(commit) is not str or not commit or type(frozen) is not str or not frozen:
+        return False
+    try:
+        git("merge-base", "--is-ancestor", frozen, commit)
+        changed = [name for name in git("diff", "--name-only", frozen, commit).splitlines() if name]
+    except subprocess.CalledProcessError:
+        return False
+    return all(name.startswith(POST_INIT_PATHS) for name in changed)
+
+
 # ------------------------------------------------------------------ protocol v5: the endings (package B9b, agent R)
 
 ENDING_SCHEMA = "hyptcn3/campaign-ending/1"
@@ -1808,7 +1835,7 @@ def verify_frozen(directory, manifest, p):
                                   "changed is invalid (scripts/campaign.py INVALID_RULE)")
     with ledger_lock():
         head, changes = git("rev-parse", "HEAD"), tree_changes(directory if schema3(p) else None)
-    if head != manifest["commit"] or changes or new:
+    if not frozen_commit(head, manifest["commit"]) or changes or new:  # POST_INIT_RULE
         raise ValueError("campaign source changed; restore frozen commit before resuming"
                          + (" (changed: " + "; ".join(changes[:5]) + ")" if changes else "")
                          # INVALID_RULE (F2): a change of the tree, not of the frozen sets; resumed without them.
@@ -2173,7 +2200,7 @@ def check_session(path, manifest, row, directory, p):
         if meta.get(key, ABSENT) != expected:
             raise ValueError("session differs from frozen assignment: " + key)
     # Measurement sources, not the whole worktree: a note written meanwhile is not a different capture.
-    if (meta.get("campaign_id") != manifest["id"] or meta["commit"] != manifest["commit"]
+    if (meta.get("campaign_id") != manifest["id"] or not frozen_commit(meta["commit"], manifest["commit"])
             or meta.get("measurement_dirty") != [] or meta["protocol_sha256"] != manifest["protocol_sha256"]
             or guest_environment(meta["guest_before"]) != manifest["guest_environment"]):
         raise ValueError("session provenance differs from frozen campaign")
@@ -2189,7 +2216,7 @@ def check_session(path, manifest, row, directory, p):
 def audit_environment(doc, manifest):
     """The verdict came from the frozen code; files outside measurement sources do not matter."""
     v = doc["values"]
-    return (doc["commit"] == manifest["commit"] and doc.get("measurement_dirty") == []
+    return (frozen_commit(doc["commit"], manifest["commit"]) and doc.get("measurement_dirty") == []
             and v["protocol_sha256"] == manifest["protocol_sha256"]
             and v["extractor_sha256"] == manifest["extractor_sha256"])
 
