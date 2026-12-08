@@ -175,7 +175,7 @@ ROWS = (
         "sidecar)",
         (CASE + "[lateness]",),
         (("B3", "0b3c276"),), "c39accb", "refusal",
-        (("cycle start later than the audit bound", "scripts/collection.py:1937"),),
+        (("cycle start later than the audit bound", "scripts/collection.py:1990"),),
         ()),
     Row(2, (("capture", "R7"), ("lab", "LAB-04")),
         "an event that did not run or had no effect was accepted (the auditor's probe: an unexecuted event accepted "
@@ -222,12 +222,12 @@ ROWS = (
          "scripts/tests/test_collector_majflt.py::test_a_bound_refuses_one_cycle_above_it_and_accepts_a_cycle_at_it"
          "[zero]"),
         (("B3", "0b3c276"), ("B5a", "2a95852"), (LATER, "a446043", "Q29")), "c39accb", "refusal",
-        (("QEMU swap was not disabled before start: memory.swap.max is ", "scripts/collection.py:1186"),
-         ("QEMU memory was swapped before start: qemu_swap_kb is ", "scripts/collection.py:1190"),
-         ("QEMU swap was not disabled before start", "scripts/collection.py:1871"),
-         ("QEMU memory was swapped before start", "scripts/collection.py:1875"),
+        (("QEMU swap was not disabled before start: memory.swap.max is ", "scripts/collection.py:1230"),
+         ("QEMU memory was swapped before start: qemu_swap_kb is ", "scripts/collection.py:1234"),
+         ("QEMU swap was not disabled before start", "scripts/collection.py:1924"),
+         ("QEMU memory was swapped before start", "scripts/collection.py:1928"),
          ("qemu_swap", "scripts/collection_logs.py:905"),
-         ("collector major faults per cycle above the audit bound", "scripts/collection.py:1965")),
+         ("collector major faults per cycle above the audit bound", "scripts/collection.py:2018")),
         ("audit.collector_majflt_max is null in config/collection-v5.json until G2 (proposal 10.9, the lead's answer "
          "to Q29; the fix of B10, agent Q), so under the G0 file the probe of 500 collector major faults per cycle is "
          "still accepted: the audit records and prints the counts (values.collector_majflt) and they are never a "
@@ -328,7 +328,7 @@ ROWS = (
         (("B2", "7a459eb"), ("B4", "9e7e43c")), "432dd2e", "refusal",
         (("incomplete model inputs under ", "features/acceptance.py:245"),
          ("pilot is not accepted for this protocol: ", "scripts/campaign.py:775"),
-         ("invalid_rows.max is unreachable under the score coverage gate", "scripts/collection.py:203"),
+         ("invalid_rows.max is unreachable under the score coverage gate", "scripts/collection.py:247"),
          ("score coverage gate outside the interval bound to invalid_rows.max", "scripts/protocol_v5.py:1880")),
         ()),
     Row(15, (("process", "R9"),),
@@ -360,7 +360,7 @@ ROWS = (
         "capture R11)",
         (CASE + "[missing_key:frame3.json:capture.queue_wait_ms]",),
         (("B3", "0b3c276"),), "c39accb", "refusal",
-        (("missing key: {name}:{path}", "scripts/collection.py:1745"),),
+        (("missing key: {name}:{path}", "scripts/collection.py:1798"),),
         ("the collector still writes no effective interval, jitter, full_every or build into its sidecars, which "
          "capture R11's control asked for; docs/NAVRH_PROTOKOL_V5_SLEDOVATELNOST.sk.md marks R11 partly done "
          "(a change of the collector binary)",)),

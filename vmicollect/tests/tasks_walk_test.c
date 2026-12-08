@@ -427,7 +427,7 @@ int main(int argc, char **argv)
     const char *dir = argc > 1 ? argv[1] : "build/twtest";
     vmic_log_open(VMIC_LOG_ERROR, NULL, false);
     if (vmic_mkdir_p(dir) != 0) { printf("ZLE: adresar '%s'\n", dir); return 1; }
-    vmic_join(g_py, sizeof(g_py), dir, "check_sidecar.py");
+    vmic_join(g_py, sizeof(g_py), dir, "check_sidecar_py.txt");  /* nie .py: collection.is_measurement by ho pocital do kodu merania */
     FILE *py = fopen(g_py, "we");
     if (!py || fputs(PY_CHECK, py) < 0) { printf("ZLE: '%s'\n", g_py); return 1; }
     fclose(py);

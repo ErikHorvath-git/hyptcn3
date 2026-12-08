@@ -376,7 +376,7 @@ def objekty_z_pohladu(view, layer=None):
         if not ok or view.profile_boot_mismatch():
             raise FeatureError("NESULAD PROFILU pri vypocte priznakov: %s" % info)
         ukotvenie.append("profil: preukotvenie KASLR o %+d" % info["delta"])
-    p = view.processes(layer=layer)
+    p = view.processes(layer=layer) if layer is not None else view.processes()
     m = view.modules()
     v_snimke = [pr for pr in p["processes"] if pr.get("in_snapshot", True)]
     s = view.sockets(procs=v_snimke)
