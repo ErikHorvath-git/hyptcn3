@@ -1,7 +1,6 @@
 # Príručka k hyptcn3
 
-Vstupný dokument repozitára; stav kódu a artefaktov k 2026-12-07. Súbor je
-generovaný a needituje sa ručne — ako, hovorí kapitola 10.
+Vstupný dokument repozitára; stav kódu a artefaktov k 2026-12-08. Súbor je generovaný a needituje sa ručne — ako, hovorí kapitola 10.
 
 ## 1. Čo to je
 
@@ -30,7 +29,7 @@ make -C vmicollect test   # plná snímka, tri delty, obnova reťazca, kontroln�
 python3 -m pytest -q      # parser, príznaky, tcn, safeguard a skripty zberu
 ```
 
-`make test` prejde celú cestu zberu nad syntetickým obrazom veľkosti 16 MiB, ktorý si sám vyrobí. Testov je 7012 prešlých a 41 preskočených v `pytest` (spolu 7053 zozbieraných; preskočený test nie je prešiel) a 4 v C (`alarm_test`, `hole_test`, `perbin_test`, `retention_test`).
+`make test` prejde celú cestu zberu nad syntetickým obrazom veľkosti 16 MiB, ktorý si sám vyrobí. Testov je 7048 prešlých a 41 preskočených v `pytest` (spolu 7089 zozbieraných; preskočený test nie je prešiel) a 5 v C (`alarm_test`, `hole_test`, `perbin_test`, `retention_test`, `tasks_walk_test`).
 
 ## 4. Ako vznikne snímka
 
@@ -67,13 +66,13 @@ nič nezapisuje“ v kapitole 6 platí o binárke; skript okolo nej `data/result
 
 | adresár | čo rieši | kde začať čítať | súborov spolu / riadkov v `.c .h .py .sh .md` |
 |---|---|---|---|
-| `vmicollect/` | zberač snímok pamäte VM: C a eBPF nad QEMU/KVM | `vmicollect/src/collector.c` | 37 / 12 152 |
-| `guestparse/` | rekonštrukcia procesov, modulov a soketov zo snímky; kontroly integrity | `guestparse/view.py` | 35 / 8 248 |
-| `features/` | per-bin referencia k C, vektor snímky, okná, kvalita riadkov, rozhodnutie o prijatí sedenia, archív sedenia a index korpusu; staršia normalizácia pre `tcn/` | `features/perbin.py` | 35 / 11 235 |
+| `vmicollect/` | zberač snímok pamäte VM: C a eBPF nad QEMU/KVM | `vmicollect/src/collector.c` | 40 / 13 287 |
+| `guestparse/` | rekonštrukcia procesov, modulov a soketov zo snímky; kontroly integrity | `guestparse/view.py` | 36 / 8 409 |
+| `features/` | per-bin referencia k C, vektor snímky, okná, kvalita riadkov, rozhodnutie o prijatí sedenia, archív sedenia a index korpusu; staršia normalizácia pre `tcn/` | `features/perbin.py` | 36 / 11 337 |
 | `tcn/` | TCN bloky pre `safeguard/model.py`, baseliny a metriky; staršia diagnostická cesta tréningu a skórovania (`tcn/train.py`, `tcn/score.py`) | `tcn/model.py` | 43 / 30 212 |
 | `safeguard/` | integrovaná detekčná cesta: okná a normalizácia, modely, kalibrácia, balík a hostiteľský detektor | `safeguard/cli.py` | 17 / 5 619 |
 | `profiles/` | profil jadra hosťa: symboly a offsety polí štruktúr | `profiles/debian12-6.1.0-42-cloud-amd64/README.md` | jeden adresár na verziu jadra hosťa; nový boot rieši preukotvenie (L17) |
-| `scripts/` | zber a audit sedenia, kampaň (`scripts/campaign.py`), laboratórium a premávka, root behy, PoC techniky na validáciu citlivosti (`scripts/poc/`), kontroly tvrdení; staršie diagnostické sedenia a detektor (`scripts/session.sh`, `scripts/detektor.py`) | `scripts/collection.py` | 114 / 74 025 |
+| `scripts/` | zber a audit sedenia, kampaň (`scripts/campaign.py`), laboratórium a premávka, root behy, PoC techniky na validáciu citlivosti (`scripts/poc/`), kontroly tvrdení; staršie diagnostické sedenia a detektor (`scripts/session.sh`, `scripts/detektor.py`) | `scripts/collection.py` | 116 / 74 309 |
 | `lab/` | trvalé benígne API služby, PostgreSQL a nginx vo VM `hyptcn-lab` | `lab/services.py` | 30 / 6 623 |
 | `harness/` | zlatý obraz hosťa, šablóna domény `hyptcn-guest`, izolovaná sieť bez NAT a manifesty starších sedení | `harness/README.md` | 15 / 264 |
 | `config/` | zmrazené protokoly zberu korpusu: doména, perióda, okná, roly a scenáre | `config/collection-v2.json` | 9 / 0 |
@@ -160,6 +159,7 @@ Podpríkazy: `python3 -m guestparse` — `ps` zoznam procesov z init_task.tasks,
 - `[retention]` — max_snapshots, max_bytes, max_age_s
 - `[hooks]` — load, strict
 - `[log]` — level, file, json
+- `[tasks_walk]` — enabled, init_task_va, init_task_pa, page_offset_base_pa, off_tasks, off_pid, off_tgid, off_comm, off_mm, limit, max_attempts
 
 Východzie hodnoty kľúčov, ktoré text spomína: `schedule.interval_s` = `5`, `output.writer` = `raw`, `output.hash` = `sha256`, `output.sidecar` = `true`, `output.delta_full_every` = `20`, `features.bin_bytes` = 16 MiB.
 
@@ -246,8 +246,8 @@ znamenalo držať dve znenia toho istého. Nadpisy sú preto dosadené z neho, s
 |---|---|---|
 | `docs/STAV.sk.md` | stav voči zadaniu, otvorené body, legenda blokov A1..H, prostredia | 218 |
 | `docs/ARCHITEKTURA.md` | rozhrania, formát `.vmicd` a sidecaru, tok dát podrobne | 1609 |
-| `docs/MERANIA.md` | log meraní: čo, kedy, akým príkazom a s akým výsledkom | 3521 |
-| `docs/LIMITACIE.md` | L1 až L18: čo systém nevie a čo z toho plynie pre text | 1392 |
+| `docs/MERANIA.md` | log meraní: čo, kedy, akým príkazom a s akým výsledkom | 3532 |
+| `docs/LIMITACIE.md` | L1 až L18: čo systém nevie a čo z toho plynie pre text | 1407 |
 | `docs/kontroly.md` | kontroly podozrivých vzorcov a validačný príkaz | 338 |
 | `HONESTY.md` | pravidlá pre čísla a slová v texte práce | 298 |
 | `README.md` | rozcestník repozitára, preklad a testy, pôvod kódu | 102 |

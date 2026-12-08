@@ -6,8 +6,7 @@
      v bloku príkazov generátor overí a neexistujúcu ohlási kódom 5. -->
 # Príručka k hyptcn3
 
-Vstupný dokument repozitára; stav kódu a artefaktov k @@DATUM_STAVU@@. Súbor je
-generovaný a needituje sa ručne — ako, hovorí kapitola 10.
+Vstupný dokument repozitára; stav kódu a artefaktov k @@DATUM_STAVU@@. Súbor je generovaný a needituje sa ručne — ako, hovorí kapitola 10.
 
 ## 1. Čo to je
 
