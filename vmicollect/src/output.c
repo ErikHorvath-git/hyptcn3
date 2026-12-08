@@ -37,6 +37,7 @@
 #include "output.h"
 #include "log.h"
 #include "sha256.h"
+#include "tasks_walk.h"
 #include "util.h"
 
 #include <errno.h>
@@ -83,6 +84,8 @@ struct vmic_job {
     vmic_features_t feat;
     vmic_region_t   feat_regions[VMIC_MAX_REGIONS];
     vmic_bin_t     *bins;          /* kapacita o->max_bins, z prealokacie */
+    vmic_tasks_walk_t tw;
+    vmic_tw_node_t *tw_nodes;      /* kapacita o->max_tasks, z prealokacie */
 
     uint8_t         hdr[HDR_MAX];
     size_t          hdr_len;
@@ -108,6 +111,8 @@ struct vmic_output {
     size_t      njobs;
     vmic_bin_t *bins_store;
     size_t      max_bins;
+    vmic_tw_node_t *tw_store;
+    size_t      max_tasks;
     vmic_job_t *free_jobs;
 
     pthread_mutex_t mu;
@@ -185,20 +190,33 @@ size_t vmic_output_max_bins(const vmic_config_t *cfg,
     return bins * 2 + 16;
 }
 
-/* Pocet deskriptorov: kopie vektorov spolu najviac BINS_STORE_MAX. */
-static size_t jobs_for(size_t max_bins)
+size_t vmic_output_max_tasks(const vmic_config_t *cfg)
 {
-    if (!max_bins) return JOBS_MAX;
-    uint64_t per = (uint64_t)max_bins * sizeof(vmic_bin_t);
+    return cfg->tw_enable ? (size_t)cfg->tw_limit : 0;
+}
+
+/* Kopie vektora a zoznamu procesov v jednom deskriptore. */
+static uint64_t per_job_store(size_t max_bins, size_t max_tasks)
+{
+    return (uint64_t)max_bins * sizeof(vmic_bin_t) +
+           (uint64_t)max_tasks * sizeof(vmic_tw_node_t);
+}
+
+/* Pocet deskriptorov: kopie vektorov a zoznamov procesov spolu najviac
+   BINS_STORE_MAX. Bez oboch (vypnute) sa nic nemeni: JOBS_MAX. */
+static size_t jobs_for(size_t max_bins, size_t max_tasks)
+{
+    uint64_t per = per_job_store(max_bins, max_tasks);
+    if (!per) return JOBS_MAX;
     uint64_t fit = BINS_STORE_MAX / per;
     return fit >= JOBS_MAX ? JOBS_MAX : (size_t)fit;
 }
 
-uint64_t vmic_output_overhead_bytes(size_t max_bins)
+uint64_t vmic_output_overhead_bytes(size_t max_bins, size_t max_tasks)
 {
-    size_t jobs = jobs_for(max_bins);
+    size_t jobs = jobs_for(max_bins, max_tasks);
     if (jobs < JOBS_MIN) jobs = JOBS_MIN;
-    return (uint64_t)jobs * (sizeof(vmic_job_t) + (uint64_t)max_bins * sizeof(vmic_bin_t));
+    return (uint64_t)jobs * (sizeof(vmic_job_t) + per_job_store(max_bins, max_tasks));
 }
 
 /* Heartbeat zapisovaca: zapise trvanie predoslej operacie do maxim a zacne
@@ -281,8 +299,10 @@ int vmic_output_job_new(vmic_output_t *o, vmic_job_t **out)
         vmic_job_t *j = o->free_jobs;
         o->free_jobs = j->next;
         vmic_bin_t *bins = j->bins;
+        vmic_tw_node_t *tw_nodes = j->tw_nodes;
         memset(j, 0, sizeof(*j));
         j->bins = bins;
+        j->tw_nodes = tw_nodes;
         j->wait_ms = waited;
         *out = j;
     }
@@ -339,6 +359,11 @@ int vmic_output_job_submit(vmic_output_t *o, vmic_job_t *j, const vmic_snapshot_
         LOGE("zapis: snimka ma %zu binov, deskriptor iba %zu", nbins, o->max_bins);
         return VMIC_FATAL;            /* kazda dalsia snimka by zlyhala tiez */
     }
+    size_t ntasks = s->tasks_walk ? s->tasks_walk->node_count : 0;
+    if (ntasks > o->max_tasks) {
+        LOGE("zapis: zoznam procesov ma %zu uzlov, deskriptor iba %zu", ntasks, o->max_tasks);
+        return VMIC_FATAL;
+    }
     vmic_bin_t *bins = j->bins;
     j->snap = *s;
     j->vm = *s->vm;
@@ -362,6 +387,15 @@ int vmic_output_job_submit(vmic_output_t *o, vmic_job_t *j, const vmic_snapshot_
             memcpy(j->feat_regions, f->regions, j->feat.region_count * sizeof(*f->regions));
         j->feat.regions = j->feat_regions;
         j->snap.features = &j->feat;
+    }
+    /* Zoznam procesov zije vo walkeri zberaca iba do dalsieho cyklu -
+       zapisovac dostane vlastnu kopiu, rovnako ako vektor. */
+    j->snap.tasks_walk = NULL;
+    if (s->tasks_walk) {
+        j->tw = *s->tasks_walk;
+        j->tw.nodes = j->tw_nodes;
+        if (ntasks) memcpy(j->tw_nodes, s->tasks_walk->nodes, ntasks * sizeof(*j->tw_nodes));
+        j->snap.tasks_walk = &j->tw;
     }
     memcpy(j->hdr, hdr, hdr_len);
     j->hdr_len = hdr_len;
@@ -699,6 +733,7 @@ static void free_parts(vmic_output_t *o)
     free(o->free_chunks);
     free(o->jobs);
     free(o->bins_store);
+    free(o->tw_store);
     if (o->pool && o->pool != MAP_FAILED) munmap(o->pool, o->pool_bytes);
     free(o);
 }
@@ -710,10 +745,12 @@ int vmic_output_create(vmic_output_t **out, const vmic_config_t *cfg, vmic_hooks
     if (pool_bytes < 2ull * CHUNK) pool_bytes = 2ull * CHUNK;
     pool_bytes = ((pool_bytes + CHUNK - 1) / CHUNK) * CHUNK;
 
-    size_t njobs = jobs_for(max_bins);
+    size_t max_tasks = vmic_output_max_tasks(cfg);
+    size_t njobs = jobs_for(max_bins, max_tasks);
     if (njobs < JOBS_MIN) {
-        LOGE("zapis: per-bin vektor ma az %zu binov - kopie pre %u snimok vo fronte by "
-             "potrebovali viac nez %llu MiB (zvacsi features.bin_bytes)", max_bins, JOBS_MIN,
+        LOGE("zapis: per-bin vektor ma az %zu binov a zoznam procesov az %zu uzlov - kopie "
+             "pre %u snimok vo fronte by potrebovali viac nez %llu MiB (zvacsi "
+             "features.bin_bytes alebo zmensi tasks_walk.limit)", max_bins, max_tasks, JOBS_MIN,
              (unsigned long long)(BINS_STORE_MAX >> 20));
         return VMIC_FATAL;
     }
@@ -725,6 +762,7 @@ int vmic_output_create(vmic_output_t **out, const vmic_config_t *cfg, vmic_hooks
     o->stop = stop;
     o->pool_bytes = (size_t)pool_bytes;
     o->max_bins = max_bins;
+    o->max_tasks = max_tasks;
     o->njobs = njobs;
     o->st.pool_bytes = pool_bytes;
     o->op = OP_NONE;
@@ -744,9 +782,11 @@ int vmic_output_create(vmic_output_t **out, const vmic_config_t *cfg, vmic_hooks
     o->free_chunks = malloc(chunks * sizeof(*o->free_chunks));
     o->jobs = calloc(njobs, sizeof(*o->jobs));
     o->bins_store = max_bins ? calloc(njobs * max_bins, sizeof(*o->bins_store)) : NULL;
-    if (!o->free_chunks || !o->jobs || (max_bins && !o->bins_store)) {
-        LOGE("zapis: nedostatok pamate na deskriptory fronty (%zu snimok, %zu binov)",
-             njobs, max_bins);
+    o->tw_store = max_tasks ? calloc(njobs * max_tasks, sizeof(*o->tw_store)) : NULL;
+    if (!o->free_chunks || !o->jobs || (max_bins && !o->bins_store) ||
+        (max_tasks && !o->tw_store)) {
+        LOGE("zapis: nedostatok pamate na deskriptory fronty (%zu snimok, %zu binov, %zu uzlov)",
+             njobs, max_bins, max_tasks);
         free_parts(o);
         return VMIC_FATAL;
     }
@@ -755,6 +795,7 @@ int vmic_output_create(vmic_output_t **out, const vmic_config_t *cfg, vmic_hooks
         o->free_chunks[o->free_count++] = o->pool + (chunks - 1 - i) * (size_t)CHUNK;
     for (size_t i = njobs; i-- > 0; ) {
         o->jobs[i].bins = max_bins ? o->bins_store + i * max_bins : NULL;
+        o->jobs[i].tw_nodes = max_tasks ? o->tw_store + i * max_tasks : NULL;
         o->jobs[i].next = o->free_jobs;
         o->free_jobs = &o->jobs[i];
     }

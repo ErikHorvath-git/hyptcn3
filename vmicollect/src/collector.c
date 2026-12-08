@@ -30,6 +30,7 @@
 #include "vmic.h"
 #include "log.h"
 #include "output.h"
+#include "tasks_walk.h"
 #include "util.h"
 
 #include <errno.h>
@@ -209,7 +210,8 @@ static int check_memory(const vmic_collector_t *c, uint64_t pool)
     uint64_t guest = c->vm.has_memsize ? c->vm.memsize : 0;
     uint64_t resident = c->vm.has_vmid ? pid_status_kb(c->vm.vmid, "RssAnon") * 1024ull : 0;
     uint64_t rest = guest > resident ? guest - resident : 0;
-    uint64_t desc = vmic_output_overhead_bytes(vmic_output_max_bins(c->cfg, c->regions, c->region_count));
+    uint64_t desc = vmic_output_overhead_bytes(vmic_output_max_bins(c->cfg, c->regions, c->region_count),
+                                               vmic_output_max_tasks(c->cfg));
     uint64_t need = pool + desc + rest + (2ull << 30);
     if (avail < need) {
         LOGE("output.mlock: volnej pamate je %" PRIu64 " MiB, treba aspon %" PRIu64
@@ -288,6 +290,22 @@ int vmic_collector_init(vmic_collector_t *c, const vmic_config_t *cfg,
         LOGE("nedostatok pamate na buffer citania %zu B", cfg->chunk_size);
         vmic_collector_fini(c);
         return VMIC_FATAL;
+    }
+
+    /* prechod zoznamu procesov: uzly, buffer aj mnozina raz na cely beh */
+    if (cfg->tw_enable) {
+        vmic_tw_walker_t *tw = NULL;
+        if (vmic_tw_create(&tw, cfg) != VMIC_OK) {
+            vmic_collector_fini(c);
+            return VMIC_FATAL;
+        }
+        c->tasks_walk = tw;
+        if (!c->backend.ops->random_access)
+            LOGW("tasks_walk: backend '%s' nema nahodny pristup - prechod sa "
+                 "v kazdej snimke iba zaznamena ako nespusteny", c->backend.ops->name);
+        else
+            LOGI("tasks_walk: zoznam procesov po kazdom citani, najviac %" PRIu64
+                 " pokusov po %" PRIu64 " uzlov", cfg->tw_max_attempts, cfg->tw_limit);
     }
 
     /*
@@ -385,6 +403,8 @@ void vmic_collector_fini(vmic_collector_t *c)
     vmic_backend_destroy(&c->backend);
     free(c->capture_buf);
     c->capture_buf = NULL;
+    vmic_tw_destroy((vmic_tw_walker_t *)c->tasks_walk);
+    c->tasks_walk = NULL;
 }
 
 /* ------------------------------------------------------------------ */
@@ -509,6 +529,21 @@ int vmic_collector_cycle(vmic_collector_t *c, vmic_snapshot_t *out)
     if (rc != VMIC_OK) {
         c->writer.ops->abort(&c->writer);
         return rc;
+    }
+
+    /* --- zoznam procesov hosta (hned po citani, VM bezi) ---------- */
+    /*
+     * Snimka zivej VM moze mat dve stranky task_struct zo stoviek ms
+     * vzdialenych okamihov, takze zoznam v nej byva pri fork/exit zatazi
+     * roztrhnuty. Tu sa prejde cez read_pa uzol po uzle za milisekundy.
+     * Zlyhanie cyklus nezhodi - iba sa zaznamena do sidecaru.
+     */
+    if (c->tasks_walk) {
+        uint64_t max_gpa = c->vm.has_max_paddr ? c->vm.max_paddr : 0;
+        const vmic_tasks_walk_t *tw =
+            vmic_tw_run((vmic_tw_walker_t *)c->tasks_walk, &c->backend, max_gpa);
+        snap.tasks_walk    = tw;
+        snap.tasks_walk_ms = tw->total_ms;
     }
 
     /* --- dokoncenie zapisu (mimo pauzy) --------------------------- */

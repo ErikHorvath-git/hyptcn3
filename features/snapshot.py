@@ -336,7 +336,7 @@ def pamat_zo_sidecaru(cesta, *, min_bin_pages):
 # ------------------------------------------------------------ objektova cast
 
 
-def objekty_z_pohladu(view):
+def objekty_z_pohladu(view, layer=None):
     """
     Dvanast objektovych priznakov (bez tych troch, co potrebuju predchodcu)
     plus stav, ktory sa podava dalsej snimke, plus zoznam poznamok.
@@ -358,6 +358,12 @@ def objekty_z_pohladu(view):
 
     Krizove rozdiely su tu este nepotvrdene; `stav["krizove_kluce"]` ich
     nesie do dalsej snimky a potvrdzuje ich vektor_snimky (potvrd_krizove).
+
+    `layer` je vrstva `tasks_walk` sidecaru snimky (balik F; None, ked ju
+    zberac nezapisal): zoznam procesov z nej ma prednost (view.processes,
+    LAYER_RULE). Sokety a vzory pamate sa citaju zo snimky iba pre procesy,
+    ktorych stranka task_struct sa s vrstvou zhoduje ('in_snapshot'); vysledok
+    vrstvy je v quality["process_layer"] (iba zapis).
     """
     # The CLI already repairs KASLR changes; library callers (training and
     # online scoring) must do the same before comparing kernel pointers.
@@ -370,11 +376,12 @@ def objekty_z_pohladu(view):
         if not ok or view.profile_boot_mismatch():
             raise FeatureError("NESULAD PROFILU pri vypocte priznakov: %s" % info)
         ukotvenie.append("profil: preukotvenie KASLR o %+d" % info["delta"])
-    p = view.processes()
+    p = view.processes(layer=layer)
     m = view.modules()
-    s = view.sockets(procs=p["processes"])
-    vz = view.memory_patterns(procs=p["processes"])
-    c = checks.check_all(view, procs=p, mods=m)
+    v_snimke = [pr for pr in p["processes"] if pr.get("in_snapshot", True)]
+    s = view.sockets(procs=v_snimke)
+    vz = view.memory_patterns(procs=v_snimke)
+    c = checks.check_all(view, procs=p.get("snapshot", p), mods=m)
 
     pozn = list(ukotvenie)
     for meno, res in (("procesy", p), ("moduly", m), ("sokety", s), ("vzory pamate", vz)):
@@ -395,6 +402,12 @@ def objekty_z_pohladu(view):
                     "stretli na uzle z ineho okamihu (pid %d %s, %s)"
                     % (p["forward_stop_reason"], uzol["pid"], uzol["comm"],
                        "zapocitany" if uzol["counted"] else "nezapocitany"))
+    vrstva = p.get("layer")
+    if vrstva is not None and not vrstva["used"]:
+        pozn.append("procesy: vrstva dociatania sa nepouzila (%s)" % vrstva["reason"])
+    if vrstva is not None and vrstva["used"] and vrstva["mismatch"]:
+        pozn.append("procesy: %d proces(y) vrstvy nesedia so strankou task_struct v snimke, "
+                    "ich sokety a vzory pamate sa necitali" % vrstva["mismatch"])
     if p.get("skipped_links"):
         pozn.append("procesy: %d odkaz(y) preskakuju proces ukonceny pocas citania"
                     % p["skipped_links"])
@@ -432,6 +445,10 @@ def objekty_z_pohladu(view):
             # Prechod dozadu pri kazdom riadku {closed, agrees} (view.processes); iba zapis.
             # None, ked sa zoznam vobec neprechadzal (profilu chyba offset alebo init_task).
             "process_walk_backward": dict(p["backward"]) if "backward" in p else None,
+            # Vrstva dociatania zoznamu procesov (balik F, LAYER_RULE): pouzita alebo preco nie, pocet
+            # pokusov zberaca, nezhody so snimkou a vysledok pravidiel nad samotnou snimkou. Iba zapis;
+            # None, ked sidecar vrstvu nema.
+            "process_layer": dict(vrstva) if vrstva is not None else None,
             # Procesy s W+X strankami alebo memfd (pid, comm, druh).
             "memory_patterns": [{k: v for k, v in x.items() if k in ("pid", "comm", "kind")}
                                 for x in vz["patterns"]],
@@ -498,7 +515,7 @@ def vektor_snimky(snapshot, profil, seq=None, predch=None, cursor=None,
     image = cursor.image_at(seq) if shared else None
     view, img = build_view(snapshot, profil, until_seq=seq, image=image)
     try:
-        obj, stav, pozn = objekty_z_pohladu(view)
+        obj, stav, pozn = objekty_z_pohladu(view, layer=side.get("tasks_walk"))
     finally:
         if not shared:
             img.close()

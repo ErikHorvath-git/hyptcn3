@@ -74,6 +74,50 @@ COLLECTOR_FSYNC = False
 # resident, so a cycle takes no page fault or swap-in on it; reading guest RAM can
 # still fault in swapped-out QEMU pages (vm.swappiness 1 and the prefault step).
 COLLECTOR_MLOCK = True
+TASKS_WALK_RULE = (
+    "package F (the owner's decision 2026-12-08T17:50Z, the lead's answers to Q141 and Q142): the eBPF backend cannot "
+    "pause the VM, so a snapshot reads the guest's task_struct pages hundreds of ms apart and init_task.tasks comes "
+    "out torn under fork/exit load (campaign 20261207T082923846959Z_server-normal-v5, corp_high, Q140). Under protocol "
+    "schema 3 the collector walks init_task.tasks itself right after every snapshot, node by node through read_pa "
+    "(vmicollect tasks_walk), at most TASKS_WALK_ATTEMPTS walks of at most TASKS_WALK_LIMIT nodes, and writes the walk "
+    "as a layer of the snapshot's sidecar that guestparse prefers when it closed; the VM is never paused. Its inputs "
+    "come from the guest of this boot (labctl anchor, ANCHOR_RULE: KASLR moves the kernel at every boot) and the "
+    "offsets of struct task_struct from the session's profile; a missing input refuses the session, never a guess")
+TASKS_WALK_ATTEMPTS = 3  # The lead's answer to Q141: at most 3 walks per snapshot.
+TASKS_WALK_LIMIT = 1024  # ~136 tasks in the lab guest (Q141); every queue slot of the collector holds this many
+# nodes of 40 B in locked memory (vmicollect output.c), so 8192 (guestparse processes) would shrink the writer queue.
+# A longer list stops the walk ("strop") and the row falls back to the rules over the snapshot.
+TASKS_WALK_FIELDS = ("tasks", "pid", "tgid", "comm", "mm")
+
+
+def tasks_walk_inputs(anchor, profile_dir):
+    """TASKS_WALK_RULE: the collector's tasks_walk section from the guest's anchor of this boot (labctl anchor) and
+    the profile's struct task_struct: init_task's VA and PA, the PA of the variable page_offset_base (the collector
+    reads its value at every walk) and the five offsets. The kernel image is linear: PA = VA - _text + 'Kernel code'."""
+    from guestparse.profile import Profile
+    need = ("boot_id", "kernel_code_pa", "text_va", "init_task_va", "page_offset_base_va")
+    if type(anchor) is not dict or any(type(anchor.get(key)) is not (str if key == "boot_id" else int)
+                                       or not anchor[key] for key in need):
+        raise ValueError(f"tasks_walk: the guest's anchor lacks one of {need}: {anchor!r}")
+    offsets = {name: Profile.from_dir(str(profile_dir)).member("task_struct", name) for name in TASKS_WALK_FIELDS}
+    missing = [name for name, offset in offsets.items() if type(offset) is not int]
+    if missing:
+        raise ValueError("tasks_walk: the profile has no task_struct." + ", task_struct.".join(missing))
+
+    def pa(va):
+        if not anchor["text_va"] <= va:
+            raise ValueError(f"tasks_walk: 0x{va:x} lies below _text 0x{anchor['text_va']:x}")
+        return va - anchor["text_va"] + anchor["kernel_code_pa"]
+
+    config = {"enabled": "true", "init_task_va": anchor["init_task_va"], "init_task_pa": pa(anchor["init_task_va"]),
+              "page_offset_base_pa": pa(anchor["page_offset_base_va"]),
+              **{f"off_{name}": offsets[name] for name in TASKS_WALK_FIELDS},
+              "limit": TASKS_WALK_LIMIT, "max_attempts": TASKS_WALK_ATTEMPTS}
+    return {"schema": "hyptcn3/tasks-walk-inputs/1", "rule": TASKS_WALK_RULE, "anchor": anchor, "config": config,
+            "env": " ".join(f"{key}={value if type(value) is str else hex(value) if key.endswith(('_va', '_pa')) else value}"
+                            for key, value in config.items())}
+
+
 # The log audit rejects a guest clock offset above 1 s at either end. Measured
 # drift was below 0.04 s/h (2026-10-20), so a session synchronized to 0.25 s
 # keeps that margin for its whole hour.
@@ -1489,6 +1533,15 @@ def capture_session(p, out, metadata, cycles):
         # Before any measured load: swapped guest RAM would stall the first full snapshot.
         status["prefault"] = prefault_swapped(metadata["host_context"]["qemu"]["pid"])
         step("prefault", **status["prefault"])
+        walk_env = ""
+        if p.get("schema") == protocol_v5.SCHEMA:  # TASKS_WALK_RULE (package F): before any measured load.
+            walk = tasks_walk_inputs(lab_json(p, "anchor", timeout=60), out / "profile")
+            if walk["anchor"]["boot_id"] != metadata["guest_before"]["boot_id"]:
+                raise ValueError(f"tasks_walk: the anchor is of boot {walk['anchor']['boot_id']}, the session's guest "
+                                 f"of boot {metadata['guest_before']['boot_id']}")
+            write_json(out / "tasks_walk.json", walk)
+            walk_env = walk["env"]
+            step("tasks-walk-inputs", inputs=walk_env)
         if COLLECTOR_MLOCK:
             status["collector_memory"] = collector_memory(metadata["host_context"]["qemu"]["pid"])
             if not status["collector_memory"]["ok"]:
@@ -1515,7 +1568,7 @@ def capture_session(p, out, metadata, cycles):
         env = dict(os.environ, VMIC_DOMAIN=p["domain"], VMIC_INTERVAL=str(p["interval_s"]),
                    VMIC_FULL_EVERY=str(p["full_every"]), VMIC_OUT=str(out / "raw"), VMIC_FSYNC=str(COLLECTOR_FSYNC).lower(),
                    VMIC_MLOCK=str(COLLECTOR_MLOCK).lower(),
-                   VMIC_MANAGED_SESSION="1")
+                   VMIC_MANAGED_SESSION="1", VMIC_TASKS_WALK=walk_env)
         status["capture_started_unix"] = time.time()
         children["collector"] = start_child(["bash", "scripts/lab_capture.sh", str(cycles)], out / "capture.log", env)
         step("capture", cycles=cycles)

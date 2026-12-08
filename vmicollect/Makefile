@@ -94,7 +94,7 @@ BIN := $(BUILD)/vmicollect
 # prepise iba ked sa obsah zmenil - takze zbytocny preklad nesposobuje.
 CONFIG_STAMP := $(BUILD)/.config
 
-.PHONY: all bpf hooks test test-holes test-perbin test-retention test-alarm check debug install uninstall clean help FORCE
+.PHONY: all bpf hooks test test-holes test-perbin test-retention test-alarm test-tasks-walk check debug install uninstall clean help FORCE
 
 all: $(BIN)
 ifneq ($(EBPF),1)
@@ -153,7 +153,7 @@ $(BUILD)/react_hook.so: hooks/react_hook.c include/vmic.h | $(BUILD)
 	$(CC) $(CFLAGS) -fPIC -shared -o $@ $<
 	@echo "hotovo -> $@"
 
-test: $(BIN) test-holes test-perbin test-retention test-alarm
+test: $(BIN) test-holes test-perbin test-retention test-alarm test-tasks-walk
 	$(BIN) selftest $(BUILD)/selftest
 
 # Regresny test na spravne preskakovanie dier vo fyzickom priestore.
@@ -189,6 +189,15 @@ test-alarm: $(BUILD)/alarm_test $(BUILD)/alarm_hook.so $(BUILD)/react_hook.so
 	$(BUILD)/alarm_test $(BUILD)/alarm_hook.so $(BUILD)/react_hook.so
 
 $(BUILD)/alarm_test: tests/alarm_test.c $(TEST_OBJ) $(EMBED_OBJ) | $(BUILD)
+	$(CC) $(CFLAGS) -o $@ $< $(TEST_OBJ) $(EMBED_OBJ) $(LDFLAGS) $(LDLIBS)
+
+# Regresny test prechodu init_task.tasks ([tasks_walk]): fake backend nad
+# RAM v pamati s hookom pred kazdym read_pa (zoznam sa meni medzi citaniami),
+# zastavenia, config, sidecar overeny cez python3 json.load, end-to-end.
+test-tasks-walk: $(BUILD)/tasks_walk_test
+	$(BUILD)/tasks_walk_test $(BUILD)/twtest
+
+$(BUILD)/tasks_walk_test: tests/tasks_walk_test.c $(TEST_OBJ) $(EMBED_OBJ) | $(BUILD)
 	$(CC) $(CFLAGS) -o $@ $< $(TEST_OBJ) $(EMBED_OBJ) $(LDFLAGS) $(LDLIBS)
 
 # Kontrolny preklad, ktory NEPOTREBUJE ziadne extra balicky:

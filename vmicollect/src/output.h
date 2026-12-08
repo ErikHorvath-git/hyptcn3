@@ -55,8 +55,11 @@ uint64_t vmic_output_pool_bytes(const vmic_config_t *cfg,
 /* Kapacita kopie per-bin vektora v kazdom deskriptore (0 = bez vektora). */
 size_t   vmic_output_max_bins(const vmic_config_t *cfg,
                               const vmic_region_t *regions, size_t region_count);
-/* Pamat deskriptorov fronty (okrem poolu) pre dany pocet binov. */
-uint64_t vmic_output_overhead_bytes(size_t max_bins);
+/* Kapacita kopie zoznamu procesov ([tasks_walk]) v kazdom deskriptore
+   (0 = prechod je vypnuty). */
+size_t   vmic_output_max_tasks(const vmic_config_t *cfg);
+/* Pamat deskriptorov fronty (okrem poolu) pre dany pocet binov a uzlov. */
+uint64_t vmic_output_overhead_bytes(size_t max_bins, size_t max_tasks);
 
 int  vmic_output_create(vmic_output_t **out, const vmic_config_t *cfg, vmic_hooks_t *hooks,
                         uint64_t pool_bytes, size_t max_bins, volatile sig_atomic_t *stop);
@@ -72,7 +75,7 @@ int  vmic_output_job_new(vmic_output_t *o, vmic_job_t **out);
    nic sa nezablokuje. */
 int  vmic_output_job_append(vmic_output_t *o, vmic_job_t *j, const void *data, size_t len);
 void vmic_output_job_free(vmic_output_t *o, vmic_job_t *j);
-/* Zaradi snimku. `s` sa skopiruje (vm, oblasti, priznaky), `hdr` je hotova
+/* Zaradi snimku. `s` sa skopiruje (vm, oblasti, priznaky, zoznam procesov), `hdr` je hotova
    hlavicka suboru, `staging` docasne meno, `t_start` monotonny zaciatok
    cyklu. Po uspechu snimku vlastni zapisovac a vzorkovac sa jej nedotkne. */
 int  vmic_output_job_submit(vmic_output_t *o, vmic_job_t *j, const vmic_snapshot_t *s,

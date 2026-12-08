@@ -170,6 +170,20 @@ typedef struct {
     uint64_t queue_mib;
     bool     mlock;
     double   drain_s;
+
+    /* ---- [tasks_walk] : zoznam procesov hosta mimo snimky ------------ */
+    /* Hned po hlavnom citani prejde zberac init_task.tasks sam cez read_pa
+       (src/tasks_walk.c) - snimka zivej VM moze mat zoznam roztrhnuty.
+       Ked je zapnute, kazdy kluc okrem enabled musi byt zadany; tw_set je
+       maska tych zadanych (bit = poradie v TW_KEYS v config.c). */
+    bool     tw_enable;
+    uint64_t tw_init_task_va;
+    uint64_t tw_init_task_pa;
+    uint64_t tw_page_offset_base_pa;   /* PA premennej page_offset_base  */
+    uint64_t tw_off_tasks, tw_off_pid, tw_off_tgid, tw_off_comm, tw_off_mm;
+    uint64_t tw_limit;                 /* najviac uzlov na pokus          */
+    uint64_t tw_max_attempts;          /* najviac pokusov na snimku       */
+    uint32_t tw_set;
 } vmic_config_t;
 
 /* ------------------------------------------------------------------ */
@@ -264,6 +278,9 @@ typedef struct {
 /* Zaznam o jednej snimke - dostane ho writer, sidecar aj kazdy hook   */
 /* ------------------------------------------------------------------ */
 
+/* Vysledok prechodu zoznamu procesov (src/tasks_walk.h). */
+struct vmic_tasks_walk;
+
 typedef struct {
     uint64_t seq;                       /* poradove cislo od startu   */
     uint64_t chain_id;                  /* delta: id retazca          */
@@ -346,6 +363,12 @@ typedef struct {
     /* getrusage(RUSAGE_THREAD) vzorkovaca pocas cyklu */
     uint64_t ru_majflt, ru_minflt, ru_nvcsw, ru_nivcsw;
     double   ru_cpu_ms;
+    /* Prechod init_task.tasks hned po citani ([tasks_walk]), alebo NULL
+       ked je vypnuty. Plati to iste ako pri `features`: ukazuje do zberaca
+       a pri writeri 'delta' do kopie v deskriptore fronty. tasks_walk_ms
+       je cas vsetkych pokusov; v capture_ms nie je. */
+    const struct vmic_tasks_walk *tasks_walk;
+    double   tasks_walk_ms;
 } vmic_snapshot_t;
 
 /* ------------------------------------------------------------------ */
@@ -602,6 +625,7 @@ typedef struct {
     /* zapis mimo cyklu (writer 'delta', src/output.c) */
     void                 *output;
     uint8_t              *capture_buf;   /* chunk_size B, alokovany raz */
+    void                 *tasks_walk;    /* vmic_tw_walker_t, NULL = vypnute */
 } vmic_collector_t;
 
 int  vmic_collector_init(vmic_collector_t *c, const vmic_config_t *cfg,

@@ -488,6 +488,39 @@ class Lab:
         return {"host_before_unix": before, "host_after_unix": after, "guest_unix": guest_ns / 1e9,
                 "offset_s": guest_ns / 1e9 - (before + after) / 2, "uncertainty_s": (after - before) / 2}
 
+    ANCHOR_SYMBOLS = ("_text", "init_task", "page_offset_base")
+
+    def anchor(self):
+        """ANCHOR_RULE (the lead's answer to Q141, package F): where the running guest kernel lies in this boot, read as
+        root through the guest agent: the VA of _text, init_task and page_offset_base from /proc/kallsyms, the
+        physical start of the kernel image ('Kernel code' of /proc/iomem) and the boot id. KASLR places the kernel
+        anew at every boot, so the profile's kallsyms (another boot) cannot give it; the collector's walk of
+        init_task.tasks (vmicollect tasks_walk) needs the physical addresses of this boot. A symbol missing or twice,
+        no 'Kernel code' line or a zero address (kptr_restrict) is an error, never a guess."""
+        wanted = "|".join(self.ANCHOR_SYMBOLS)
+        out = self.guest(f"cat /proc/sys/kernel/random/boot_id; grep -E ' ({wanted})$' /proc/kallsyms; "
+                         "grep -F 'Kernel code' /proc/iomem")
+        lines = [line.strip() for line in out.splitlines() if line.strip()]
+        if not lines:
+            raise RuntimeError("anchor: the guest gave nothing")
+        boot_id, symbols, code = lines[0], {}, []
+        for line in lines[1:]:
+            if line.endswith("Kernel code"):
+                code.append(int(line.split("-", 1)[0], 16))
+                continue
+            parts = line.split()
+            if len(parts) != 3 or parts[2] not in self.ANCHOR_SYMBOLS:
+                raise RuntimeError(f"anchor: an unexpected line of /proc/kallsyms: {line!r}")
+            if parts[2] in symbols:
+                raise RuntimeError(f"anchor: {parts[2]} twice in /proc/kallsyms")
+            symbols[parts[2]] = int(parts[0], 16)
+        missing = [name for name in self.ANCHOR_SYMBOLS if not symbols.get(name)]
+        if missing or len(code) != 1 or not code[0]:
+            raise RuntimeError(f"anchor: missing {missing or ''} {'' if len(code) == 1 and code[0] else 'Kernel code'}"
+                               " (kptr_restrict or no root?)")
+        return {"boot_id": boot_id, "kernel_code_pa": code[0],
+                **{f"{name.lstrip('_')}_va": symbols[name] for name in self.ANCHOR_SYMBOLS}}
+
     def wait(self):
         deadline = time.monotonic() + 120
         while time.monotonic() < deadline:
@@ -920,7 +953,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["up", "create", "clone", "start", "deploy", "status", "stop", "reboot",
                                             "traffic-start", "traffic-stop", "exec", "logs", "state", "levels",
-                                            "reset", "pretouch", "clock", "sync-clock", "segment", "journal",
+                                            "reset", "pretouch", "clock", "sync-clock", "anchor", "segment", "journal",
                                             "event", "daemon"])
     parser.add_argument("--domain", default="hyptcn-lab")
     parser.add_argument("--vm", help="VM name of a multi-VM protocol (own state file, traffic unit and port); "
@@ -1036,6 +1069,9 @@ def main(argv=None):
         print(json.dumps(lab.helper("pretouch"), sort_keys=True))
     if args.command == "clock":
         print(json.dumps(lab.clock()))
+    if args.command == "anchor":  # ANCHOR_RULE (package F): the kernel's place in this boot, for tasks_walk.
+        lab.owned()
+        print(json.dumps(lab.anchor(), sort_keys=True))
     if args.command == "sync-clock":
         lab.owned()
         before = lab.clock()

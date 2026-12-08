@@ -219,6 +219,21 @@ alebo KVMi). Rozhranie zberača s tým počíta: `vmic_config_t` má `pause` a `
 hneď, ako backend `pause()` poskytne. Zastavenie VM by však znamenalo priamy vplyv na
 hosťa, ktorý by sa musel zmerať.
 
+**Konzistentná vrstva zoznamu procesov (balík F, 2026-12).** V kampani
+`20261207T082923846959Z_server-normal-v5` pravidlá `prev`, `tail` a `meet` nestačili: pri záťaži `corp_high` sa
+zoznam `tasks` neuzavrel v niekoľkých riadkoch každej session a kampaň sa zastavila (ODCHYLKY, riadky 48 až 50).
+Preto zberač pod protokolom schémy 3 hneď po snímke prejde `init_task.tasks` sám, uzol po uzle cez `read_pa`
+(`vmicollect/src/tasks_walk.c`), takže celý prechod trvá zlomok času čítania snímky. Pri neuzavretom zozname
+ho zopakuje, najviac trikrát (`TASKS_WALK_RULE` v `scripts/collection.py`). Výsledok zapíše ako vrstvu
+`tasks_walk` do sidecaru snímky. **VM sa ani teraz nezastavuje.** Prechod číta tým istým pozorovacím rozhraním
+ako snímka, iba cielene a rýchlo. `guestparse` vrstvu uprednostní, keď sa uzavrela a jej `page_offset_base` sedí so
+snímkou (`LAYER_RULE` v `guestparse/view.py`). Každý uzol porovná so stránkou jeho `task_struct` v snímke.
+Proces, ktorý vznikol alebo zanikol medzi čítaním jeho stránky a dočítaním, sa započíta, ale jeho sokety a vzory
+pamäte sa zo snímky nečítajú, a riadok to zapíše (`process_layer`). Kontroly integrity ďalej porovnávajú pohľady
+tej istej snímky. Bez vrstvy alebo pri neuzavretej vrstve platia pravidlá vyššie, výsledok nie je horší ako
+predtým. Zvyšné riziko: vrstva je z iného okamihu než stránky procesov v snímke, preto počty procesov a údaje o
+procesoch nie sú z jedného okamihu. Rozdiel je vždy menovite v `process_layer.mismatch`.
+
 ---
 
 ## L2 — Čítanie nie je úplne pasívne

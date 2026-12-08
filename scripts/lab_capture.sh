@@ -25,6 +25,15 @@ MANAGED=${VMIC_MANAGED_SESSION:-0}
 [[ "$MLOCK" =~ ^(true|false)$ ]] || { echo 'VMIC_MLOCK must be true or false' >&2; exit 2; }
 [[ "$DRAIN_S" =~ ^[1-9][0-9]*$ ]] || { echo 'VMIC_DRAIN_S must be a positive integer (seconds)' >&2; exit 2; }
 [[ "$MANAGED" =~ ^[01]$ ]] || { echo 'VMIC_MANAGED_SESSION must be 0 or 1' >&2; exit 2; }
+# TASKS_WALK_RULE (scripts/collection.py, package F): the inputs of the collector's walk of init_task.tasks as
+# space-separated key=value pairs of section tasks_walk; empty = the walk is off. Every key is checked here, so
+# nothing else reaches the collector's command line.
+TASKS_WALK=()
+for pair in ${VMIC_TASKS_WALK:-}; do
+    [[ "$pair" =~ ^(enabled|init_task_va|init_task_pa|page_offset_base_pa|off_tasks|off_pid|off_tgid|off_comm|off_mm|limit|max_attempts)=(true|0x[0-9a-f]+|[0-9]+)$ ]] \
+        || { echo "VMIC_TASKS_WALK: refused pair '$pair'" >&2; exit 2; }
+    TASKS_WALK+=(-o "tasks_walk.$pair")
+done
 if [ "$(id -u)" -ne 0 ]; then
     echo "eBPF requires root: sudo $0 $CYCLES" >&2
     exit 2
@@ -71,6 +80,7 @@ vmicollect/build/vmicollect run \
     -o features.enable=true -o features.entropy=true -o features.bin_bytes=16777216 \
     -o retention.max_snapshots=0 -o retention.max_bytes=0 -o retention.max_age_s=0 \
     -o schedule.interval_s="$INTERVAL" -o schedule.max_cycles="$CYCLES" \
+    "${TASKS_WALK[@]}" \
     > "$OUT/collect.log" 2>&1 &
 COLLECT_PID=$!
 RC=0

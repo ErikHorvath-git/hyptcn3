@@ -25,6 +25,7 @@
 #define _GNU_SOURCE
 #include "vmic.h"
 #include "log.h"
+#include "tasks_walk.h"
 #include "util.h"
 
 #include <ctype.h>
@@ -122,6 +123,27 @@ F("hooks",    "strict",           T_BOOL,      hooks_strict,     NULL, "chyba v 
 F("log",      "level",            T_LOGLEVEL,  log_level,        NULL, "DEBUG|INFO|WARN|ERROR|NONE"),
 F("log",      "file",             T_STR,       log_file,         NULL, "prazdne = stderr"),
 F("log",      "json",             T_BOOL,      log_json,         NULL, "jeden JSON riadok na zaznam"),
+
+F("tasks_walk","enabled",          T_BOOL,      tw_enable,        NULL, "po citani prejst init_task.tasks cez read_pa (vrstva tasks_walk v sidecari)"),
+F("tasks_walk","init_task_va",     T_U64,       tw_init_task_va,  NULL, "VA init_task v hostovi"),
+F("tasks_walk","init_task_pa",     T_U64,       tw_init_task_pa,  NULL, "fyzicka adresa init_task (obraz jadra, nie priame mapovanie)"),
+F("tasks_walk","page_offset_base_pa", T_U64,    tw_page_offset_base_pa, NULL, "fyzicka adresa premennej page_offset_base (cita sa v kazdom pokuse)"),
+F("tasks_walk","off_tasks",        T_U64,       tw_off_tasks,     NULL, "offset task_struct.tasks"),
+F("tasks_walk","off_pid",          T_U64,       tw_off_pid,       NULL, "offset task_struct.pid"),
+F("tasks_walk","off_tgid",         T_U64,       tw_off_tgid,      NULL, "offset task_struct.tgid"),
+F("tasks_walk","off_comm",         T_U64,       tw_off_comm,      NULL, "offset task_struct.comm"),
+F("tasks_walk","off_mm",           T_U64,       tw_off_mm,        NULL, "offset task_struct.mm"),
+F("tasks_walk","limit",            T_U64,       tw_limit,         NULL, "najviac uzlov na jeden pokus"),
+F("tasks_walk","max_attempts",     T_U64,       tw_max_attempts,  NULL, "najviac pokusov na snimku (1-16)"),
+};
+
+/* Kluce [tasks_walk], ktore musia byt pri enabled = true zadane explicitne
+   (poradie = bit v cfg->tw_set). Vychodzia nula by tu nebola "rozumna
+   hodnota", ale tichy prechod po nespravnych adresach. */
+static const char *const TW_KEYS[] = {
+    "init_task_va", "init_task_pa", "page_offset_base_pa",
+    "off_tasks", "off_pid", "off_tgid", "off_comm", "off_mm",
+    "limit", "max_attempts", NULL
 };
 
 #define FIELD_COUNT (sizeof(FIELDS) / sizeof(FIELDS[0]))
@@ -360,6 +382,10 @@ static int apply_field(vmic_config_t *cfg, const field_t *f, const char *value)
        s writerom by potom padalo pri kazdom beznom spusteni. */
     if (strcmp(f->section, "features") == 0 && strcmp(f->key, "enable") == 0)
         cfg->feat_enable_explicit = true;
+    if (strcmp(f->section, "tasks_walk") == 0) {
+        int bit = choice_index(TW_KEYS, f->key);
+        if (bit >= 0) cfg->tw_set |= 1u << bit;
+    }
 
     void *slot = (char *)cfg + f->offset;
 
@@ -714,6 +740,37 @@ int vmic_config_validate(vmic_config_t *cfg, bool need_target)
         strcmp(cfg->writer, "delta") == 0) {
         LOGW("output.post_compress sa pri writeri 'delta' ignoruje "
              "(delta uz sama o sebe zapisuje iba zmeny)");
+    }
+
+    if (cfg->tw_enable) {
+        for (int i = 0; TW_KEYS[i]; i++)
+            if (!(cfg->tw_set & (1u << i))) {
+                LOGE("tasks_walk.%s chyba: pri tasks_walk.enabled = true musi "
+                     "byt zadany explicitne (vychodzia hodnota nie je)", TW_KEYS[i]);
+                bad++;
+            }
+        if (cfg->tw_limit < 1 || cfg->tw_limit > VMIC_TW_MAX_LIMIT) {
+            LOGE("tasks_walk.limit musi byt v rozsahu 1-%u", VMIC_TW_MAX_LIMIT); bad++;
+        }
+        if (cfg->tw_max_attempts < 1 || cfg->tw_max_attempts > VMIC_TW_MAX_ATTEMPTS) {
+            LOGE("tasks_walk.max_attempts musi byt v rozsahu 1-%d", VMIC_TW_MAX_ATTEMPTS); bad++;
+        }
+        /* cely usek uzla sa cita jednym volanim do buffra pevnej velkosti */
+        const struct { const char *k; uint64_t off, len; } tw_off[] = {
+            { "off_tasks", cfg->tw_off_tasks, 8 }, { "off_pid", cfg->tw_off_pid, 4 },
+            { "off_tgid", cfg->tw_off_tgid, 4 },   { "off_comm", cfg->tw_off_comm, VMIC_TW_COMM },
+            { "off_mm", cfg->tw_off_mm, 8 },
+        };
+        for (size_t i = 0; i < sizeof(tw_off) / sizeof(tw_off[0]); i++)
+            if (tw_off[i].off > VMIC_TW_SPAN_MAX - tw_off[i].len) {
+                LOGE("tasks_walk.%s = %" PRIu64 " je mimo task_struct (najviac %u)",
+                     tw_off[i].k, tw_off[i].off, VMIC_TW_SPAN_MAX - (unsigned)tw_off[i].len);
+                bad++;
+            }
+        if ((cfg->tw_set & 1u) && (cfg->tw_init_task_va >> 47) != 0x1ffffu) {
+            LOGE("tasks_walk.init_task_va 0x%" PRIx64 " nie je VA jadra", cfg->tw_init_task_va);
+            bad++;
+        }
     }
 
     merge_regions(cfg);

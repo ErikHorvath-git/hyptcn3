@@ -361,7 +361,7 @@ class GuestView:
 
     # ----------------------------------------------------------- procesy
 
-    def processes(self, limit=8192):
+    def processes(self, limit=8192, layer=None):
         """
         Prejde zoznam init_task.tasks. Kazdy uzol ukazuje na pole `tasks`
         dalsieho task_struct, takze zaciatok struktury je uzol minus offset.
@@ -483,7 +483,76 @@ class GuestView:
         tasks = [pr["task_va"] for pr in res["processes"]]
         res["backward"] = {"closed": stop_spat is None,
                            "agrees": stop_spat is None and [pr["task_va"] for pr in spat] == tasks[::-1]}
+        if layer is not None:
+            return self._z_vrstvy(layer, res, m)
         return res
+
+    LAYER_SCHEMA = "vmicollect/tasks-walk/1"
+
+    def _z_vrstvy(self, layer, snimka, m):
+        """
+        LAYER_RULE (balik F, odpovede veduceho ku Q141 a Q142): zoznam procesov
+        z vrstvy `tasks_walk` sidecaru snimky. Zberac ho preslo hned po snimke
+        uzol po uzle cez read_pa (vmicollect/src/tasks_walk.c), takze cele
+        citanie trva milisekundy, nie stovky ms ako stranky v zivej snimke.
+
+        Vrstva plati iba ked je 'consistent' (prechod sa vratil do init_task)
+        a jej page_offset_base je ten, ktory tento pohlad nasiel v snimke; inak
+        ostava vysledok pravidiel nad snimkou a 'layer' povie preco. Kazdy uzol
+        sa porovna so strankou svojho task_struct v snimke (pid, tgid, comm):
+        nezhoda znamena proces, ktory vznikol alebo zanikol medzi citanim jeho
+        stranky a dociatanim. Zapocita sa (zoznam je z vrstvy), ale ma
+        'in_snapshot' False, takze sokety a vzory pamate ho zo snimky necitaju.
+
+        Vysledok pravidiel nad snimkou sa zapise do 'layer' ('snapshot_walk',
+        'snapshot_truncated', 'snapshot_count'): to je dokaz, kolko riadkov by
+        bez vrstvy bolo neplatnych alebo uzavretych pravidlom.
+        """
+        problem = self._vrstva_problem(layer)
+        if problem is not None:
+            return dict(snimka, layer={"used": False, "reason": problem})
+        procs, nezhody = [], []
+        for va_hex, pid, tgid, comm, kthread in layer["nodes"]:
+            task_va = int(va_hex, 16)
+            tpa = self.to_pa(task_va)
+            v_snimke = (tpa is not None and self.i32(tpa + m["pid"]) == pid
+                        and self.i32(tpa + m["tgid"]) == tgid and self.cstr(tpa + m["comm"], 16) == comm)
+            if not v_snimke:
+                nezhody.append({"pid": pid, "comm": comm, "task_va": va_hex})
+            procs.append({"pid": pid, "tgid": tgid, "comm": comm, "kernel_thread": bool(kthread),
+                          "task_va": task_va, "in_snapshot": v_snimke})
+        res = self._result("processes", procs, False, None)
+        # Kontroly integrity porovnavaju pohlady tej istej snimky (checks.process_cross_view), preto dostanu
+        # vysledok pravidiel nad snimkou, nie vrstvu z ineho okamihu ('snapshot', nezapisuje sa).
+        res.update(walk="layer", backward=snimka["backward"], snapshot=snimka,
+                   layer={"used": True, "attempts": len(layer["attempts"]), "mismatch": len(nezhody),
+                          "mismatched": nezhody[:16], "snapshot_walk": snimka.get("walk"),
+                          "snapshot_truncated": snimka["truncated"], "snapshot_count": snimka["count"]})
+        return res
+
+    def _vrstva_problem(self, layer):
+        """Preco vrstvu `tasks_walk` nepouzit (LAYER_RULE), alebo None."""
+        if type(layer) is not dict or layer.get("schema") != self.LAYER_SCHEMA:
+            return "vrstva nema schemu %s" % self.LAYER_SCHEMA
+        if layer.get("consistent") is not True:
+            stops = [a.get("stop") for a in layer.get("attempts") or [] if type(a) is dict]
+            return "dociatanie sa neuzavrelo (%s)" % "; ".join(str(s) for s in stops)
+        nodes, attempts = layer.get("nodes"), layer.get("attempts")
+        if type(nodes) is not list or not nodes or type(attempts) is not list or not attempts:
+            return "vrstva nema uzly alebo pokusy"
+        if any(type(n) is not list or len(n) != 5 or type(n[0]) is not str or type(n[1]) is not int
+               or type(n[2]) is not int or type(n[3]) is not str or type(n[4]) is not bool for n in nodes):
+            return "uzol vrstvy nema tvar [task_va, pid, tgid, comm, kernel_thread]"
+        pob = layer.get("page_offset_base")
+        if self.page_offset_base is None:
+            return "snimka nema page_offset_base, vrstvu sa neda overit"
+        try:
+            pob_value = int(pob, 16) if type(pob) is str else None
+        except ValueError:
+            pob_value = None
+        if pob_value != self.page_offset_base:
+            return "page_offset_base vrstvy %s nie je ten zo snimky 0x%x" % (pob, self.page_offset_base)
+        return None
 
     def _walk_rules(self, out, stop, vysvetlene, spat, stop_spat, init_pa, init_va, m, limit):
         """

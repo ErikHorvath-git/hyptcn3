@@ -12,6 +12,7 @@
 
 #define _GNU_SOURCE
 #include "vmic.h"
+#include "tasks_walk.h"
 #include "util.h"
 #include "log.h"
 
@@ -38,6 +39,56 @@ static void json_str(FILE *f, const char *s)
         }
     }
     fputc('"', f);
+}
+
+/* comm procesu su bajty, nie UTF-8 (prctl PR_SET_NAME prijme hocico).
+   Mimo tlacitelneho ASCII ide kazdy bajt ako \u00XX, takze JSON je vzdy
+   platny a povodne bajty sa daju vratit cez latin-1. */
+static void json_comm(FILE *f, const char *s)
+{
+    fputc('"', f);
+    for (; *s; s++) {
+        unsigned char c = (unsigned char)*s;
+        if (c == '"' || c == '\\')     fprintf(f, "\\%c", c);
+        else if (c < 0x20 || c > 0x7e) fprintf(f, "\\u%04x", c);
+        else                           fputc(c, f);
+    }
+    fputc('"', f);
+}
+
+/* Vrstva "tasks_walk": prechod init_task.tasks hned po citani (tasks_walk.c).
+   task_va je retazec, lebo 64-bitova VA sa do cisla JSON (double) nezmesti. */
+static void tasks_walk_emit(FILE *f, const vmic_tasks_walk_t *tw)
+{
+    fprintf(f, ",\n  \"tasks_walk\": {\n");
+    fprintf(f, "    \"schema\": \"vmicollect/tasks-walk/1\",\n");
+    fprintf(f, "    \"consistent\": %s,\n", tw->consistent ? "true" : "false");
+    if (tw->skipped[0]) {
+        fprintf(f, "    \"skipped\": "); json_str(f, tw->skipped); fprintf(f, ",\n");
+    }
+    if (tw->has_pob)
+        fprintf(f, "    \"page_offset_base\": \"0x%" PRIx64 "\",\n", tw->page_offset_base);
+    else
+        fprintf(f, "    \"page_offset_base\": null,\n");
+    fprintf(f, "    \"attempts\": [");
+    for (size_t i = 0; i < tw->attempt_count; i++) {
+        const vmic_tw_attempt_t *a = &tw->attempts[i];
+        fprintf(f, "%s{\"duration_us\": %" PRIu64 ", \"reads\": %" PRIu64
+                   ", \"nodes\": %" PRIu64 ", \"stop\": ",
+                i ? ", " : "", a->duration_us, a->reads, a->nodes);
+        if (a->stop[0]) json_str(f, a->stop); else fputs("null", f);
+        fputc('}', f);
+    }
+    fprintf(f, "],\n");
+    fprintf(f, "    \"nodes\": [");
+    for (size_t i = 0; i < tw->node_count; i++) {
+        const vmic_tw_node_t *n = &tw->nodes[i];
+        fprintf(f, "%s\n      [\"0x%" PRIx64 "\", %d, %d, ", i ? "," : "",
+                n->task_va, (int)n->pid, (int)n->tgid);
+        json_comm(f, n->comm);
+        fprintf(f, ", %s]", n->kernel_thread ? "true" : "false");
+    }
+    fprintf(f, "%s]\n  }", tw->node_count ? "\n    " : "");
 }
 
 static int meta_path(const vmic_snapshot_t *s, char *path, size_t n)
@@ -144,6 +195,9 @@ static void meta_emit(FILE *f, const vmic_snapshot_t *s, const char *hex)
        v vmic.h pri vmic_snapshot_t.async_write. */
     fprintf(f, "    \"capture_ms\": %.3f,\n", s->capture_ms);
     fprintf(f, "    \"backend_read_ms\": %.3f,\n", s->backend_read_ms);
+    /* prechod zoznamu procesov je samostatny cas, v capture_ms nie je */
+    if (s->tasks_walk)
+        fprintf(f, "    \"tasks_walk_ms\": %.3f,\n", s->tasks_walk_ms);
     fprintf(f, "    \"begin_ms\": %.3f,\n", s->begin_ms);
     fprintf(f, "    \"queue_wait_ms\": %.3f,\n", s->queue_wait_ms);
     fprintf(f, "    \"rusage\": {\"majflt\": %" PRIu64 ", \"minflt\": %" PRIu64
@@ -253,6 +307,10 @@ static void meta_emit(FILE *f, const vmic_snapshot_t *s, const char *hex)
         }
         fprintf(f, "    ]\n  }");
     }
+    /* Iba pri zapnutom [tasks_walk] - inak je sidecar bajt po bajte taky
+       ako pred jeho zavedenim. */
+    if (s->tasks_walk)
+        tasks_walk_emit(f, s->tasks_walk);
     fprintf(f, "\n}\n");
 }
 
