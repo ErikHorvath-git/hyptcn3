@@ -1,0 +1,82 @@
+# commit f37f2ce71ff2eca48a1743c65bba273fbbb34439
+# date 2026-12-09T07:23:31Z
+# host debian
+# git status --porcelain (only this evidence directory, when clean):
+#   ?? data/results/g0_20261209T044506Z/
+# command nice -n 19 make -C vmicollect test
+make: Entering directory '/home/eh/projects/hyptcn3/vmicollect'
+cc -O2 -g  -std=c11 -Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wno-format-truncation -MMD -MP -Iinclude -Isrc -Ibpf -DVMIC_HAVE_EBPF   -pthread -o build/hole_test tests/hole_test.c build/backend.o build/backend_ebpf.o build/backend_file.o build/collector.o build/config.o build/hooks.o build/log.o build/meta.o build/output.o build/perbin.o build/retention.o build/sched.o build/sha256.o build/tasks_walk.o build/util.o build/writer.o build/writer_delta.o build/writer_raw.o build/vmic_kvm.bpf.embed.o  -lbpf  -lz  -ldl -lm -pthread
+build/hole_test
+chunks=2 read_errors=1 filled_zero=131072 bytes_read=1966080
+OK: pamat za dierou sa zachovala, obraz je zhodny s referenciou
+cc -O2 -g  -std=c11 -Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wno-format-truncation -MMD -MP -Iinclude -Isrc -Ibpf -DVMIC_HAVE_EBPF   -pthread -o build/perbin_test tests/perbin_test.c build/backend.o build/backend_ebpf.o build/backend_file.o build/collector.o build/config.o build/hooks.o build/log.o build/meta.o build/output.o build/perbin.o build/retention.o build/sched.o build/sha256.o build/tasks_walk.o build/util.o build/writer.o build/writer_delta.o build/writer_raw.o build/vmic_kvm.bpf.embed.o  -lbpf  -lz  -ldl -lm -pthread
+build/perbin_test build/perbintest
+cyklus 0: stranky 384/640, binov 3, priznaky 0.856 ms
+cyklus 1: stranky 2/640, binov 3, priznaky 0.322 ms
+cyklus 0: stranky 384/640, binov 3, priznaky 0.865 ms
+cyklus 1: stranky 2/640, binov 3, priznaky 0.313 ms
+OK: 3 binov, invariant sedi, entropia 0/8 -> priemer 4, dva behy zhodne
+cc -O2 -g  -std=c11 -Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wno-format-truncation -MMD -MP -Iinclude -Isrc -Ibpf -DVMIC_HAVE_EBPF   -pthread -o build/retention_test tests/retention_test.c build/backend.o build/backend_ebpf.o build/backend_file.o build/collector.o build/config.o build/hooks.o build/log.o build/meta.o build/output.o build/perbin.o build/retention.o build/sched.o build/sha256.o build/tasks_walk.o build/util.o build/writer.o build/writer_delta.o build/writer_raw.o build/vmic_kvm.bpf.embed.o  -lbpf  -lz  -ldl -lm -pthread
+build/retention_test
+hold podla chain_id (delta zber)
+  OK   bez HOLD sa zmazal najstarsi retazec, najnovsi ostal
+  OK   HOLD s chain_id 100 drzi cely retazec 100
+  OK   HOLD s chain_id 200 drzi 200, retazec 100 sa zmazal
+  OK   bez HOLD ostal chraneny najnovsi retazec
+hold podla mena suboru drzi cely retazec
+  OK   HOLD s menom jednej delty drzi cely retazec 100
+  OK   HOLD presunuty na 200: retazec 100 sa zmazal
+hold podla mena pri raw zbere
+  OK   bez HOLD sa zmazal starsi raw subor
+  OK   HOLD s menom a.raw drzi raw subor pred retenciou
+  OK   po zruseni HOLD sa a.raw zmaze
+HOLD: komentare a prazdne riadky
+  OK   HOLD s komentarom a bielymi znakmi drzi retazec 100
+retention_test: VSETKO PRESLO (adresar: /tmp/vmic-retention-85OAQk)
+cc -O2 -g  -std=c11 -Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wno-format-truncation -MMD -MP -Iinclude -Isrc -Ibpf -DVMIC_HAVE_EBPF   -pthread -o build/alarm_test tests/alarm_test.c build/backend.o build/backend_ebpf.o build/backend_file.o build/collector.o build/config.o build/hooks.o build/log.o build/meta.o build/output.o build/perbin.o build/retention.o build/sched.o build/sha256.o build/tasks_walk.o build/util.o build/writer.o build/writer_delta.o build/writer_raw.o build/vmic_kvm.bpf.embed.o  -lbpf  -lz  -ldl -lm -pthread
+build/alarm_test build/alarm_hook.so build/react_hook.so
+2026-12-09T07:23:32.160Z WARN  alarm: zdroj=example:pages_changed seq=3 score=5 retazec=777
+  OK   detektor sa nacital (alarm_hook.so)
+  OK   vmic_hooks_fire nad snimkou nad prahom -> OK
+  OK   alarm.json ma seq alarmu
+  OK   alarm.json ma chain_id
+  OK   alarm.json ma skore
+  OK   alarm.json ma zdroj
+  OK   alarm.json ma cas
+  OK   alarm.json ma pole top_bins
+  OK   alarms.jsonl ma prave jeden riadok
+  OK   marker HOLD obsahuje chain_id alarmu (flight recorder)
+  OK   detektor prijal alarm cez vmic_hook_alarm (1 riadok)
+  OK   react_hook dostal alarm a zapisal akciu
+  OK   react_hook odmeral latenciu alarm->reakcia
+  OK   snimka pod prahom nevyhlasi dalsi alarm
+alarm_test: VSETKO PRESLO (adresar: /tmp/vmic-alarm-Nwmwap)
+cc -O2 -g  -std=c11 -Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wno-format-truncation -MMD -MP -Iinclude -Isrc -Ibpf -DVMIC_HAVE_EBPF   -pthread -o build/tasks_walk_test tests/tasks_walk_test.c build/backend.o build/backend_ebpf.o build/backend_file.o build/collector.o build/config.o build/hooks.o build/log.o build/meta.o build/output.o build/perbin.o build/retention.o build/sched.o build/sha256.o build/tasks_walk.o build/util.o build/writer.o build/writer_delta.o build/writer_raw.o build/vmic_kvm.bpf.embed.o  -lbpf  -lz  -ldl -lm -pthread
+build/tasks_walk_test build/twtest
+tasks_walk_test: OK (uzavrety, opraveny, odpojeny, vzdy zle, zastavenia, bulk, config, sidecar, e2e delta/raw)
+build/vmicollect selftest build/selftest
+2026-12-09T07:23:32.970Z INFO  selftest: pracovny adresar build/selftest
+2026-12-09T07:23:32.978Z INFO  selftest: vytvoreny obraz build/selftest/memory.img (16 MiB, druha polovica nulova)
+2026-12-09T07:23:32.978Z INFO  file: 'build/selftest/memory.img' otvoreny, 16777216 B
+2026-12-09T07:23:32.978Z INFO  VM 'selftest' [file]: RAM 16.00 MiB, max_paddr 0x1000000, vCPU 0, strankovanie n/a
+2026-12-09T07:23:32.978Z INFO  zbierane oblasti: 1, spolu 16.00 MiB
+2026-12-09T07:23:32.979Z INFO  zapis snimok mimo cyklu: fronta 529.00 MiB
+2026-12-09T07:23:32.990Z INFO  #0 PLNA   8.02 MiB/16.00 MiB  stranky 2048/4096 (50.00 %)  pauza 0.0 ms  citanie 10.6 ms  spolu 10.7 ms
+2026-12-09T07:23:32.995Z INFO  #1 delta  12.09 KiB/16.00 MiB  stranky 3/4096 (0.07 %)  pauza 0.0 ms  citanie 5.0 ms  spolu 5.0 ms
+2026-12-09T07:23:33.000Z INFO  #2 delta  12.09 KiB/16.00 MiB  stranky 3/4096 (0.07 %)  pauza 0.0 ms  citanie 4.9 ms  spolu 4.9 ms
+2026-12-09T07:23:33.004Z INFO  #3 delta  12.09 KiB/16.00 MiB  stranky 3/4096 (0.07 %)  pauza 0.0 ms  citanie 4.9 ms  spolu 4.9 ms
+2026-12-09T07:23:33.395Z INFO  restore: vyberam najnovsi retazec 1796801012979
+2026-12-09T07:23:33.408Z INFO  restore: build/selftest/snapshots/selftest_000000_20261209T072332979Z.vmicd  seq=0  PLNA   2048 stranok
+2026-12-09T07:23:33.408Z INFO  restore: build/selftest/snapshots/selftest_000001_20261209T072332990Z.vmicd  seq=1  delta  3 stranok
+2026-12-09T07:23:33.408Z INFO  restore: build/selftest/snapshots/selftest_000002_20261209T072332995Z.vmicd  seq=2  delta  3 stranok
+2026-12-09T07:23:33.408Z INFO  restore: build/selftest/snapshots/selftest_000003_20261209T072333000Z.vmicd  seq=3  delta  3 stranok
+2026-12-09T07:23:33.424Z INFO  restore: hotovo -> build/selftest/restored.raw (16.00 MiB, 2057 zapisanych stranok)
+2026-12-09T07:23:33.431Z INFO  selftest: OK - obnoveny obraz je bajt po bajte zhodny
+2026-12-09T07:23:33.431Z INFO  file: 'build/selftest/memory.img' otvoreny, 16777216 B
+2026-12-09T07:23:33.431Z INFO  VM 'selftest' [file]: RAM 16.00 MiB, max_paddr 0x1000000, vCPU 0, strankovanie n/a
+2026-12-09T07:23:33.431Z INFO  zbierane oblasti: 1, spolu 16.00 MiB
+2026-12-09T07:23:33.643Z INFO  #0  16.00 MiB (8.00 MiB na disku)  pauza 0.0 ms  citanie 77.2 ms  207 MiB/s  spolu 211.9 ms
+2026-12-09T07:23:33.755Z INFO  selftest: OK - raw snimka ma spravny SHA-256
+2026-12-09T07:23:33.755Z INFO  selftest: VSETKO PRESLO. Data su v build/selftest
+make: Leaving directory '/home/eh/projects/hyptcn3/vmicollect'
+exit 0

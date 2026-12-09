@@ -1,0 +1,43 @@
+{
+ "schema": "hyptcn3/g0-copy/1",
+ "commit": "f37f2ce71ff2eca48a1743c65bba273fbbb34439",
+ "date": "2026-12-09T08:26:20+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G0 record",
+ "command": "dokazy/G0/overenie.py /home/eh/hyptcn3-logs/v5/dokazy/G0/overenie12/vysledok.json /home/eh/hyptcn3-logs/v5/dokazy/G0/overenie12.json data/results/overenie_G0_20261209T082620Z.json",
+ "n": 7,
+ "source": "/home/eh/hyptcn3-logs/v5/dokazy/G0/overenie12/vysledok.json",
+ "source_sha256": "ef4258fb54ba0c67895137d5a1aa33fa5b4470be73833b034cde6d5180df6002",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "tests": "confirmed",
+   "protocol_selfcheck": "confirmed",
+   "audit_selftest": "confirmed",
+   "corpus_to_training": "confirmed",
+   "analysis_plan_bound": "confirmed",
+   "test_sealed": "confirmed",
+   "audit_probes_reproduced": "confirmed"
+  },
+  "findings": [],
+  "checked": [
+   "Finding 1 (a failed walk left a WARN that rejects the session) is met. tasks_walk.c now logs the failed walk with LOGI. I rebuilt vmicollect on f37f2ce and reran my probe (file backend, zero image, walk enabled with 3 attempts and limit 1024): rc 0 and 0 WARN lines in collect.log. The line now reads 'INFO  tasks_walk: zoznam procesov sa neuzavrel ani po 3 pokusoch (posledny: nerozumny page_offset_base 0x0)', and the sidecars still record consistent false. No other WARN remains on the walk's path; the only one is at init, for a backend without random access, which ebpf is not. The new end-to-end test test_a_failed_walk_is_no_warning_the_log_audit_would_refuse runs the real collector and passes its log through collection_logs.collector_line. It skips only when vmicollect is not built. It ran in my batch, and no skip for 'not built' appears in the evidence's pytest.log.",
+   "Finding 2 (non-ASCII comm always a mismatch) is met. _z_vrstvy encodes the layer's comm as latin-1 and compares those bytes with the snapshot page up to the first NUL. A layer comm that cannot be encoded counts as a mismatch. Each process, and each entry of mismatched, carries the comm decoded as UTF-8 with 'replace', exactly as cstr gives it. So the comm text stays what the snapshot rules gave before F. My comm_probe on f37f2ce: b'proc\\xe9' and UTF-8 'café' both give in_snapshot [True, True, True] and mismatch 0. The new tests also cover a quote and backslash comm and a comm that really differs (still a mismatch).",
+   "Finding 3 (the campaign report compared commits by equality) is met. The new scripts/post_init.py holds POST_INIT_PATHS and frozen_commit(commit, frozen, git). campaign.frozen_commit passes campaign's own module-level git, looked up at call time, so test monkeypatching still applies. campaign_report.campaign_step applies it to both the session's commit and the audit's commit, with its own git (cwd=ROOT). The import works as a module (scripts.post_init: _frozen_commit is post_init.frozen_commit) and as a script ('python scripts/campaign_report.py --help' exits 0 from the repo and from /, using the post_init fallback). The equal-commit case needs no git. scripts/post_init.py is in collection.measurement_sources (125 sources), so it is pinned with the measurement code.",
+   "Finding 4 (a rename into docs/ counted as frozen) is met. post_init now calls git diff --no-renames --name-only. My rename_probe now returns False for scripts/campaign_report.py moved to docs/, and still False after a plain delete. test_a_file_moved_into_docs_is_not_frozen and test_the_campaign_report_applies_the_same_rule pass on a real git repository.",
+   "Finding 5 (policy name kept as v1 with no deviation row) is met as a recorded deviation. Row 51 of docs/ODCHYLKY_V5.sk.md records that behavioral-inputs-v1 and the protocol are kept against F1.3 and Q141 (v2), that the walk is on for every schema-3 protocol (ATTEMPTS 3, LIMIT 1024), and that LAYER_RULE checks only page_offset_base and each node's own page, contrary to the Q142 note. It names the reasons and the executor's authority. The lead has not yet confirmed it.",
+   "Finding 6 (evidence and test gaps) is met. (a) kriteria12.json now names vmicollect_make_test.log under tests. (b) The three wrapped copies in g0_20261209T044506Z/b10_pred_po now say 'dokazy/G0/g0_dokazy12.sh: a copy of ...'. (c) New tests cover tasks_walk_for_session, which refuses an anchor of another boot and is now used by capture_session, and lab_capture.sh itself run as non-root (7 cases). (d) collector_memory(walk=True) adds TASKS_WALK_JOBS_MAX 1024 x TASKS_WALK_LIMIT 1024 x 40 B = 40 MiB to the 64 MiB allowance. capture_session passes walk for schema 3. 104 MiB covers the C overhead I measured (62.5 MiB for a 2 GiB guest, 74.5 MiB for 4 GiB), and sizeof(vmic_tw_node_t) is 40 B. The other callers keep the default False.",
+   "Line registers: in the diff 7e635ad..f37f2ce of scripts/tests/audit_probes.py and scripts/host_periods.json, the removed and added lines are identical once file:line is masked. Only line numbers moved; the class phrases are unchanged. test_audit_probes and test_host_periods pass.",
+   "make -C vmicollect and make -C vmicollect test in my clone at f37f2ce: rc 0. tasks_walk_test OK, and the retention test, alarm test and selftest all pass.",
+   "Tests I ran (nice -n 19, --basetemp /home/eh/hyptcn3-pytest/g0v12/praca/pt, removed afterwards): guestparse/tests; features test_layer_features and test_snapshot; scripts/tests test_tasks_walk_inputs, test_post_init, test_host_periods, test_audit_probes, test_audit_selftest, test_gates, test_collection, test_run_session_v5, test_run_session_b9, test_collector_majflt, test_campaign_report, test_campaign_report_majflt, test_campaign_report_controls, test_campaign_endings, test_early_stop_count, test_multivm, test_continuation, test_pilot_gate and test_event_index; skuska test_kontroly, test_cas, test_parita, test_poruchy, test_pozemna_pravda and test_g2; tcn test_suchy_beh. Result: 1751 passed, 35 skipped, 1 failed. The one failure is skuska/tests/test_parita.py::test_the_bundle_command_refuses_by_name_before_anything_is_made, line 364 ('lies on a tmpfs' not raised). That test assumes pytest's tmp_path sits on the /tmp tmpfs, and the brief's --basetemp puts it on ext4 (df: praca ext4, /tmp tmpfs). The file and skuska/parita.py were last changed in 6310c03, before bd15496. The same test passed in the evidence suite, which runs under /tmp. This is environmental, not a fault of F.",
+   "New evidence g0_20261209T044506Z: its g0_dokazy.sh is identical to dokazy/G0/g0_dokazy12.sh. All 16 logs name commit f37f2ce with only '?? data/results/g0_20261209T044506Z/' in git status, and all 16 exit codes are 0. pytest 7063 passed, 41 skipped. check_claims clean over 304 files. vmicollect_make_test: tasks_walk_test OK. audit_selftest_require names the record of 09c1348 with measurement 53e2384f, protocol a8bb7cfe, n 248, passed.",
+   "Bindings and the record: my clone is at f37f2ce and clean, measurement_sha256 is 53e2384f... and measurement_dirty is []. measurement_sha256_at gives b7a92911 for 7e635ad and 53e2384f for 09c1348, 3c88bfd and f37f2ce, so only 09c1348 changes the measurement code. stage_sha256 at G0 is unchanged (fc50f389...). In my clone, require_selftest accepts data/results/audit_selftest_20261209T032828Z.json (commit 09c1348, measurement 53e2384f, clean code 0), and that file is byte-identical to the main repository's. gates.write_record into a scratch directory with kriteria12.json and a stand-in verification gives problems [], commit f37f2ce, protocol fc50f389... and measurement 53e2384f.... Every named evidence path exists. check_claims.sh --json-hlavicky reports the JSON headers in data/results in order.",
+   "Protocol self-check at G0 in my clone (on 7e635ad; F's later commits do not touch config/): both modes passed with 15/15 checks."
+  ],
+  "unverified": [
+   "scripts/tests/test_campaign.py, test_campaign_v5.py and test_campaign_b26.py on f37f2ce. The brief allows them at most once, and I ran them on 7e635ad (204 passed). The f37f2ce change to campaign.py only delegates frozen_commit to post_init with the same git, and the evidence suite on f37f2ce covers these files (7063 passed).",
+   "The walk's live behaviour on the eBPF backend, and capture_session end to end with a real anchor (no VM, as the brief requires).",
+   "Whether the lead accepts deviation row 51 (policy name kept as v1)."
+  ]
+ }
+}
