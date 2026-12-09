@@ -239,8 +239,12 @@ const vmic_tasks_walk_t *vmic_tw_run(vmic_tw_walker_t *w, vmic_backend_t *b,
     }
     r->total_ms = (vmic_now_mono() - t0) * 1000.0;
 
+    /* INFO, nie WARN: audit logov (scripts/collection_logs.py) zamieta session
+       za kazde WARN mimo audit.warnings_allowed, a neuzavrete dociatanie nie je
+       chyba zberu - riadok ide na pravidla nad snimkou a sidecar ho zapise
+       cely (tasks_walk.consistent, attempts[].stop). */
     if (!r->consistent && r->attempt_count)
-        LOGW("tasks_walk: zoznam procesov sa neuzavrel ani po %zu pokusoch "
+        LOGI("tasks_walk: zoznam procesov sa neuzavrel ani po %zu pokusoch "
              "(posledny: %s)", r->attempt_count,
              r->attempts[r->attempt_count - 1].stop);
     else if (r->attempt_count > 1)

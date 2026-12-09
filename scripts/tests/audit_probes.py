@@ -175,7 +175,7 @@ ROWS = (
         "sidecar)",
         (CASE + "[lateness]",),
         (("B3", "0b3c276"),), "c39accb", "refusal",
-        (("cycle start later than the audit bound", "scripts/collection.py:1990"),),
+        (("cycle start later than the audit bound", "scripts/collection.py:2005"),),
         ()),
     Row(2, (("capture", "R7"), ("lab", "LAB-04")),
         "an event that did not run or had no effect was accepted (the auditor's probe: an unexecuted event accepted "
@@ -222,12 +222,12 @@ ROWS = (
          "scripts/tests/test_collector_majflt.py::test_a_bound_refuses_one_cycle_above_it_and_accepts_a_cycle_at_it"
          "[zero]"),
         (("B3", "0b3c276"), ("B5a", "2a95852"), (LATER, "a446043", "Q29")), "c39accb", "refusal",
-        (("QEMU swap was not disabled before start: memory.swap.max is ", "scripts/collection.py:1230"),
-         ("QEMU memory was swapped before start: qemu_swap_kb is ", "scripts/collection.py:1234"),
-         ("QEMU swap was not disabled before start", "scripts/collection.py:1924"),
-         ("QEMU memory was swapped before start", "scripts/collection.py:1928"),
+        (("QEMU swap was not disabled before start: memory.swap.max is ", "scripts/collection.py:1247"),
+         ("QEMU memory was swapped before start: qemu_swap_kb is ", "scripts/collection.py:1251"),
+         ("QEMU swap was not disabled before start", "scripts/collection.py:1939"),
+         ("QEMU memory was swapped before start", "scripts/collection.py:1943"),
          ("qemu_swap", "scripts/collection_logs.py:905"),
-         ("collector major faults per cycle above the audit bound", "scripts/collection.py:2018")),
+         ("collector major faults per cycle above the audit bound", "scripts/collection.py:2033")),
         ("audit.collector_majflt_max is null in config/collection-v5.json until G2 (proposal 10.9, the lead's answer "
          "to Q29; the fix of B10, agent Q), so under the G0 file the probe of 500 collector major faults per cycle is "
          "still accepted: the audit records and prints the counts (values.collector_majflt) and they are never a "
@@ -327,8 +327,8 @@ ROWS = (
          "[gate_085]"),
         (("B2", "7a459eb"), ("B4", "9e7e43c")), "432dd2e", "refusal",
         (("incomplete model inputs under ", "features/acceptance.py:245"),
-         ("pilot is not accepted for this protocol: ", "scripts/campaign.py:804"),
-         ("invalid_rows.max is unreachable under the score coverage gate", "scripts/collection.py:247"),
+         ("pilot is not accepted for this protocol: ", "scripts/campaign.py:793"),
+         ("invalid_rows.max is unreachable under the score coverage gate", "scripts/collection.py:257"),
          ("score coverage gate outside the interval bound to invalid_rows.max", "scripts/protocol_v5.py:1880")),
         ()),
     Row(15, (("process", "R9"),),
@@ -340,9 +340,9 @@ ROWS = (
          "[measurement]"),
         (("B9b", "f700204"),), "bae0ee8", "refusal",
         (("the record of the complete ending of campaign {name} is missing (its last ending: {last}): ",
-          "scripts/campaign.py:3056"),
+          "scripts/campaign.py:3045"),
          ("campaign {name} is invalid: an invalid campaign has no corpus (scripts/campaign.py ",
-          "scripts/campaign.py:3050")),
+          "scripts/campaign.py:3039")),
         ()),
     Row(16, (("capture", "R8"),),
         "most gates of the acceptance were proven by no test (the verifier's probe: the untested gate of the timestamp "
@@ -360,7 +360,7 @@ ROWS = (
         "capture R11)",
         (CASE + "[missing_key:frame3.json:capture.queue_wait_ms]",),
         (("B3", "0b3c276"),), "c39accb", "refusal",
-        (("missing key: {name}:{path}", "scripts/collection.py:1798"),),
+        (("missing key: {name}:{path}", "scripts/collection.py:1813"),),
         ("the collector still writes no effective interval, jitter, full_every or build into its sidecars, which "
          "capture R11's control asked for; docs/NAVRH_PROTOKOL_V5_SLEDOVATELNOST.sk.md marks R11 partly done "
          "(a change of the collector binary)",)),
@@ -372,7 +372,7 @@ ROWS = (
          "scripts/tests/test_campaign_v5.py::test_a_small_campaign_runs_from_initialize_to_finish_corpus"),
         (("B9a", "a0bfa61"),), "ac95f01", "refusal",
         (("the production check of training refused the corpus index {index} (safeguard/training.py ",
-          "scripts/campaign.py:4074"),),
+          "scripts/campaign.py:4063"),),
         ("python3 -m safeguard smoke (safeguard/demo.py) still ends ok on its diagnostic corpus; it is no gate of "
          "protocol v5. The hand-off tests of B1 (row 13) run the production check, training, every method, the "
          "replay and the evaluation without the diagnostic flag; the dry run of G1 (proposal 10.2) is where the "

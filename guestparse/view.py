@@ -512,11 +512,20 @@ class GuestView:
         if problem is not None:
             return dict(snimka, layer={"used": False, "reason": problem})
         procs, nezhody = [], []
-        for va_hex, pid, tgid, comm, kthread in layer["nodes"]:
+        for va_hex, pid, tgid, layer_comm, kthread in layer["nodes"]:
             task_va = int(va_hex, 16)
             tpa = self.to_pa(task_va)
-            v_snimke = (tpa is not None and self.i32(tpa + m["pid"]) == pid
-                        and self.i32(tpa + m["tgid"]) == tgid and self.cstr(tpa + m["comm"], 16) == comm)
+            # comm sa porovnava ako bajty: zberac pise bajt nad 0x7e ako \\u00XX (meta.c json_comm), teda latin-1,
+            # a stranka v snimke su surove bajty. Text pre vysledok je dekodovany ako v cstr (utf8, replace).
+            try:
+                raw = layer_comm.encode("latin-1")
+            except UnicodeEncodeError:
+                raw = None
+            comm = raw.decode("utf8", "replace") if raw is not None else layer_comm
+            page = self.img.read(tpa + m["comm"], 16) if tpa is not None and self._ok(tpa + m["comm"], 16) else None
+            v_snimke = (tpa is not None and raw is not None and page is not None
+                        and self.i32(tpa + m["pid"]) == pid and self.i32(tpa + m["tgid"]) == tgid
+                        and page.split(b"\0")[0] == raw)
             if not v_snimke:
                 nezhody.append({"pid": pid, "comm": comm, "task_va": va_hex})
             procs.append({"pid": pid, "tgid": tgid, "comm": comm, "kernel_thread": bool(kthread),

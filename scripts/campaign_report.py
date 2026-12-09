@@ -185,7 +185,21 @@ from xml.sax.saxutils import escape
 
 import numpy as np
 
+try:  # POST_INIT_RULE, shared with scripts/campaign.py; a module without the extractor.
+    from scripts.post_init import frozen_commit as _frozen_commit
+except ImportError:  # run as a script: scripts/ is sys.path[0]
+    from post_init import frozen_commit as _frozen_commit
+
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def frozen_commit(commit, frozen):
+    """POST_INIT_RULE (scripts/post_init.py), as scripts/campaign.py check_session and audit_environment apply it:
+    the campaign's frozen commit or a descendant that changes only docs/ and data/results/ (finding of the twelfth G0
+    verification: the report compared by equality and struck every session of a campaign launched after a G4 commit)."""
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).rstrip("\n")
+    return _frozen_commit(commit, frozen, git)
 sys.path.insert(0, str(ROOT))
 from scripts import host_monitor, traffic_log  # noqa: E402  (log schemas and monitor window statistics of the audit)
 # The mode envelope: the generator's envelope and its schemas, and the check of the profiles section it applies.
@@ -1850,7 +1864,7 @@ def campaign_step(s, ctx):
                             f"{plan_row.get(key)!r}")
     if meta.get("campaign_id") != manifest.get("id"):
         problems.append("session.json campaign_id differs from the campaign")
-    if meta.get("commit") != manifest.get("commit") or meta.get("measurement_dirty") != []:
+    if not frozen_commit(meta.get("commit"), manifest.get("commit")) or meta.get("measurement_dirty") != []:
         problems.append("session.json commit differs from the campaign commit or measurement_dirty is not [] "
                         "(measurement sources changed)")
     if meta.get("protocol_sha256") != manifest.get("protocol_sha256"):
@@ -1872,7 +1886,7 @@ def campaign_step(s, ctx):
         values = doc["values"]
         if values.get("protocol_sha256") != manifest.get("protocol_sha256"):
             problems.append("audit protocol_sha256 differs from campaign.json")
-        if doc.get("commit") != manifest.get("commit") or doc.get("measurement_dirty") != []:
+        if not frozen_commit(doc.get("commit"), manifest.get("commit")) or doc.get("measurement_dirty") != []:
             problems.append("audit commit differs from the campaign commit or measurement_dirty is not []")
         if "extractor_sha256" in manifest and values.get("extractor_sha256") != manifest["extractor_sha256"]:
             problems.append("audit extractor hashes differ from the frozen campaign")

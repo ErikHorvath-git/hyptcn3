@@ -65,3 +65,24 @@ def test_a_commit_that_is_no_descendant_is_not_frozen(repo):
 def test_unknown_commits_are_not_frozen(repo, bad):
     _, frozen = repo
     assert not campaign.frozen_commit(bad, frozen)
+
+
+def test_a_file_moved_into_docs_is_not_frozen(repo):
+    """Finding of the twelfth G0 verification: git diff detects renames by default and would list only the new path;
+    with --no-renames the old path under scripts/ shows too."""
+    path, frozen = repo
+    git(path, "mv", "scripts/collection.py", "docs/collection.py")
+    git(path, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "move")
+    assert not campaign.frozen_commit(git(path, "rev-parse", "HEAD"), frozen)
+
+
+def test_the_campaign_report_applies_the_same_rule(repo, monkeypatch):
+    """Finding of the twelfth G0 verification: scripts/campaign_report.py compared the commits of a session and of
+    its audit with the frozen one by equality; it applies POST_INIT_RULE as the runner does."""
+    from scripts import campaign_report
+    path, frozen = repo
+    monkeypatch.setattr(campaign_report, "ROOT", path)
+    records = commit(path, {"data/results/gate_G4_x.json": "{}\n"}, "record of G4")
+    code = commit(path, {"scripts/collection.py": "changed\n"}, "a change")
+    assert campaign_report.frozen_commit(frozen, frozen) and campaign_report.frozen_commit(records, frozen)
+    assert not campaign_report.frozen_commit(code, frozen) and not campaign_report.frozen_commit("", frozen)

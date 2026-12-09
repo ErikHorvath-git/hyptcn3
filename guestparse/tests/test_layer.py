@@ -7,9 +7,12 @@ uzavrel a page_offset_base sedi so snimkou; kazdy uzol porovna so strankou
 svojho task_struct v snimke. Pamat aj profil su umele z test_defensive.
 """
 
+import json
 import struct
 
-from guestparse.tests.test_defensive import INIT_VA, O_PID, O_TASKS, TASK_VA, _pa, _view
+import pytest
+
+from guestparse.tests.test_defensive import INIT_VA, O_COMM, O_PID, O_TASKS, TASK_VA, _pa, _view
 
 POB = 0xFFFF888000000000
 
@@ -90,3 +93,29 @@ def test_zly_tvar_vrstvy_sa_nepouzije():
                   {**_layer(), "nodes": []}):
         res = view.processes(layer=layer)
         assert res["walk"] == "next" and res["layer"]["used"] is False, layer
+
+
+def _meta_comm(raw):
+    """The collector's encoding of comm (vmicollect/src/meta.c json_comm): a byte above 0x7e as \\u00XX."""
+    return json.loads('"' + "".join(chr(c) if 0x20 <= c <= 0x7e and c not in (0x22, 0x5c) else "\\u%04x" % c
+                                    for c in raw) + '"')
+
+
+@pytest.mark.parametrize("raw", [b"proc\xe9", "café".encode("utf8"), b"a\"b\\c"])
+def test_non_ascii_comm_agrees_with_its_page(raw):
+    """The finding of the twelfth G0 verification: a comm with bytes above 0x7e must agree with its task_struct page
+    (compared as bytes), else its sockets and memory patterns would drop out of the row."""
+    view, img = _closed()
+    img.write(_pa(TASK_VA[1]) + O_COMM, raw + b"\0" * (16 - len(raw)))
+    nodes = [["0x%x" % va, i + 1, i + 1, "proces%d" % i, False] for i, va in enumerate(TASK_VA)]
+    nodes[1][3] = _meta_comm(raw)
+    res = view.processes(layer=_layer(nodes=nodes))
+    assert [p["in_snapshot"] for p in res["processes"]] == [True, True, True] and res["layer"]["mismatch"] == 0
+    assert res["processes"][1]["comm"] == view.cstr(_pa(TASK_VA[1]) + O_COMM, 16)
+
+
+def test_a_different_comm_is_still_a_mismatch():
+    view, img = _closed()
+    img.write(_pa(TASK_VA[1]) + O_COMM, b"other\0")
+    res = view.processes(layer=_layer())
+    assert [p["in_snapshot"] for p in res["processes"]] == [True, False, True]

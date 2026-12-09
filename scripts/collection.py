@@ -118,6 +118,16 @@ def tasks_walk_inputs(anchor, profile_dir):
                             for key, value in config.items())}
 
 
+def tasks_walk_for_session(anchor, profile_dir, metadata):
+    """TASKS_WALK_RULE: tasks_walk_inputs of a session, refused when the anchor is of another boot than the session's
+    guest (metadata guest_before boot_id), since the kernel's place changes with every boot (KASLR)."""
+    walk = tasks_walk_inputs(anchor, profile_dir)
+    if walk["anchor"]["boot_id"] != metadata["guest_before"]["boot_id"]:
+        raise ValueError(f"tasks_walk: the anchor is of boot {walk['anchor']['boot_id']}, the session's guest "
+                         f"of boot {metadata['guest_before']['boot_id']}")
+    return walk
+
+
 # The log audit rejects a guest clock offset above 1 s at either end. Measured
 # drift was below 0.04 s/h (2026-10-20), so a session synchronized to 0.25 s
 # keeps that margin for its whole hour.
@@ -815,16 +825,23 @@ def qemu_guest_bytes(pid):
     return int(m[1]) << {"k": 10, "": 20, "m": 20, "g": 30}[m[2].lower()]
 
 
-def collector_memory(pid):
+TASKS_WALK_NODE_BYTES = 40  # sizeof(vmic_tw_node_t), vmicollect/src/tasks_walk.h
+TASKS_WALK_JOBS_MAX = 1024  # JOBS_MAX of vmicollect/src/output.c: every queue slot holds its walk's nodes
+
+
+def collector_memory(pid, walk=False):
     """The collector locks its queue memory (output.mlock): pool for a full snapshot of every guest
     page plus 512 MiB, descriptors, the guest RAM QEMU may still take and a 2 GiB reserve
     (vmicollect collector.c check_memory). Checked here before the measured phase as well, so a
-    shortfall ends the attempt before measurement (the campaign retries it) and not at collector start."""
+    shortfall ends the attempt before measurement (the campaign retries it) and not at collector start.
+    With the walk of TASKS_WALK_RULE (`walk`) every queue slot also holds TASKS_WALK_LIMIT nodes, counted at
+    the largest queue (finding of the twelfth G0 verification: the fixed 64 MiB fell short)."""
     guest = qemu_guest_bytes(pid)
     resident = int(re.search(r"^RssAnon:\s+(\d+) kB$", Path(f"/proc/{pid}/status").read_text(), re.M)[1]) << 10
     chunk = (1 << 20) - 8
     pool = -(-(guest // 4096) * 4104 // chunk) * (1 << 20) + (512 << 20)
-    need = pool + (64 << 20) + max(0, guest - resident) + (2 << 30)
+    nodes = TASKS_WALK_JOBS_MAX * TASKS_WALK_LIMIT * TASKS_WALK_NODE_BYTES if walk else 0
+    need = pool + (64 << 20) + nodes + max(0, guest - resident) + (2 << 30)
     meminfo = Path("/proc/meminfo").read_text()
     available = int(re.search(r"^MemAvailable:\s+(\d+) kB$", meminfo, re.M)[1]) << 10
     return {"guest_bytes": guest, "qemu_rss_anon_bytes": resident, "pool_bytes": pool,
@@ -1535,15 +1552,13 @@ def capture_session(p, out, metadata, cycles):
         step("prefault", **status["prefault"])
         walk_env = ""
         if p.get("schema") == protocol_v5.SCHEMA:  # TASKS_WALK_RULE (package F): before any measured load.
-            walk = tasks_walk_inputs(lab_json(p, "anchor", timeout=60), out / "profile")
-            if walk["anchor"]["boot_id"] != metadata["guest_before"]["boot_id"]:
-                raise ValueError(f"tasks_walk: the anchor is of boot {walk['anchor']['boot_id']}, the session's guest "
-                                 f"of boot {metadata['guest_before']['boot_id']}")
+            walk = tasks_walk_for_session(lab_json(p, "anchor", timeout=60), out / "profile", metadata)
             write_json(out / "tasks_walk.json", walk)
             walk_env = walk["env"]
             step("tasks-walk-inputs", inputs=walk_env)
         if COLLECTOR_MLOCK:
-            status["collector_memory"] = collector_memory(metadata["host_context"]["qemu"]["pid"])
+            status["collector_memory"] = collector_memory(metadata["host_context"]["qemu"]["pid"],
+                                                          walk=p.get("schema") == protocol_v5.SCHEMA)
             if not status["collector_memory"]["ok"]:
                 raise ValueError("not enough free memory for the collector's locked queue; see end.json")
         children["monitor"] = start_child(

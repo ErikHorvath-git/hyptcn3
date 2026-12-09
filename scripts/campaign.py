@@ -62,7 +62,8 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts import collection, protocol_v5
+from scripts import collection, post_init, protocol_v5
+from scripts.post_init import POST_INIT_PATHS
 from scripts.collection_archive import (FLOOR_RECORD, ZSTD, ZSTD_COMPRESS, archive_session, digest, floor_session,
                                         guard_mount, mount_identity, now, read_json, sync_dir, verify_archive,
                                         write_new)
@@ -269,7 +270,6 @@ FROZEN_TREE_RULE = (
     "the lock of data/results (tcn/pecat.py _locked), under which the ledger and the records are written, so a write "
     "in progress is not a change; after the campaign the records and the ledger are committed and pushed together "
     "(stage final of tcn.finalne requires the ledger at HEAD)")
-POST_INIT_PATHS = ("docs/", "data/results/")
 POST_INIT_RULE = (
     "package F (ZADANIE_F F2.4, after Q139): the record of G4 names the campaign by the sha256 of its campaign.json, so "
     "it, its findings, the preregistration and the deviation rows can only be committed after init; HEAD then is no "
@@ -282,19 +282,8 @@ POST_INIT_RULE = (
 
 
 def frozen_commit(commit, frozen):
-    """POST_INIT_RULE: whether `commit` counts as the campaign's frozen commit `frozen`."""
-    if commit == frozen:
-        return True
-    if type(commit) is not str or not commit or type(frozen) is not str or not frozen:
-        return False
-    try:  # The merge base must be the frozen commit itself, named in full; an empty or other answer refuses.
-        full = git("rev-parse", "--verify", "--quiet", frozen + "^{commit}")
-        if not full or git("merge-base", frozen, commit) != full:
-            return False
-        changed = [name for name in git("diff", "--name-only", frozen, commit).splitlines() if name]
-    except subprocess.CalledProcessError:
-        return False
-    return all(name.startswith(POST_INIT_PATHS) for name in changed)
+    """POST_INIT_RULE: whether `commit` counts as the campaign's frozen commit `frozen` (scripts/post_init.py)."""
+    return post_init.frozen_commit(commit, frozen, git)
 
 
 # ------------------------------------------------------------------ protocol v5: the endings (package B9b, agent R)
