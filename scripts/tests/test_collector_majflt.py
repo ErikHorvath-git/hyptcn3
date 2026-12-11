@@ -296,7 +296,7 @@ def test_the_self_test_builds_the_case_of_the_bound_only_once_the_bound_is_a_num
     capped, path = bounded(p, tmp_path, bound)
     ram, logs = [case.id for case in audit_cases.RAM_CASES], [case.id for case in audit_cases.LOG_CASES]
     written = collection.protocol(V5)
-    assert (written["audit"]["collector_majflt_max"], written["audit"]["rule_closed_rows_max"]) == (0, 8)
+    assert (written["audit"]["collector_majflt_max"], written["audit"]["rule_closed_rows_max"]) == (0, 0)
     assert ([case.id for case in audit_cases.cases(written)], BOUND in audit_cases.unreachable(written)) == (
         ram + ["rule_closed_above_cap", CASE_ID] + logs, False)
     listed = audit_cases.cases(capped)

@@ -438,8 +438,9 @@ WARNINGS_ALLOWED_G2 = [
 def test_selftest_protocol_carries_the_bounds_of_g0_and_g2_and_the_whole_register():
     """The bounds of G0, and those of G2 that Zápis 3 of G2 wrote (commit 975b2d8): the four patterns of the collector
     warnings allowed and the bound 0 of the collector's major faults per cycle, both paths of determined_at G2 and of
-    no other stage. The cap of rule-closed rows (8), the rates of the early stop and the expected counts of the
-    register were null until G3a and G3b, which wrote them (commit 33a2f4a): the written values exactly, each path of
+    no other stage. The cap of rule-closed rows (0), the rates of the early stop and the expected counts of the
+    register were null until G3a and G3b, which wrote them (commit 33a2f4a; written anew from the G2 pilot of package F,
+    commit 13aa38c): the written values exactly, each path of
     determined_at of its stage."""
     from features import audit_policy
     from scripts import collection
@@ -449,7 +450,7 @@ def test_selftest_protocol_carries_the_bounds_of_g0_and_g2_and_the_whole_registe
     assert {k: v for k, v in p["audit"].items()
             if k not in ("periodicity", "traffic", "early_stop", "collector_majflt_note")} == {
         "lateness_max_s": .5, "cycle_ms_max": {"delta": 1500, "full": 3500}, "warnings_allowed": WARNINGS_ALLOWED_G2,
-        "rule_closed_rows_max": 8, "collector_majflt_max": 0}
+        "rule_closed_rows_max": 0, "collector_majflt_max": 0}
     assert type(p["audit"]["rule_closed_rows_max"]) is int
     assert [(stage, path) for stage, paths in p["determined_at"].items() for path in paths
             if path in ("audit.rule_closed_rows_max", "audit.early_stop.marked_rows_rate_per_type.*",
@@ -470,7 +471,7 @@ def test_selftest_protocol_carries_the_bounds_of_g0_and_g2_and_the_whole_registe
     assert set(early_stop) == {"marked_rows_rate_per_type", "periodicity_stops", "note"}
     assert sorted(early_stop["marked_rows_rate_per_type"]) == sorted(p["events"]["types"])
     assert early_stop["marked_rows_rate_per_type"] == {
-        "naprazdno": .5, "restart_databazy": 1., "udrzba_zaloha": 1.5, "zamok_tabulky": .4, "zataz_pamate": 1.,
+        "naprazdno": 1 / 3, "restart_databazy": .5, "udrzba_zaloha": .25, "zamok_tabulky": 1 / 6, "zataz_pamate": .2,
         "zla_konfiguracia_sluzby": .25}
     assert early_stop["periodicity_stops"] is True
     assert all(text in early_stop["note"] for text in ("judgment", "G3b", "10.9", "7.5"))
@@ -489,9 +490,9 @@ def test_selftest_protocol_carries_the_bounds_of_g0_and_g2_and_the_whole_registe
     assert list(p["exceptions"]) == list(audit_policy.TOLERATED)
     assert all(e["cause"].strip() and e["decision"].strip() for e in p["exceptions"].values())
     assert {name: e["expected"] for name, e in p["exceptions"].items()} == {
-        "invalid_rows": 3, "rule_closed_rows": 8, "unconfirmed_findings": 8, "inconclusive_integrity": 720,
-        "collector_warnings": 6, "event_traffic_exit": 0, "event_unit_restarts": 6, "event_window_requests": 313624,
-        "event_window_health_checks": 13, "event_window_journal": 3693, "event_window_nginx_errors": 1866}
+        "invalid_rows": 0, "rule_closed_rows": 0, "unconfirmed_findings": 5, "inconclusive_integrity": 720,
+        "collector_warnings": 5, "event_traffic_exit": 0, "event_unit_restarts": 6, "event_window_requests": 312785,
+        "event_window_health_checks": 12, "event_window_journal": 3612, "event_window_nginx_errors": 40845}
 
 
 # Rules of the verdict that no buildable session reaches through the audit (features/acceptance.py).

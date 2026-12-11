@@ -67,7 +67,7 @@ def test_the_v5_file_states_one_null_rate_per_event_type_until_g3b():
     """Design B9b 1.3 and F5 of its verification (Q24): audit.early_stop holds one rate of marked rows per occurrence
     for every event type of events.types, each null until G3b (determined_at), the stop for periodicity and a note
     with the rule of proposal 10.9 and Q24; the self-check of stage G0 finds no null outside determined_at, the one of
-    stage G3b names every null rate. G3b wrote the rates into the file (commit 33a2f4a, tcn.hodnoty): the file holds
+    stage G3b names every null rate. G3b wrote the rates into the file (commit 33a2f4a, tcn.hodnoty; written anew from the G2 pilot of package F, commit 13aa38c): the file holds
     exactly the written rates and the self-check of G3b finds no null in it; the nulls the self-check of G3b names are
     those of a copy before G3b (before_g3b)."""
     from features.audit_policy import audit_bounds
@@ -77,8 +77,8 @@ def test_the_v5_file_states_one_null_rate_per_event_type_until_g3b():
     types = sorted(doc["events"]["types"])
     assert set(rule) == {"marked_rows_rate_per_type", "periodicity_stops", "note"}
     assert (rule["marked_rows_rate_per_type"], rule["periodicity_stops"]) == (
-        {"naprazdno": 0.5, "restart_databazy": 1.0, "udrzba_zaloha": 1.5, "zamok_tabulky": 0.4, "zataz_pamate": 1.0,
-         "zla_konfiguracia_sluzby": 0.25}, True)
+        {"naprazdno": 0.3333333333333333, "restart_databazy": 0.5, "udrzba_zaloha": 0.25,
+         "zamok_tabulky": 0.16666666666666666, "zataz_pamate": 0.2, "zla_konfiguracia_sluzby": 0.25}, True)
     assert all(text in rule["note"] for text in ("7.5", "10.9", "Q24", "99th percentile of the Poisson distribution",
                                                  "rate_T x n_T", "G2 and G3b together", "judgment", "null until then"))
     assert "audit.early_stop.marked_rows_rate_per_type.*" in doc["determined_at"]["G3b"]
