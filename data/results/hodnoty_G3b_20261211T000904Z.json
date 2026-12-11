@@ -1,0 +1,611 @@
+{
+ "schema": "hyptcn3/stage-values/1",
+ "commit": "4a19bb3696ad875004ad41ad62f1cb0837253626",
+ "commit_dirty": true,
+ "date": "2026-12-11T00:09:07+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python -m tcn.hodnoty zapis G3b --protocol config/collection-v5.json --values /home/eh/hyptcn3-logs/v5/dokazy/F/g3/zapis_20261211T000904Z/hodnoty_G3b.json --record data/results/hodnoty_G3b_20261211T000904Z.json",
+ "n": 8,
+ "values": {
+  "stage": "G3b",
+  "partial": false,
+  "protocol": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+  "protocol_sha256_before": "28d948682e8cdce36865db123c65c234150951eb897173601f331b91be0cbd0d",
+  "protocol_sha256_after": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+  "earlier_bindings": {
+   "G0": {
+    "sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G0"
+   },
+   "G1": {
+    "sha256": "51d131ee22db77a1ad5599ed84924828ae03bb56efb8e3785c072d6153d3e82c",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G1"
+   },
+   "G2": {
+    "sha256": "338010809d1fef34959c715f473e0da66dec56eebe72bc3708b3cbe8207dd192",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G2"
+   },
+   "G3a": {
+    "sha256": "a1c3b7cf6ad9a294e7e3e8eec64866af089e60c9213a3e5758e854bb3db4a58b",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G3a"
+   }
+  },
+  "stage_binding_after": {
+   "sha256": "405d07702d3b4618948924e1f591633764ad0bbb2c0c86c3363d0a1bf4ff2709",
+   "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G3b"
+  },
+  "paths": [
+   {
+    "path": "audit.early_stop.marked_rows_rate_per_type.naprazdno",
+    "pattern": "audit.early_stop.marked_rows_rate_per_type.*",
+    "old": 0.5,
+    "new": 0.3333333333333333,
+    "rule": [
+     {
+      "source": "protocol:audit.early_stop.note",
+      "text": "The early stop of a campaign (proposal 7.5 and 10.9; the lead's skeleton B9 row skoré zastavenie, package B9b and its fix, question Q24): after every audit the campaign stops when the session was rejected for periodicity (periodicity_stops; one session suffices, the lead's judgment in the skeleton's section 5) or when the campaign's count of marked rows at an event type is above its bound. The marked rows are the invalid rows and the rows a parser rule closed (as features/acceptance.py marks them) whose time lies in the event window of an occurrence of that type, the window of the session's log audit (features/acceptance.py MARKED_ROWS_RULE). The count C_T sums them, and n_T the occurrences of the type, over the audited sessions of both VMs since the count's restart point (the start of the campaign, or its latest recorded ending with an early-stop trigger, which a written analysis answers before the campaign runs again; a continuation counts on from the paused campaign it continues until its own first ending with an early-stop trigger: the accepted text of Q24, 's náhradami aj s pokračovaním'; question Q24 accepted by the lead 2026-11-24, package B11). The bound is the 99th percentile of the Poisson distribution at rate_T x n_T, rate_T the rate of marked rows per occurrence in marked_rows_rate_per_type, determined at G3b from G2 and G3b together (proposal 10.9); null until then, so the count is printed in the runner's state and stops nothing (features/audit_policy.py EARLY_STOP_RULE, with the false-stop rates of the executor's Poisson model, a model and not a measurement)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia | G3b | 99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24) |",
+      "cells": {
+       "value": "strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia",
+       "stage": "G3b",
+       "rule": "99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     }
+    ],
+    "derivation": "the lead's formula of Q130 (2026-12-06T14:20Z): (the marked rows of type naprazdno + 1) / its occurrences over the deck sessions of the G2 pilot of package F = (0 + 1) / 3 = 0.3333333333333333 (values.marked_rows_by_type and values.event_occurrences_by_type of the newest accepted audit records)"
+   },
+   {
+    "path": "audit.early_stop.marked_rows_rate_per_type.restart_databazy",
+    "pattern": "audit.early_stop.marked_rows_rate_per_type.*",
+    "old": 1.0,
+    "new": 0.5,
+    "rule": [
+     {
+      "source": "protocol:audit.early_stop.note",
+      "text": "The early stop of a campaign (proposal 7.5 and 10.9; the lead's skeleton B9 row skoré zastavenie, package B9b and its fix, question Q24): after every audit the campaign stops when the session was rejected for periodicity (periodicity_stops; one session suffices, the lead's judgment in the skeleton's section 5) or when the campaign's count of marked rows at an event type is above its bound. The marked rows are the invalid rows and the rows a parser rule closed (as features/acceptance.py marks them) whose time lies in the event window of an occurrence of that type, the window of the session's log audit (features/acceptance.py MARKED_ROWS_RULE). The count C_T sums them, and n_T the occurrences of the type, over the audited sessions of both VMs since the count's restart point (the start of the campaign, or its latest recorded ending with an early-stop trigger, which a written analysis answers before the campaign runs again; a continuation counts on from the paused campaign it continues until its own first ending with an early-stop trigger: the accepted text of Q24, 's náhradami aj s pokračovaním'; question Q24 accepted by the lead 2026-11-24, package B11). The bound is the 99th percentile of the Poisson distribution at rate_T x n_T, rate_T the rate of marked rows per occurrence in marked_rows_rate_per_type, determined at G3b from G2 and G3b together (proposal 10.9); null until then, so the count is printed in the runner's state and stops nothing (features/audit_policy.py EARLY_STOP_RULE, with the false-stop rates of the executor's Poisson model, a model and not a measurement)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia | G3b | 99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24) |",
+      "cells": {
+       "value": "strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia",
+       "stage": "G3b",
+       "rule": "99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     }
+    ],
+    "derivation": "the lead's formula of Q130 (2026-12-06T14:20Z): (the marked rows of type restart_databazy + 1) / its occurrences over the deck sessions of the G2 pilot of package F = (0 + 1) / 2 = 0.5 (values.marked_rows_by_type and values.event_occurrences_by_type of the newest accepted audit records)"
+   },
+   {
+    "path": "audit.early_stop.marked_rows_rate_per_type.udrzba_zaloha",
+    "pattern": "audit.early_stop.marked_rows_rate_per_type.*",
+    "old": 1.5,
+    "new": 0.25,
+    "rule": [
+     {
+      "source": "protocol:audit.early_stop.note",
+      "text": "The early stop of a campaign (proposal 7.5 and 10.9; the lead's skeleton B9 row skoré zastavenie, package B9b and its fix, question Q24): after every audit the campaign stops when the session was rejected for periodicity (periodicity_stops; one session suffices, the lead's judgment in the skeleton's section 5) or when the campaign's count of marked rows at an event type is above its bound. The marked rows are the invalid rows and the rows a parser rule closed (as features/acceptance.py marks them) whose time lies in the event window of an occurrence of that type, the window of the session's log audit (features/acceptance.py MARKED_ROWS_RULE). The count C_T sums them, and n_T the occurrences of the type, over the audited sessions of both VMs since the count's restart point (the start of the campaign, or its latest recorded ending with an early-stop trigger, which a written analysis answers before the campaign runs again; a continuation counts on from the paused campaign it continues until its own first ending with an early-stop trigger: the accepted text of Q24, 's náhradami aj s pokračovaním'; question Q24 accepted by the lead 2026-11-24, package B11). The bound is the 99th percentile of the Poisson distribution at rate_T x n_T, rate_T the rate of marked rows per occurrence in marked_rows_rate_per_type, determined at G3b from G2 and G3b together (proposal 10.9); null until then, so the count is printed in the runner's state and stops nothing (features/audit_policy.py EARLY_STOP_RULE, with the false-stop rates of the executor's Poisson model, a model and not a measurement)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia | G3b | 99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24) |",
+      "cells": {
+       "value": "strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia",
+       "stage": "G3b",
+       "rule": "99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     }
+    ],
+    "derivation": "the lead's formula of Q130 (2026-12-06T14:20Z): (the marked rows of type udrzba_zaloha + 1) / its occurrences over the deck sessions of the G2 pilot of package F = (0 + 1) / 4 = 0.25 (values.marked_rows_by_type and values.event_occurrences_by_type of the newest accepted audit records)"
+   },
+   {
+    "path": "audit.early_stop.marked_rows_rate_per_type.zamok_tabulky",
+    "pattern": "audit.early_stop.marked_rows_rate_per_type.*",
+    "old": 0.4,
+    "new": 0.16666666666666666,
+    "rule": [
+     {
+      "source": "protocol:audit.early_stop.note",
+      "text": "The early stop of a campaign (proposal 7.5 and 10.9; the lead's skeleton B9 row skoré zastavenie, package B9b and its fix, question Q24): after every audit the campaign stops when the session was rejected for periodicity (periodicity_stops; one session suffices, the lead's judgment in the skeleton's section 5) or when the campaign's count of marked rows at an event type is above its bound. The marked rows are the invalid rows and the rows a parser rule closed (as features/acceptance.py marks them) whose time lies in the event window of an occurrence of that type, the window of the session's log audit (features/acceptance.py MARKED_ROWS_RULE). The count C_T sums them, and n_T the occurrences of the type, over the audited sessions of both VMs since the count's restart point (the start of the campaign, or its latest recorded ending with an early-stop trigger, which a written analysis answers before the campaign runs again; a continuation counts on from the paused campaign it continues until its own first ending with an early-stop trigger: the accepted text of Q24, 's náhradami aj s pokračovaním'; question Q24 accepted by the lead 2026-11-24, package B11). The bound is the 99th percentile of the Poisson distribution at rate_T x n_T, rate_T the rate of marked rows per occurrence in marked_rows_rate_per_type, determined at G3b from G2 and G3b together (proposal 10.9); null until then, so the count is printed in the runner's state and stops nothing (features/audit_policy.py EARLY_STOP_RULE, with the false-stop rates of the executor's Poisson model, a model and not a measurement)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia | G3b | 99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24) |",
+      "cells": {
+       "value": "strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia",
+       "stage": "G3b",
+       "rule": "99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     }
+    ],
+    "derivation": "the lead's formula of Q130 (2026-12-06T14:20Z): (the marked rows of type zamok_tabulky + 1) / its occurrences over the deck sessions of the G2 pilot of package F = (0 + 1) / 6 = 0.16666666666666666 (values.marked_rows_by_type and values.event_occurrences_by_type of the newest accepted audit records)"
+   },
+   {
+    "path": "audit.early_stop.marked_rows_rate_per_type.zataz_pamate",
+    "pattern": "audit.early_stop.marked_rows_rate_per_type.*",
+    "old": 1.0,
+    "new": 0.2,
+    "rule": [
+     {
+      "source": "protocol:audit.early_stop.note",
+      "text": "The early stop of a campaign (proposal 7.5 and 10.9; the lead's skeleton B9 row skoré zastavenie, package B9b and its fix, question Q24): after every audit the campaign stops when the session was rejected for periodicity (periodicity_stops; one session suffices, the lead's judgment in the skeleton's section 5) or when the campaign's count of marked rows at an event type is above its bound. The marked rows are the invalid rows and the rows a parser rule closed (as features/acceptance.py marks them) whose time lies in the event window of an occurrence of that type, the window of the session's log audit (features/acceptance.py MARKED_ROWS_RULE). The count C_T sums them, and n_T the occurrences of the type, over the audited sessions of both VMs since the count's restart point (the start of the campaign, or its latest recorded ending with an early-stop trigger, which a written analysis answers before the campaign runs again; a continuation counts on from the paused campaign it continues until its own first ending with an early-stop trigger: the accepted text of Q24, 's náhradami aj s pokračovaním'; question Q24 accepted by the lead 2026-11-24, package B11). The bound is the 99th percentile of the Poisson distribution at rate_T x n_T, rate_T the rate of marked rows per occurrence in marked_rows_rate_per_type, determined at G3b from G2 and G3b together (proposal 10.9); null until then, so the count is printed in the runner's state and stops nothing (features/audit_policy.py EARLY_STOP_RULE, with the false-stop rates of the executor's Poisson model, a model and not a measurement)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia | G3b | 99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24) |",
+      "cells": {
+       "value": "strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia",
+       "stage": "G3b",
+       "rule": "99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     }
+    ],
+    "derivation": "the lead's formula of Q130 (2026-12-06T14:20Z): (the marked rows of type zataz_pamate + 1) / its occurrences over the deck sessions of the G2 pilot of package F = (0 + 1) / 5 = 0.2 (values.marked_rows_by_type and values.event_occurrences_by_type of the newest accepted audit records)"
+   },
+   {
+    "path": "audit.early_stop.marked_rows_rate_per_type.zla_konfiguracia_sluzby",
+    "pattern": "audit.early_stop.marked_rows_rate_per_type.*",
+    "old": 0.25,
+    "new": 0.25,
+    "rule": [
+     {
+      "source": "protocol:audit.early_stop.note",
+      "text": "The early stop of a campaign (proposal 7.5 and 10.9; the lead's skeleton B9 row skoré zastavenie, package B9b and its fix, question Q24): after every audit the campaign stops when the session was rejected for periodicity (periodicity_stops; one session suffices, the lead's judgment in the skeleton's section 5) or when the campaign's count of marked rows at an event type is above its bound. The marked rows are the invalid rows and the rows a parser rule closed (as features/acceptance.py marks them) whose time lies in the event window of an occurrence of that type, the window of the session's log audit (features/acceptance.py MARKED_ROWS_RULE). The count C_T sums them, and n_T the occurrences of the type, over the audited sessions of both VMs since the count's restart point (the start of the campaign, or its latest recorded ending with an early-stop trigger, which a written analysis answers before the campaign runs again; a continuation counts on from the paused campaign it continues until its own first ending with an early-stop trigger: the accepted text of Q24, 's náhradami aj s pokračovaním'; question Q24 accepted by the lead 2026-11-24, package B11). The bound is the 99th percentile of the Poisson distribution at rate_T x n_T, rate_T the rate of marked rows per occurrence in marked_rows_rate_per_type, determined at G3b from G2 and G3b together (proposal 10.9); null until then, so the count is printed in the runner's state and stops nothing (features/audit_policy.py EARLY_STOP_RULE, with the false-stop rates of the executor's Poisson model, a model and not a measurement)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia | G3b | 99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24) |",
+      "cells": {
+       "value": "strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia",
+       "stage": "G3b",
+       "rule": "99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     }
+    ],
+    "derivation": "the lead's formula of Q130 (2026-12-06T14:20Z): (the marked rows of type zla_konfiguracia_sluzby + 1) / its occurrences over the deck sessions of the G2 pilot of package F = (0 + 1) / 4 = 0.25 (values.marked_rows_by_type and values.event_occurrences_by_type of the newest accepted audit records)"
+   },
+   {
+    "path": "audit.rule_closed_rows_max",
+    "pattern": "audit.rule_closed_rows_max",
+    "old": 8,
+    "new": 0,
+    "rule": [
+     {
+      "source": "protocol:exceptions.rule_closed_rows.decision",
+      "text": "complete lists, only reported; rule_closed_rows_max caps them from G3b"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia | G3b | 99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24) |",
+      "cells": {
+       "value": "strop riadkov uzavretých pravidlom na session; hranica skorého zastavenia",
+       "stage": "G3b",
+       "rule": "99. percentil Poissonovho rozdelenia pri miere z G2 a G3b spolu, na typ udalosti; pri hranici skorého zastavenia je to miera na výskyt typu a s 99. percentilom so strednou hodnotou miera × počet výskytov typu sa po každom audite porovná počet označených riadkov kampane, nie jednej session (kap. 7.5; vedúci 2026-11-24, Q24)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "as exceptions.rule_closed_rows.expected: the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 0, 'g2-a-e11-3': 0, 'g2-a-e13-3': 0, 'g2-a-e17-1': 0, 'g2-b-e08-4': 0, 'g2-b-e10-4': 0, 'g2-b-e12-3': 0, 'g2-b-e16-1': 0, 'g2-a-w01-5': 0}), values.exceptions.rule_closed_rows.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f); the lead's answer to Q120 point 4"
+   },
+   {
+    "path": "replacement.max_per_campaign",
+    "pattern": "replacement.max_per_campaign",
+    "old": 20,
+    "new": 20,
+    "rule": [
+     {
+      "source": "protocol:replacement.note",
+      "text": "Proposal 7.5: the limit is the smallest number with a predicted probability of completing the plan of at least 0.95 at the rejection rate of the confirmatory rehearsal; null until G3b. A replacement keeps the VM, role, group, position, scenario and the event types or control kinds in order, and draws new times and a new traffic seed with its attempt number (proposal 7.3)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| limit náhrad | G3b | kap. 7.5 |",
+      "cells": {
+       "value": "limit náhrad",
+       "stage": "G3b",
+       "rule": "kap. 7.5"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/OTAZKY_VEDUCEMU.md",
+      "resolved": "/home/eh/hyptcn3-logs/v5/OTAZKY_VEDUCEMU.md",
+      "size": 521842,
+      "sha256": "7312621b694eb18f917d41c1e801a9ab054b91a04f7ab8e578fd6f81f3581d6d"
+     }
+    ],
+    "derivation": "20, the lead's answer to Q127 option (c), 2026-12-06T11:35Z, unchanged (deviation row 36 of docs/ODCHYLKY_V5.sk.md; the owner's consent block point 8 c)"
+   }
+  ],
+  "values_file": {
+   "path": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/zapis_20261211T000904Z/hodnoty_G3b.json",
+   "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/zapis_20261211T000904Z/hodnoty_G3b.json",
+   "sha256": "79f4eb3052d9eeaa13d187dfd06e2bde292baa1442c7d588c48d7647dd232bae",
+   "note": "The write of G3b from the G2 pilot of package F, made by dokazy/F/hodnoty_g3f.py."
+  },
+  "checks": {
+   "loader": "collection.protocol accepted the new file",
+   "selfcheck": {
+    "stage": "G3b",
+    "modes": [
+     "campaign",
+     "rehearsal"
+    ],
+    "passed": true
+   },
+   "form": "json.dumps(doc, indent=2) + newline, the form of config/collection-v5.json and scripts/lab_trial.py copies",
+   "earlier_bindings": "equal before and after"
+  },
+  "selftest_due": "the bytes of the protocol file changed: before the next capture a new record of the audit self-test is due (python3 scripts/audit_selftest.py --protocol P; scripts/audit_selftest.py require_selftest binds the file's sha256 and scripts/collection.py run refuses a capture without a passed record for it)",
+  "rule": "the lead's answer to Q66 (one writer for every stage): only the concrete paths of determined_at.<stage> are written, a wildcard expanded to the keys of the file; any other path is refused by name before anything is written, and a final write names every path of the stage; gates.stage_binding of every earlier stage is equal before and after; the loader and protocol_v5.selfcheck in both plan modes pass on the new file, at stage G0 for a partial write and at the stage for a final one; the bytes keep FORM_RULE; the protocol and the record go to temporary files, the record is linked to its name (refused when it exists) and the protocol renamed over the file; no value has a default"
+ },
+ "note": "Provenance of values a stage after G0 determines (proposal 10.9), written by python -m tcn.hodnoty zapis; not a measurement, the sources hold the measurements."
+}

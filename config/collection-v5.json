@@ -465,16 +465,16 @@
       "ebpf: pri takejto VM zbieraj radsej konkretne oblasti \\(capture\\.regions\\), nech nenafuknes jej pamat na plnu velkost",
       "zapisovac: '(zapis|sidecar)' snimky seq=(0|360) trva [0-9]{1,2} s, najstarsia snimka vo fronte caka [0-9]{1,2} s, fronta [0-9]+ snimok \\([0-9]+\\.[0-9]{2} (MiB|GiB)\\)"
     ],
-    "rule_closed_rows_max": 8,
+    "rule_closed_rows_max": 0,
     "collector_majflt_max": 0,
     "collector_majflt_note": "The bound of the collector's major faults per cycle (the lead's answer to question Q29, 2026-11-24; risk capture R4 of the code audit data/results/audit_kodu_v5_20261120.json, whose protocol control asked for collector majflt 0). The count is capture.rusage.majflt of every sidecar, the major faults of the collector's sampling thread during that cycle (getrusage RUSAGE_THREAD, vmicollect/src/collector.c). The audit of every session of schema 3 records and prints the largest count of one cycle, its seq, the sum and the cycles counted (scripts/collection.py majflt_record, values.collector_majflt); a sidecar whose count is missing or no integer of at least 0 is a reason, never 0. collector_majflt_max is null until G2 (determined_at, proposal 10.9): until then the counts are recorded and printed and never a reason. The rule, written before the data: the largest count per cycle observed in the error-free runs of G2 on both VMs; at zero the bound is 0. From G2 on the audit rejects a session with a cycle above the bound, and the audit self-test builds the case of one cycle at the bound + 1 (scripts/tests/audit_cases.py cases).",
     "early_stop": {
       "marked_rows_rate_per_type": {
-        "naprazdno": 0.5,
-        "restart_databazy": 1.0,
-        "udrzba_zaloha": 1.5,
-        "zamok_tabulky": 0.4,
-        "zataz_pamate": 1.0,
+        "naprazdno": 0.3333333333333333,
+        "restart_databazy": 0.5,
+        "udrzba_zaloha": 0.25,
+        "zamok_tabulky": 0.16666666666666666,
+        "zataz_pamate": 0.2,
         "zla_konfiguracia_sluzby": 0.25
       },
       "periodicity_stops": true,
@@ -506,17 +506,17 @@
     "invalid_rows": {
       "cause": "rows invalid only because a named traversal did not close",
       "decision": "invalid_rows rule of the protocol (owner 2026-11-17): at most max such rows, never scored",
-      "expected": 3
+      "expected": 0
     },
     "rule_closed_rows": {
       "cause": "process lists a parser rule closed (prev, tail, meet)",
       "decision": "complete lists, only reported; rule_closed_rows_max caps them from G3b",
-      "expected": 8
+      "expected": 0
     },
     "unconfirmed_findings": {
       "cause": "cross-view differences seen in one snapshot only",
       "decision": "a difference of the live read is a finding once the next snapshot confirms it",
-      "expected": 8
+      "expected": 5
     },
     "inconclusive_integrity": {
       "cause": "integrity checks that could not conclude",
@@ -526,7 +526,7 @@
     "collector_warnings": {
       "cause": "collector warnings that match an allowed pattern",
       "decision": "audit.warnings_allowed, determined in G2; null allows none",
-      "expected": 6
+      "expected": 5
     },
     "event_traffic_exit": {
       "cause": "traffic generator exit code 1 in an event session",
@@ -541,22 +541,22 @@
     "event_window_requests": {
       "cause": "requests inside an event window",
       "decision": "inside [host start - 1 s, host stop done + grace] failures are expected",
-      "expected": 313624
+      "expected": 312785
     },
     "event_window_health_checks": {
       "cause": "health polls without request id inside a window",
       "decision": "lab/udalosti.py polls health without a request id, inside an event window and inside the start and stop calls of a control (package B8)",
-      "expected": 13
+      "expected": 12
     },
     "event_window_journal": {
       "cause": "tracebacks and worker errors inside a window",
       "decision": "outside every window they reject the session",
-      "expected": 3693
+      "expected": 3612
     },
     "event_window_nginx_errors": {
       "cause": "nginx error lines inside a window",
       "decision": "outside every window they reject the session",
-      "expected": 1866
+      "expected": 40845
     }
   },
   "analysis": {
@@ -739,14 +739,14 @@
       "proc_total": "neural",
       "proc_user": "differenced",
       "proc_kernel": "neural",
-      "proc_new": "neural",
-      "proc_gone": "neural",
+      "proc_new": "dropped",
+      "proc_gone": "dropped",
       "mod_total": "rule",
       "mod_delta": "rule",
-      "sock_total": "neural",
-      "sock_listen": "neural",
-      "sock_estab": "neural",
-      "proc_wx": "neural",
+      "sock_total": "differenced",
+      "sock_listen": "rule_differenced",
+      "sock_estab": "differenced",
+      "proc_wx": "differenced",
       "proc_memfd": "rule"
     },
     "scale": {

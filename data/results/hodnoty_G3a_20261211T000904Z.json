@@ -1,0 +1,1216 @@
+{
+ "schema": "hyptcn3/stage-values/1",
+ "commit": "4a19bb3696ad875004ad41ad62f1cb0837253626",
+ "commit_dirty": true,
+ "date": "2026-12-11T00:09:06+00:00",
+ "host": "debian",
+ "guest": null,
+ "command": "python -m tcn.hodnoty zapis G3a --protocol config/collection-v5.json --values /home/eh/hyptcn3-logs/v5/dokazy/F/g3/zapis_20261211T000904Z/hodnoty_G3a.json --record data/results/hodnoty_G3a_20261211T000904Z.json",
+ "n": 15,
+ "values": {
+  "stage": "G3a",
+  "partial": false,
+  "protocol": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+  "protocol_sha256_before": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+  "protocol_sha256_after": "28d948682e8cdce36865db123c65c234150951eb897173601f331b91be0cbd0d",
+  "earlier_bindings": {
+   "G0": {
+    "sha256": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G0"
+   },
+   "G1": {
+    "sha256": "51d131ee22db77a1ad5599ed84924828ae03bb56efb8e3785c072d6153d3e82c",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G1"
+   },
+   "G2": {
+    "sha256": "338010809d1fef34959c715f473e0da66dec56eebe72bc3708b3cbe8207dd192",
+    "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G2"
+   }
+  },
+  "stage_binding_after": {
+   "sha256": "a1c3b7cf6ad9a294e7e3e8eec64866af089e60c9213a3e5758e854bb3db4a58b",
+   "rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G3a"
+  },
+  "paths": [
+   {
+    "path": "analysis.columns",
+    "pattern": "analysis.columns",
+    "old": {
+     "mem_changed_ratio": "neural",
+     "mem_bins_active": "neural",
+     "mem_changed_max": "neural",
+     "mem_changed_p95": "neural",
+     "mem_changed_spread": "neural",
+     "mem_entropy_mean": "neural",
+     "mem_entropy_max": "neural",
+     "mem_zero_ratio": "neural",
+     "proc_total": "neural",
+     "proc_user": "differenced",
+     "proc_kernel": "neural",
+     "proc_new": "neural",
+     "proc_gone": "neural",
+     "mod_total": "rule",
+     "mod_delta": "rule",
+     "sock_total": "neural",
+     "sock_listen": "neural",
+     "sock_estab": "neural",
+     "proc_wx": "neural",
+     "proc_memfd": "rule"
+    },
+    "new": {
+     "mem_changed_ratio": "neural",
+     "mem_bins_active": "neural",
+     "mem_changed_max": "neural",
+     "mem_changed_p95": "neural",
+     "mem_changed_spread": "neural",
+     "mem_entropy_mean": "neural",
+     "mem_entropy_max": "neural",
+     "mem_zero_ratio": "neural",
+     "proc_total": "neural",
+     "proc_user": "differenced",
+     "proc_kernel": "neural",
+     "proc_new": "dropped",
+     "proc_gone": "dropped",
+     "mod_total": "rule",
+     "mod_delta": "rule",
+     "sock_total": "differenced",
+     "sock_listen": "rule_differenced",
+     "sock_estab": "differenced",
+     "proc_wx": "differenced",
+     "proc_memfd": "rule"
+    },
+    "rule": [
+     {
+      "source": "protocol:analysis.qualification.note",
+      "text": "Proposal 8.1 and the lead's skeleton dokazy/B6/kostra/KOSTRA.md section 3, with the lead's answers of 2026-11-24 to questions Q7, Q8 and Q25 (package B11); features/qualification.py applies them and proposes analysis.columns. The rows are those of the roles of the plan mode, the same for every check (the executor's reading of Q7): in G3a every role of the rehearsal (30 sessions; in a rehearsal nothing is sealed), on the repetition on the campaign train and dev; in a session of test_controls the rows of every control and of its paired negative are left out, from host_start_unix to max(host_stop_unix, host_start_unix + controls.horizon_s), and the rows of the events stay (Q25; the record states the rows left out per session). near_constant_share 0.01 (a column with fewer than 1 % of its rows off the mode is near-constant, the rule channel) and identity_auc 0.75 (a column fails when max(AUC, 1 - AUC) of its value alone exceeds it when VM a is told from VM b, the first half of the session order from the second, or one group with all its sessions from the other groups, over all sessions, after the additive effect of scenario and position, fitted by least squares on the session means, is subtracted from every row; no strata, the lead's change of Q7 after finding F2 of the verification of B6a: a systematic shift between VMs or in time carries over from training to test as an error, while a random level of one session is ordinary variability, which the predictor sees in the window's context) are the lead's judgment (skeleton section 3, proposal 10.9). The adjusted values are rounded to 1e-6 x analysis.scale.floor of the column, so that the float residue of the fit breaks no exact tie, and of equal scores the worst comparison named is the first in the order vm, order, then the groups by name (both judgment, package B11). A failing level column is judged again by its first difference by the whole qualification: rule_differenced when that is constant or near-constant (the rule channel judges the column's change since the session's first measured row; Q8, accepted by the lead 2026-11-24), else differenced or dropped by the identity test of the first difference; any other failing column is dropped. duplicate_tolerance 1e-9 is the smallest singular value over the largest at or below which the rank test of the standardized columns takes a column for an exact linear combination of those kept before it (judgment: the float64 round-off of that test is of order rows x 2.2e-16, 2.2e-11 at 1e5 rows, while a column one unit off an exact combination in one row of 1e6 leaves about 1e-3, so 1e-9 lies orders of magnitude from both). level_columns are the columns that state the level of a state rather than the change in one interval, replaced by their first difference when they fail the identity test (judgment from their definitions in features/snapshot.py): the counts of processes, modules, sockets and processes with W+X or memfd pages, and mem_zero_ratio, the share of zero pages of the whole memory (the collector counts them over every page it reads, vmicollect/src/perbin.c and writer_delta.c; proposal 2.2 calls it a level column; accepted by the lead 2026-11-24 in his answer to Q7); proc_new, proc_gone, mod_delta and the other memory columns are changes within the interval."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| mriežky metód, maska stĺpcov | G3a | podľa pravidiel zapísaných v G0 |",
+      "cells": {
+       "value": "mriežky metód, maska stĺpcov",
+       "stage": "G3a",
+       "rule": "podľa pravidiel zapísaných v G0"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/stlpce_pilot_f_prve.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/stlpce_pilot_f_prve.json",
+      "size": 47522,
+      "sha256": "1c7fdc5878efa84f7450894e175a556983069b7bf99b2ba395eef26981cb6274"
+     }
+    ],
+    "derivation": "proposal 8.1 (features/qualification.py qualify, unchanged) over the first attempts of the planned blocks of the G2 pilot of package F (g2-a-e09-4, g2-a-e11-3, g2-a-e13-3, g2-a-e17-1, g2-b-e08-3, g2-b-e10-3, g2-b-e12-3, g2-b-e16-1; dokazy/G3/kvalifikacia_g2.py, the lead's answer to Q129, as the six counted sessions of B25): complete in the comparisons vm, order and group; it drops ['proc_gone', 'proc_new'], neural in G1: the lead's answer to Q147, option (A), 2026-12-10T23:45Z: the result of 8.1 over the first attempts of the planned blocks taken unchanged, no further run; the drop comes from the identity test of the single-session group of g2-b-e16-1; the difference from the classes of G1 is a finding of the record of G4"
+   },
+   {
+    "path": "analysis.methods.Z1.grid",
+    "pattern": "analysis.methods.Z1.grid",
+    "old": {
+     "moving_average_rows": [
+      2,
+      4,
+      8,
+      16,
+      32
+     ],
+     "cusum_shift": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    "new": {
+     "moving_average_rows": [
+      2,
+      4,
+      8,
+      16,
+      32
+     ],
+     "cusum_shift": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    "rule": [
+     {
+      "source": "protocol:analysis.selection",
+      "text": "One procedure on dev for every method with free parameters, never on a test role (the lead's skeleton dokazy/B7/kostra/KOSTRA.md section 2): Z1 by the share of the interventions inserted into dev that it detects at the matched alarm rate (package B7b), Z3 and Z5 by their prediction loss on dev, M by the rule of analysis.stopping (the epoch of the best dev loss, package B6); Z0, Z2 and Z4 have no free parameter (grid {}). Ties go to the first grid point (author's judgment, proposal 8.3)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| mriežky metód, maska stĺpcov | G3a | podľa pravidiel zapísaných v G0 |",
+      "cells": {
+       "value": "mriežky metód, maska stĺpcov",
+       "stage": "G3a",
+       "rule": "podľa pravidiel zapísaných v G0"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "size": 42223,
+      "sha256": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474"
+     }
+    ],
+    "derivation": "the grid of Z1 that G1 computed m with (values.bounds.grids of hranice_m.json), fixed before the campaign and never changed (the lead's answer to Q120 point 1, 2026-12-05T14:40Z)"
+   },
+   {
+    "path": "analysis.methods.Z3.grid",
+    "pattern": "analysis.methods.Z3.grid",
+    "old": {
+     "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+     ]
+    },
+    "new": {
+     "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+     ]
+    },
+    "rule": [
+     {
+      "source": "protocol:analysis.selection",
+      "text": "One procedure on dev for every method with free parameters, never on a test role (the lead's skeleton dokazy/B7/kostra/KOSTRA.md section 2): Z1 by the share of the interventions inserted into dev that it detects at the matched alarm rate (package B7b), Z3 and Z5 by their prediction loss on dev, M by the rule of analysis.stopping (the epoch of the best dev loss, package B6); Z0, Z2 and Z4 have no free parameter (grid {}). Ties go to the first grid point (author's judgment, proposal 8.3)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| mriežky metód, maska stĺpcov | G3a | podľa pravidiel zapísaných v G0 |",
+      "cells": {
+       "value": "mriežky metód, maska stĺpcov",
+       "stage": "G3a",
+       "rule": "podľa pravidiel zapísaných v G0"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "size": 42223,
+      "sha256": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474"
+     }
+    ],
+    "derivation": "the grid of Z3 that G1 computed m with (values.bounds.grids of hranice_m.json), fixed before the campaign and never changed (the lead's answer to Q120 point 1, 2026-12-05T14:40Z)"
+   },
+   {
+    "path": "analysis.methods.Z5.grid",
+    "pattern": "analysis.methods.Z5.grid",
+    "old": {
+     "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+     ]
+    },
+    "new": {
+     "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+     ]
+    },
+    "rule": [
+     {
+      "source": "protocol:analysis.selection",
+      "text": "One procedure on dev for every method with free parameters, never on a test role (the lead's skeleton dokazy/B7/kostra/KOSTRA.md section 2): Z1 by the share of the interventions inserted into dev that it detects at the matched alarm rate (package B7b), Z3 and Z5 by their prediction loss on dev, M by the rule of analysis.stopping (the epoch of the best dev loss, package B6); Z0, Z2 and Z4 have no free parameter (grid {}). Ties go to the first grid point (author's judgment, proposal 8.3)."
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| mriežky metód, maska stĺpcov | G3a | podľa pravidiel zapísaných v G0 |",
+      "cells": {
+       "value": "mriežky metód, maska stĺpcov",
+       "stage": "G3a",
+       "rule": "podľa pravidiel zapísaných v G0"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+      "size": 42223,
+      "sha256": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474"
+     }
+    ],
+    "derivation": "the grid of Z5 that G1 computed m with (values.bounds.grids of hranice_m.json), fixed before the campaign and never changed (the lead's answer to Q120 point 1, 2026-12-05T14:40Z)"
+   },
+   {
+    "path": "exceptions.collector_warnings.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 6,
+    "new": 5,
+    "rule": [
+     {
+      "source": "protocol:exceptions.collector_warnings.cause",
+      "text": "collector warnings that match an allowed pattern"
+     },
+     {
+      "source": "protocol:exceptions.collector_warnings.decision",
+      "text": "audit.warnings_allowed, determined in G2; null allows none"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 4, 'g2-a-e11-3': 5, 'g2-a-e13-3': 5, 'g2-a-e17-1': 3, 'g2-b-e08-4': 3, 'g2-b-e10-4': 3, 'g2-b-e12-3': 5, 'g2-b-e16-1': 3, 'g2-a-w01-5': 3}), values.exceptions.collector_warnings.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.event_traffic_exit.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 0,
+    "new": 0,
+    "rule": [
+     {
+      "source": "protocol:exceptions.event_traffic_exit.cause",
+      "text": "traffic generator exit code 1 in an event session"
+     },
+     {
+      "source": "protocol:exceptions.event_traffic_exit.decision",
+      "text": "failed requests inside an event window are evidence of the event"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 0, 'g2-a-e11-3': 0, 'g2-a-e13-3': 0, 'g2-a-e17-1': 0, 'g2-b-e08-4': 0, 'g2-b-e10-4': 0, 'g2-b-e12-3': 0, 'g2-b-e16-1': 0, 'g2-a-w01-5': 0}), values.exceptions.event_traffic_exit.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.event_unit_restarts.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 6,
+    "new": 6,
+    "rule": [
+     {
+      "source": "protocol:exceptions.event_unit_restarts.cause",
+      "text": "units an event type restarts by design (EVENT_UNITS)"
+     },
+     {
+      "source": "protocol:exceptions.event_unit_restarts.decision",
+      "text": "any other restart stays a problem"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 6, 'g2-a-e11-3': 0, 'g2-a-e13-3': 1, 'g2-a-e17-1': 0, 'g2-b-e08-4': 1, 'g2-b-e10-4': 1, 'g2-b-e12-3': 1, 'g2-b-e16-1': 6, 'g2-a-w01-5': 0}), values.exceptions.event_unit_restarts.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.event_window_health_checks.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 13,
+    "new": 12,
+    "rule": [
+     {
+      "source": "protocol:exceptions.event_window_health_checks.cause",
+      "text": "health polls without request id inside a window"
+     },
+     {
+      "source": "protocol:exceptions.event_window_health_checks.decision",
+      "text": "lab/udalosti.py polls health without a request id, inside an event window and inside the start and stop calls of a control (package B8)"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 9, 'g2-a-e11-3': 9, 'g2-a-e13-3': 12, 'g2-a-e17-1': 10, 'g2-b-e08-4': 12, 'g2-b-e10-4': 11, 'g2-b-e12-3': 11, 'g2-b-e16-1': 9, 'g2-a-w01-5': 0}), values.exceptions.event_window_health_checks.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.event_window_journal.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 3693,
+    "new": 3612,
+    "rule": [
+     {
+      "source": "protocol:exceptions.event_window_journal.cause",
+      "text": "tracebacks and worker errors inside a window"
+     },
+     {
+      "source": "protocol:exceptions.event_window_journal.decision",
+      "text": "outside every window they reject the session"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 0, 'g2-a-e11-3': 3612, 'g2-a-e13-3': 58, 'g2-a-e17-1': 47, 'g2-b-e08-4': 29, 'g2-b-e10-4': 1780, 'g2-b-e12-3': 34, 'g2-b-e16-1': 0, 'g2-a-w01-5': 0}), values.exceptions.event_window_journal.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.event_window_nginx_errors.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 1866,
+    "new": 40845,
+    "rule": [
+     {
+      "source": "protocol:exceptions.event_window_nginx_errors.cause",
+      "text": "nginx error lines inside a window"
+     },
+     {
+      "source": "protocol:exceptions.event_window_nginx_errors.decision",
+      "text": "outside every window they reject the session"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 208, 'g2-a-e11-3': 1811, 'g2-a-e13-3': 0, 'g2-a-e17-1': 0, 'g2-b-e08-4': 0, 'g2-b-e10-4': 40845, 'g2-b-e12-3': 0, 'g2-b-e16-1': 195, 'g2-a-w01-5': 0}), values.exceptions.event_window_nginx_errors.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.event_window_requests.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 313624,
+    "new": 312785,
+    "rule": [
+     {
+      "source": "protocol:exceptions.event_window_requests.cause",
+      "text": "requests inside an event window"
+     },
+     {
+      "source": "protocol:exceptions.event_window_requests.decision",
+      "text": "inside [host start - 1 s, host stop done + grace] failures are expected"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 72362, 'g2-a-e11-3': 312785, 'g2-a-e13-3': 13630, 'g2-a-e17-1': 37576, 'g2-b-e08-4': 35250, 'g2-b-e10-4': 228099, 'g2-b-e12-3': 9914, 'g2-b-e16-1': 62543, 'g2-a-w01-5': 0}), values.exceptions.event_window_requests.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.inconclusive_integrity.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 720,
+    "new": 720,
+    "rule": [
+     {
+      "source": "protocol:exceptions.inconclusive_integrity.cause",
+      "text": "integrity checks that could not conclude"
+     },
+     {
+      "source": "protocol:exceptions.inconclusive_integrity.decision",
+      "text": "integrity availability is no behaviour input (features/quality.py)"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 720, 'g2-a-e11-3': 720, 'g2-a-e13-3': 720, 'g2-a-e17-1': 720, 'g2-b-e08-4': 720, 'g2-b-e10-4': 720, 'g2-b-e12-3': 720, 'g2-b-e16-1': 720, 'g2-a-w01-5': 720}), values.exceptions.inconclusive_integrity.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.invalid_rows.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 3,
+    "new": 0,
+    "rule": [
+     {
+      "source": "protocol:exceptions.invalid_rows.cause",
+      "text": "rows invalid only because a named traversal did not close"
+     },
+     {
+      "source": "protocol:exceptions.invalid_rows.decision",
+      "text": "invalid_rows rule of the protocol (owner 2026-11-17): at most max such rows, never scored"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 0, 'g2-a-e11-3': 0, 'g2-a-e13-3': 0, 'g2-a-e17-1': 0, 'g2-b-e08-4': 0, 'g2-b-e10-4': 0, 'g2-b-e12-3': 0, 'g2-b-e16-1': 0, 'g2-a-w01-5': 0}), values.exceptions.invalid_rows.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.rule_closed_rows.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 8,
+    "new": 0,
+    "rule": [
+     {
+      "source": "protocol:exceptions.rule_closed_rows.cause",
+      "text": "process lists a parser rule closed (prev, tail, meet)"
+     },
+     {
+      "source": "protocol:exceptions.rule_closed_rows.decision",
+      "text": "complete lists, only reported; rule_closed_rows_max caps them from G3b"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 0, 'g2-a-e11-3': 0, 'g2-a-e13-3': 0, 'g2-a-e17-1': 0, 'g2-b-e08-4': 0, 'g2-b-e10-4': 0, 'g2-b-e12-3': 0, 'g2-b-e16-1': 0, 'g2-a-w01-5': 0}), values.exceptions.rule_closed_rows.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   },
+   {
+    "path": "exceptions.unconfirmed_findings.expected",
+    "pattern": "exceptions.*.expected",
+    "old": 8,
+    "new": 5,
+    "rule": [
+     {
+      "source": "protocol:exceptions.unconfirmed_findings.cause",
+      "text": "cross-view differences seen in one snapshot only"
+     },
+     {
+      "source": "protocol:exceptions.unconfirmed_findings.decision",
+      "text": "a difference of the live read is a finding once the next snapshot confirms it"
+     },
+     {
+      "source": "docs/NAVRH_PROTOKOL_V5.sk.md 10.9",
+      "sha256": "c883556d3d32061b38581236b70849d213ab9379abe4d2d6e11151819459bb14",
+      "text": "| očakávané počty v registri výnimiek | G3a | najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2) |",
+      "cells": {
+       "value": "očakávané počty v registri výnimiek",
+       "stage": "G3a",
+       "rule": "najväčší počet na prijatú session posledného behu G3a; G3b ich porovná s pozorovanými (vedúci 2026-11-22, odpoveď na otázku Q2)"
+      }
+     }
+    ],
+    "sources": [
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "size": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "size": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "size": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "size": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "size": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "size": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "size": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "path": "data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "size": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "path": "data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "resolved": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-w01-5/audit_20261210T182807888036Z.json",
+      "size": 7297184,
+      "sha256": "44d473d1300a23bc4c7d5ed775ef9746dbe202839525c820135a556ebba9e0ee"
+     }
+    ],
+    "derivation": "the largest count of the exception in one session of the G2 pilot of package F, the deck sessions and the parity sessions ({'g2-a-e09-5': 5, 'g2-a-e11-3': 1, 'g2-a-e13-3': 2, 'g2-a-e17-1': 2, 'g2-b-e08-4': 1, 'g2-b-e10-4': 0, 'g2-b-e12-3': 4, 'g2-b-e16-1': 2, 'g2-a-w01-5': 4}), values.exceptions.unconfirmed_findings.observed of their newest accepted audit records (the lead's answer to Q120 point 3, on the measured code 53e2384f)"
+   }
+  ],
+  "values_file": {
+   "path": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/zapis_20261211T000904Z/hodnoty_G3a.json",
+   "resolved": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/zapis_20261211T000904Z/hodnoty_G3a.json",
+   "sha256": "3250b2f6fb4353eb3d7a40ba2bf86d3ef0075d01458716fc11cac973faa8ccde",
+   "note": "The write of G3a from the G2 pilot of package F, made by dokazy/F/hodnoty_g3f.py."
+  },
+  "checks": {
+   "loader": "collection.protocol accepted the new file",
+   "selfcheck": {
+    "stage": "G3a",
+    "modes": [
+     "campaign",
+     "rehearsal"
+    ],
+    "passed": true
+   },
+   "form": "json.dumps(doc, indent=2) + newline, the form of config/collection-v5.json and scripts/lab_trial.py copies",
+   "earlier_bindings": "equal before and after"
+  },
+  "selftest_due": "the bytes of the protocol file changed: before the next capture a new record of the audit self-test is due (python3 scripts/audit_selftest.py --protocol P; scripts/audit_selftest.py require_selftest binds the file's sha256 and scripts/collection.py run refuses a capture without a passed record for it)",
+  "rule": "the lead's answer to Q66 (one writer for every stage): only the concrete paths of determined_at.<stage> are written, a wildcard expanded to the keys of the file; any other path is refused by name before anything is written, and a final write names every path of the stage; gates.stage_binding of every earlier stage is equal before and after; the loader and protocol_v5.selfcheck in both plan modes pass on the new file, at stage G0 for a partial write and at the stage for a final one; the bytes keep FORM_RULE; the protocol and the record go to temporary files, the record is linked to its name (refused when it exists) and the protocol renamed over the file; no value has a default"
+ },
+ "note": "Provenance of values a stage after G0 determines (proposal 10.9), written by python -m tcn.hodnoty zapis; not a measurement, the sources hold the measurements."
+}
