@@ -1,0 +1,93 @@
+{
+ "schema": "hyptcn3/g4-copy/1",
+ "commit": "840d7b3e60ee12093b21b258325693a14b17b16c",
+ "date": "2026-12-11T06:27:36+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G4 record and second reader (11.9)",
+ "command": "dokazy/G4/overenie.py /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g4/overenie/vysledok.json /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g4/overenie.json data/results/overenie_G4_20261211T062736Z.json",
+ "n": 4,
+ "source": "/home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g4/overenie/vysledok.json",
+ "source_sha256": "e5129e7c63491a7dec2e44241e569973a01f1e94c946e61c301f8a91fc20de49",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "tag": "confirmed",
+   "protocol_and_plan_hashed": "confirmed",
+   "preregistration_pushed": "confirmed",
+   "deviation_log_open": "confirmed"
+  },
+  "findings": [
+   {
+    "criterion": "preregistration_pushed",
+    "severity": "should_fix",
+    "kind": "preregistration",
+    "summary": "The new preregistration repeats both defects that deviation rows 41 and 42 recorded for the earlier one, and row 41 does not cover the new document. (1) It lists the attachments as 'series, losses, copies, note'. The code has only three (protocol_v5.ATTACHMENTS = ('series','losses','copies')); 'note' is a descriptive key, so the document states something the code does not do. (2) It leaves out analysis.linkage (VO1-VO6), analysis.descriptive_methods and analysis.metrics. The frozen protocol's analysis.linkage.note says 'the pre-registration document carry the table'. Row 41 excuses this omission only for 'docs/PREDREGISTRACIA_V5.sk.md pri v5-g4-freeze' and binds it by the old analysis hash 32556d0f. The new document's analysis hash is c5dfc83c, and no row covers it. The values still bind through that hash, so the campaign is not affected.",
+    "evidence": "python prereg_check.py: attachments keys ['series','losses','copies','note'] and ATTACHMENTS code ('series','losses','copies'); doc contains 'linkage'/'descriptive'/'metrics': False False False. grep '^| 41 |' docs/ODCHYLKY_V5.sk.md: '... (`docs/PREDREGISTRACIA_V5.sk.md` pri `v5-g4-freeze`) ... sha256 sekcie analysis 32556d0f...'. The new document reads: 'sha256 sekcie analysis ... c5dfc83cf8db...'. diff dokazy/G4/predregistracia.py dokazy/F/predregistracia_f.py: only section 7 was added, and the attachments line is unchanged.",
+    "suggested_fix": "Have predregistracia_f.py print only the three attachments and the linkage table, descriptive methods and metrics. Alternatively, append one deviation row that extends rows 41 and 42 to the document at v5-g4-freeze-f and to analysis hash c5dfc83c. Either change touches the log or the document, so regenerate and retag before the launch."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "criterion",
+    "summary": "No row says which sessions exceptions.*.expected come from in package F, or lists their changes. Row 55 names only (d) event_window_nginx_errors 1866→40845. Six other values changed without a row naming them: invalid_rows 3→0, rule_closed_rows 8→0, unconfirmed_findings 8→5, collector_warnings 6→5, event_window_requests 313624→312785, health_checks 13→12, journal 3693→3612. Row 43 still says that invalid_rows.expected 3 'ostáva'. Recomputed from the listed audit records, every expected value is the maximum over the 8 counted deck sessions. That set leaves out the accepted session g2-a-e11-4 (the BFQ measuring pair, run under the campaign's own scheduler). That session exceeds two values: journal 3823 > 3612 and requests 314147 > 312785. It also leaves out the parity sessions, which row 39(c) included on 12-07. Design 10.9 asks for the largest count per accepted session. The register only prints these counts (row 43), so no session is rejected because of them.",
+    "evidence": "exc_check.py over the 12 audit sources of the findings file: event_window_journal expected 3612 max8 3612 max_accepted10 3823 (g2-a-e11-4); event_window_requests expected 312785 max8 312785 max_accepted10 314147; unconfirmed_findings expected 5 max8 5 max12 7. The other expected values equal the max8. git diff v5-g4-freeze v5-g4-freeze-f -- config/collection-v5.json shows the 8 exceptions.*.expected changes.",
+    "suggested_fix": "Append a row that names the sessions of the expected counts of F (the 8 counted deck sessions, without e11-4 and without parity) and lists the 8 changed values. That row also supersedes row 43's 'Hodnota ostáva'."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "Row 55(a) lists the class changes against G1 that drop no column as sock_total, sock_estab, proc_wx → differenced and sock_listen → rule_differenced. It leaves out proc_user (neural in G1 → differenced). The findings file lists proc_user, so the departure is recorded, but the row is incomplete.",
+    "evidence": "findings_check.py own diffs protocol vs G1 columns (hranice_m.json): {'proc_user': ('neural','differenced'), 'proc_new': ('neural','dropped'), 'proc_gone': ('neural','dropped'), 'sock_total': ('neural','differenced'), 'sock_listen': ('rule','rule_differenced'), 'sock_estab': ('neural','differenced'), 'proc_wx': ('rule','differenced')}",
+    "suggested_fix": "Name proc_user in the next appended row, or note that the findings file nalezy_G4_20261211T061729Z.json holds the full list of differences."
+   },
+   {
+    "criterion": "protocol_and_plan_hashed",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "Owner's condition (item 7): all six listed values are unchanged. Two other acceptance and stop parameters became stricter, and the owner should see them when confirming G4. (a) audit.rule_closed_rows_max went from 8 to 0. features/acceptance.py now rejects a session with code rule_closed on its first rule-closed row. (b) The early-stop rates fell 2 to 6 times: udrzba_zaloha 1.5→0.25, zataz_pamate 1.0→0.2, zamok_tabulky 0.4→0.167. The bound at 36 occurrences drops from 72 to 17 (udrzba_zaloha) and from 24 to 12 (zamok_tabulky). Already at the first occurrence a third marked row stops the campaign. Rows 55(b) and 55(c) name both changes, so they are recorded.",
+    "evidence": "Key-by-key diff of the protocol at v5-g4-freeze vs v5-g4-freeze-f: 20 keys changed. analysis.columns: proc_gone and proc_new neural→dropped, proc_wx/sock_estab/sock_total neural→differenced, sock_listen neural→rule_differenced (row 55a). audit.early_stop.marked_rows_rate_per_type: 5 types (row 55c). audit.rule_closed_rows_max 8→0 (row 55b). exceptions.*.expected: 8 values (only nginx is named, in row 55d). Unchanged: min_score_coverage 0.8194 (590/720), invalid_rows.max 2, max_per_campaign 20, warnings_allowed (4 patterns, equal), periodicity_stops true, G3B_INLINE_SHARE 0.3 and G3B_INVALID_SHARE 0.15 in campaign.py at both tags; determined_at is equal. None of the 20 changed keys is on the owner's list. poisson_quantile at n=1/6/36: zamok old 2/7/24 new 2/4/12; udrzba old 5/17/72 new 2/5/17.",
+    "suggested_fix": "List rule_closed_rows_max 0 and the new early-stop bounds in the summary the owner confirms (row 44)."
+   },
+   {
+    "criterion": "preregistration_pushed",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "Section 7 states the BFQ scheduler of row 53 as a campaign condition, but no code checks or records it. A grep for bfq or queue/scheduler in scripts/, features/ and lab/ finds nothing. The setting was written to sysfs, so it does not survive a host reboot, and a reboot during a campaign of about 6 days would bring back mq-deadline silently. The HDD sdb, which holds both VM disks and the archive root 'hdd', runs mq-deadline. Section 7 names that risk.",
+    "evidence": "/sys/block/sda/queue/scheduler: none mq-deadline [bfq]; sdb, sdc and sdd: [mq-deadline]. findmnt: data/collections on /dev/sda2 (uuid 7d763f4d = working_storage); /mnt/archiv on /dev/sdd1 (9d312cdd = usb root); /home/eh/hyptcn3-archiv and vms/hyptcn-lab-{a,b}.qcow2 on /dev/sdb2. The section 7 text matches this, and rows 53 and 54 are quoted word for word.",
+    "suggested_fix": "Add the scheduler check to the pre-launch and resume procedure (G5 journal), or record /sys/block/sda/queue/scheduler in each session's environment."
+   },
+   {
+    "criterion": "deviation_log_open",
+    "severity": "should_fix",
+    "kind": "plan",
+    "summary": "The new campaign's allocation is the same as that of the stopped campaign 20261207T082923846959Z: same seeds, events, phases and order. Only the session_ids differ. Its first train sessions were collected and analysed (row 48, Q140) and then deleted. Design 7.3 asks for new seeds because an earlier schedule had been examined. Only train-role sessions were reached, so no sealed role was exposed, but no row says that the allocation is repeated.",
+    "evidence": "plan_check.py: protocol_v5.plan(old protocol at v5-g4-freeze, 'campaign') == protocol_v5.plan(new protocol, 'campaign') → True.",
+    "suggested_fix": "In the next appended row, state that the plan repeats the stopped campaign's allocation and that only train sessions of it were examined."
+   }
+  ],
+  "second_reading": "A campaign of 132 sessions of 720 cycles (132 h). It has 44 boot groups of 3 sessions on two VMs (66 each), four scenarios (33 each) and roles in time order: train 36, dev 12, calibration 24, then test_benign 36 interleaved with test_controls 24. Seeds and events come from the protocol's plan, byte-identical to plan.json.\nCode 53e2384f is pinned file by file. HEAD may move only to descendants that change docs/ or data/results/ (POST_INIT_RULE).\nEvery session is audited. It is rejected for more than 2 invalid rows, any rule-closed row, score coverage below 590/720, unlisted collector warnings (4 patterns), majflt above 0, periodicity, integrity findings and the other audit checks.\nRejected or incomplete sessions are replaced with the same vm, role and scenario, up to 20. At the limit the campaign pauses, with one continuation allowed.\nThe first 14 groups (train 1-12, dev 1-2) are the inline G3b. More than 15% of their 42 planned sessions rejected for invalid rows outside event windows stops the campaign.\nEarly stop comes after any periodicity rejection, or when the marked rows of a type exceed the 99th Poisson percentile at (pilot 0 + 1)/occurrences × occurrences.\nThe archive goes first to the USB root (30 GiB reserve), then the HDD root (100 GiB). Below both floors only features are kept. Compression is zstd.\nOne final run tests K1 (I vs Z3 and Z5, m 0.0302) and K2a (D vs Z1, Z2, Z4:load, Z4:residual) and K2b (D vs Z3, Z5), both with m 1/240. M is the median of seeds 0-4, with intervals over boots and the wording fixed in analysis.wording.\nThe 20 columns are 10 neural, 4 differenced, 1 rule_differenced, 3 rule and 2 dropped (proc_new, proc_gone). m was computed in G1 with the G1 classes, which differ in 7 columns.\nThe exception register only prints its expected counts. Environment conditions (BFQ on sda, b launched after a's first capture) are procedural only.",
+  "checked": [
+   "Tag: v5-g4-freeze-f is annotated object e511a3cc… on 840d7b3e…, the same locally and on origin (git ls-remote). Origin's refs/heads/v5-protocol = 840d7b3e… contains it. v5-g4-freeze is an ancestor.",
+   "840d7b3 changes only docs/PREDREGISTRACIA_V5.sk.md against 320a357, the commit init froze. post_init.frozen_commit(840d7b3, 320a357) is True. measurement_sha256_at for both is 53e2384f…, equal to campaign.json.",
+   "Campaign hashes: campaign.json c61cb9d7…, plan.json d116bfdd…, protocol.json 3465e33d… equal the clone's protocol byte for byte. campaign.json protocol_sha256 matches, mode is campaign. gates.campaign_values runs without error, and the G4 stage binding = 3465e33d.",
+   "Plan: campaign.campaign_plan(p,'campaign') with session_ids, dumped as write_new does, reproduces plan.json byte for byte (sha d116bfdd) and campaign.json sessions exactly. trial_groups = the 14 frozen groups. Shares 0.3 and 0.15, FLOOR_MODE, RULES, DISK_RULE, measurement/lab/extractor/profile maps and root specs (30 GiB, 100 GiB) all match.",
+   "Selfcheck: scripts/collection.py selfcheck --stage G4 passed (exit 0) for both modes. Every determined_at path (G1, G2, G3a, G3b) is non-null.",
+   "Preregistration: every value recomputed by my own script (hashes, G0/G1/G2 bindings, measurement hash, log hash and 56 rows, K1/K2a/K2b rows, analysis hash, wording length, methods, seeds, column classes, grids, plan counts, inline G3b, roots, floor, compression, quality, replacement, early stop, audit caps, expected counts) occurs in the document. A copy of predregistracia_f.py, with only the vms path pointed at the main repo, regenerates the document identically (sha f48256f9).",
+   "Deviation log: rows 1-56 without a gap, 6 columns each. None of the 35 first-parent commits touching the file removed or changed a row. The 40 rows of v5-g4-freeze are unchanged. The only rows missing at the tag are side-branch drafts of row 24.",
+   "Criteria script: diffed against dokazy/G4/kriteria_g4.py; only the generator path and the findings keys changed. Each evidence claim matches what the script checks and what I recomputed (35 commits, 17 sources, sha values).",
+   "Findings file (sha 0d669110): all 17 source sha256 are unchanged. Grids equal G1 and the R0 line equals KOSTRA. The written proposal equals analysis.columns. Differences, drops and the first run match the stlpce files. The 55c rates over the 8 accepted sessions equal the protocol, and over 12 they equal the file. Marked lambda 0, 72 boundaries, proposal equal, kept values 2 and 590/720. Commit 840d7b3 and protocol sha match.",
+   "Section 7: scheduler, devices and UUIDs read from /sys and findmnt agree with the document. Rows 53 and 54 are quoted word for word.",
+   "Design 10.9 against determined_at and the rows: G3 dropped (row 32); replacement limit 20 (row 36); grids and mask from G1 and the pilot (rows 39, 55a); rates formula (rows 39e, 55c); rule_closed_rows_max 0 (row 55b); invalid_rows and coverage kept (row 56); BFQ and launch order (rows 53, 54). The lab is unchanged between the tags. m equals hranice_m.json.",
+   "No session has started: the attempts/ and groups/ directories have mtime 06:16:23Z, the init time; checked at 06:25Z.",
+   "scripts/tests/test_post_init.py: 13 passed (basetemp deleted)."
+  ],
+  "unverified": [
+   "The main repository's HEAD and working tree were outside my read limits. The criteria file states HEAD 840d7b3, and the session context showed branch v5-fix-proclist at 840d7b3 with the untracked findings file, which verify_frozen will refuse until it is committed.",
+   "status-a.json and status-b.json in the campaign directory were not read; the instructions allowed state*.json, and no state*.json exists.",
+   "Whether the parity sessions of pilot F (w01-5, w02-4) would raise any expected count: their audit records are not among the listed sources.",
+   "Lead answers Q146, Q147 and Q148, the G2 record and the hodnoty_g3f.py session selection were not read (11.9).",
+   "Whether the BFQ setting will survive the campaign: it is a runtime sysfs state."
+  ]
+ }
+}

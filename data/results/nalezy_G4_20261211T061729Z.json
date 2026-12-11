@@ -1,0 +1,537 @@
+{
+ "schema": "hyptcn3/g4-findings/1",
+ "commit": "840d7b3e60ee12093b21b258325693a14b17b16c",
+ "date": "2026-12-11T06:17:30+00:00",
+ "host": "debian",
+ "guest": "none: read from the protocol, the evidence of G1, G2 and G3 and the audit records of the G2 pilot",
+ "command": "PYTHONPATH=. .venv/bin/python -B dokazy/F/nalezy_g4f.py data/results/nalezy_G4_20261211T061729Z.json data/results/g2_20261210T234830Z",
+ "n": 4,
+ "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+ "sources": {
+  "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json": "f1e4c8efa6b1553db71296daa0d7f15d944bd4858dfd37e8c5a1186df4a2c474",
+  "/home/eh/hyptcn3-logs/v5/dokazy/G3a/kostra/KOSTRA.md": "d8696b7dbfe53d4082b918a256b9e152f32d89e227cd4bb7090f73f4c503a4e6",
+  "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/stlpce_pilot_f_prve.json": "1c7fdc5878efa84f7450894e175a556983069b7bf99b2ba395eef26981cb6274",
+  "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/stlpce_pilot_f.json": "2c9fb79d4d428d988c64c6b29b9b0c6004724b04e77af04d676669a2fa8e62f0",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/audit_20261209T201424647260Z.json": "bd6a3e6b93a296f03b3425284d817e0e6aa01f2b826261e9695aa480f1e6099d",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/audit_20261210T151704985873Z.json": "95795bf80e18a7b6254ec1ab44087cb8cf4932ca676c8e43caff7431044e8d7f",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/audit_20261209T215009460903Z.json": "4870feac129097069294ccede15ae8215fc4af04e0c885fb051b0d2b5e33cdf5",
+  "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/audit_20261210T020833223620Z.json": "04e34d3729b0f574ce6a9685a6119a25fce1eaa71f625c753b8069ee0e9ce036",
+  "/home/eh/projects/hyptcn3/data/results/g2_20261210T234830Z/marked.json": "0b7fb721c37062614a30aabeeccff00a8c08378ea56b4ee6e89852c354f549d8"
+ },
+ "values": {
+  "55a_grids": {
+   "r0": "| R0 | **Mriežky Z1, Z3, Z5 vopred**, z pravidiel 8.3 a kostry B7: rodiny kandidátov vrátane okrajových členov (Z3 posledná hodnota, priemer okna aj EWMA cez celý rozsah koeficientu; Z5 aj najsilnejšia regularizácia; Z1 všetky štyri štatistiky a prah na `mem_changed_max`). Zapíšu sa do pracovnej kópie pred prvým behom; meniť ich smie iba zapísaná zmena s dôvodom, ktorý nie je výsledok tvrdenia. Porovnaj ich s mriežkami pracovnej kópie G1 (Q32); rozdiel je riadok hlásenia. | mriežky v kópii, `selfcheck --stage G3a` prejde na nich | G2 |",
+   "grids_protocol": {
+    "Z1": {
+     "moving_average_rows": [
+      2,
+      4,
+      8,
+      16,
+      32
+     ],
+     "cusum_shift": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    "Z3": {
+     "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+     ]
+    },
+    "Z5": {
+     "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+     ]
+    }
+   },
+   "grids_g1": {
+    "Z1": {
+     "moving_average_rows": [
+      2,
+      4,
+      8,
+      16,
+      32
+     ],
+     "cusum_shift": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    "Z3": {
+     "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+     ]
+    },
+    "Z5": {
+     "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+     ]
+    }
+   },
+   "protocol_equals_g1": true
+  },
+  "55a_columns": {
+   "order_seen": [
+    {
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/stlpce_pilot_f.json",
+     "mtime": "2026-12-10T23:31:42+00:00",
+     "role": "first run, not written"
+    },
+    {
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/F/g3/stlpce_pilot_f_prve.json",
+     "mtime": "2026-12-10T23:32:35+00:00",
+     "role": "written (Q147 (A))"
+    }
+   ],
+   "written": {
+    "sessions": [
+     "g2-a-e09-4",
+     "g2-a-e11-3",
+     "g2-a-e13-3",
+     "g2-a-e17-1",
+     "g2-b-e08-3",
+     "g2-b-e10-3",
+     "g2-b-e12-3",
+     "g2-b-e16-1"
+    ],
+    "differences_from_g1": {
+     "proc_gone": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "proc_new": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "proc_user": {
+      "g1": "neural",
+      "g2": "differenced"
+     },
+     "proc_wx": {
+      "g1": "rule",
+      "g2": "differenced"
+     },
+     "sock_estab": {
+      "g1": "neural",
+      "g2": "differenced"
+     },
+     "sock_listen": {
+      "g1": "rule",
+      "g2": "rule_differenced"
+     },
+     "sock_total": {
+      "g1": "neural",
+      "g2": "differenced"
+     }
+    },
+    "neural_in_g1_dropped": [
+     "proc_gone",
+     "proc_new"
+    ],
+    "dropped": {
+     "proc_new": {
+      "class": "dropped",
+      "reason": "identity: max(AUC, 1 - AUC) 0.7659 above identity_auc 0.75 (group g2-b-20261209T191432Z-2 against the other groups)",
+      "comparison": "group g2-b-20261209T191432Z-2 against the other groups",
+      "group_sessions": [
+       [
+        "g2-b-e16-1"
+       ],
+       [
+        "g2-a-e09-4",
+        "g2-b-e08-3",
+        "g2-a-e11-3",
+        "g2-b-e10-3",
+        "g2-a-e13-3",
+        "g2-b-e12-3",
+        "g2-a-e17-1"
+       ]
+      ]
+     },
+     "proc_gone": {
+      "class": "dropped",
+      "reason": "identity: max(AUC, 1 - AUC) 0.7660 above identity_auc 0.75 (group g2-b-20261209T191432Z-2 against the other groups)",
+      "comparison": "group g2-b-20261209T191432Z-2 against the other groups",
+      "group_sessions": [
+       [
+        "g2-b-e16-1"
+       ],
+       [
+        "g2-a-e09-4",
+        "g2-b-e08-3",
+        "g2-a-e11-3",
+        "g2-b-e10-3",
+        "g2-a-e13-3",
+        "g2-b-e12-3",
+        "g2-a-e17-1"
+       ]
+      ]
+     }
+    }
+   },
+   "first_run": {
+    "sessions": [
+     "g2-a-e09-5",
+     "g2-a-e11-3",
+     "g2-a-e13-3",
+     "g2-a-e17-1",
+     "g2-b-e08-4",
+     "g2-b-e10-4",
+     "g2-b-e12-3",
+     "g2-b-e16-1"
+    ],
+    "differences_from_g1": {
+     "mem_bins_active": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "mem_changed_spread": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "mem_zero_ratio": {
+      "g1": "neural",
+      "g2": "differenced"
+     },
+     "proc_gone": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "proc_new": {
+      "g1": "neural",
+      "g2": "dropped"
+     },
+     "proc_user": {
+      "g1": "neural",
+      "g2": "differenced"
+     },
+     "proc_wx": {
+      "g1": "rule",
+      "g2": "differenced"
+     },
+     "sock_estab": {
+      "g1": "neural",
+      "g2": "differenced"
+     },
+     "sock_listen": {
+      "g1": "rule",
+      "g2": "rule_differenced"
+     },
+     "sock_total": {
+      "g1": "neural",
+      "g2": "dropped"
+     }
+    },
+    "neural_in_g1_dropped": [
+     "mem_bins_active",
+     "mem_changed_spread",
+     "proc_gone",
+     "proc_new",
+     "sock_total"
+    ],
+    "dropped": {
+     "mem_bins_active": {
+      "class": "dropped",
+      "reason": "identity: max(AUC, 1 - AUC) 0.8342 above identity_auc 0.75 (group g2-b-20261210T151712Z-1 against the other groups)",
+      "comparison": "group g2-b-20261210T151712Z-1 against the other groups",
+      "group_sessions": [
+       [
+        "g2-b-e10-4"
+       ],
+       [
+        "g2-a-e11-3",
+        "g2-a-e13-3",
+        "g2-b-e12-3",
+        "g2-a-e17-1",
+        "g2-b-e16-1",
+        "g2-a-e09-5",
+        "g2-b-e08-4"
+       ]
+      ]
+     },
+     "mem_changed_spread": {
+      "class": "dropped",
+      "reason": "identity: max(AUC, 1 - AUC) 0.8441 above identity_auc 0.75 (group g2-b-20261210T151712Z-1 against the other groups)",
+      "comparison": "group g2-b-20261210T151712Z-1 against the other groups",
+      "group_sessions": [
+       [
+        "g2-b-e10-4"
+       ],
+       [
+        "g2-a-e11-3",
+        "g2-a-e13-3",
+        "g2-b-e12-3",
+        "g2-a-e17-1",
+        "g2-b-e16-1",
+        "g2-a-e09-5",
+        "g2-b-e08-4"
+       ]
+      ]
+     },
+     "proc_new": {
+      "class": "dropped",
+      "reason": "identity: max(AUC, 1 - AUC) 0.8902 above identity_auc 0.75 (group g2-b-20261210T151712Z-1 against the other groups)",
+      "comparison": "group g2-b-20261210T151712Z-1 against the other groups",
+      "group_sessions": [
+       [
+        "g2-b-e10-4"
+       ],
+       [
+        "g2-a-e11-3",
+        "g2-a-e13-3",
+        "g2-b-e12-3",
+        "g2-a-e17-1",
+        "g2-b-e16-1",
+        "g2-a-e09-5",
+        "g2-b-e08-4"
+       ]
+      ]
+     },
+     "proc_gone": {
+      "class": "dropped",
+      "reason": "identity: max(AUC, 1 - AUC) 0.8890 above identity_auc 0.75 (group g2-b-20261210T151712Z-1 against the other groups)",
+      "comparison": "group g2-b-20261210T151712Z-1 against the other groups",
+      "group_sessions": [
+       [
+        "g2-b-e10-4"
+       ],
+       [
+        "g2-a-e11-3",
+        "g2-a-e13-3",
+        "g2-b-e12-3",
+        "g2-a-e17-1",
+        "g2-b-e16-1",
+        "g2-a-e09-5",
+        "g2-b-e08-4"
+       ]
+      ]
+     },
+     "sock_total": {
+      "class": "dropped",
+      "reason": "identity: max(AUC, 1 - AUC) 0.8528 above identity_auc 0.75 (group g2-b-20261210T151712Z-1 against the other groups); its first difference scores 0.7664 above 0.75 (group g2-b-20261209T191432Z-1 against the other groups)",
+      "comparison": "group g2-b-20261210T151712Z-1 against the other groups",
+      "group_sessions": [
+       [
+        "g2-b-e10-4"
+       ],
+       [
+        "g2-a-e11-3",
+        "g2-a-e13-3",
+        "g2-b-e12-3",
+        "g2-a-e17-1",
+        "g2-b-e16-1",
+        "g2-a-e09-5",
+        "g2-b-e08-4"
+       ]
+      ]
+     }
+    }
+   },
+   "g1_columns": {
+    "path": "/home/eh/hyptcn3-logs/v5/dokazy/G1/hranice/hranice_m.json",
+    "columns": {
+     "mem_changed_ratio": "neural",
+     "mem_bins_active": "neural",
+     "mem_changed_max": "neural",
+     "mem_changed_p95": "neural",
+     "mem_changed_spread": "neural",
+     "mem_entropy_mean": "neural",
+     "mem_entropy_max": "neural",
+     "mem_zero_ratio": "neural",
+     "proc_total": "neural",
+     "proc_user": "neural",
+     "proc_kernel": "neural",
+     "proc_new": "neural",
+     "proc_gone": "neural",
+     "mod_total": "rule",
+     "mod_delta": "rule",
+     "sock_total": "neural",
+     "sock_listen": "rule",
+     "sock_estab": "neural",
+     "proc_wx": "rule",
+     "proc_memfd": "rule"
+    }
+   },
+   "reading": "the lead's answer to Q147 (A): the result of 8.1 over the first attempts of the planned blocks is taken unchanged; each drop of a column neural in G1 comes from the identity test of a group with a single session (the group of g2-b-e16-1 after the restart of VM b), where the test measures the session and its scenario; no further run"
+  },
+  "55c_rates": {
+   "formula": "(the marked rows of the type + 1) / its occurrences (the lead's answer to Q130)",
+   "over_8_accepted_written": {
+    "sessions": [
+     "a/g2-a-e09-5",
+     "a/g2-a-e11-3",
+     "a/g2-a-e13-3",
+     "a/g2-a-e17-1",
+     "b/g2-b-e08-4",
+     "b/g2-b-e10-4",
+     "b/g2-b-e12-3",
+     "b/g2-b-e16-1"
+    ],
+    "table": {
+     "naprazdno": {
+      "marked_rows": 0,
+      "occurrences": 3,
+      "rate": 0.3333333333333333,
+      "formula": "(0 + 1) / 3"
+     },
+     "restart_databazy": {
+      "marked_rows": 0,
+      "occurrences": 2,
+      "rate": 0.5,
+      "formula": "(0 + 1) / 2"
+     },
+     "udrzba_zaloha": {
+      "marked_rows": 0,
+      "occurrences": 4,
+      "rate": 0.25,
+      "formula": "(0 + 1) / 4"
+     },
+     "zamok_tabulky": {
+      "marked_rows": 0,
+      "occurrences": 6,
+      "rate": 0.16666666666666666,
+      "formula": "(0 + 1) / 6"
+     },
+     "zataz_pamate": {
+      "marked_rows": 0,
+      "occurrences": 5,
+      "rate": 0.2,
+      "formula": "(0 + 1) / 5"
+     },
+     "zla_konfiguracia_sluzby": {
+      "marked_rows": 0,
+      "occurrences": 4,
+      "rate": 0.25,
+      "formula": "(0 + 1) / 4"
+     }
+    }
+   },
+   "over_all_12_attempts": {
+    "sessions": [
+     "a/g2-a-e09-4",
+     "a/g2-a-e09-5",
+     "a/g2-a-e11-3",
+     "a/g2-a-e11-4",
+     "a/g2-a-e13-3",
+     "a/g2-a-e17-1",
+     "b/g2-b-e08-3",
+     "b/g2-b-e08-4",
+     "b/g2-b-e10-3",
+     "b/g2-b-e10-4",
+     "b/g2-b-e12-3",
+     "b/g2-b-e16-1"
+    ],
+    "table": {
+     "naprazdno": {
+      "marked_rows": 0,
+      "occurrences": 4,
+      "rate": 0.25,
+      "formula": "(0 + 1) / 4"
+     },
+     "restart_databazy": {
+      "marked_rows": 0,
+      "occurrences": 3,
+      "rate": 0.3333333333333333,
+      "formula": "(0 + 1) / 3"
+     },
+     "udrzba_zaloha": {
+      "marked_rows": 0,
+      "occurrences": 6,
+      "rate": 0.16666666666666666,
+      "formula": "(0 + 1) / 6"
+     },
+     "zamok_tabulky": {
+      "marked_rows": 0,
+      "occurrences": 9,
+      "rate": 0.1111111111111111,
+      "formula": "(0 + 1) / 9"
+     },
+     "zataz_pamate": {
+      "marked_rows": 0,
+      "occurrences": 8,
+      "rate": 0.125,
+      "formula": "(0 + 1) / 8"
+     },
+     "zla_konfiguracia_sluzby": {
+      "marked_rows": 0,
+      "occurrences": 6,
+      "rate": 0.16666666666666666,
+      "formula": "(0 + 1) / 6"
+     }
+    }
+   }
+  },
+  "56_marked": {
+   "table": "/home/eh/projects/hyptcn3/data/results/g2_20261210T234830Z/marked.json",
+   "lambda": 0.0,
+   "boundaries": 72,
+   "proposal": {
+    "invalid_rows.max": 0,
+    "min_score_coverage": 0.9111111111111111,
+    "gate_interval": {
+     "low": 0.8652777777777778,
+     "high": 0.9111111111111111,
+     "low_windows": 623.0,
+     "high_windows": 656.0,
+     "cycles": 720
+    },
+    "p_above": 0.0,
+    "writes": "nothing: the mode proposes; tcn/hodnoty.py writes the values of G2 (package H5)"
+   },
+   "kept": {
+    "invalid_rows.max": 2,
+    "min_score_coverage": 0.8194444444444444
+   },
+   "d4": "NAVRH chapter 12, decision D4 (tolerated invalid rows stay): reopened if G2 measures that the events do not tear the process list; lambda 0 over the pilot meets that condition; the decision is the owner's"
+  }
+ }
+}
