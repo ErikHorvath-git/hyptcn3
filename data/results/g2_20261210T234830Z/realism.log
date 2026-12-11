@@ -1,0 +1,14 @@
+# commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e
+# date 2026-12-10T23:43:29Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py realism /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1 --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/realism.json
+corp_high: 6 session(s) with values; arrival_cv 6/6, object_concentration 6/6, success_rate 6/6, response_sizes 6/6, peak_to_mean 6/6, background 6/6, maintenance_timer 6/6, offered_load 6/6
+corp_low: 2 session(s) with values; arrival_cv 2/2, object_concentration 2/2, success_rate 2/2, response_sizes 2/2, peak_to_mean 2/2, background 2/2, maintenance_timer 2/2, offered_load 2/2
+eshop_high: 4 session(s) with values; arrival_cv 4/4, think_time 4/4, order_share 4/4, object_concentration 4/4, success_rate 4/4, response_sizes 4/4, peak_to_mean 4/4, offered_load 4/4
+eshop_low: 0 session(s) with values; offered_load 0/0
+P1: protocol a8bb7cfe8f13: 12 match
+traffic_realism minimums: missing: scenario eshop_low: 0 of 8 sessions without a fault counted with values (8 missing); scenario eshop_high: 4 of 8 sessions without a fault counted with values (4 missing); scenario corp_low: 2 of 8 sessions without a fault counted with values (6 missing); scenario corp_high: 6 of 8 sessions without a fault counted with values (2 missing); 12 of 12 session(s) counted, 0 with a fault apart
+campaign_report: realism: 12 session(s), 1 protocol(s); record /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/realism.json
+exit 1

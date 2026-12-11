@@ -1,0 +1,8 @@
+# commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e
+# date 2026-12-10T23:44:01Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py parity /home/eh/hyptcn3-logs/v5/dokazy/G2/parita/g2-b-w02-4/dobeh /home/eh/hyptcn3-logs/v5/dokazy/G2/parita/g2-b-w02-4/replay --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/parity_dobeh_g2-b-w02-4.json
+live_archive_parity g2-b-w02-4: holds; 720 rows compared, alarms watch 710 rows (4 events), replay 710 rows (4 events); record /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/parity_dobeh_g2-b-w02-4.json
+exit 0

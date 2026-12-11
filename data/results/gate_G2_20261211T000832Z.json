@@ -1,0 +1,86 @@
+{
+ "schema": "hyptcn3/gate-record/1",
+ "date": "2026-12-11T00:08:32+00:00",
+ "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+ "host": "debian",
+ "guest": "pozri dokazy jednotlivych kriterii",
+ "command": "bash /home/eh/hyptcn3-logs/v5/dokazy/F/g2_tabulky_f.sh g2-a-w01-5 g2-b-w02-4 (tables data/results/g2_20261210T234830Z)",
+ "n": 11,
+ "values": {
+  "stage": "G2",
+  "protocol": "config/collection-v5.json",
+  "protocol_sha256": "338010809d1fef34959c715f473e0da66dec56eebe72bc3708b3cbe8207dd192",
+  "protocol_hash_rule": "sha256 of the UTF-8 of json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False) of the protocol without the paths that determined_at assigns to stages after G2",
+  "measurement_sha256": "53e2384fcdb3741ba039e8d4318561b112e7e231aac8ff378415541b7edd2a24",
+  "harness_sha256": "480616b3f4367111474a7c46aff2b58507e1c9c935affb0ae8c3f5349ac9b846",
+  "criteria": {
+   "guest_matches_repository": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the shortened G2 \"as B25\" of the lead's answer to Q142; ZADANIE_F F2; the old G2 data were wiped, B1, Q145): campaign_report.py guest over the 12 counted deck sessions of the G2 pilot of package F, every attempt (data/results/g2_20261210T234830Z/guest.json, guest.log): every session's guest matches its commit d8c4b4d, 0 left out, 0 findings."
+   },
+   "event_effects": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the lead's answer to Q142; Q125 point 1): campaign_report.py events over the 12 counted deck sessions (data/results/g2_20261210T234830Z/events.json, events.log): 36 occurrences, every one executed with its effect predicate, 0 invalid, 0 findings. The minimums of Q43 (19 per type on both VMs, 8 per VM) are not met: naprazdno 4, restart_databazy 3, udrzba_zaloha 6, zamok_tabulky 9, zataz_pamate 8, zla_konfiguracia_sluzby 6 (the pilot ran the 8 deck sessions of e08 to e13, e16 and e17 and four further attempts)."
+   },
+   "restart_loops_bounded": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the lead's answer to Q142; Q125 point 1): campaign_report.py restarts over the 12 counted deck sessions with lab/periods.json of HEAD, which every session ran with (data/results/g2_20261210T234830Z/restarts.json, restarts.log): every one of the 6 occurrences of zla_konfiguracia_sluzby (VM a 1, VM b 5) fits lab/periods.json and is bounded, 0 loops elsewhere, 0 periods the register does not name, 0 findings. Not evaluated: the killed service (0 occurrences, no fault session ran) and the minimums (8 per VM)."
+   },
+   "marked_rows_per_event": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the lead's answer to Q142; Q125 point 1): campaign_report.py marked over the audits of the 12 counted deck sessions (data/results/g2_20261210T234830Z/marked.json, marked.log): 36 occurrences, 72 boundaries, 0 invalid rows and 0 rows closed by a rule at any boundary, lambda 0, so the formula proposes invalid_rows.max 0 and min_score_coverage 656/720. Finding: by the lead's rule to Q49 ('pri λ = 0 je nález aj zápis') the table proposes invalid_rows.max 0 and min_score_coverage 656/720 (gate interval 623 to 656 windows), and lambda 0 meets the condition under which decision D4 is reopened (NAVRH chapter 12, the owner's decision). The values written by Zápis 3 (invalid_rows.max 2, min_score_coverage 590/720, the lead's answer to Q127) stay: the rule to Q49 applies to the first write of the values of G2, which Zápis 3 is (Q60: the values of G2 are written once), the lead kept them for package F (point 6 of the executor's answer to Q142, unopposed) and decided so on this finding (the lead's answer to Q148, option (K), 2026-12-11T00:15Z; ZADANIE_F §1 point 1); D4 is the owner's to judge after the campaign. The owner's consent block point 8 c (the acceptance criteria of the preregistration) is the condition of the owner's advance confirmation of G4, which (K) keeps. Deviation row 56. Every audit of the pilot, every attempt and the parity sessions, has 0 invalid rows and 0 rows closed by a rule (package F, the layer of the process walk). The minimums of Q43 are not met (36 occurrences)."
+   },
+   "profiles_load": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the lead's answer to Q142; Q125 point 1): campaign_report.py load over the 12 counted deck sessions with the final caps (data/results/g2_20261210T234830Z/load.json, load.log): every scenario and VM offered 0.997 to 1.013 of its plan (corp_high a 0.9968 b 1.0097, corp_low a 0.9990 b 1.0129, eshop_high a 1.0015 b 1.0025), no session dropped; corp_high 6, corp_low 2, eshop_high 4, eshop_low 0 sessions (the deck of the pilot has no eshop_low session). The minimum of 8 sessions per scenario is not met."
+   },
+   "traffic_realism": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the lead's answer to Q142; Q125 point 1): campaign_report.py realism over the 12 counted deck sessions (data/results/g2_20261210T234830Z/realism.json, realism.log) and P1 (data/results/g2_20261210T234830Z/envelope.json, 12 match on HEAD, generator 9443fb1f): every requirement of 5.7 holds in every session (corp_high 6/6, corp_low 2/2, eshop_high 4/4; no session with a fault of the host apart), P1 12/12 match. Not evaluated: eshop_low (no session in the pilot's deck). The minimum of 8 sessions per scenario (Q65) is not met."
+   },
+   "ground_truth_under_load": {
+    "passed": null,
+    "evidence": "Not evaluated: no session of ground truth under load ran (Q62: 4 sessions); the shortened G2 after package F ran the sessions of the lead's answer to Q142 only, as the shortened G2 of B25 (POKYNY_SKRATENIE point 4, Q111/Q116); the lead's answer to Q125 (option A, 2026-12-06T11:35Z).",
+    "not_evaluated": "the lead's answer to Q125 (2026-12-06T11:35Z, option A) on POKYNY_SKRATENIE point 4 (2026-12-03: the shortened G2 gives only the values the audit of the campaign needs) and the answers to Q111 and Q116 (the rest of the list of G2 dropped): a record of G2 states ground_truth_under_load, controls_paired and live_fault_injections as not evaluated, an item {passed: null, not_evaluated: this rule, evidence: what stands in for it, or why nothing does}, never as passed; the independent verification of G2 gives such a criterion the verdict not_evaluated once it has checked that no session of it ran and the record does not claim it, never confirmed; problems admits such an item and verdict only for these criteria of G2, and every other criterion as before"
+   },
+   "controls_paired": {
+    "passed": null,
+    "evidence": "Not evaluated: no control session ran (10 sessions); controls.baseline was written from the long runs of H2 (Zápis 2) and is unchanged; the shortened G2 after package F ran the sessions of the lead's answer to Q142 only; the lead's answer to Q125 (option A, 2026-12-06T11:35Z).",
+    "not_evaluated": "the lead's answer to Q125 (2026-12-06T11:35Z, option A) on POKYNY_SKRATENIE point 4 (2026-12-03: the shortened G2 gives only the values the audit of the campaign needs) and the answers to Q111 and Q116 (the rest of the list of G2 dropped): a record of G2 states ground_truth_under_load, controls_paired and live_fault_injections as not evaluated, an item {passed: null, not_evaluated: this rule, evidence: what stands in for it, or why nothing does}, never as passed; the independent verification of G2 gives such a criterion the verdict not_evaluated once it has checked that no session of it ran and the record does not claim it, never confirmed; problems admits such an item and verdict only for these criteria of G2, and every other criterion as before"
+   },
+   "live_fault_injections": {
+    "passed": null,
+    "evidence": "Not evaluated: no fault session ran (12 to 14 sessions, Q104); the audit refused by name in the pilot: the writer stalls of the launch layout (the first pair's overlapping captures, g2-a-e09-4 and g2-b-e08-3) and of the steady layout under mq-deadline (one writer warning in g2-b-e10-3, beside the other VM's audit), and a real fault of the environment, the guest database stall of g2-b-w02-4 about 20:43:47 to 20:44:07Z beside a reader of the HDD of the VM disks (Q146, the lead's own push_logy.sh), and the audit self-test covers the loud refusals; the lead's answer to Q125 (option A, 2026-12-06T11:35Z).",
+    "not_evaluated": "the lead's answer to Q125 (2026-12-06T11:35Z, option A) on POKYNY_SKRATENIE point 4 (2026-12-03: the shortened G2 gives only the values the audit of the campaign needs) and the answers to Q111 and Q116 (the rest of the list of G2 dropped): a record of G2 states ground_truth_under_load, controls_paired and live_fault_injections as not evaluated, an item {passed: null, not_evaluated: this rule, evidence: what stands in for it, or why nothing does}, never as passed; the independent verification of G2 gives such a criterion the verdict not_evaluated once it has checked that no session of it ran and the record does not claim it, never confirmed; problems admits such an item and verdict only for these criteria of G2, and every other criterion as before"
+   },
+   "worst_case_timing": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the lead's answer to Q142; Q125 point 1): the 14 sessions of the pilot, 12 of the deck and the parity sessions g2-a-w01-5 and g2-b-w02-4, their overview (data/results/g2_20261210T234830Z/vstupy_g2.json, prehlad.json as exact text with its sha256, Q134): delta max 900.6 to 1192.8 ms (bound 1500), full max 2055.0 to 2877.2 ms (bound 3500), 0 cycles over a bound, 0 skipped slots, lateness at most 0.0018 s; the process walk of package F takes about 0.21 ms per snapshot at the median of each session (0.207 to 0.218 ms) and at most 0.913 ms (g2-b-w02-4) over the 10080 sidecars. Major faults: audit.collector_majflt_max is 0 since the write of 2026-12-06, every audit of the pilot ran under it and none names majflt among its reasons (14 audits); campaign_report.py majflt derives that value and refuses a protocol where it is set (the first run of the tables, dokazy/F/zaznam_g2/tabulky_20261210T233134Z/majflt.log, exit 2), so it is not run. Collector warnings under audit.warnings_allowed: the accepted audits hold 3 to 5 allowed warnings each (libbpf and ebpf at the start, the writer at the full snapshots seq 0 and 360); unlisted writer warnings only where two captures overlapped (g2-a-e09-4 35, g2-b-e08-3 10) and once beside the other VM's audit (g2-b-e10-3, seq 372). The overlap of the first pair is the layout of the campaign's staggered launch under mq-deadline (ODCHYLKY 47: the captures started 6 min apart), not a transient fault: a launch of b 5 min after a does not prevent the writer warnings, and BFQ was not measured with overlapping captures; the first capture of each VM at a launch carries that risk (carried into the preregistration). A capture beside the other VM's audit is the campaign's steady layout; under mq-deadline it gave 1 unlisted warning in 9 such captures (g2-b-e10-3). Since 2026-12-10T14:01:39Z the SSD sda runs the scheduler BFQ (the owner's consent in session, dokazy/F/suhlas_bfq_20261210T140428Z.md): the measurement pair g2-a-e11-4 and g2-b-e10-4 (the latter captured beside an audit of io.bfq.weight 20 in system.slice as in the campaign; the cgroup state was read live and cannot be reproduced from the files) holds no unlisted writer warning; per pair the median PSI io over the capture went from 34.0 to 22.9 on VM b (e10-3 to e10-4) and stayed 30.7 to 30.8 on VM a (e11-3 to e11-4), against 25.7 to 28.8 in the other captures beside an audit before BFQ, and e17-1, e08-4 and e16-1 under mq-deadline also hold no writer warning. Audits beside a capture took 59.3 and 65.5 min under BFQ against 69.0 to 101.4 before; audits without a capture beside them 47.1 and 50.0 min under BFQ (w02-4's beside the diagnostic audit of f-zataz-a-1) against 58.7 before (e09-4). Not evaluated (Q58, the old record): the simultaneous mode (full snapshots of a and b at once) never ran; the shifted mode only in the rejected first pair; no 2 pairs per mode; no timing sessions (kind cas); zataz_pamate across a full snapshot not planned; a capture beside the other VM's archive only for about 4 min (g2-b-e10-4 against g2-a-e11-4's archive)."
+   },
+   "live_archive_parity": {
+    "passed": true,
+    "evidence": "Read within the shortened G2 after package F (the lead's answer to Q142; Q125 point 1): the deviation of the lead's answer to Q116 (decision 3: at rate high the catch-up is the evidence): campaign_report.py parity of g2-a-w01-5 and g2-b-w02-4 on the code of package F (data/results/g2_20261210T234830Z/parity_*.json, parity_dobeh_*.json): the live watch stopped by LAG_RULE after its first row in both (the second row is the stop's SIGTERM; the first row, the full snapshot, waited 72.6 s and 28.0 s under BFQ, where the watch's IOWeight=20 now takes effect; on 12-06 under mq-deadline it scored 62 and 66 rows of 98 and 99 processed), 0 scored rows compared, 0 differences; the catch-up on the read-only raw/ equal to the replay on all 720 rows of both sessions, 656 scored, the largest relative difference 0.0, 0 findings (exit 0). g2-b-w02-4's audit is refused for the guest database stall of Q146, which leaves the comparison of watch and replay untouched."
+   }
+  },
+  "verification": {
+   "independent": true,
+   "by": "claude-opus-5-5, a new agent without the executor's context (docs/HARNESS_V5.sk.md, chapter 1); its answer is in data/results/overenie_G2_20261211T000822Z.json (values; the answer's sha256 6fa01ee89ba42c4d53177b46a3516ff028c0c3474ff8513d66eb0496b8f0fa43)",
+   "verdicts": {
+    "guest_matches_repository": "confirmed",
+    "event_effects": "confirmed",
+    "restart_loops_bounded": "confirmed",
+    "marked_rows_per_event": "confirmed",
+    "profiles_load": "confirmed",
+    "traffic_realism": "confirmed",
+    "ground_truth_under_load": "not_evaluated",
+    "controls_paired": "not_evaluated",
+    "live_fault_injections": "not_evaluated",
+    "worst_case_timing": "confirmed",
+    "live_archive_parity": "confirmed"
+   }
+  },
+  "passed": true,
+  "problems": []
+ },
+ "note": "Zaznam stupna pripravenosti protokolu v5; nie je to meranie. Platnost pocita scripts/gates.py status."
+}

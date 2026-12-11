@@ -1,0 +1,3168 @@
+{
+ "schema": "hyptcn3/g2-marked-table/1",
+ "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+ "commit_dirty": false,
+ "date": "2026-12-10T23:39:10+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode marked reads saved audit records, their feature archives (numpy.load with allow_pickle=False), session files and the records of G2; no VM is contacted and no RAM image is opened",
+ "command": "scripts/campaign_report.py marked /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/audit_20261209T201424647260Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/audit_20261210T151704985873Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/audit_20261209T215009460903Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/audit_20261210T020833223620Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json --protocol config/collection-v5.json --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/marked.json",
+ "n": 36,
+ "values": {
+  "stage": "G2",
+  "criterion": "marked_rows_per_event",
+  "value": "invalid_rows.max",
+  "protocol": {
+   "path": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+   "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+   "g0_binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+   "invalid_rows": {
+    "max": 2,
+    "traversals": [
+     "processes"
+    ],
+    "note": "Preliminary until G2 (POKYNY 2026-11-22 section 4): max 3 and the gate 557/720 above, bound by the inequality (ideal - 33 (max + 1)) / cycles < gate <= (ideal - 33 max) / cycles; G2 determines max by the formula of proposal 10.9 (at most 6) and the gate follows from it."
+   }
+  },
+  "g2_dir": "/home/eh/hyptcn3-logs/v5/dokazy/G2",
+  "types": [
+   "naprazdno",
+   "restart_databazy",
+   "udrzba_zaloha",
+   "zamok_tabulky",
+   "zataz_pamate",
+   "zla_konfiguracia_sluzby"
+  ],
+  "vms": [
+   "a",
+   "b"
+  ],
+  "needed": {
+   "both_vms": 19,
+   "per_vm": 8
+  },
+  "sessions": [
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/audit_20261209T201424647260Z.json",
+     "sha256": "bd6a3e6b93a296f03b3425284d817e0e6aa01f2b826261e9695aa480f1e6099d",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:more:25",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=134 trva 7 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (542.86 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=142 trva 5 s, najstarsia snimka vo fronte caka 56 s, fronta 13 snimok (818.84 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=152 trva 0 s, najstarsia snimka vo fronte caka 71 s, fronta 16 snimok (720.54 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=258 trva 11 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (445.81 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=370 trva 5 s, najstarsia snimka vo fronte caka 106 s, fronta 23 snimok (1.06 GiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=386 trva 2 s, najstarsia snimka vo fronte caka 91 s, fronta 20 snimok (945.78 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=398 trva 1 s, najstarsia snimka vo fronte caka 91 s, fronta 20 snimok (858.77 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=412 trva 1 s, najstarsia snimka vo fronte caka 86 s, fronta 19 snimok (819.21 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=436 trva 1 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (302.24 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=572 trva 18 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (698.38 MiB)"
+     ]
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+     "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 2.746,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 1,
+      "udrzba_zaloha": 1,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/audit_20261209T201424647260Z.json",
+      "bytes": 7522176,
+      "sha256": "bd6a3e6b93a296f03b3425284d817e0e6aa01f2b826261e9695aa480f1e6099d"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/session.json",
+      "bytes": 49246,
+      "sha256": "1ff79238196992deefb2f80d9511a1baf9e27fe8c3b61aeff57e67b885725348"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+      "bytes": 28259,
+      "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/audit_20261209T201424647260Z.npz",
+      "bytes": 896134,
+      "sha256": "4f48a7c08381a2a9ae32e9fb3619a3ca4d6e9269e503ad2dcbc6aaf37e468915"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/events.json",
+      "bytes": 11947,
+      "sha256": "3175b2d814ca3a7a698d00aadbae7c3ca27fe89a5819832e318af690329ce280"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+     "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+     "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 4.133,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 1,
+      "udrzba_zaloha": 1,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "bytes": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/session.json",
+      "bytes": 49400,
+      "sha256": "77944e3bb4fd0a7595205c807514a684000278b1ed42ddeede5a89b40ecf6199"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+      "bytes": 23891,
+      "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.npz",
+      "bytes": 879167,
+      "sha256": "0b5f1fc8cd48dcc7077c22cf5422b8669eb8afaaab006fb66aa72f223cb83e9d"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/events.json",
+      "bytes": 11946,
+      "sha256": "c30cfe795746a3cca1571ae76700c492e823aff698419d9ce16efeb2369fdd41"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+     "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+     "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 1.433,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 1,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 1,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "bytes": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/session.json",
+      "bytes": 49369,
+      "sha256": "fe59b882df0e02ecd87b3f3291c3c5fedc18aa2cb9071042bd9c6917610e62f8"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+      "bytes": 23874,
+      "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.npz",
+      "bytes": 1139706,
+      "sha256": "9b9baf2340cd290e5116e3500573593233e6c1277ba1a755929a512734f2dd94"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/events.json",
+      "bytes": 11858,
+      "sha256": "943052bc4c0752e79a6fa2d609987bcfb4ab258a5d3f51f1b78bff3d8ab92736"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/audit_20261210T151704985873Z.json",
+     "sha256": "95795bf80e18a7b6254ec1ab44087cb8cf4932ca676c8e43caff7431044e8d7f",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+     "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 4.574,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 1,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 1,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/audit_20261210T151704985873Z.json",
+      "bytes": 4237942,
+      "sha256": "95795bf80e18a7b6254ec1ab44087cb8cf4932ca676c8e43caff7431044e8d7f"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/session.json",
+      "bytes": 49381,
+      "sha256": "6ed75e79fbc98c301c15faee0ad639ffc403c5affc06791cc301dac052551c00"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+      "bytes": 23828,
+      "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/audit_20261210T151704985873Z.npz",
+      "bytes": 777151,
+      "sha256": "0ae69ee7e52b8ba0ee8a915318736b65fc2acc6fd4c0d35fe1b4972c297a6018"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/events.json",
+      "bytes": 11749,
+      "sha256": "0c1637a54915334f10e5ff6ca0e100592453fbfee1c3588d9b8d387201c82e39"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+     "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+     "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 3.82,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 1
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "bytes": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/session.json",
+      "bytes": 49402,
+      "sha256": "dd055bc5352dc2c341e3bb449dcf04db62cf6807a4dce2bc1a2a545c0f884d56"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+      "bytes": 23955,
+      "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.npz",
+      "bytes": 1051844,
+      "sha256": "09566e06a979d78921febaf90e494964e4ccd0456edb951953e68af7c5a6887a"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/events.json",
+      "bytes": 12596,
+      "sha256": "98b91bb184f049bd380cb90f5abdbae6c26a8fcc13226f18d4ed2bf1811ca1ee"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+     "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+     "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 3.981,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 1,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "bytes": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/session.json",
+      "bytes": 49387,
+      "sha256": "35328293c327f7e05f1ee5187cd40da2627f2bdfcce5699d6dd89b41b7f77614"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+      "bytes": 23887,
+      "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.npz",
+      "bytes": 848631,
+      "sha256": "cdcbe5f8282156beea59a629b642f59d07f08d6ad81be3e4d4fab1a99a3fe2f1"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/events.json",
+      "bytes": 12102,
+      "sha256": "753ea129f4b8445855a25f6fea36613302ee6c86c3651f6307e09efdd8fceb05"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/audit_20261209T215009460903Z.json",
+     "sha256": "4870feac129097069294ccede15ae8215fc4af04e0c885fb051b0d2b5e33cdf5",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:zapisovac: 'rename' snimky seq=610 trva 1 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (320.56 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=155 trva 6 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (351.90 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=301 trva 8 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (304.01 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=363 trva 2 s, najstarsia snimka vo fronte caka 141 s, fronta 30 snimok (1.05 GiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=385 trva 1 s, najstarsia snimka vo fronte caka 91 s, fronta 20 snimok (754.86 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=40 trva 10 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (303.87 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=53 trva 18 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (315.48 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=623 trva 6 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (335.95 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=637 trva 6 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (301.02 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=7 trva 1 s, najstarsia snimka vo fronte caka 56 s, fronta 13 snimok (550.30 MiB)"
+     ]
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+     "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 1.794,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 1
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/audit_20261209T215009460903Z.json",
+      "bytes": 6477489,
+      "sha256": "4870feac129097069294ccede15ae8215fc4af04e0c885fb051b0d2b5e33cdf5"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/session.json",
+      "bytes": 49450,
+      "sha256": "e3773e2be2270d3a843a7c3faf3d68f4bfb1df949c051c926387d49d9e36e6ee"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+      "bytes": 28197,
+      "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/audit_20261209T215009460903Z.npz",
+      "bytes": 874936,
+      "sha256": "9ef08c2bbd795ad354f01e10ecfc8cb0fba0d98868401c4dcd30d1d79756dd8f"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/events.json",
+      "bytes": 12489,
+      "sha256": "5dcec8f9a1995e07174bbdb7d7cb96c0285ad3366ee4f5be57cc1285d29c6cea"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+     "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+     "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 4.47,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 1
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "bytes": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/session.json",
+      "bytes": 49421,
+      "sha256": "4fe9528827d98e6a9043c86d76648911f0d672e6078894ea64d2ff7502f0492a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+      "bytes": 23953,
+      "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.npz",
+      "bytes": 868598,
+      "sha256": "e6f861b532f3091206f6cd3e3042aa5ebc31bf92613ba0ab09fa4d2098b58c92"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/events.json",
+      "bytes": 12492,
+      "sha256": "606364847ad020926bec389da8eeea081c84a17a4a076ac4b7247a60df674588"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/audit_20261210T020833223620Z.json",
+     "sha256": "04e34d3729b0f574ce6a9685a6119a25fce1eaa71f625c753b8069ee0e9ce036",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=372 trva 1 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (395.17 MiB)"
+     ]
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+     "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 2.947,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 1
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/audit_20261210T020833223620Z.json",
+      "bytes": 4452532,
+      "sha256": "04e34d3729b0f574ce6a9685a6119a25fce1eaa71f625c753b8069ee0e9ce036"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/session.json",
+      "bytes": 49391,
+      "sha256": "3b0cd9c49f8c4e82278779a2f7715040a21ad0d2669a53ba5472262fe75a94b6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+      "bytes": 24289,
+      "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/audit_20261210T020833223620Z.npz",
+      "bytes": 1132829,
+      "sha256": "9fdcfd91007e444401a79bf7eebb3af14d48a4d25c5410ac000dc4e1d922878e"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/events.json",
+      "bytes": 12499,
+      "sha256": "b28bdce64165fccc1a37fe9ddb51588216e8982edea7696b77551bae521ece7e"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+     "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+     "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 0.78,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 1,
+      "zla_konfiguracia_sluzby": 1
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "bytes": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/session.json",
+      "bytes": 49405,
+      "sha256": "81c929d52832fc9dcbea05b64025bd5032028a6ccd09c73d406d27ca9ea6694e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+      "bytes": 23910,
+      "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.npz",
+      "bytes": 794165,
+      "sha256": "03632a1ea472279742eb1e6510b154c7c2b7423767db936ae0666eac30a5dea3"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/events.json",
+      "bytes": 12487,
+      "sha256": "465f9fa632add1a347ea6785e6244ca0f055a0d7a161fb4883de5cf7b3570a3b"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "scenario": "corp_low",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+     "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+     "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 1.89,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 1,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 1,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 1
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "bytes": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/session.json",
+      "bytes": 49395,
+      "sha256": "b45bf3884a6de6774d002ad5d61183db65ab0cf09ececc9f340137be416c7a3a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+      "bytes": 23929,
+      "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.npz",
+      "bytes": 1086522,
+      "sha256": "b74b5e9e1da96ae9d07ed6de1265ba4750e349cced0155a7754775c6b7569845"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/events.json",
+      "bytes": 12146,
+      "sha256": "03bff53c410ca26fa7990df9d5f2ea48f45f0d1b2e3017140e721141d0787b87"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1",
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+     "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048",
+     "accepted": true,
+     "reasons": []
+    },
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+     "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "grid_phase_s": 3.497,
+    "occurrences": 3,
+    "unwindowed": [],
+    "audit_counts": {
+     "marked_rows_by_type": {
+      "naprazdno": 0,
+      "restart_databazy": 0,
+      "udrzba_zaloha": 0,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "event_occurrences_by_type": {
+      "naprazdno": 1,
+      "restart_databazy": 1,
+      "udrzba_zaloha": 1,
+      "zamok_tabulky": 0,
+      "zataz_pamate": 0,
+      "zla_konfiguracia_sluzby": 0
+     },
+     "marked_rows_outside_events": 0
+    },
+    "rows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "rows_in_windows": {
+     "invalid_processes": 0,
+     "invalid_other": 0,
+     "rule_closed": 0
+    },
+    "outside": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "outside_rule": [],
+    "in_two_windows": [],
+    "counted": true,
+    "why_not_counted": null,
+    "files": [
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "bytes": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/session.json",
+      "bytes": 49394,
+      "sha256": "f63ec5435032958c60e789ac2d4c31bf3e9cdb2d4a2c111a4b3dd1851e18ed07"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+      "bytes": 23880,
+      "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+     },
+     {
+      "name": "feature archive",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.npz",
+      "bytes": 878970,
+      "sha256": "29ca61f838369c3806026338f4aefc84896867cc4dfdf28749d4520325efd339"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/events.json",
+      "bytes": 11561,
+      "sha256": "6562a248277e524c04c3a64ce5564a761e16e9bb57bf10b65728fcab0f97fc89"
+     }
+    ]
+   }
+  ],
+  "counted_sessions": [
+   "g2-a-e09-4",
+   "g2-a-e09-5",
+   "g2-a-e11-3",
+   "g2-a-e11-4",
+   "g2-a-e13-3",
+   "g2-a-e17-1",
+   "g2-b-e08-3",
+   "g2-b-e08-4",
+   "g2-b-e10-3",
+   "g2-b-e10-4",
+   "g2-b-e12-3",
+   "g2-b-e16-1"
+  ],
+  "left_out": [],
+  "occurrences": [
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 0,
+    "type": "udrzba_zaloha",
+    "planned": {
+     "start_s": 389.397,
+     "duration_s": 316.274,
+     "start_phase_s": 4.397,
+     "stop_phase_s": 0.671
+    },
+    "host": {
+     "host_start_unix": 1796843883.8976688,
+     "host_started_unix": 1796843885.7503116,
+     "host_stop_unix": 1796844200.137687,
+     "host_stopped_unix": 1796844202.2980475
+    },
+    "window": [
+     1796843882.8976688,
+     1796844262.2980475
+    ],
+    "middle_unix": 1796844042.0176778,
+    "phase_s": {
+     "start": 1.151669,
+     "stop": 2.391687,
+     "interval_s": 5,
+     "grid_phase_s": 2.746
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 1,
+    "type": "restart_databazy",
+    "planned": {
+     "start_s": 1210.251,
+     "duration_s": 355.027,
+     "start_phase_s": 0.251,
+     "stop_phase_s": 0.278
+    },
+    "host": {
+     "host_start_unix": 1796844704.8846333,
+     "host_started_unix": 1796844708.7156236,
+     "host_stop_unix": 1796845060.299293,
+     "host_stopped_unix": 1796845060.7651517
+    },
+    "window": [
+     1796844703.8846333,
+     1796845120.7651517
+    ],
+    "middle_unix": 1796844882.5919633,
+    "phase_s": {
+     "start": 2.138633,
+     "stop": 2.553293,
+     "interval_s": 5,
+     "grid_phase_s": 2.746
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 2,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 2849.511,
+     "duration_s": 359.7,
+     "start_phase_s": 4.511,
+     "stop_phase_s": 4.211
+    },
+    "host": {
+     "host_start_unix": 1796846344.3293724,
+     "host_started_unix": 1796846350.274552,
+     "host_stop_unix": 1796846703.7820826,
+     "host_stopped_unix": 1796846705.5455563
+    },
+    "window": [
+     1796846343.3293724,
+     1796846765.5455563
+    ],
+    "middle_unix": 1796846524.0557275,
+    "phase_s": {
+     "start": 1.583372,
+     "stop": 1.036083,
+     "interval_s": 5,
+     "grid_phase_s": 2.746
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 0,
+    "type": "udrzba_zaloha",
+    "planned": {
+     "start_s": 389.397,
+     "duration_s": 316.274,
+     "start_phase_s": 4.397,
+     "stop_phase_s": 0.671
+    },
+    "host": {
+     "host_start_unix": 1796894380.0929687,
+     "host_started_unix": 1796894381.8384602,
+     "host_stop_unix": 1796894696.2503598,
+     "host_stopped_unix": 1796894697.0250826
+    },
+    "window": [
+     1796894379.0929687,
+     1796894757.0250826
+    ],
+    "middle_unix": 1796894538.1716642,
+    "phase_s": {
+     "start": 0.959969,
+     "stop": 2.11736,
+     "interval_s": 5,
+     "grid_phase_s": 4.133
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 1,
+    "type": "restart_databazy",
+    "planned": {
+     "start_s": 1210.251,
+     "duration_s": 355.027,
+     "start_phase_s": 0.251,
+     "stop_phase_s": 0.278
+    },
+    "host": {
+     "host_start_unix": 1796895201.590229,
+     "host_started_unix": 1796895205.3779156,
+     "host_stop_unix": 1796895555.9462144,
+     "host_stopped_unix": 1796895556.3860598
+    },
+    "window": [
+     1796895200.590229,
+     1796895616.3860598
+    ],
+    "middle_unix": 1796895378.7682219,
+    "phase_s": {
+     "start": 2.457229,
+     "stop": 1.813215,
+     "interval_s": 5,
+     "grid_phase_s": 4.133
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 2,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 2849.511,
+     "duration_s": 359.7,
+     "start_phase_s": 4.511,
+     "stop_phase_s": 4.211
+    },
+    "host": {
+     "host_start_unix": 1796896840.295447,
+     "host_started_unix": 1796896840.9195907,
+     "host_stop_unix": 1796897200.336356,
+     "host_stopped_unix": 1796897203.4443922
+    },
+    "window": [
+     1796896839.295447,
+     1796897263.4443922
+    ],
+    "middle_unix": 1796897020.3159015,
+    "phase_s": {
+     "start": 1.162447,
+     "stop": 1.203356,
+     "interval_s": 5,
+     "grid_phase_s": 4.133
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "index": 0,
+    "type": "naprazdno",
+    "planned": {
+     "start_s": 968.942,
+     "duration_s": 316.641,
+     "start_phase_s": 3.942,
+     "stop_phase_s": 0.583
+    },
+    "host": {
+     "host_start_unix": 1796854107.3102148,
+     "host_started_unix": 1796854109.2866526,
+     "host_stop_unix": 1796854423.7580924,
+     "host_stopped_unix": 1796854424.2264335
+    },
+    "window": [
+     1796854106.3102148,
+     1796854484.2264335
+    ],
+    "middle_unix": 1796854265.5341535,
+    "phase_s": {
+     "start": 0.877215,
+     "stop": 2.325092,
+     "interval_s": 5,
+     "grid_phase_s": 1.433
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "index": 1,
+    "type": "udrzba_zaloha",
+    "planned": {
+     "start_s": 2055.596,
+     "duration_s": 166.132,
+     "start_phase_s": 0.596,
+     "stop_phase_s": 1.728
+    },
+    "host": {
+     "host_start_unix": 1796855193.576775,
+     "host_started_unix": 1796855196.4644847,
+     "host_stop_unix": 1796855359.6749709,
+     "host_stopped_unix": 1796855360.1649284
+    },
+    "window": [
+     1796855192.576775,
+     1796855420.1649284
+    ],
+    "middle_unix": 1796855276.625873,
+    "phase_s": {
+     "start": 2.143775,
+     "stop": 3.241971,
+     "interval_s": 5,
+     "grid_phase_s": 1.433
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "index": 2,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 2856.772,
+     "duration_s": 157.532,
+     "start_phase_s": 1.772,
+     "stop_phase_s": 4.304
+    },
+    "host": {
+     "host_start_unix": 1796855995.0599554,
+     "host_started_unix": 1796855995.6667826,
+     "host_stop_unix": 1796856152.9043384,
+     "host_stopped_unix": 1796856166.9136286
+    },
+    "window": [
+     1796855994.0599554,
+     1796856226.9136286
+    ],
+    "middle_unix": 1796856073.9821467,
+    "phase_s": {
+     "start": 3.626955,
+     "stop": 1.471338,
+     "interval_s": 5,
+     "grid_phase_s": 1.433
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "index": 0,
+    "type": "naprazdno",
+    "planned": {
+     "start_s": 968.942,
+     "duration_s": 316.641,
+     "start_phase_s": 3.942,
+     "stop_phase_s": 0.583
+    },
+    "host": {
+     "host_start_unix": 1796912660.3859184,
+     "host_started_unix": 1796912662.7523274,
+     "host_stop_unix": 1796912977.3487997,
+     "host_stopped_unix": 1796912977.9091666
+    },
+    "window": [
+     1796912659.3859184,
+     1796913037.9091666
+    ],
+    "middle_unix": 1796912818.8673592,
+    "phase_s": {
+     "start": 0.811918,
+     "stop": 2.7748,
+     "interval_s": 5,
+     "grid_phase_s": 4.574
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "index": 1,
+    "type": "udrzba_zaloha",
+    "planned": {
+     "start_s": 2055.596,
+     "duration_s": 166.132,
+     "start_phase_s": 0.596,
+     "stop_phase_s": 1.728
+    },
+    "host": {
+     "host_start_unix": 1796913747.0045953,
+     "host_started_unix": 1796913747.4996965,
+     "host_stop_unix": 1796913913.766,
+     "host_stopped_unix": 1796913914.2300274
+    },
+    "window": [
+     1796913746.0045953,
+     1796913974.2300274
+    ],
+    "middle_unix": 1796913830.3852978,
+    "phase_s": {
+     "start": 2.430595,
+     "stop": 4.192,
+     "interval_s": 5,
+     "grid_phase_s": 4.574
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "index": 2,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 2856.772,
+     "duration_s": 157.532,
+     "start_phase_s": 1.772,
+     "stop_phase_s": 4.304
+    },
+    "host": {
+     "host_start_unix": 1796914548.2141151,
+     "host_started_unix": 1796914550.9302084,
+     "host_stop_unix": 1796914706.2370203,
+     "host_stopped_unix": 1796914718.2694738
+    },
+    "window": [
+     1796914547.2141151,
+     1796914778.2694738
+    ],
+    "middle_unix": 1796914627.2255678,
+    "phase_s": {
+     "start": 3.640115,
+     "stop": 1.66302,
+     "interval_s": 5,
+     "grid_phase_s": 4.574
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "scenario": "corp_low",
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "planned": {
+     "start_s": 338.434,
+     "duration_s": 125.054,
+     "start_phase_s": 3.434,
+     "stop_phase_s": 3.488
+    },
+    "host": {
+     "host_start_unix": 1796868983.7872903,
+     "host_started_unix": 1796868987.1547625,
+     "host_stop_unix": 1796869109.3720212,
+     "host_stopped_unix": 1796869111.0843086
+    },
+    "window": [
+     1796868982.7872903,
+     1796869171.0843086
+    ],
+    "middle_unix": 1796869046.5796556,
+    "phase_s": {
+     "start": 4.96729,
+     "stop": 0.552021,
+     "interval_s": 5,
+     "grid_phase_s": 3.82
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "scenario": "corp_low",
+    "index": 1,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 1424.485,
+     "duration_s": 185.812,
+     "start_phase_s": 4.485,
+     "stop_phase_s": 0.297
+    },
+    "host": {
+     "host_start_unix": 1796870070.3549626,
+     "host_started_unix": 1796870070.795227,
+     "host_stop_unix": 1796870256.000656,
+     "host_stopped_unix": 1796870256.8033195
+    },
+    "window": [
+     1796870069.3549626,
+     1796870316.8033195
+    ],
+    "middle_unix": 1796870163.1778092,
+    "phase_s": {
+     "start": 1.534963,
+     "stop": 2.180656,
+     "interval_s": 5,
+     "grid_phase_s": 3.82
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "scenario": "corp_low",
+    "index": 2,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 2534.724,
+     "duration_s": 345.04,
+     "start_phase_s": 4.724,
+     "stop_phase_s": 4.764
+    },
+    "host": {
+     "host_start_unix": 1796871180.0275815,
+     "host_started_unix": 1796871180.464489,
+     "host_stop_unix": 1796871525.9526744,
+     "host_stopped_unix": 1796871531.442329
+    },
+    "window": [
+     1796871179.0275815,
+     1796871591.442329
+    ],
+    "middle_unix": 1796871352.990128,
+    "phase_s": {
+     "start": 1.207582,
+     "stop": 2.132674,
+     "interval_s": 5,
+     "grid_phase_s": 3.82
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 0,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 673.706,
+     "duration_s": 286.202,
+     "start_phase_s": 3.706,
+     "stop_phase_s": 4.908
+    },
+    "host": {
+     "host_start_unix": 1796882824.2004247,
+     "host_started_unix": 1796882825.8935506,
+     "host_stop_unix": 1796883110.2762747,
+     "host_stopped_unix": 1796883114.8302686
+    },
+    "window": [
+     1796882823.2004247,
+     1796883174.8302686
+    ],
+    "middle_unix": 1796882967.2383497,
+    "phase_s": {
+     "start": 0.219425,
+     "stop": 1.295275,
+     "interval_s": 5,
+     "grid_phase_s": 3.981
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 1,
+    "type": "udrzba_zaloha",
+    "planned": {
+     "start_s": 2035.972,
+     "duration_s": 350.655,
+     "start_phase_s": 0.972,
+     "stop_phase_s": 1.627
+    },
+    "host": {
+     "host_start_unix": 1796884187.2297916,
+     "host_started_unix": 1796884187.6740034,
+     "host_stop_unix": 1796884537.182125,
+     "host_stopped_unix": 1796884537.6452792
+    },
+    "window": [
+     1796884186.2297916,
+     1796884597.6452792
+    ],
+    "middle_unix": 1796884362.2059584,
+    "phase_s": {
+     "start": 3.248792,
+     "stop": 3.201125,
+     "interval_s": 5,
+     "grid_phase_s": 3.981
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "index": 2,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 2981.168,
+     "duration_s": 190.71,
+     "start_phase_s": 1.168,
+     "stop_phase_s": 1.878
+    },
+    "host": {
+     "host_start_unix": 1796885132.3010285,
+     "host_started_unix": 1796885132.7417874,
+     "host_stop_unix": 1796885322.9293084,
+     "host_stopped_unix": 1796885323.6974392
+    },
+    "window": [
+     1796885131.3010285,
+     1796885383.6974392
+    ],
+    "middle_unix": 1796885227.6151686,
+    "phase_s": {
+     "start": 3.320029,
+     "stop": 3.948308,
+     "interval_s": 5,
+     "grid_phase_s": 3.981
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "planned": {
+     "start_s": 332.518,
+     "duration_s": 300.213,
+     "start_phase_s": 2.518,
+     "stop_phase_s": 2.731
+    },
+    "host": {
+     "host_start_unix": 1796844201.6637955,
+     "host_started_unix": 1796844202.7572975,
+     "host_stop_unix": 1796844501.2938337,
+     "host_stopped_unix": 1796844503.6439521
+    },
+    "window": [
+     1796844200.6637955,
+     1796844563.6439521
+    ],
+    "middle_unix": 1796844351.4788146,
+    "phase_s": {
+     "start": 4.869796,
+     "stop": 4.499834,
+     "interval_s": 5,
+     "grid_phase_s": 1.794
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 1,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 1446.293,
+     "duration_s": 146.853,
+     "start_phase_s": 1.293,
+     "stop_phase_s": 3.146
+    },
+    "host": {
+     "host_start_unix": 1796845314.851907,
+     "host_started_unix": 1796845315.3233528,
+     "host_stop_unix": 1796845461.6458735,
+     "host_stopped_unix": 1796845462.0852273
+    },
+    "window": [
+     1796845313.851907,
+     1796845522.0852273
+    ],
+    "middle_unix": 1796845388.2488904,
+    "phase_s": {
+     "start": 3.057907,
+     "stop": 4.851874,
+     "interval_s": 5,
+     "grid_phase_s": 1.794
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 2,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 2832.138,
+     "duration_s": 176.686,
+     "start_phase_s": 2.138,
+     "stop_phase_s": 3.824
+    },
+    "host": {
+     "host_start_unix": 1796846700.7738986,
+     "host_started_unix": 1796846701.214664,
+     "host_stop_unix": 1796846877.5172894,
+     "host_stopped_unix": 1796846884.9399502
+    },
+    "window": [
+     1796846699.7738986,
+     1796846944.9399502
+    ],
+    "middle_unix": 1796846789.1455941,
+    "phase_s": {
+     "start": 3.979899,
+     "stop": 0.723289,
+     "interval_s": 5,
+     "grid_phase_s": 1.794
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "planned": {
+     "start_s": 332.518,
+     "duration_s": 300.213,
+     "start_phase_s": 2.518,
+     "stop_phase_s": 2.731
+    },
+    "host": {
+     "host_start_unix": 1796900869.283071,
+     "host_started_unix": 1796900871.8376977,
+     "host_stop_unix": 1796901169.2237117,
+     "host_stopped_unix": 1796901171.2577574
+    },
+    "window": [
+     1796900868.283071,
+     1796901231.2577574
+    ],
+    "middle_unix": 1796901019.2533913,
+    "phase_s": {
+     "start": 4.813071,
+     "stop": 4.753712,
+     "interval_s": 5,
+     "grid_phase_s": 4.47
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 1,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 1446.293,
+     "duration_s": 146.853,
+     "start_phase_s": 1.293,
+     "stop_phase_s": 3.146
+    },
+    "host": {
+     "host_start_unix": 1796901982.2000237,
+     "host_started_unix": 1796901982.638006,
+     "host_stop_unix": 1796902129.8937836,
+     "host_stopped_unix": 1796902130.3534353
+    },
+    "window": [
+     1796901981.2000237,
+     1796902190.3534353
+    ],
+    "middle_unix": 1796902056.0469036,
+    "phase_s": {
+     "start": 2.730024,
+     "stop": 0.423784,
+     "interval_s": 5,
+     "grid_phase_s": 4.47
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 2,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 2832.138,
+     "duration_s": 176.686,
+     "start_phase_s": 2.138,
+     "stop_phase_s": 3.824
+    },
+    "host": {
+     "host_start_unix": 1796903368.6813955,
+     "host_started_unix": 1796903370.2402592,
+     "host_stop_unix": 1796903545.5730443,
+     "host_stopped_unix": 1796903551.1891842
+    },
+    "window": [
+     1796903367.6813955,
+     1796903611.1891842
+    ],
+    "middle_unix": 1796903457.12722,
+    "phase_s": {
+     "start": 4.211396,
+     "stop": 1.103044,
+     "interval_s": 5,
+     "grid_phase_s": 4.47
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "index": 0,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 621.69,
+     "duration_s": 128.054,
+     "start_phase_s": 1.69,
+     "stop_phase_s": 4.744
+    },
+    "host": {
+     "host_start_unix": 1796861151.0911248,
+     "host_started_unix": 1796861153.4978385,
+     "host_stop_unix": 1796861279.739617,
+     "host_stopped_unix": 1796861291.8383865
+    },
+    "window": [
+     1796861150.0911248,
+     1796861351.8383865
+    ],
+    "middle_unix": 1796861215.415371,
+    "phase_s": {
+     "start": 3.144125,
+     "stop": 1.792617,
+     "interval_s": 5,
+     "grid_phase_s": 2.947
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "index": 1,
+    "type": "zla_konfiguracia_sluzby",
+    "planned": {
+     "start_s": 1513.484,
+     "duration_s": 198.664,
+     "start_phase_s": 3.484,
+     "stop_phase_s": 2.148
+    },
+    "host": {
+     "host_start_unix": 1796862043.657855,
+     "host_started_unix": 1796862045.4068604,
+     "host_stop_unix": 1796862241.8544464,
+     "host_stopped_unix": 1796862243.588154
+    },
+    "window": [
+     1796862042.657855,
+     1796862303.588154
+    ],
+    "middle_unix": 1796862142.7561507,
+    "phase_s": {
+     "start": 0.710855,
+     "stop": 3.907446,
+     "interval_s": 5,
+     "grid_phase_s": 2.947
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "index": 2,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 2918.586,
+     "duration_s": 122.941,
+     "start_phase_s": 3.586,
+     "stop_phase_s": 1.527
+    },
+    "host": {
+     "host_start_unix": 1796863448.2525673,
+     "host_started_unix": 1796863448.8674319,
+     "host_stop_unix": 1796863571.0683944,
+     "host_stopped_unix": 1796863574.3264084
+    },
+    "window": [
+     1796863447.2525673,
+     1796863634.3264084
+    ],
+    "middle_unix": 1796863509.660481,
+    "phase_s": {
+     "start": 0.305567,
+     "stop": 3.121394,
+     "interval_s": 5,
+     "grid_phase_s": 2.947
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "index": 0,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 621.69,
+     "duration_s": 128.054,
+     "start_phase_s": 1.69,
+     "stop_phase_s": 4.744
+    },
+    "host": {
+     "host_start_unix": 1796916648.9142165,
+     "host_started_unix": 1796916651.313569,
+     "host_stop_unix": 1796916777.51332,
+     "host_stopped_unix": 1796916789.5441492
+    },
+    "window": [
+     1796916647.9142165,
+     1796916849.5441492
+    ],
+    "middle_unix": 1796916713.2137682,
+    "phase_s": {
+     "start": 3.134217,
+     "stop": 1.73332,
+     "interval_s": 5,
+     "grid_phase_s": 0.78
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "index": 1,
+    "type": "zla_konfiguracia_sluzby",
+    "planned": {
+     "start_s": 1513.484,
+     "duration_s": 198.664,
+     "start_phase_s": 3.484,
+     "stop_phase_s": 2.148
+    },
+    "host": {
+     "host_start_unix": 1796917541.365618,
+     "host_started_unix": 1796917542.1810534,
+     "host_stop_unix": 1796917739.508688,
+     "host_stopped_unix": 1796917743.7145386
+    },
+    "window": [
+     1796917540.365618,
+     1796917803.7145386
+    ],
+    "middle_unix": 1796917640.4371529,
+    "phase_s": {
+     "start": 0.585618,
+     "stop": 3.728688,
+     "interval_s": 5,
+     "grid_phase_s": 0.78
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "index": 2,
+    "type": "zataz_pamate",
+    "planned": {
+     "start_s": 2918.586,
+     "duration_s": 122.941,
+     "start_phase_s": 3.586,
+     "stop_phase_s": 1.527
+    },
+    "host": {
+     "host_start_unix": 1796918946.1972992,
+     "host_started_unix": 1796918946.666955,
+     "host_stop_unix": 1796919068.8336532,
+     "host_stopped_unix": 1796919070.9843972
+    },
+    "window": [
+     1796918945.1972992,
+     1796919130.9843972
+    ],
+    "middle_unix": 1796919007.5154762,
+    "phase_s": {
+     "start": 0.417299,
+     "stop": 3.053653,
+     "interval_s": 5,
+     "grid_phase_s": 0.78
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "scenario": "corp_low",
+    "index": 0,
+    "type": "zla_konfiguracia_sluzby",
+    "planned": {
+     "start_s": 382.06,
+     "duration_s": 135.565,
+     "start_phase_s": 2.06,
+     "stop_phase_s": 2.625
+    },
+    "host": {
+     "host_start_unix": 1796876160.9190936,
+     "host_started_unix": 1796876164.876559,
+     "host_stop_unix": 1796876296.1034746,
+     "host_stopped_unix": 1796876297.8536272
+    },
+    "window": [
+     1796876159.9190936,
+     1796876357.8536272
+    ],
+    "middle_unix": 1796876228.511284,
+    "phase_s": {
+     "start": 4.029094,
+     "stop": 4.213475,
+     "interval_s": 5,
+     "grid_phase_s": 1.89
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "scenario": "corp_low",
+    "index": 1,
+    "type": "naprazdno",
+    "planned": {
+     "start_s": 1096.156,
+     "duration_s": 160.973,
+     "start_phase_s": 1.156,
+     "stop_phase_s": 2.129
+    },
+    "host": {
+     "host_start_unix": 1796876874.7399795,
+     "host_started_unix": 1796876875.1875112,
+     "host_stop_unix": 1796877036.3911192,
+     "host_stopped_unix": 1796877036.834657
+    },
+    "window": [
+     1796876873.7399795,
+     1796877096.834657
+    ],
+    "middle_unix": 1796876955.5655494,
+    "phase_s": {
+     "start": 2.849979,
+     "stop": 4.501119,
+     "interval_s": 5,
+     "grid_phase_s": 1.89
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "scenario": "corp_low",
+    "index": 2,
+    "type": "zamok_tabulky",
+    "planned": {
+     "start_s": 2845.173,
+     "duration_s": 205.84,
+     "start_phase_s": 0.173,
+     "stop_phase_s": 1.013
+    },
+    "host": {
+     "host_start_unix": 1796878623.7048883,
+     "host_started_unix": 1796878624.1555762,
+     "host_stop_unix": 1796878829.4575598,
+     "host_stopped_unix": 1796878834.878089
+    },
+    "window": [
+     1796878622.7048883,
+     1796878894.878089
+    ],
+    "middle_unix": 1796878726.581224,
+    "phase_s": {
+     "start": 1.814888,
+     "stop": 2.56756,
+     "interval_s": 5,
+     "grid_phase_s": 1.89
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 0,
+    "type": "naprazdno",
+    "planned": {
+     "start_s": 650.395,
+     "duration_s": 295.694,
+     "start_phase_s": 0.395,
+     "stop_phase_s": 1.089
+    },
+    "host": {
+     "host_start_unix": 1796888620.7201645,
+     "host_started_unix": 1796888621.9523282,
+     "host_stop_unix": 1796888916.343424,
+     "host_stopped_unix": 1796888916.81861
+    },
+    "window": [
+     1796888619.7201645,
+     1796888976.81861
+    ],
+    "middle_unix": 1796888768.5317943,
+    "phase_s": {
+     "start": 2.223165,
+     "stop": 2.846424,
+     "interval_s": 5,
+     "grid_phase_s": 3.497
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 1,
+    "type": "udrzba_zaloha",
+    "planned": {
+     "start_s": 1638.124,
+     "duration_s": 284.852,
+     "start_phase_s": 3.124,
+     "stop_phase_s": 2.976
+    },
+    "host": {
+     "host_start_unix": 1796889608.6915226,
+     "host_started_unix": 1796889609.1446564,
+     "host_stop_unix": 1796889893.5906785,
+     "host_stopped_unix": 1796889895.4841409
+    },
+    "window": [
+     1796889607.6915226,
+     1796889955.4841409
+    ],
+    "middle_unix": 1796889751.1411004,
+    "phase_s": {
+     "start": 0.194523,
+     "stop": 0.093678,
+     "interval_s": 5,
+     "grid_phase_s": 3.497
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "index": 2,
+    "type": "restart_databazy",
+    "planned": {
+     "start_s": 2652.24,
+     "duration_s": 352.135,
+     "start_phase_s": 2.24,
+     "stop_phase_s": 4.375
+    },
+    "host": {
+     "host_start_unix": 1796890622.4244242,
+     "host_started_unix": 1796890626.7908633,
+     "host_stop_unix": 1796890975.2665389,
+     "host_stopped_unix": 1796890976.0271764
+    },
+    "window": [
+     1796890621.4244242,
+     1796891036.0271764
+    ],
+    "middle_unix": 1796890798.8454814,
+    "phase_s": {
+     "start": 3.927424,
+     "stop": 1.769539,
+     "interval_s": 5,
+     "grid_phase_s": 3.497
+    },
+    "executed": true,
+    "effect_ok": true,
+    "start": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "stop": {
+     "invalid_processes": [],
+     "invalid_other": [],
+     "rule_closed": []
+    },
+    "counted": true
+   }
+  ],
+  "by_type": {
+   "naprazdno": {
+    "occurrences": {
+     "both": 4,
+     "by_vm": {
+      "a": 2,
+      "b": 2
+     }
+    },
+    "invalid_processes": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "invalid_other": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "rule_closed": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "per_occurrence": {
+     "invalid_processes": 0.0,
+     "invalid_other": 0.0,
+     "rule_closed": 0.0
+    },
+    "per_boundary": 0.0
+   },
+   "restart_databazy": {
+    "occurrences": {
+     "both": 3,
+     "by_vm": {
+      "a": 2,
+      "b": 1
+     }
+    },
+    "invalid_processes": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "invalid_other": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "rule_closed": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "per_occurrence": {
+     "invalid_processes": 0.0,
+     "invalid_other": 0.0,
+     "rule_closed": 0.0
+    },
+    "per_boundary": 0.0
+   },
+   "udrzba_zaloha": {
+    "occurrences": {
+     "both": 6,
+     "by_vm": {
+      "a": 5,
+      "b": 1
+     }
+    },
+    "invalid_processes": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "invalid_other": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "rule_closed": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "per_occurrence": {
+     "invalid_processes": 0.0,
+     "invalid_other": 0.0,
+     "rule_closed": 0.0
+    },
+    "per_boundary": 0.0
+   },
+   "zamok_tabulky": {
+    "occurrences": {
+     "both": 9,
+     "by_vm": {
+      "a": 4,
+      "b": 5
+     }
+    },
+    "invalid_processes": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "invalid_other": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "rule_closed": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "per_occurrence": {
+     "invalid_processes": 0.0,
+     "invalid_other": 0.0,
+     "rule_closed": 0.0
+    },
+    "per_boundary": 0.0
+   },
+   "zataz_pamate": {
+    "occurrences": {
+     "both": 8,
+     "by_vm": {
+      "a": 4,
+      "b": 4
+     }
+    },
+    "invalid_processes": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "invalid_other": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "rule_closed": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "per_occurrence": {
+     "invalid_processes": 0.0,
+     "invalid_other": 0.0,
+     "rule_closed": 0.0
+    },
+    "per_boundary": 0.0
+   },
+   "zla_konfiguracia_sluzby": {
+    "occurrences": {
+     "both": 6,
+     "by_vm": {
+      "a": 1,
+      "b": 5
+     }
+    },
+    "invalid_processes": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "invalid_other": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "rule_closed": {
+     "start": 0,
+     "stop": 0,
+     "total": 0,
+     "by_vm": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    "per_occurrence": {
+     "invalid_processes": 0.0,
+     "invalid_other": 0.0,
+     "rule_closed": 0.0
+    },
+    "per_boundary": 0.0
+   }
+  },
+  "model": {
+   "rule": "The lead's answer to Q49 (map question 4, 2026-11-24, with his addition for lambda = 0), written before the data: lambda = the invalid rows with the traversal processes (a traversal of invalid_rows.traversals of the protocol among the row's truncated_traversals) inside the windows of the occurrences / (2 x the occurrences with a window, all six types of events.types with naprazdno), over the sessions this table counts on both VMs; N ~ Poisson(6 lambda), the invalid rows of one session with three events; invalid_rows.max = the smallest k <= 6 with P(N > k) < 0.01 (strictly, as proposal 10.9 says; features/audit_policy.py poisson_quantile tests P(X <= b) >= 0.99, which differs only at equality); no such k is a finding and gives no value. Beside it, descriptive only: the rate per type (lambda_T = the rows inside the windows of type T / (2 x its occurrences), and the k it would give) and a variant with a background term (N ~ Poisson(6 lambda + beta), beta = the invalid rows with processes outside every window of the counted sessions / the counted sessions, and its k). Invalid rows outside every window are a finding to explain before any write (harness 5.1). At lambda = 0 it is a finding (the condition under which decision D4 is reopened, proposal 12) and also a write: max 0. min_score_coverage follows from max by the inequality of invalid_rows.note, (ideal - 33 (max + 1)) / cycles < gate <= (ideal - 33 max) / cycles, its upper end (as 557/720 for today's max 3): features/acceptance.py gate_interval of --protocol with that max, the code with which the protocol's self-check judges the gate. Above 3 the skeleton's section 4 asks for an entry in SULAD_S_TEXTOM_PRACE.md (a finding). The rows a parser rule closed are valid rows: the table counts them and they go only to G3b (audit.rule_closed_rows_max, audit.early_stop), never into lambda. The mode proposes the values and writes nothing into the protocol.",
+   "constants": {
+    "alpha": 0.01,
+    "cap": 6,
+    "boundaries_per_occurrence": 2,
+    "boundaries_per_session": 6
+   },
+   "rows_in_windows": 0,
+   "occurrences": 36,
+   "boundaries": 72,
+   "lambda": 0.0,
+   "mu": 0.0,
+   "p_above": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "proposal": {
+    "invalid_rows.max": 0,
+    "min_score_coverage": 0.9111111111111111,
+    "gate_interval": {
+     "low": 0.8652777777777778,
+     "high": 0.9111111111111111,
+     "low_windows": 623.0,
+     "high_windows": 656.0,
+     "cycles": 720
+    },
+    "p_above": 0.0,
+    "writes": "nothing: the mode proposes; tcn/hodnoty.py writes the values of G2 (package H5)"
+   },
+   "per_type": {
+    "naprazdno": {
+     "rows": 0,
+     "occurrences": 4,
+     "lambda": 0.0,
+     "k": 0
+    },
+    "restart_databazy": {
+     "rows": 0,
+     "occurrences": 3,
+     "lambda": 0.0,
+     "k": 0
+    },
+    "udrzba_zaloha": {
+     "rows": 0,
+     "occurrences": 6,
+     "lambda": 0.0,
+     "k": 0
+    },
+    "zamok_tabulky": {
+     "rows": 0,
+     "occurrences": 9,
+     "lambda": 0.0,
+     "k": 0
+    },
+    "zataz_pamate": {
+     "rows": 0,
+     "occurrences": 8,
+     "lambda": 0.0,
+     "k": 0
+    },
+    "zla_konfiguracia_sluzby": {
+     "rows": 0,
+     "occurrences": 6,
+     "lambda": 0.0,
+     "k": 0
+    }
+   },
+   "background": {
+    "rows_outside": 0,
+    "sessions": 12,
+    "beta": 0.0,
+    "mu": 0.0,
+    "k": 0
+   },
+   "findings": [
+    "lambda = 0: no invalid row with processes inside a window, the condition under which decision D4 is reopened (proposal 12), a finding and also a write: invalid_rows.max 0 and min_score_coverage 0.9111111111 (656/720 windows) by the inequality of invalid_rows.note (the lead's addition to Q49)"
+   ]
+  },
+  "minimums_met": false,
+  "missing": [
+   "naprazdno: 4 of 19 occurrences counted on both VMs together (15 missing)",
+   "naprazdno: 2 of 8 occurrences counted on VM a (6 missing)",
+   "naprazdno: 2 of 8 occurrences counted on VM b (6 missing)",
+   "restart_databazy: 3 of 19 occurrences counted on both VMs together (16 missing)",
+   "restart_databazy: 2 of 8 occurrences counted on VM a (6 missing)",
+   "restart_databazy: 1 of 8 occurrences counted on VM b (7 missing)",
+   "udrzba_zaloha: 6 of 19 occurrences counted on both VMs together (13 missing)",
+   "udrzba_zaloha: 5 of 8 occurrences counted on VM a (3 missing)",
+   "udrzba_zaloha: 1 of 8 occurrences counted on VM b (7 missing)",
+   "zamok_tabulky: 9 of 19 occurrences counted on both VMs together (10 missing)",
+   "zamok_tabulky: 4 of 8 occurrences counted on VM a (4 missing)",
+   "zamok_tabulky: 5 of 8 occurrences counted on VM b (3 missing)",
+   "zataz_pamate: 8 of 19 occurrences counted on both VMs together (11 missing)",
+   "zataz_pamate: 4 of 8 occurrences counted on VM a (4 missing)",
+   "zataz_pamate: 4 of 8 occurrences counted on VM b (4 missing)",
+   "zla_konfiguracia_sluzby: 6 of 19 occurrences counted on both VMs together (13 missing)",
+   "zla_konfiguracia_sluzby: 1 of 8 occurrences counted on VM a (7 missing)",
+   "zla_konfiguracia_sluzby: 5 of 8 occurrences counted on VM b (3 missing)"
+  ],
+  "findings": [
+   "lambda = 0: no invalid row with processes inside a window, the condition under which decision D4 is reopened (proposal 12), a finding and also a write: invalid_rows.max 0 and min_score_coverage 0.9111111111 (656/720 windows) by the inequality of invalid_rows.note (the lead's addition to Q49)"
+  ],
+  "rules": {
+   "table": "The criterion marked_rows_per_event of stage G2 (scripts/gates.py CRITERIA, the lead's G2 skeleton: the rows the rule marks per occurrence, by type, and from them the rate per event boundary for invalid_rows.max) and the value invalid_rows.max (map rows 4 and 14). The mode reads each audit record given (scripts/collection.py audit, schema hyptcn3/collection-audit/1), each once and one per session, and of it: the session's session.json (the one values.session_sha256 binds) and protocol.json (values.protocol_sha256), whose G0 binding (scripts/gates.py stage_binding: the protocol without the paths of later stages, which the writes of G2 change) must be that of --protocol, its events.json, the feature archive the audit wrote (values.features, with the sha256 values.features_sha256, read with numpy.load(allow_pickle=False): seq, casy, valid and quality_json, whose invalid rows and rows closed by a parser rule must be those of values.acceptance.facts) and the session's G2 record (G2T_RECORDS_RULE). The marked rows are those of features/acceptance.py MARKED_ROWS_RULE: the invalid rows (with the traversal processes, or invalid otherwise) and the rows a parser rule closed (quality process_walk prev, tail or meet), each at its snapshot time; the windows are those of the log audit (scripts/collection_logs.py event_window: host_start_unix - 1 s to host_stopped_unix + the session's event_grace_s), and the counts by type must equal the audit's values.marked_rows_by_type, event_occurrences_by_type and marked_rows_outside_events (when the audit counted none, the session is not counted and the audit's marked_rows_note says why). Per occurrence with a window: its session, VM, scenario, type, planned times and phases, host times, window, the phase of each boundary against the collector's grid ((host_start_unix - grid_phase_s) mod interval_s for the start, host_stop_unix for the stop, grid_phase_s of the audit's values.timing), and the rows inside its window, invalid with processes, invalid otherwise and closed by a rule, each at the start or at the stop: a row belongs to the start when its time lies at or before the middle of host_start_unix and host_stop_unix, else to the stop (the executor's judgment). The sums by type are made over the sessions of both VMs that the table counts, each VM also apart. A session counts (Q49) when it is an audited session of H3 with events, accepted or refused: its record leaves it out of neither marked_rows_per_event nor invalid_rows.max (values.excluded), it is no session of H4 (kind cas, fault or fault_clean), no hook says that it gives no value of G2, the host load counts it (values.counted), and it has an occurrence with a window; every other session is listed with why. The minimum (the occurrences of Q43, which the deck of skuska/g2.py deals and which event_effects counts as well): every type of events.types with at least 19 counted occurrences with a window on both VMs together and at least 8 on each VM of --protocol; each one missing is named. Findings, none a refusal: invalid rows outside every window of a counted session, invalid rows of a cause the rule does not tolerate (a traversal outside invalid_rows.traversals, read errors, zeroed bytes), a row inside two windows, and those of MARKED_MODEL_RULE. Refused by name, each a data error: an audit record named twice, two audits of one session, a file missing, unreadable or of another schema, a feature archive or a session file other than the audit's, a protocol.json whose G0 binding is not that of --protocol, no G2 record of the session, counts that differ from the audit's, a marked row without a time, and an --out that exists (refused before anything is read) or lies inside a session directory. Exit 0: the table is written to --out, a new JSON record with the provenance header of check E, and every minimum is met; 1: the table is written and a minimum is missing, named; 2: a usage or data error, every refusal named on stderr and nothing written.",
+   "model": "The lead's answer to Q49 (map question 4, 2026-11-24, with his addition for lambda = 0), written before the data: lambda = the invalid rows with the traversal processes (a traversal of invalid_rows.traversals of the protocol among the row's truncated_traversals) inside the windows of the occurrences / (2 x the occurrences with a window, all six types of events.types with naprazdno), over the sessions this table counts on both VMs; N ~ Poisson(6 lambda), the invalid rows of one session with three events; invalid_rows.max = the smallest k <= 6 with P(N > k) < 0.01 (strictly, as proposal 10.9 says; features/audit_policy.py poisson_quantile tests P(X <= b) >= 0.99, which differs only at equality); no such k is a finding and gives no value. Beside it, descriptive only: the rate per type (lambda_T = the rows inside the windows of type T / (2 x its occurrences), and the k it would give) and a variant with a background term (N ~ Poisson(6 lambda + beta), beta = the invalid rows with processes outside every window of the counted sessions / the counted sessions, and its k). Invalid rows outside every window are a finding to explain before any write (harness 5.1). At lambda = 0 it is a finding (the condition under which decision D4 is reopened, proposal 12) and also a write: max 0. min_score_coverage follows from max by the inequality of invalid_rows.note, (ideal - 33 (max + 1)) / cycles < gate <= (ideal - 33 max) / cycles, its upper end (as 557/720 for today's max 3): features/acceptance.py gate_interval of --protocol with that max, the code with which the protocol's self-check judges the gate. Above 3 the skeleton's section 4 asks for an entry in SULAD_S_TEXTOM_PRACE.md (a finding). The rows a parser rule closed are valid rows: the table counts them and they go only to G3b (audit.rule_closed_rows_max, audit.early_stop), never into lambda. The mode proposes the values and writes nothing into the protocol.",
+   "records": "The records of the G2 driver decide which session a table counts (packages H1a to H1b5, the lead's answers Q49 and Q60 to Q62). Every session the mode reads is a diagnostic run whose record <--g2-dir>/zaznamy/<session id>.json (schema hyptcn3/g2-session/1, skuska/g2.py Block.record; --g2-dir defaults to skuska/g2.py G2_DIR) names it by its session_id, its directory (values.session_dir, as real paths), its VM and the sha256 of its session.json (values.session_json_sha256); a session without that record, or with the record of another session, is a data error. Of the record the mode reads values.kind, values.excluded.criteria (null, or the criteria and values of G2 whose tables leave the session out, written by the tool that planned it: the ground-truth sessions, Q62; the timing sessions of H4, Q49 and Q51; the parity sessions, Q61), values.counted with values.load.summary.reasons (map point B, skuska/g2.py LOAD_RULE: a session whose measured phase held a heavy process or a run outside its block's plan, or whose samples do not cover it, counts for no table), values.done (skuska/g2.py DONE_RULE), values.beside (the fault hook of skuska/poruchy.py, with the fault and whether it was induced, and any hook that says g2_values false: no value of G2, Q60 and Q61), values.audit, values.group and values.levels_after. A session a rule leaves out of a table is listed with the rule's words and never counted."
+  }
+ },
+ "note": "The table of the rows the rule marks per occurrence and the rate per event boundary of G2, with the proposal of invalid_rows.max and min_score_coverage (Q49); the protocol is not written, no score is read and nothing is detected."
+}

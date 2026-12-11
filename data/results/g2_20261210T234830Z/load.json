@@ -1,0 +1,7603 @@
+{
+ "schema": "hyptcn3/g2-load-table/1",
+ "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+ "commit_dirty": false,
+ "date": "2026-12-10T23:43:29+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode load reads saved session files, the traffic logs through scripts/traffic_log.py, the records of G2 and of the starts of their groups; no VM is contacted",
+ "command": "scripts/campaign_report.py load /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1 --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --final-protocol config/collection-v5.json --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/load.json",
+ "n": 12,
+ "values": {
+  "stage": "G2",
+  "criterion": "profiles_load",
+  "g2_dir": "/home/eh/hyptcn3-logs/v5/dokazy/G2",
+  "scenarios": [
+   "corp_high",
+   "corp_low",
+   "eshop_high",
+   "eshop_low"
+  ],
+  "vms": [
+   "a",
+   "b"
+  ],
+  "needed": {
+   "per_scenario": 8,
+   "per_scenario_and_vm": 1
+  },
+  "final_caps": {
+   "path": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+   "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+   "caps": {
+    "eshop": 12826,
+    "corp": 2150
+   },
+   "g0_binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17"
+  },
+  "sessions": [
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+     "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/session.json",
+      "bytes": 49246,
+      "sha256": "1ff79238196992deefb2f80d9511a1baf9e27fe8c3b61aeff57e67b885725348"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+      "bytes": 28259,
+      "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/events.json",
+      "bytes": 11947,
+      "sha256": "3175b2d814ca3a7a698d00aadbae7c3ca27fe89a5819832e318af690329ce280"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/traffic_requests.jsonl",
+      "bytes": 124231522,
+      "sha256": "28df242b443d16ee319084f86956486d502defff558a53abc44306bd142a352c"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/traffic_intervals.jsonl",
+      "bytes": 3332963,
+      "sha256": "0989efbc5f8315f8e7fa1b5e75a5b610ca5fdacf6a4f29c332d4959b710ca659"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/guest/levels_before.json",
+      "bytes": 1937,
+      "sha256": "502882878abeaed44a714f01c6dc6cfc422b4daf55f0a4457b291a89534401a3"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/guest/state_after.json",
+      "bytes": 6032,
+      "sha256": "8a26c1c21200d1ea193496dc3b6b32e18293a3a8a30a3cc238d76790617bd942"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-1.json",
+      "bytes": 10873,
+      "sha256": "684f6c32ed6923e31f3f1bdc2d55311f4a07ca629c302b3da8b69e5f223ccb91"
+     }
+    ],
+    "load": {
+     "run_id": "87753bf134cb",
+     "rate": 18.1016,
+     "rate_source": "protocol",
+     "measure_s": 3747.219991,
+     "offered": {
+      "user_sessions": 26831,
+      "per_s": 7.160241,
+      "planned": 27072.473217,
+      "ratio": 0.99108
+     },
+     "delivered": {
+      "admitted_user_sessions": 26831,
+      "requests": 179065,
+      "ok": 175162,
+      "per_s": 47.786092,
+      "ok_per_s": 46.74452,
+      "ok_share": 0.978203
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 1218.497081,
+      "requests": 72291,
+      "ok": 70507,
+      "per_s": 59.328004,
+      "ok_per_s": 57.863906,
+      "ok_share": 0.975322,
+      "arrivals": {
+       "offered": 11073,
+       "admitted": 11073,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2528.72291,
+      "requests": 106774,
+      "ok": 104655,
+      "per_s": 42.224476,
+      "ok_per_s": 41.386504,
+      "ok_share": 0.980154
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 27335,
+      "admitted": 27335,
+      "dropped": 0,
+      "measure": {
+       "offered": 26831,
+       "admitted": 26831,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10714471,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.40",
+      "0.11",
+      "0.04"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 187520,
+      "Buffers": 21756,
+      "Cached": 274864,
+      "Dirty": 1200,
+      "MemAvailable": 1584044,
+      "MemFree": 1423636,
+      "MemTotal": 2027032,
+      "Shmem": 17524,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 142,
+     "root_fs": {
+      "free_bytes": 16086994944,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 144,
+     "utc_unix": 1796843368.551407
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 1449984,
+     "database.documents": 6786,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 1498942,
+     "files.document_logs.files": 8,
+     "files.documents.bytes": 1217660095,
+     "files.documents.files": 6786,
+     "files.reports.bytes": 4663600,
+     "files.reports.files": 100,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 155228,
+     "meminfo_kb.Buffers": 6380,
+     "meminfo_kb.Cached": 869724,
+     "meminfo_kb.Dirty": 1092,
+     "meminfo_kb.MemAvailable": -193392,
+     "meminfo_kb.MemFree": -1099372,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 1428,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -5,
+     "root_fs.free_bytes": -1302179840,
+     "root_fs.total_bytes": 0,
+     "threads": -5
+    },
+    "growth_seconds": 3894.391,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-a-20261209T190828Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-1.json",
+     "sha256": "684f6c32ed6923e31f3f1bdc2d55311f4a07ca629c302b3da8b69e5f223ccb91",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796843342.274281,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796843325.813956
+     }
+    }
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+     "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/session.json",
+      "bytes": 49400,
+      "sha256": "77944e3bb4fd0a7595205c807514a684000278b1ed42ddeede5a89b40ecf6199"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+      "bytes": 23891,
+      "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/events.json",
+      "bytes": 11946,
+      "sha256": "c30cfe795746a3cca1571ae76700c492e823aff698419d9ce16efeb2369fdd41"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/traffic_requests.jsonl",
+      "bytes": 123798287,
+      "sha256": "b7f682acbda7bf616b27d6fd3cb6fade7d27bb3a3f777fd992dde48180189d97"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/traffic_intervals.jsonl",
+      "bytes": 3235196,
+      "sha256": "84032cf74104d559ddc6770ca39f8d8271e664b9a327f5f409930575ef20d628"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/guest/levels_before.json",
+      "bytes": 1938,
+      "sha256": "dc386a9c95eb620ffc4593c972a8f839755d7ca8e67b33f6b9008e46b6263bf0"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/guest/state_after.json",
+      "bytes": 6031,
+      "sha256": "f11a4deb633a0568446229b478f920be75d98da7a15d737e4a21b972eabc981b"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261210T090952Z/groups/g2-a-20261210T090952Z-1.json",
+      "bytes": 10917,
+      "sha256": "e4cb96822f9512abeb8ef9034bef19350f7b86ec9657cb63d65e4a497c8c41ed"
+     }
+    ],
+    "load": {
+     "run_id": "4245a408271a",
+     "rate": 18.1016,
+     "rate_source": "protocol",
+     "measure_s": 3601.462177,
+     "offered": {
+      "user_sessions": 26953,
+      "per_s": 7.483905,
+      "planned": 27073.56942,
+      "ratio": 0.995547
+     },
+     "delivered": {
+      "admitted_user_sessions": 26953,
+      "requests": 178326,
+      "ok": 174471,
+      "per_s": 49.514889,
+      "ok_per_s": 48.44449,
+      "ok_share": 0.978382
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 1217.87689,
+      "requests": 72362,
+      "ok": 70604,
+      "per_s": 59.416515,
+      "ok_per_s": 57.973019,
+      "ok_share": 0.975705,
+      "arrivals": {
+       "offered": 11059,
+       "admitted": 11059,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2383.585287,
+      "requests": 105964,
+      "ok": 103867,
+      "per_s": 44.45572,
+      "ok_per_s": 43.575953,
+      "ok_share": 0.98021
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 27454,
+      "admitted": 27454,
+      "dropped": 0,
+      "measure": {
+       "offered": 26953,
+       "admitted": 26953,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10583399,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "1.03",
+      "0.39",
+      "0.14"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 187756,
+      "Buffers": 19552,
+      "Cached": 280248,
+      "Dirty": 1260,
+      "MemAvailable": 1570732,
+      "MemFree": 1407600,
+      "MemTotal": 2027032,
+      "Shmem": 17264,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 142,
+     "root_fs": {
+      "free_bytes": 16026984448,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 144,
+     "utc_unix": 1796893865.4538405
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 1572864,
+     "database.documents": 6696,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 1496492,
+     "files.document_logs.files": 7,
+     "files.documents.bytes": 1215995407,
+     "files.documents.files": 6696,
+     "files.reports.bytes": 4666500,
+     "files.reports.files": 100,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 131980,
+     "meminfo_kb.Buffers": 8244,
+     "meminfo_kb.Cached": 864920,
+     "meminfo_kb.Dirty": 3036,
+     "meminfo_kb.MemAvailable": -166128,
+     "meminfo_kb.MemFree": -1068820,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 1696,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -5,
+     "root_fs.free_bytes": -1317093376,
+     "root_fs.total_bytes": 0,
+     "threads": -5
+    },
+    "growth_seconds": 3752.055,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-a-20261210T090952Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261210T090952Z/groups/g2-a-20261210T090952Z-1.json",
+     "sha256": "e4cb96822f9512abeb8ef9034bef19350f7b86ec9657cb63d65e4a497c8c41ed",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796893841.0197575,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796893825.3242722
+     }
+    }
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+     "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/session.json",
+      "bytes": 49369,
+      "sha256": "fe59b882df0e02ecd87b3f3291c3c5fedc18aa2cb9071042bd9c6917610e62f8"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+      "bytes": 23874,
+      "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/events.json",
+      "bytes": 11858,
+      "sha256": "943052bc4c0752e79a6fa2d609987bcfb4ab258a5d3f51f1b78bff3d8ab92736"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/traffic_requests.jsonl",
+      "bytes": 852149363,
+      "sha256": "b5a7fd43f59145712ebba4f52c107178ce63565af9b07ac57526bf85e0cf3f8a"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/traffic_intervals.jsonl",
+      "bytes": 9712674,
+      "sha256": "fd64d9ae42547cb5121617bb2f8ef97507fca762b759c25fde155f21363ea6e2"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/guest/levels_before.json",
+      "bytes": 1952,
+      "sha256": "aaa25ef7a56a721bac2d41cf58baac084cb621205f25d8b02ae310c065cb1c97"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/guest/state_after.json",
+      "bytes": 6027,
+      "sha256": "6f9efbe69d8f329de3e2525ef398f2b55069e3a3b0640ac54ea60c664315b2b5"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-1.json",
+      "bytes": 10873,
+      "sha256": "684f6c32ed6923e31f3f1bdc2d55311f4a07ca629c302b3da8b69e5f223ccb91"
+     }
+    ],
+    "load": {
+     "run_id": "ff238676a895",
+     "rate": 102.4,
+     "rate_source": "protocol",
+     "measure_s": 3602.776763,
+     "offered": {
+      "user_sessions": 123930,
+      "per_s": 34.398468,
+      "planned": 124129.329914,
+      "ratio": 0.998394
+     },
+     "delivered": {
+      "admitted_user_sessions": 123930,
+      "requests": 1259603,
+      "ok": 1232314,
+      "per_s": 349.620052,
+      "ok_per_s": 342.045617,
+      "ok_share": 0.978335
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 838.358045,
+      "requests": 312785,
+      "ok": 304390,
+      "per_s": 373.092382,
+      "ok_per_s": 363.078761,
+      "ok_share": 0.97316,
+      "arrivals": {
+       "offered": 30650,
+       "admitted": 30650,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2764.418718,
+      "requests": 946818,
+      "ok": 927924,
+      "per_s": 342.50166,
+      "ok_per_s": 335.66695,
+      "ok_share": 0.980045
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 125087,
+      "admitted": 125087,
+      "dropped": 0,
+      "measure": {
+       "offered": 123930,
+       "admitted": 123930,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 12826,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 12172647,
+      "documents": 7286,
+      "employees": 200,
+      "order_items": 7501,
+      "orders": 3002,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 1496455,
+       "files": 8
+      },
+      "documents": {
+       "bytes": 1328036431,
+       "files": 7286
+      },
+      "reports": {
+       "bytes": 4663600,
+       "files": 100
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.10",
+      "0.05",
+      "0.03"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 345604,
+      "Buffers": 34296,
+      "Cached": 1147792,
+      "Dirty": 452,
+      "MemAvailable": 1402924,
+      "MemFree": 327340,
+      "MemTotal": 2027032,
+      "Shmem": 19092,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 135,
+     "root_fs": {
+      "free_bytes": 14784774144,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 137,
+     "utc_unix": 1796853012.74006
+    },
+    "growth": {
+     "database.cart_items": -204,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 8216576,
+     "database.documents": 0,
+     "database.employees": 0,
+     "database.order_items": 37513,
+     "database.orders": 23631,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 0,
+     "files.document_logs.files": 0,
+     "files.documents.bytes": 0,
+     "files.documents.files": 0,
+     "files.reports.bytes": 0,
+     "files.reports.files": 0,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 30140,
+     "meminfo_kb.Buffers": -6440,
+     "meminfo_kb.Cached": -350708,
+     "meminfo_kb.Dirty": 304,
+     "meminfo_kb.MemAvailable": -65592,
+     "meminfo_kb.MemFree": 301492,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 11508,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": 1,
+     "root_fs.free_bytes": -97501184,
+     "root_fs.total_bytes": 0,
+     "threads": 1
+    },
+    "growth_seconds": 3796.163,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-a-20261209T190828Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-1.json",
+     "sha256": "684f6c32ed6923e31f3f1bdc2d55311f4a07ca629c302b3da8b69e5f223ccb91",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796843342.274281,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796843325.813956
+     }
+    }
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+     "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/session.json",
+      "bytes": 49381,
+      "sha256": "6ed75e79fbc98c301c15faee0ad639ffc403c5affc06791cc301dac052551c00"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+      "bytes": 23828,
+      "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/events.json",
+      "bytes": 11749,
+      "sha256": "0c1637a54915334f10e5ff6ca0e100592453fbfee1c3588d9b8d387201c82e39"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/traffic_requests.jsonl",
+      "bytes": 857438217,
+      "sha256": "aca2acf47785574f034c9b0817675acac35a5dedd0bde0609e58d5d052cfa077"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/traffic_intervals.jsonl",
+      "bytes": 9763967,
+      "sha256": "c96741ea00b65345bf829f38408cd4fa47bc235e2c23bbfc47712fbc950e3c40"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/guest/levels_before.json",
+      "bytes": 1937,
+      "sha256": "1efe2740efd2b93835615eb6f6a375445223f285509ac02dcecab1f8b9fc5112"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/guest/state_after.json",
+      "bytes": 5994,
+      "sha256": "607d6a4ecbe3a5dcf89d3b6043c5d93367ab962670d98ffbe39bd8685ff769c3"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261210T140443Z/groups/g2-a-20261210T140443Z-1.json",
+      "bytes": 11259,
+      "sha256": "bbabc49a60b00b6c895a0acf4015a31aca2bc63e9e92d17920a183666de97887"
+     }
+    ],
+    "load": {
+     "run_id": "26f2d87964b8",
+     "rate": 102.4,
+     "rate_source": "protocol",
+     "measure_s": 3601.834813,
+     "offered": {
+      "user_sessions": 124697,
+      "per_s": 34.620411,
+      "planned": 124128.050807,
+      "ratio": 1.004584
+     },
+     "delivered": {
+      "admitted_user_sessions": 124697,
+      "requests": 1267474,
+      "ok": 1240212,
+      "per_s": 351.89676,
+      "ok_per_s": 344.32784,
+      "ok_share": 0.978491
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 837.804039,
+      "requests": 314147,
+      "ok": 305734,
+      "per_s": 374.964771,
+      "ok_per_s": 364.923044,
+      "ok_share": 0.97322,
+      "arrivals": {
+       "offered": 30843,
+       "admitted": 30843,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2764.030774,
+      "requests": 953327,
+      "ok": 934478,
+      "per_s": 344.904626,
+      "ok_per_s": 338.085237,
+      "ok_share": 0.980228
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 125864,
+      "admitted": 125864,
+      "dropped": 0,
+      "measure": {
+       "offered": 124697,
+       "admitted": 124697,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 12826,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10722663,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.80",
+      "0.37",
+      "0.14"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 188556,
+      "Buffers": 21200,
+      "Cached": 245412,
+      "Dirty": 632,
+      "MemAvailable": 1588008,
+      "MemFree": 1457768,
+      "MemTotal": 2027032,
+      "Shmem": 17508,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 142,
+     "root_fs": {
+      "free_bytes": 16011517952,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 144,
+     "utc_unix": 1796911565.2623816
+    },
+    "growth": {
+     "database.cart_items": -231,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 8323072,
+     "database.documents": 0,
+     "database.employees": 0,
+     "database.order_items": 37449,
+     "database.orders": 23539,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 0,
+     "files.document_logs.files": 0,
+     "files.documents.bytes": 0,
+     "files.documents.files": 0,
+     "files.reports.bytes": 0,
+     "files.reports.files": 0,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 29684,
+     "meminfo_kb.Buffers": 8784,
+     "meminfo_kb.Cached": 574080,
+     "meminfo_kb.Dirty": -88,
+     "meminfo_kb.MemAvailable": -56612,
+     "meminfo_kb.MemFree": -645152,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 12080,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -6,
+     "root_fs.free_bytes": -14565376,
+     "root_fs.total_bytes": 0,
+     "threads": -6
+    },
+    "growth_seconds": 3787.814,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-a-20261210T140443Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261210T140443Z/groups/g2-a-20261210T140443Z-1.json",
+     "sha256": "bbabc49a60b00b6c895a0acf4015a31aca2bc63e9e92d17920a183666de97887",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796911524.837965,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796911509.26491
+     }
+    }
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "scenario": "corp_low",
+    "profile": "corp",
+    "intensity": "low",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+     "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/session.json",
+      "bytes": 49402,
+      "sha256": "dd055bc5352dc2c341e3bb449dcf04db62cf6807a4dce2bc1a2a545c0f884d56"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+      "bytes": 23955,
+      "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/events.json",
+      "bytes": 12596,
+      "sha256": "98b91bb184f049bd380cb90f5abdbae6c26a8fcc13226f18d4ed2bf1811ca1ee"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/traffic_requests.jsonl",
+      "bytes": 32025702,
+      "sha256": "6e15b888ea82db04b4988cb1fb3d9a7c41149f7d9299b592bc4b4bee91df8530"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/traffic_intervals.jsonl",
+      "bytes": 1512374,
+      "sha256": "ce40f59ffa7c765370d656031c868814c19109b791c1b8fce35e79b892df426a"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/guest/levels_before.json",
+      "bytes": 1955,
+      "sha256": "1061efd2636a2e8994fd53dd483838473dabc1f4eb57f1d8022d097bfdca90b2"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/guest/state_after.json",
+      "bytes": 6042,
+      "sha256": "7c6f141bbd12fea209ed7273e8d67cb9590df8ed0be8abb5837c3f6056ac6015"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-1.json",
+      "bytes": 10873,
+      "sha256": "684f6c32ed6923e31f3f1bdc2d55311f4a07ca629c302b3da8b69e5f223ccb91"
+     }
+    ],
+    "load": {
+     "run_id": "d72a6baa328f",
+     "rate": 6.7881,
+     "rate_source": "protocol",
+     "measure_s": 3602.20092,
+     "offered": {
+      "user_sessions": 7031,
+      "per_s": 1.951862,
+      "planned": 7037.739404,
+      "ratio": 0.999042
+     },
+     "delivered": {
+      "admitted_user_sessions": 7031,
+      "requests": 46566,
+      "ok": 45679,
+      "per_s": 12.927097,
+      "ok_per_s": 12.680858,
+      "ok_share": 0.980952
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 848.160123,
+      "requests": 13630,
+      "ok": 13376,
+      "per_s": 16.070079,
+      "ok_per_s": 15.770607,
+      "ok_share": 0.981365,
+      "arrivals": {
+       "offered": 1900,
+       "admitted": 1900,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2754.040797,
+      "requests": 32936,
+      "ok": 32303,
+      "per_s": 11.959155,
+      "ok_per_s": 11.729311,
+      "ok_share": 0.980781
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 7111,
+      "admitted": 7111,
+      "dropped": 0,
+      "measure": {
+       "offered": 7031,
+       "admitted": 7031,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 201,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 20389223,
+      "documents": 7286,
+      "employees": 200,
+      "order_items": 45015,
+      "orders": 26634,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 1496455,
+       "files": 8
+      },
+      "documents": {
+       "bytes": 1328036431,
+       "files": 7286
+      },
+      "reports": {
+       "bytes": 4663600,
+       "files": 100
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.00",
+      "0.02",
+      "0.00"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 369632,
+      "Buffers": 38448,
+      "Cached": 804348,
+      "Dirty": 512,
+      "MemAvailable": 1351464,
+      "MemFree": 625116,
+      "MemTotal": 2027032,
+      "Shmem": 30612,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 135,
+     "root_fs": {
+      "free_bytes": 14687469568,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 137,
+     "utc_unix": 1796868520.1740534
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 286720,
+     "database.documents": 1748,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 734509,
+     "files.document_logs.files": 5,
+     "files.documents.bytes": 334686918,
+     "files.documents.files": 1748,
+     "files.reports.bytes": 11100,
+     "files.reports.files": 0,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": -3824,
+     "meminfo_kb.Buffers": -2152,
+     "meminfo_kb.Cached": 298064,
+     "meminfo_kb.Dirty": 3224,
+     "meminfo_kb.MemAvailable": 17216,
+     "meminfo_kb.MemFree": -278408,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 284,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": 1,
+     "root_fs.free_bytes": -293941248,
+     "root_fs.total_bytes": 0,
+     "threads": 1
+    },
+    "growth_seconds": 3737.368,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-a-20261209T190828Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-1.json",
+     "sha256": "684f6c32ed6923e31f3f1bdc2d55311f4a07ca629c302b3da8b69e5f223ccb91",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796843342.274281,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796843325.813956
+     }
+    }
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+     "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/session.json",
+      "bytes": 49387,
+      "sha256": "35328293c327f7e05f1ee5187cd40da2627f2bdfcce5699d6dd89b41b7f77614"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+      "bytes": 23887,
+      "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/events.json",
+      "bytes": 12102,
+      "sha256": "753ea129f4b8445855a25f6fea36613302ee6c86c3651f6307e09efdd8fceb05"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/traffic_requests.jsonl",
+      "bytes": 95972447,
+      "sha256": "f01c7f23fabed1f4954e9d950670d51543a9071d51c653e1508e012ef799a371"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/traffic_intervals.jsonl",
+      "bytes": 2754099,
+      "sha256": "a74cf485a505b1212b872678929446434ffb86a0ed3a938baea075c9bc2c6e8a"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/guest/levels_before.json",
+      "bytes": 1938,
+      "sha256": "9a08e09bbbe3942fa0121d1627fad14910c3194eb327a5b5794748b17a9dd1ed"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/guest/state_after.json",
+      "bytes": 6000,
+      "sha256": "04044e8ae02f7238e84b160d1449adbc26ec545475e372f09d2dd45a1ffb147b"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-2.json",
+      "bytes": 10919,
+      "sha256": "38b54797e386a85f6e9c1c47111d9b2cf0c726af44d89e3b9d2468f1b9bd5559"
+     }
+    ],
+    "load": {
+     "run_id": "26dd5dba646f",
+     "rate": 18.1016,
+     "rate_source": "protocol",
+     "measure_s": 3601.958952,
+     "offered": {
+      "user_sessions": 20984,
+      "per_s": 5.825719,
+      "planned": 20864.416653,
+      "ratio": 1.005731
+     },
+     "delivered": {
+      "admitted_user_sessions": 20984,
+      "requests": 138969,
+      "ok": 136115,
+      "per_s": 38.581506,
+      "ok_per_s": 37.789159,
+      "ok_share": 0.979463
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 1015.441742,
+      "requests": 37576,
+      "ok": 36840,
+      "per_s": 37.004585,
+      "ok_per_s": 36.279777,
+      "ok_share": 0.980413,
+      "arrivals": {
+       "offered": 5622,
+       "admitted": 5622,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2586.51721,
+      "requests": 101393,
+      "ok": 99275,
+      "per_s": 39.20059,
+      "ok_per_s": 38.381728,
+      "ok_share": 0.979111
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 21241,
+      "admitted": 21241,
+      "dropped": 0,
+      "measure": {
+       "offered": 20984,
+       "admitted": 20984,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10575207,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.75",
+      "0.23",
+      "0.08"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 187592,
+      "Buffers": 20668,
+      "Cached": 252572,
+      "Dirty": 1152,
+      "MemAvailable": 1590244,
+      "MemFree": 1453432,
+      "MemTotal": 2027032,
+      "Shmem": 17280,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 143,
+     "root_fs": {
+      "free_bytes": 16067018752,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 145,
+     "utc_unix": 1796882025.3108912
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 1294336,
+     "database.documents": 5356,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 1573057,
+     "files.document_logs.files": 7,
+     "files.documents.bytes": 985810437,
+     "files.documents.files": 5356,
+     "files.reports.bytes": 4667700,
+     "files.reports.files": 100,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 161980,
+     "meminfo_kb.Buffers": 8632,
+     "meminfo_kb.Cached": 846668,
+     "meminfo_kb.Dirty": -408,
+     "meminfo_kb.MemAvailable": -192664,
+     "meminfo_kb.MemFree": -1070168,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 5152,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -6,
+     "root_fs.free_bytes": -1133654016,
+     "root_fs.total_bytes": 0,
+     "threads": -6
+    },
+    "growth_seconds": 3749.354,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-a-20261209T190828Z-2",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/a_20261209T190828Z/groups/g2-a-20261209T190828Z-2.json",
+     "sha256": "38b54797e386a85f6e9c1c47111d9b2cf0c726af44d89e3b9d2468f1b9bd5559",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796882003.4793854,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796881987.711241
+     }
+    }
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+     "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/session.json",
+      "bytes": 49450,
+      "sha256": "e3773e2be2270d3a843a7c3faf3d68f4bfb1df949c051c926387d49d9e36e6ee"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+      "bytes": 28197,
+      "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/events.json",
+      "bytes": 12489,
+      "sha256": "5dcec8f9a1995e07174bbdb7d7cb96c0285ad3366ee4f5be57cc1285d29c6cea"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/traffic_requests.jsonl",
+      "bytes": 104248739,
+      "sha256": "7097d080327c24e2cd85a3f1092458f2e02b80704b1845647ed99bdaaa136f22"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/traffic_intervals.jsonl",
+      "bytes": 2948753,
+      "sha256": "451b89a2f564c1dc47f2fe9bbc49e6ebf6409606ae7d022c9e0936fc748049c4"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/guest/levels_before.json",
+      "bytes": 1937,
+      "sha256": "ad79594763e0a39400cadde3da2fb33d90d7bbf08fd0cd4417b690c77acbb4b9"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/guest/state_after.json",
+      "bytes": 6238,
+      "sha256": "7fc67fae619f071150119efd202b6dde6e35acd6edb776b6fa3346dd10c104c9"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-1.json",
+      "bytes": 11262,
+      "sha256": "149cddba2e1cc2daec2a3cd4e45a12a3155cd75c62b6f16aa75eb814fa480d3d"
+     }
+    ],
+    "load": {
+     "run_id": "a05d2fb1680c",
+     "rate": 18.1016,
+     "rate_source": "protocol",
+     "measure_s": 3600.654718,
+     "offered": {
+      "user_sessions": 22640,
+      "per_s": 6.287745,
+      "planned": 22410.61659,
+      "ratio": 1.010235
+     },
+     "delivered": {
+      "admitted_user_sessions": 22640,
+      "requests": 150120,
+      "ok": 147238,
+      "per_s": 41.692418,
+      "ok_per_s": 40.892008,
+      "ok_share": 0.980802
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 816.379529,
+      "requests": 35128,
+      "ok": 34499,
+      "per_s": 43.029006,
+      "ok_per_s": 42.258531,
+      "ok_share": 0.982094,
+      "arrivals": {
+       "offered": 5580,
+       "admitted": 5580,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2784.275189,
+      "requests": 114992,
+      "ok": 112739,
+      "per_s": 41.300515,
+      "ok_per_s": 40.491328,
+      "ok_share": 0.980407
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 23121,
+      "admitted": 23121,
+      "dropped": 0,
+      "measure": {
+       "offered": 22640,
+       "admitted": 22640,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10706279,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.25",
+      "0.09",
+      "0.03"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 187296,
+      "Buffers": 17996,
+      "Cached": 259332,
+      "Dirty": 652,
+      "MemAvailable": 1589564,
+      "MemFree": 1449452,
+      "MemTotal": 2027032,
+      "Shmem": 17516,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 141,
+     "root_fs": {
+      "free_bytes": 16004722688,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 143,
+     "utc_unix": 1796843742.7517695
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 1253376,
+     "database.documents": 5827,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 2075577,
+     "files.document_logs.files": 7,
+     "files.documents.bytes": 1064170158,
+     "files.documents.files": 5827,
+     "files.reports.bytes": 4667100,
+     "files.reports.files": 100,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 162328,
+     "meminfo_kb.Buffers": 9568,
+     "meminfo_kb.Cached": 1030644,
+     "meminfo_kb.Dirty": 2944,
+     "meminfo_kb.MemAvailable": -198040,
+     "meminfo_kb.MemFree": -1267048,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 2108,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -5,
+     "root_fs.free_bytes": -1126244352,
+     "root_fs.total_bytes": 0,
+     "threads": -5
+    },
+    "growth_seconds": 3744.831,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-b-20261209T191432Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-1.json",
+     "sha256": "149cddba2e1cc2daec2a3cd4e45a12a3155cd75c62b6f16aa75eb814fa480d3d",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796843707.9029093,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796843691.4161468
+     }
+    }
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+     "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/session.json",
+      "bytes": 49421,
+      "sha256": "4fe9528827d98e6a9043c86d76648911f0d672e6078894ea64d2ff7502f0492a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+      "bytes": 23953,
+      "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/events.json",
+      "bytes": 12492,
+      "sha256": "606364847ad020926bec389da8eeea081c84a17a4a076ac4b7247a60df674588"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/traffic_requests.jsonl",
+      "bytes": 104704025,
+      "sha256": "3c114ca1e98fa8b64de6dca2ef0e38bbf52746f63591b9399230cc4a6cb22d69"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/traffic_intervals.jsonl",
+      "bytes": 2890956,
+      "sha256": "93a0cd83a204451e008b61ca434286e80e1afa1619c559130743198886d555c0"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/guest/levels_before.json",
+      "bytes": 1938,
+      "sha256": "e21d73c012ca4f343fdb07758a784157558862838b48ed4a1f90cc86f4209b2f"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/guest/state_after.json",
+      "bytes": 6238,
+      "sha256": "eb9c292fd08b151708413686502447eb3f323a70c09b99bac428d2af822d2db1"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261210T105903Z/groups/g2-b-20261210T105903Z-1.json",
+      "bytes": 10915,
+      "sha256": "eae6290efe3b4d68eee348119c14b8815974612878d67c58a062574c38477c73"
+     }
+    ],
+    "load": {
+     "run_id": "9fb50681d7f4",
+     "rate": 18.1016,
+     "rate_source": "protocol",
+     "measure_s": 3604.288328,
+     "offered": {
+      "user_sessions": 22699,
+      "per_s": 6.297776,
+      "planned": 22410.695066,
+      "ratio": 1.012865
+     },
+     "delivered": {
+      "admitted_user_sessions": 22699,
+      "requests": 150762,
+      "ok": 147736,
+      "per_s": 41.828507,
+      "ok_per_s": 40.988952,
+      "ok_share": 0.979929
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 815.635887,
+      "requests": 35250,
+      "ok": 34557,
+      "per_s": 43.217814,
+      "ok_per_s": 42.36817,
+      "ok_share": 0.98034,
+      "arrivals": {
+       "offered": 5630,
+       "admitted": 5630,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2788.652441,
+      "requests": 115512,
+      "ok": 113179,
+      "per_s": 41.422157,
+      "ok_per_s": 40.585552,
+      "ok_share": 0.979803
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 23183,
+      "admitted": 23183,
+      "dropped": 0,
+      "measure": {
+       "offered": 22699,
+       "admitted": 22699,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10583399,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.91",
+      "0.33",
+      "0.12"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 187364,
+      "Buffers": 20972,
+      "Cached": 269788,
+      "Dirty": 1188,
+      "MemAvailable": 1584884,
+      "MemFree": 1430560,
+      "MemTotal": 2027032,
+      "Shmem": 17324,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 142,
+     "root_fs": {
+      "free_bytes": 15946416128,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 144,
+     "utc_unix": 1796900410.8139913
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 1359872,
+     "database.documents": 5761,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 1324548,
+     "files.document_logs.files": 8,
+     "files.documents.bytes": 1013734949,
+     "files.documents.files": 5761,
+     "files.reports.bytes": 4673700,
+     "files.reports.files": 100,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 142936,
+     "meminfo_kb.Buffers": 7404,
+     "meminfo_kb.Cached": 1035572,
+     "meminfo_kb.Dirty": 784,
+     "meminfo_kb.MemAvailable": -168824,
+     "meminfo_kb.MemFree": -1239924,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 2392,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -3,
+     "root_fs.free_bytes": -986210304,
+     "root_fs.total_bytes": 0,
+     "threads": -3
+    },
+    "growth_seconds": 3751.008,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-b-20261210T105903Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261210T105903Z/groups/g2-b-20261210T105903Z-1.json",
+     "sha256": "eae6290efe3b4d68eee348119c14b8815974612878d67c58a062574c38477c73",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796900390.024277,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796900373.7880378
+     }
+    }
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+     "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/session.json",
+      "bytes": 49391,
+      "sha256": "3b0cd9c49f8c4e82278779a2f7715040a21ad0d2669a53ba5472262fe75a94b6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+      "bytes": 24289,
+      "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/events.json",
+      "bytes": 12499,
+      "sha256": "b28bdce64165fccc1a37fe9ddb51588216e8982edea7696b77551bae521ece7e"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/traffic_requests.jsonl",
+      "bytes": 875735209,
+      "sha256": "bae3df398443e4436f70f50d9edfbd9b22cb09c26bcf80c258085afddbc14fbb"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/traffic_intervals.jsonl",
+      "bytes": 10191490,
+      "sha256": "400fe8f1babb73695d50093958d69cc9db170d054bcf70c3c37ee8bba32f4e25"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/guest/levels_before.json",
+      "bytes": 1954,
+      "sha256": "bc7c1efb471ded1a717fcbde169856a838a02764f66b34a61fef379ad57215af"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/guest/state_after.json",
+      "bytes": 6260,
+      "sha256": "9669faeedfd10c5f627e6e99ce3812987c487ec07704adc9f09c506f3c331fc5"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-1.json",
+      "bytes": 11262,
+      "sha256": "149cddba2e1cc2daec2a3cd4e45a12a3155cd75c62b6f16aa75eb814fa480d3d"
+     }
+    ],
+    "load": {
+     "run_id": "eab5ad3da5dd",
+     "rate": 102.4,
+     "rate_source": "protocol",
+     "measure_s": 3601.512697,
+     "offered": {
+      "user_sessions": 126240,
+      "per_s": 35.051938,
+      "planned": 125968.874561,
+      "ratio": 1.002152
+     },
+     "delivered": {
+      "admitted_user_sessions": 126240,
+      "requests": 1288029,
+      "ok": 1221874,
+      "per_s": 357.635557,
+      "ok_per_s": 339.266887,
+      "ok_share": 0.948639
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 649.751402,
+      "requests": 227777,
+      "ok": 182925,
+      "per_s": 350.560229,
+      "ok_per_s": 281.530751,
+      "ok_share": 0.803088,
+      "arrivals": {
+       "offered": 21580,
+       "admitted": 21580,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2951.761295,
+      "requests": 1060252,
+      "ok": 1038949,
+      "per_s": 359.193002,
+      "ok_per_s": 351.975955,
+      "ok_share": 0.979908
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 128153,
+      "admitted": 128153,
+      "dropped": 0,
+      "measure": {
+       "offered": 126240,
+       "admitted": 126240,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 12826,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 11951463,
+      "documents": 6327,
+      "employees": 200,
+      "order_items": 7501,
+      "orders": 3002,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 1258563,
+       "files": 7
+      },
+      "documents": {
+       "bytes": 1174546494,
+       "files": 6327
+      },
+      "reports": {
+       "bytes": 4667100,
+       "files": 100
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.11",
+      "0.10",
+      "0.06"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 349928,
+      "Buffers": 41316,
+      "Cached": 1296764,
+      "Dirty": 476,
+      "MemAvailable": 1394312,
+      "MemFree": 164756,
+      "MemTotal": 2027032,
+      "Shmem": 19676,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 136,
+     "root_fs": {
+      "free_bytes": 14879240192,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 138,
+     "utc_unix": 1796860404.0606937
+    },
+    "growth": {
+     "database.cart_items": -247,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 8060928,
+     "database.documents": 0,
+     "database.employees": 0,
+     "database.order_items": 38558,
+     "database.orders": 23024,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 0,
+     "files.document_logs.files": 0,
+     "files.documents.bytes": 0,
+     "files.documents.files": 0,
+     "files.reports.bytes": 0,
+     "files.reports.files": 0,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 21524,
+     "meminfo_kb.Buffers": -10268,
+     "meminfo_kb.Cached": -573644,
+     "meminfo_kb.Dirty": 8,
+     "meminfo_kb.MemAvailable": -38908,
+     "meminfo_kb.MemFree": 554428,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 8116,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": 1,
+     "root_fs.free_bytes": 19836928,
+     "root_fs.total_bytes": 0,
+     "threads": 1
+    },
+    "growth_seconds": 3797.276,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-b-20261209T191432Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-1.json",
+     "sha256": "149cddba2e1cc2daec2a3cd4e45a12a3155cd75c62b6f16aa75eb814fa480d3d",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796843707.9029093,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796843691.4161468
+     }
+    }
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+     "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/session.json",
+      "bytes": 49405,
+      "sha256": "81c929d52832fc9dcbea05b64025bd5032028a6ccd09c73d406d27ca9ea6694e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+      "bytes": 23910,
+      "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/events.json",
+      "bytes": 12487,
+      "sha256": "465f9fa632add1a347ea6785e6244ca0f055a0d7a161fb4883de5cf7b3570a3b"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/traffic_requests.jsonl",
+      "bytes": 874486458,
+      "sha256": "8ccb3097f01a6d9f0bbe18b11257480768d4550d6ac44223f7cbc981e68cf1a2"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/traffic_intervals.jsonl",
+      "bytes": 10136019,
+      "sha256": "d33ab5401b65e4ca98b2f2154c4fbd3009eb611b767f120288e8f7eff308d3dd"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/guest/levels_before.json",
+      "bytes": 1937,
+      "sha256": "bf0dff69731852e8b061c0710c1d6c0234d893bc49691cf78f926a1d037894dc"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/guest/state_after.json",
+      "bytes": 6260,
+      "sha256": "d248a4f0f290f18e0428f3d10ee1a7a5b7e2b5fefeeaf96662c9db59ac72b325"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261210T151712Z/groups/g2-b-20261210T151712Z-1.json",
+      "bytes": 10916,
+      "sha256": "c285c14cf4057e31afde2bee0d000e9335a095dbb280e1853ae99461d5c6c9d4"
+     }
+    ],
+    "load": {
+     "run_id": "c98b5ffe7167",
+     "rate": 102.4,
+     "rate_source": "protocol",
+     "measure_s": 3601.723152,
+     "offered": {
+      "user_sessions": 126321,
+      "per_s": 35.072379,
+      "planned": 125968.769299,
+      "ratio": 1.002796
+     },
+     "delivered": {
+      "admitted_user_sessions": 126321,
+      "requests": 1286318,
+      "ok": 1218964,
+      "per_s": 357.139609,
+      "ok_per_s": 338.439116,
+      "ok_share": 0.947638
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 650.765951,
+      "requests": 228099,
+      "ok": 181907,
+      "per_s": 350.508504,
+      "ok_per_s": 279.527532,
+      "ok_share": 0.797491,
+      "arrivals": {
+       "offered": 21646,
+       "admitted": 21646,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2950.957201,
+      "requests": 1058219,
+      "ok": 1037057,
+      "per_s": 358.601948,
+      "ok_per_s": 351.430715,
+      "ok_share": 0.980002
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 128172,
+      "admitted": 128172,
+      "dropped": 0,
+      "measure": {
+       "offered": 126321,
+       "admitted": 126321,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 12826,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10558823,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.53",
+      "0.16",
+      "0.06"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 187420,
+      "Buffers": 20452,
+      "Cached": 249452,
+      "Dirty": 992,
+      "MemAvailable": 1610740,
+      "MemFree": 1477480,
+      "MemTotal": 2027032,
+      "Shmem": 17320,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 141,
+     "root_fs": {
+      "free_bytes": 15993581568,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 143,
+     "utc_unix": 1796915902.0456197
+    },
+    "growth": {
+     "database.cart_items": -263,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 8388608,
+     "database.documents": 0,
+     "database.employees": 0,
+     "database.order_items": 38148,
+     "database.orders": 22762,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 0,
+     "files.document_logs.files": 0,
+     "files.documents.bytes": 0,
+     "files.documents.files": 0,
+     "files.reports.bytes": 0,
+     "files.reports.files": 0,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 25680,
+     "meminfo_kb.Buffers": 6588,
+     "meminfo_kb.Cached": 503456,
+     "meminfo_kb.Dirty": -460,
+     "meminfo_kb.MemAvailable": -85332,
+     "meminfo_kb.MemFree": -600352,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 9580,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -5,
+     "root_fs.free_bytes": -33763328,
+     "root_fs.total_bytes": 0,
+     "threads": -5
+    },
+    "growth_seconds": 3785.299,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-b-20261210T151712Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261210T151712Z/groups/g2-b-20261210T151712Z-1.json",
+     "sha256": "c285c14cf4057e31afde2bee0d000e9335a095dbb280e1853ae99461d5c6c9d4",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796915881.499826,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796915865.4766405
+     }
+    }
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "scenario": "corp_low",
+    "profile": "corp",
+    "intensity": "low",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+     "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/session.json",
+      "bytes": 49395,
+      "sha256": "b45bf3884a6de6774d002ad5d61183db65ab0cf09ececc9f340137be416c7a3a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+      "bytes": 23929,
+      "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/events.json",
+      "bytes": 12146,
+      "sha256": "03bff53c410ca26fa7990df9d5f2ea48f45f0d1b2e3017140e721141d0787b87"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/traffic_requests.jsonl",
+      "bytes": 39745503,
+      "sha256": "cbd126968bb3d067b8f6072c5025b407f63c13625fc6c82171a10d85428363a0"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/traffic_intervals.jsonl",
+      "bytes": 1694521,
+      "sha256": "da12a064b906c02c32795755d5c5fd2c90fc91a36956d745b6e1f07e3b2458f0"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/guest/levels_before.json",
+      "bytes": 1955,
+      "sha256": "a535d7a13912e64e65824481f34c65dd8bb9c0e26621104319163b680199678d"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/guest/state_after.json",
+      "bytes": 6236,
+      "sha256": "482b8b78c61779db4d0ed47c7fb6928819c90423cb6d70203c99e09ed3f7dabb"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-1.json",
+      "bytes": 11262,
+      "sha256": "149cddba2e1cc2daec2a3cd4e45a12a3155cd75c62b6f16aa75eb814fa480d3d"
+     }
+    ],
+    "load": {
+     "run_id": "2a4039ed2f33",
+     "rate": 6.7881,
+     "rate_source": "protocol",
+     "measure_s": 3601.356735,
+     "offered": {
+      "user_sessions": 8615,
+      "per_s": 2.392154,
+      "planned": 8505.520299,
+      "ratio": 1.012872
+     },
+     "delivered": {
+      "admitted_user_sessions": 8615,
+      "requests": 57471,
+      "ok": 56300,
+      "per_s": 15.958153,
+      "ok_per_s": 15.632997,
+      "ok_share": 0.979625
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 693.202412,
+      "requests": 9914,
+      "ok": 9689,
+      "per_s": 14.301739,
+      "ok_per_s": 13.977159,
+      "ok_share": 0.977305,
+      "arrivals": {
+       "offered": 1442,
+       "admitted": 1442,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2908.154323,
+      "requests": 47557,
+      "ok": 46611,
+      "per_s": 16.352984,
+      "ok_per_s": 16.027691,
+      "ok_share": 0.980108
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 8789,
+      "admitted": 8789,
+      "dropped": 0,
+      "measure": {
+       "offered": 8615,
+       "admitted": 8615,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 158,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 20012391,
+      "documents": 6327,
+      "employees": 200,
+      "order_items": 46060,
+      "orders": 26027,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 1258563,
+       "files": 7
+      },
+      "documents": {
+       "bytes": 1174546494,
+       "files": 6327
+      },
+      "reports": {
+       "bytes": 4667100,
+       "files": 100
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.03",
+      "0.04",
+      "0.02"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 371540,
+      "Buffers": 38492,
+      "Cached": 732080,
+      "Dirty": 440,
+      "MemAvailable": 1354228,
+      "MemFree": 701720,
+      "MemTotal": 2027032,
+      "Shmem": 27912,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 136,
+     "root_fs": {
+      "free_bytes": 14899015680,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 138,
+     "utc_unix": 1796875653.2695425
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 417792,
+     "database.documents": 2220,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 644009,
+     "files.document_logs.files": 6,
+     "files.documents.bytes": 400037092,
+     "files.documents.files": 2220,
+     "files.reports.bytes": -29100,
+     "files.reports.files": 0,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": -1644,
+     "meminfo_kb.Buffers": 2288,
+     "meminfo_kb.Cached": 503568,
+     "meminfo_kb.Dirty": 4000,
+     "meminfo_kb.MemAvailable": -1376,
+     "meminfo_kb.MemFree": -507752,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 424,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": 0,
+     "root_fs.free_bytes": -464183296,
+     "root_fs.total_bytes": 0,
+     "threads": 0
+    },
+    "growth_seconds": 3737.8,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-b-20261209T191432Z-1",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-1.json",
+     "sha256": "149cddba2e1cc2daec2a3cd4e45a12a3155cd75c62b6f16aa75eb814fa480d3d",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796843707.9029093,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796843691.4161468
+     }
+    }
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+     "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+    },
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/session.json",
+      "bytes": 49394,
+      "sha256": "f63ec5435032958c60e789ac2d4c31bf3e9cdb2d4a2c111a4b3dd1851e18ed07"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+      "bytes": 23880,
+      "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/events.json",
+      "bytes": 11561,
+      "sha256": "6562a248277e524c04c3a64ce5564a761e16e9bb57bf10b65728fcab0f97fc89"
+     },
+     {
+      "name": "traffic_requests.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/traffic_requests.jsonl",
+      "bytes": 118801448,
+      "sha256": "ef0aa7ab7a87fd2309de7c97b289483b3a0f375e3736a5211c68495e505c64f8"
+     },
+     {
+      "name": "traffic_intervals.jsonl",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/traffic_intervals.jsonl",
+      "bytes": 3170547,
+      "sha256": "f77cd9fed6e3570ecfbbc68bd792d335157df47c332bac78043a19bda34d48ff"
+     },
+     {
+      "name": "guest/levels_before.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/guest/levels_before.json",
+      "bytes": 1936,
+      "sha256": "f652bd1caf888c55af53c760d189628cba245ca2f1b2d547f696c6b5e29021e0"
+     },
+     {
+      "name": "guest/state_after.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/guest/state_after.json",
+      "bytes": 6279,
+      "sha256": "934200c9c2c42f29d2163d6c349cfadd309fd1cf4fcbad4cfae9617a7e6b977d"
+     },
+     {
+      "name": "group record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-2.json",
+      "bytes": 10918,
+      "sha256": "7c474ae233ee5e0a9aa470c04d9bdbaefdc39b724c7aed9bb9c69c31fb3f96e2"
+     }
+    ],
+    "load": {
+     "run_id": "73ba92745d28",
+     "rate": 18.1016,
+     "rate_source": "protocol",
+     "measure_s": 3601.016612,
+     "offered": {
+      "user_sessions": 25770,
+      "per_s": 7.156312,
+      "planned": 25605.519861,
+      "ratio": 1.006424
+     },
+     "delivered": {
+      "admitted_user_sessions": 25770,
+      "requests": 171142,
+      "ok": 167413,
+      "per_s": 47.526023,
+      "ok_per_s": 46.490483,
+      "ok_share": 0.978211
+     },
+     "event_windows": {
+      "windows": 3,
+      "seconds": 1119.493816,
+      "requests": 62543,
+      "ok": 60961,
+      "per_s": 55.867213,
+      "ok_per_s": 54.454075,
+      "ok_share": 0.974705,
+      "arrivals": {
+       "offered": 9222,
+       "admitted": 9222,
+       "dropped": 0
+      }
+     },
+     "outside_windows": {
+      "seconds": 2481.522796,
+      "requests": 108599,
+      "ok": 106452,
+      "per_s": 43.763048,
+      "ok_per_s": 42.897853,
+      "ok_share": 0.98023
+     },
+     "dropped": {
+      "measure": {},
+      "by_phase": {
+       "warmup": {},
+       "measure": {},
+       "post": {}
+      },
+      "all": {}
+     },
+     "arrivals": {
+      "offered": 26280,
+      "admitted": 26280,
+      "dropped": 0,
+      "measure": {
+       "offered": 25770,
+       "admitted": 25770,
+       "dropped": 0
+      }
+     },
+     "log_problems": []
+    },
+    "cap": {
+     "max_concurrent": 2150,
+     "final": true
+    },
+    "levels_before": {
+     "database": {
+      "cart_items": 405,
+      "connections": 50,
+      "customers": 2000,
+      "database_bytes": 10575207,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7500,
+      "orders": 3001,
+      "pending": 0,
+      "products": 5000
+     },
+     "files": {
+      "document_logs": {
+       "bytes": 0,
+       "files": 0
+      },
+      "documents": {
+       "bytes": 110376336,
+       "files": 500
+      },
+      "reports": {
+       "bytes": 0,
+       "files": 0
+      },
+      "reports_queued": {
+       "bytes": 0,
+       "files": 0
+      },
+      "static": {
+       "bytes": 48193760,
+       "files": 200
+      }
+     },
+     "loadavg": [
+      "0.78",
+      "0.28",
+      "0.10"
+     ],
+     "meminfo_kb": {
+      "AnonPages": 188136,
+      "Buffers": 20468,
+      "Cached": 279156,
+      "Dirty": 800,
+      "MemAvailable": 1591896,
+      "MemFree": 1428644,
+      "MemTotal": 2027032,
+      "Shmem": 17320,
+      "SwapFree": 0,
+      "SwapTotal": 0
+     },
+     "modules": [
+      "aesni_intel",
+      "autofs4",
+      "binfmt_misc",
+      "button",
+      "configfs",
+      "crc32_pclmul",
+      "crc32c_intel",
+      "crct10dif_pclmul",
+      "cryptd",
+      "crypto_simd",
+      "dm_mod",
+      "efi_pstore",
+      "evdev",
+      "failover",
+      "fat",
+      "fuse",
+      "ghash_clmulni_intel",
+      "intel_rapl_common",
+      "intel_rapl_msr",
+      "iosf_mbi",
+      "ip_tables",
+      "irqbypass",
+      "kvm",
+      "kvm_intel",
+      "loop",
+      "net_failover",
+      "nls_ascii",
+      "nls_cp437",
+      "qemu_fw_cfg",
+      "rapl",
+      "serio_raw",
+      "sha1_ssse3",
+      "sha256_ssse3",
+      "sha512_generic",
+      "sha512_ssse3",
+      "vfat",
+      "virtio",
+      "virtio_balloon",
+      "virtio_blk",
+      "virtio_console",
+      "virtio_net",
+      "virtio_pci",
+      "virtio_pci_legacy_dev",
+      "virtio_pci_modern_dev",
+      "virtio_ring",
+      "x_tables"
+     ],
+     "processes": 144,
+     "root_fs": {
+      "free_bytes": 16021581824,
+      "total_bytes": 20961435648
+     },
+     "schema": "hyptcn3/guest-levels/1",
+     "threads": 146,
+     "utc_unix": 1796887844.882529
+    },
+    "growth": {
+     "database.cart_items": 0,
+     "database.connections": 0,
+     "database.customers": 0,
+     "database.database_bytes": 1515520,
+     "database.documents": 6587,
+     "database.employees": 0,
+     "database.order_items": 0,
+     "database.orders": 0,
+     "database.pending": 0,
+     "database.products": 0,
+     "files.document_logs.bytes": 3260658,
+     "files.document_logs.files": 7,
+     "files.documents.bytes": 1257742133,
+     "files.documents.files": 6587,
+     "files.reports.bytes": 4668500,
+     "files.reports.files": 100,
+     "files.reports_queued.bytes": 0,
+     "files.reports_queued.files": 0,
+     "files.static.bytes": 0,
+     "files.static.files": 0,
+     "meminfo_kb.AnonPages": 97852,
+     "meminfo_kb.Buffers": 8976,
+     "meminfo_kb.Cached": 1061856,
+     "meminfo_kb.Dirty": 80,
+     "meminfo_kb.MemAvailable": -141356,
+     "meminfo_kb.MemFree": -1243876,
+     "meminfo_kb.MemTotal": 0,
+     "meminfo_kb.Shmem": 1444,
+     "meminfo_kb.SwapFree": 0,
+     "meminfo_kb.SwapTotal": 0,
+     "processes": -4,
+     "root_fs.free_bytes": -1347985408,
+     "root_fs.total_bytes": 0,
+     "threads": -4
+    },
+    "growth_seconds": 3748.894,
+    "modules": {
+     "added": [],
+     "removed": []
+    },
+    "units_end": {
+     "ok": true,
+     "not_ok": [],
+     "units": {
+      "hyptcn-lab-udrzba.service": {
+       "ActiveState": "inactive",
+       "SubState": "dead",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab-udrzba.timer": {
+       "ActiveState": "active",
+       "SubState": "waiting",
+       "Result": "success",
+       "NRestarts": null
+      },
+      "hyptcn-lab@auth": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@catalog": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@docs": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@orders": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "hyptcn-lab@worker": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "nginx": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "postgresql@15-main": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "qemu-guest-agent": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-journald": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      },
+      "systemd-timesyncd": {
+       "ActiveState": "active",
+       "SubState": "running",
+       "Result": "success",
+       "NRestarts": "0"
+      }
+     }
+    },
+    "group": {
+     "name": "g2-b-20261209T191432Z-2",
+     "record": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/bloky/b_20261209T191432Z/groups/g2-b-20261209T191432Z-2.json",
+     "sha256": "7c474ae233ee5e0a9aa470c04d9bdbaefdc39b724c7aed9bb9c69c31fb3f96e2",
+     "reset": {
+      "counts": {
+       "cart_items": 405,
+       "customers": 2000,
+       "documents": 500,
+       "employees": 200,
+       "order_items": 7499,
+       "orders": 3000,
+       "products": 5000
+      },
+      "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+      "documents_bytes": 110376336,
+      "finished_unix": 1796887822.4135156,
+      "schema": "hyptcn3/guest-reset/1",
+      "seed": 0,
+      "started_unix": 1796887805.4908357
+     }
+    }
+   }
+  ],
+  "counted_sessions": [
+   "g2-a-e09-4",
+   "g2-a-e09-5",
+   "g2-a-e11-3",
+   "g2-a-e11-4",
+   "g2-a-e13-3",
+   "g2-a-e17-1",
+   "g2-b-e08-3",
+   "g2-b-e08-4",
+   "g2-b-e10-3",
+   "g2-b-e10-4",
+   "g2-b-e12-3",
+   "g2-b-e16-1"
+  ],
+  "apart": [],
+  "by_scenario": {
+   "corp_high": {
+    "sessions": [
+     "g2-a-e09-4",
+     "g2-a-e09-5",
+     "g2-a-e17-1",
+     "g2-b-e08-3",
+     "g2-b-e08-4",
+     "g2-b-e16-1"
+    ],
+    "measure_s": 21756.600778,
+    "offered": {
+     "user_sessions": 145877,
+     "planned": 145437.290807,
+     "per_s": 6.704954,
+     "ratio": 1.003023,
+     "ratio_per_session": {
+      "n": 6,
+      "min": 0.99108,
+      "median": 1.005731,
+      "max": 1.012865
+     }
+    },
+    "delivered": {
+     "admitted_user_sessions": 145877,
+     "requests": 968384,
+     "ok": 948135,
+     "per_s": 44.509894,
+     "ok_per_s": 43.579188
+    },
+    "event_windows": {
+     "seconds": 6203.324945,
+     "requests": 315150,
+     "ok": 307968,
+     "per_s": 50.8034,
+     "ok_share": 0.977211
+    },
+    "outside_windows": {
+     "seconds": 15553.275833,
+     "requests": 653234,
+     "ok": 640167,
+     "per_s": 41.99977
+    },
+    "dropped_measure": {},
+    "growth": {
+     "database.cart_items": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.connections": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.customers": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.database_bytes": {
+      "n": 6,
+      "min": 1253376,
+      "median": 1359872,
+      "max": 1572864
+     },
+     "database.documents": {
+      "n": 6,
+      "min": 5356,
+      "median": 5827,
+      "max": 6786
+     },
+     "database.employees": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.order_items": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.orders": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.pending": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.products": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.document_logs.bytes": {
+      "n": 6,
+      "min": 1324548,
+      "median": 1498942,
+      "max": 3260658
+     },
+     "files.document_logs.files": {
+      "n": 6,
+      "min": 7,
+      "median": 7,
+      "max": 8
+     },
+     "files.documents.bytes": {
+      "n": 6,
+      "min": 985810437,
+      "median": 1064170158,
+      "max": 1257742133
+     },
+     "files.documents.files": {
+      "n": 6,
+      "min": 5356,
+      "median": 5827,
+      "max": 6786
+     },
+     "files.reports.bytes": {
+      "n": 6,
+      "min": 4663600,
+      "median": 4667100,
+      "max": 4673700
+     },
+     "files.reports.files": {
+      "n": 6,
+      "min": 100,
+      "median": 100,
+      "max": 100
+     },
+     "files.reports_queued.bytes": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.reports_queued.files": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.static.bytes": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.static.files": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.AnonPages": {
+      "n": 6,
+      "min": 97852,
+      "median": 142936,
+      "max": 162328
+     },
+     "meminfo_kb.Buffers": {
+      "n": 6,
+      "min": 6380,
+      "median": 8244,
+      "max": 9568
+     },
+     "meminfo_kb.Cached": {
+      "n": 6,
+      "min": 846668,
+      "median": 869724,
+      "max": 1061856
+     },
+     "meminfo_kb.Dirty": {
+      "n": 6,
+      "min": -408,
+      "median": 784,
+      "max": 3036
+     },
+     "meminfo_kb.MemAvailable": {
+      "n": 6,
+      "min": -198040,
+      "median": -192664,
+      "max": -141356
+     },
+     "meminfo_kb.MemFree": {
+      "n": 6,
+      "min": -1267048,
+      "median": -1239924,
+      "max": -1068820
+     },
+     "meminfo_kb.MemTotal": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.Shmem": {
+      "n": 6,
+      "min": 1428,
+      "median": 1696,
+      "max": 5152
+     },
+     "meminfo_kb.SwapFree": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.SwapTotal": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "processes": {
+      "n": 6,
+      "min": -6,
+      "median": -5,
+      "max": -3
+     },
+     "root_fs.free_bytes": {
+      "n": 6,
+      "min": -1347985408,
+      "median": -1302179840,
+      "max": -986210304
+     },
+     "root_fs.total_bytes": {
+      "n": 6,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "threads": {
+      "n": 6,
+      "min": -6,
+      "median": -5,
+      "max": -3
+     }
+    }
+   },
+   "corp_low": {
+    "sessions": [
+     "g2-a-e13-3",
+     "g2-b-e12-3"
+    ],
+    "measure_s": 7203.557655,
+    "offered": {
+     "user_sessions": 15646,
+     "planned": 15543.259703,
+     "per_s": 2.171982,
+     "ratio": 1.00661,
+     "ratio_per_session": {
+      "n": 2,
+      "min": 0.999042,
+      "median": 0.999042,
+      "max": 1.012872
+     }
+    },
+    "delivered": {
+     "admitted_user_sessions": 15646,
+     "requests": 104037,
+     "ok": 101979,
+     "per_s": 14.442447,
+     "ok_per_s": 14.156755
+    },
+    "event_windows": {
+     "seconds": 1541.362535,
+     "requests": 23544,
+     "ok": 23065,
+     "per_s": 15.274797,
+     "ok_share": 0.979655
+    },
+    "outside_windows": {
+     "seconds": 5662.19512,
+     "requests": 80493,
+     "ok": 78914,
+     "per_s": 14.215865
+    },
+    "dropped_measure": {},
+    "growth": {
+     "database.cart_items": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.connections": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.customers": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.database_bytes": {
+      "n": 2,
+      "min": 286720,
+      "median": 286720,
+      "max": 417792
+     },
+     "database.documents": {
+      "n": 2,
+      "min": 1748,
+      "median": 1748,
+      "max": 2220
+     },
+     "database.employees": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.order_items": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.orders": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.pending": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.products": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.document_logs.bytes": {
+      "n": 2,
+      "min": 644009,
+      "median": 644009,
+      "max": 734509
+     },
+     "files.document_logs.files": {
+      "n": 2,
+      "min": 5,
+      "median": 5,
+      "max": 6
+     },
+     "files.documents.bytes": {
+      "n": 2,
+      "min": 334686918,
+      "median": 334686918,
+      "max": 400037092
+     },
+     "files.documents.files": {
+      "n": 2,
+      "min": 1748,
+      "median": 1748,
+      "max": 2220
+     },
+     "files.reports.bytes": {
+      "n": 2,
+      "min": -29100,
+      "median": -29100,
+      "max": 11100
+     },
+     "files.reports.files": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.reports_queued.bytes": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.reports_queued.files": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.static.bytes": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.static.files": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.AnonPages": {
+      "n": 2,
+      "min": -3824,
+      "median": -3824,
+      "max": -1644
+     },
+     "meminfo_kb.Buffers": {
+      "n": 2,
+      "min": -2152,
+      "median": -2152,
+      "max": 2288
+     },
+     "meminfo_kb.Cached": {
+      "n": 2,
+      "min": 298064,
+      "median": 298064,
+      "max": 503568
+     },
+     "meminfo_kb.Dirty": {
+      "n": 2,
+      "min": 3224,
+      "median": 3224,
+      "max": 4000
+     },
+     "meminfo_kb.MemAvailable": {
+      "n": 2,
+      "min": -1376,
+      "median": -1376,
+      "max": 17216
+     },
+     "meminfo_kb.MemFree": {
+      "n": 2,
+      "min": -507752,
+      "median": -507752,
+      "max": -278408
+     },
+     "meminfo_kb.MemTotal": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.Shmem": {
+      "n": 2,
+      "min": 284,
+      "median": 284,
+      "max": 424
+     },
+     "meminfo_kb.SwapFree": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.SwapTotal": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "processes": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 1
+     },
+     "root_fs.free_bytes": {
+      "n": 2,
+      "min": -464183296,
+      "median": -464183296,
+      "max": -293941248
+     },
+     "root_fs.total_bytes": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "threads": {
+      "n": 2,
+      "min": 0,
+      "median": 0,
+      "max": 1
+     }
+    }
+   },
+   "eshop_high": {
+    "sessions": [
+     "g2-a-e11-3",
+     "g2-a-e11-4",
+     "g2-b-e10-3",
+     "g2-b-e10-4"
+    ],
+    "measure_s": 14407.847425,
+    "offered": {
+     "user_sessions": 501188,
+     "planned": 500195.024581,
+     "per_s": 34.785765,
+     "ratio": 1.001985,
+     "ratio_per_session": {
+      "n": 4,
+      "min": 0.998394,
+      "median": 1.002152,
+      "max": 1.004584
+     }
+    },
+    "delivered": {
+     "admitted_user_sessions": 501188,
+     "requests": 5101424,
+     "ok": 4913364,
+     "per_s": 354.0726,
+     "ok_per_s": 341.019991
+    },
+    "event_windows": {
+     "seconds": 2976.679437,
+     "requests": 1082808,
+     "ok": 974956,
+     "per_s": 363.763725,
+     "ok_share": 0.900396
+    },
+    "outside_windows": {
+     "seconds": 11431.167988,
+     "requests": 4018616,
+     "ok": 3938408,
+     "per_s": 351.549028
+    },
+    "dropped_measure": {},
+    "growth": {
+     "database.cart_items": {
+      "n": 4,
+      "min": -263,
+      "median": -247,
+      "max": -204
+     },
+     "database.connections": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.customers": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.database_bytes": {
+      "n": 4,
+      "min": 8060928,
+      "median": 8216576,
+      "max": 8388608
+     },
+     "database.documents": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.employees": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.order_items": {
+      "n": 4,
+      "min": 37449,
+      "median": 37513,
+      "max": 38558
+     },
+     "database.orders": {
+      "n": 4,
+      "min": 22762,
+      "median": 23024,
+      "max": 23631
+     },
+     "database.pending": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "database.products": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.document_logs.bytes": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.document_logs.files": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.documents.bytes": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.documents.files": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.reports.bytes": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.reports.files": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.reports_queued.bytes": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.reports_queued.files": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.static.bytes": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "files.static.files": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.AnonPages": {
+      "n": 4,
+      "min": 21524,
+      "median": 25680,
+      "max": 30140
+     },
+     "meminfo_kb.Buffers": {
+      "n": 4,
+      "min": -10268,
+      "median": -6440,
+      "max": 8784
+     },
+     "meminfo_kb.Cached": {
+      "n": 4,
+      "min": -573644,
+      "median": -350708,
+      "max": 574080
+     },
+     "meminfo_kb.Dirty": {
+      "n": 4,
+      "min": -460,
+      "median": -88,
+      "max": 304
+     },
+     "meminfo_kb.MemAvailable": {
+      "n": 4,
+      "min": -85332,
+      "median": -65592,
+      "max": -38908
+     },
+     "meminfo_kb.MemFree": {
+      "n": 4,
+      "min": -645152,
+      "median": -600352,
+      "max": 554428
+     },
+     "meminfo_kb.MemTotal": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.Shmem": {
+      "n": 4,
+      "min": 8116,
+      "median": 9580,
+      "max": 12080
+     },
+     "meminfo_kb.SwapFree": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "meminfo_kb.SwapTotal": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "processes": {
+      "n": 4,
+      "min": -6,
+      "median": -5,
+      "max": 1
+     },
+     "root_fs.free_bytes": {
+      "n": 4,
+      "min": -97501184,
+      "median": -33763328,
+      "max": 19836928
+     },
+     "root_fs.total_bytes": {
+      "n": 4,
+      "min": 0,
+      "median": 0,
+      "max": 0
+     },
+     "threads": {
+      "n": 4,
+      "min": -6,
+      "median": -5,
+      "max": 1
+     }
+    }
+   },
+   "eshop_low": {
+    "sessions": [],
+    "measure_s": 0,
+    "offered": {
+     "user_sessions": 0,
+     "planned": 0,
+     "per_s": null,
+     "ratio": null,
+     "ratio_per_session": {
+      "n": 0,
+      "min": null,
+      "median": null,
+      "max": null
+     }
+    },
+    "delivered": {
+     "admitted_user_sessions": 0,
+     "requests": 0,
+     "ok": 0,
+     "per_s": null,
+     "ok_per_s": null
+    },
+    "event_windows": {
+     "seconds": 0,
+     "requests": 0,
+     "ok": 0,
+     "per_s": null,
+     "ok_share": null
+    },
+    "outside_windows": {
+     "seconds": 0,
+     "requests": 0,
+     "ok": 0,
+     "per_s": null
+    },
+    "dropped_measure": {},
+    "growth": {}
+   }
+  },
+  "by_scenario_and_vm": {
+   "corp_high": {
+    "a": {
+     "sessions": [
+      "g2-a-e09-4",
+      "g2-a-e09-5",
+      "g2-a-e17-1"
+     ],
+     "measure_s": 10950.64112,
+     "offered": {
+      "user_sessions": 74768,
+      "planned": 75010.45929,
+      "per_s": 6.827728,
+      "ratio": 0.996768,
+      "ratio_per_session": {
+       "n": 3,
+       "min": 0.99108,
+       "median": 0.995547,
+       "max": 1.005731
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 74768,
+      "requests": 496360,
+      "ok": 485748,
+      "per_s": 45.327026,
+      "ok_per_s": 44.357951
+     },
+     "event_windows": {
+      "seconds": 3451.815713,
+      "requests": 182229,
+      "ok": 177951,
+      "per_s": 52.792216,
+      "ok_share": 0.976524
+     },
+     "outside_windows": {
+      "seconds": 7498.825407,
+      "requests": 314131,
+      "ok": 307797,
+      "per_s": 41.890694
+     },
+     "dropped_measure": {},
+     "growth": {
+      "database.cart_items": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.connections": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.customers": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.database_bytes": {
+       "n": 3,
+       "min": 1294336,
+       "median": 1449984,
+       "max": 1572864
+      },
+      "database.documents": {
+       "n": 3,
+       "min": 5356,
+       "median": 6696,
+       "max": 6786
+      },
+      "database.employees": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.order_items": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.orders": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.pending": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.products": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.bytes": {
+       "n": 3,
+       "min": 1496492,
+       "median": 1498942,
+       "max": 1573057
+      },
+      "files.document_logs.files": {
+       "n": 3,
+       "min": 7,
+       "median": 7,
+       "max": 8
+      },
+      "files.documents.bytes": {
+       "n": 3,
+       "min": 985810437,
+       "median": 1215995407,
+       "max": 1217660095
+      },
+      "files.documents.files": {
+       "n": 3,
+       "min": 5356,
+       "median": 6696,
+       "max": 6786
+      },
+      "files.reports.bytes": {
+       "n": 3,
+       "min": 4663600,
+       "median": 4666500,
+       "max": 4667700
+      },
+      "files.reports.files": {
+       "n": 3,
+       "min": 100,
+       "median": 100,
+       "max": 100
+      },
+      "files.reports_queued.bytes": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.files": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.bytes": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.files": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.AnonPages": {
+       "n": 3,
+       "min": 131980,
+       "median": 155228,
+       "max": 161980
+      },
+      "meminfo_kb.Buffers": {
+       "n": 3,
+       "min": 6380,
+       "median": 8244,
+       "max": 8632
+      },
+      "meminfo_kb.Cached": {
+       "n": 3,
+       "min": 846668,
+       "median": 864920,
+       "max": 869724
+      },
+      "meminfo_kb.Dirty": {
+       "n": 3,
+       "min": -408,
+       "median": 1092,
+       "max": 3036
+      },
+      "meminfo_kb.MemAvailable": {
+       "n": 3,
+       "min": -193392,
+       "median": -192664,
+       "max": -166128
+      },
+      "meminfo_kb.MemFree": {
+       "n": 3,
+       "min": -1099372,
+       "median": -1070168,
+       "max": -1068820
+      },
+      "meminfo_kb.MemTotal": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.Shmem": {
+       "n": 3,
+       "min": 1428,
+       "median": 1696,
+       "max": 5152
+      },
+      "meminfo_kb.SwapFree": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.SwapTotal": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "processes": {
+       "n": 3,
+       "min": -6,
+       "median": -5,
+       "max": -5
+      },
+      "root_fs.free_bytes": {
+       "n": 3,
+       "min": -1317093376,
+       "median": -1302179840,
+       "max": -1133654016
+      },
+      "root_fs.total_bytes": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "threads": {
+       "n": 3,
+       "min": -6,
+       "median": -5,
+       "max": -5
+      }
+     }
+    },
+    "b": {
+     "sessions": [
+      "g2-b-e08-3",
+      "g2-b-e08-4",
+      "g2-b-e16-1"
+     ],
+     "measure_s": 10805.959658,
+     "offered": {
+      "user_sessions": 71109,
+      "planned": 70426.831517,
+      "per_s": 6.580535,
+      "ratio": 1.009686,
+      "ratio_per_session": {
+       "n": 3,
+       "min": 1.006424,
+       "median": 1.010235,
+       "max": 1.012865
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 71109,
+      "requests": 472024,
+      "ok": 462387,
+      "per_s": 43.681821,
+      "ok_per_s": 42.789999
+     },
+     "event_windows": {
+      "seconds": 2751.509232,
+      "requests": 132921,
+      "ok": 130017,
+      "per_s": 48.308397,
+      "ok_share": 0.978152
+     },
+     "outside_windows": {
+      "seconds": 8054.450426,
+      "requests": 339103,
+      "ok": 332370,
+      "per_s": 42.101321
+     },
+     "dropped_measure": {},
+     "growth": {
+      "database.cart_items": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.connections": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.customers": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.database_bytes": {
+       "n": 3,
+       "min": 1253376,
+       "median": 1359872,
+       "max": 1515520
+      },
+      "database.documents": {
+       "n": 3,
+       "min": 5761,
+       "median": 5827,
+       "max": 6587
+      },
+      "database.employees": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.order_items": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.orders": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.pending": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.products": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.bytes": {
+       "n": 3,
+       "min": 1324548,
+       "median": 2075577,
+       "max": 3260658
+      },
+      "files.document_logs.files": {
+       "n": 3,
+       "min": 7,
+       "median": 7,
+       "max": 8
+      },
+      "files.documents.bytes": {
+       "n": 3,
+       "min": 1013734949,
+       "median": 1064170158,
+       "max": 1257742133
+      },
+      "files.documents.files": {
+       "n": 3,
+       "min": 5761,
+       "median": 5827,
+       "max": 6587
+      },
+      "files.reports.bytes": {
+       "n": 3,
+       "min": 4667100,
+       "median": 4668500,
+       "max": 4673700
+      },
+      "files.reports.files": {
+       "n": 3,
+       "min": 100,
+       "median": 100,
+       "max": 100
+      },
+      "files.reports_queued.bytes": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.files": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.bytes": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.files": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.AnonPages": {
+       "n": 3,
+       "min": 97852,
+       "median": 142936,
+       "max": 162328
+      },
+      "meminfo_kb.Buffers": {
+       "n": 3,
+       "min": 7404,
+       "median": 8976,
+       "max": 9568
+      },
+      "meminfo_kb.Cached": {
+       "n": 3,
+       "min": 1030644,
+       "median": 1035572,
+       "max": 1061856
+      },
+      "meminfo_kb.Dirty": {
+       "n": 3,
+       "min": 80,
+       "median": 784,
+       "max": 2944
+      },
+      "meminfo_kb.MemAvailable": {
+       "n": 3,
+       "min": -198040,
+       "median": -168824,
+       "max": -141356
+      },
+      "meminfo_kb.MemFree": {
+       "n": 3,
+       "min": -1267048,
+       "median": -1243876,
+       "max": -1239924
+      },
+      "meminfo_kb.MemTotal": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.Shmem": {
+       "n": 3,
+       "min": 1444,
+       "median": 2108,
+       "max": 2392
+      },
+      "meminfo_kb.SwapFree": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.SwapTotal": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "processes": {
+       "n": 3,
+       "min": -5,
+       "median": -4,
+       "max": -3
+      },
+      "root_fs.free_bytes": {
+       "n": 3,
+       "min": -1347985408,
+       "median": -1126244352,
+       "max": -986210304
+      },
+      "root_fs.total_bytes": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "threads": {
+       "n": 3,
+       "min": -5,
+       "median": -4,
+       "max": -3
+      }
+     }
+    }
+   },
+   "corp_low": {
+    "a": {
+     "sessions": [
+      "g2-a-e13-3"
+     ],
+     "measure_s": 3602.20092,
+     "offered": {
+      "user_sessions": 7031,
+      "planned": 7037.739404,
+      "per_s": 1.951862,
+      "ratio": 0.999042,
+      "ratio_per_session": {
+       "n": 1,
+       "min": 0.999042,
+       "median": 0.999042,
+       "max": 0.999042
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 7031,
+      "requests": 46566,
+      "ok": 45679,
+      "per_s": 12.927097,
+      "ok_per_s": 12.680858
+     },
+     "event_windows": {
+      "seconds": 848.160123,
+      "requests": 13630,
+      "ok": 13376,
+      "per_s": 16.070079,
+      "ok_share": 0.981365
+     },
+     "outside_windows": {
+      "seconds": 2754.040797,
+      "requests": 32936,
+      "ok": 32303,
+      "per_s": 11.959155
+     },
+     "dropped_measure": {},
+     "growth": {
+      "database.cart_items": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.connections": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.customers": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.database_bytes": {
+       "n": 1,
+       "min": 286720,
+       "median": 286720,
+       "max": 286720
+      },
+      "database.documents": {
+       "n": 1,
+       "min": 1748,
+       "median": 1748,
+       "max": 1748
+      },
+      "database.employees": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.order_items": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.orders": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.pending": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.products": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.bytes": {
+       "n": 1,
+       "min": 734509,
+       "median": 734509,
+       "max": 734509
+      },
+      "files.document_logs.files": {
+       "n": 1,
+       "min": 5,
+       "median": 5,
+       "max": 5
+      },
+      "files.documents.bytes": {
+       "n": 1,
+       "min": 334686918,
+       "median": 334686918,
+       "max": 334686918
+      },
+      "files.documents.files": {
+       "n": 1,
+       "min": 1748,
+       "median": 1748,
+       "max": 1748
+      },
+      "files.reports.bytes": {
+       "n": 1,
+       "min": 11100,
+       "median": 11100,
+       "max": 11100
+      },
+      "files.reports.files": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.bytes": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.files": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.bytes": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.files": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.AnonPages": {
+       "n": 1,
+       "min": -3824,
+       "median": -3824,
+       "max": -3824
+      },
+      "meminfo_kb.Buffers": {
+       "n": 1,
+       "min": -2152,
+       "median": -2152,
+       "max": -2152
+      },
+      "meminfo_kb.Cached": {
+       "n": 1,
+       "min": 298064,
+       "median": 298064,
+       "max": 298064
+      },
+      "meminfo_kb.Dirty": {
+       "n": 1,
+       "min": 3224,
+       "median": 3224,
+       "max": 3224
+      },
+      "meminfo_kb.MemAvailable": {
+       "n": 1,
+       "min": 17216,
+       "median": 17216,
+       "max": 17216
+      },
+      "meminfo_kb.MemFree": {
+       "n": 1,
+       "min": -278408,
+       "median": -278408,
+       "max": -278408
+      },
+      "meminfo_kb.MemTotal": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.Shmem": {
+       "n": 1,
+       "min": 284,
+       "median": 284,
+       "max": 284
+      },
+      "meminfo_kb.SwapFree": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.SwapTotal": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "processes": {
+       "n": 1,
+       "min": 1,
+       "median": 1,
+       "max": 1
+      },
+      "root_fs.free_bytes": {
+       "n": 1,
+       "min": -293941248,
+       "median": -293941248,
+       "max": -293941248
+      },
+      "root_fs.total_bytes": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "threads": {
+       "n": 1,
+       "min": 1,
+       "median": 1,
+       "max": 1
+      }
+     }
+    },
+    "b": {
+     "sessions": [
+      "g2-b-e12-3"
+     ],
+     "measure_s": 3601.356735,
+     "offered": {
+      "user_sessions": 8615,
+      "planned": 8505.520299,
+      "per_s": 2.392154,
+      "ratio": 1.012872,
+      "ratio_per_session": {
+       "n": 1,
+       "min": 1.012872,
+       "median": 1.012872,
+       "max": 1.012872
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 8615,
+      "requests": 57471,
+      "ok": 56300,
+      "per_s": 15.958153,
+      "ok_per_s": 15.632997
+     },
+     "event_windows": {
+      "seconds": 693.202412,
+      "requests": 9914,
+      "ok": 9689,
+      "per_s": 14.301739,
+      "ok_share": 0.977305
+     },
+     "outside_windows": {
+      "seconds": 2908.154323,
+      "requests": 47557,
+      "ok": 46611,
+      "per_s": 16.352984
+     },
+     "dropped_measure": {},
+     "growth": {
+      "database.cart_items": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.connections": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.customers": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.database_bytes": {
+       "n": 1,
+       "min": 417792,
+       "median": 417792,
+       "max": 417792
+      },
+      "database.documents": {
+       "n": 1,
+       "min": 2220,
+       "median": 2220,
+       "max": 2220
+      },
+      "database.employees": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.order_items": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.orders": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.pending": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.products": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.bytes": {
+       "n": 1,
+       "min": 644009,
+       "median": 644009,
+       "max": 644009
+      },
+      "files.document_logs.files": {
+       "n": 1,
+       "min": 6,
+       "median": 6,
+       "max": 6
+      },
+      "files.documents.bytes": {
+       "n": 1,
+       "min": 400037092,
+       "median": 400037092,
+       "max": 400037092
+      },
+      "files.documents.files": {
+       "n": 1,
+       "min": 2220,
+       "median": 2220,
+       "max": 2220
+      },
+      "files.reports.bytes": {
+       "n": 1,
+       "min": -29100,
+       "median": -29100,
+       "max": -29100
+      },
+      "files.reports.files": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.bytes": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.files": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.bytes": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.files": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.AnonPages": {
+       "n": 1,
+       "min": -1644,
+       "median": -1644,
+       "max": -1644
+      },
+      "meminfo_kb.Buffers": {
+       "n": 1,
+       "min": 2288,
+       "median": 2288,
+       "max": 2288
+      },
+      "meminfo_kb.Cached": {
+       "n": 1,
+       "min": 503568,
+       "median": 503568,
+       "max": 503568
+      },
+      "meminfo_kb.Dirty": {
+       "n": 1,
+       "min": 4000,
+       "median": 4000,
+       "max": 4000
+      },
+      "meminfo_kb.MemAvailable": {
+       "n": 1,
+       "min": -1376,
+       "median": -1376,
+       "max": -1376
+      },
+      "meminfo_kb.MemFree": {
+       "n": 1,
+       "min": -507752,
+       "median": -507752,
+       "max": -507752
+      },
+      "meminfo_kb.MemTotal": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.Shmem": {
+       "n": 1,
+       "min": 424,
+       "median": 424,
+       "max": 424
+      },
+      "meminfo_kb.SwapFree": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.SwapTotal": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "processes": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "root_fs.free_bytes": {
+       "n": 1,
+       "min": -464183296,
+       "median": -464183296,
+       "max": -464183296
+      },
+      "root_fs.total_bytes": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "threads": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      }
+     }
+    }
+   },
+   "eshop_high": {
+    "a": {
+     "sessions": [
+      "g2-a-e11-3",
+      "g2-a-e11-4"
+     ],
+     "measure_s": 7204.611576,
+     "offered": {
+      "user_sessions": 248627,
+      "planned": 248257.380721,
+      "per_s": 34.509425,
+      "ratio": 1.001489,
+      "ratio_per_session": {
+       "n": 2,
+       "min": 0.998394,
+       "median": 0.998394,
+       "max": 1.004584
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 248627,
+      "requests": 2527077,
+      "ok": 2472526,
+      "per_s": 350.758257,
+      "ok_per_s": 343.186579
+     },
+     "event_windows": {
+      "seconds": 1676.162084,
+      "requests": 626932,
+      "ok": 610124,
+      "per_s": 374.028267,
+      "ok_share": 0.97319
+     },
+     "outside_windows": {
+      "seconds": 5528.449492,
+      "requests": 1900145,
+      "ok": 1862402,
+      "per_s": 343.703059
+     },
+     "dropped_measure": {},
+     "growth": {
+      "database.cart_items": {
+       "n": 2,
+       "min": -231,
+       "median": -231,
+       "max": -204
+      },
+      "database.connections": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.customers": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.database_bytes": {
+       "n": 2,
+       "min": 8216576,
+       "median": 8216576,
+       "max": 8323072
+      },
+      "database.documents": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.employees": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.order_items": {
+       "n": 2,
+       "min": 37449,
+       "median": 37449,
+       "max": 37513
+      },
+      "database.orders": {
+       "n": 2,
+       "min": 23539,
+       "median": 23539,
+       "max": 23631
+      },
+      "database.pending": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.products": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.documents.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.documents.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.AnonPages": {
+       "n": 2,
+       "min": 29684,
+       "median": 29684,
+       "max": 30140
+      },
+      "meminfo_kb.Buffers": {
+       "n": 2,
+       "min": -6440,
+       "median": -6440,
+       "max": 8784
+      },
+      "meminfo_kb.Cached": {
+       "n": 2,
+       "min": -350708,
+       "median": -350708,
+       "max": 574080
+      },
+      "meminfo_kb.Dirty": {
+       "n": 2,
+       "min": -88,
+       "median": -88,
+       "max": 304
+      },
+      "meminfo_kb.MemAvailable": {
+       "n": 2,
+       "min": -65592,
+       "median": -65592,
+       "max": -56612
+      },
+      "meminfo_kb.MemFree": {
+       "n": 2,
+       "min": -645152,
+       "median": -645152,
+       "max": 301492
+      },
+      "meminfo_kb.MemTotal": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.Shmem": {
+       "n": 2,
+       "min": 11508,
+       "median": 11508,
+       "max": 12080
+      },
+      "meminfo_kb.SwapFree": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.SwapTotal": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "processes": {
+       "n": 2,
+       "min": -6,
+       "median": -6,
+       "max": 1
+      },
+      "root_fs.free_bytes": {
+       "n": 2,
+       "min": -97501184,
+       "median": -97501184,
+       "max": -14565376
+      },
+      "root_fs.total_bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "threads": {
+       "n": 2,
+       "min": -6,
+       "median": -6,
+       "max": 1
+      }
+     }
+    },
+    "b": {
+     "sessions": [
+      "g2-b-e10-3",
+      "g2-b-e10-4"
+     ],
+     "measure_s": 7203.235849,
+     "offered": {
+      "user_sessions": 252561,
+      "planned": 251937.64386,
+      "per_s": 35.062159,
+      "ratio": 1.002474,
+      "ratio_per_session": {
+       "n": 2,
+       "min": 1.002152,
+       "median": 1.002152,
+       "max": 1.002796
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 252561,
+      "requests": 2574347,
+      "ok": 2440838,
+      "per_s": 357.387576,
+      "ok_per_s": 338.852989
+     },
+     "event_windows": {
+      "seconds": 1300.517353,
+      "requests": 455876,
+      "ok": 364832,
+      "per_s": 350.534346,
+      "ok_share": 0.800288
+     },
+     "outside_windows": {
+      "seconds": 5902.718496,
+      "requests": 2118471,
+      "ok": 2076006,
+      "per_s": 358.897515
+     },
+     "dropped_measure": {},
+     "growth": {
+      "database.cart_items": {
+       "n": 2,
+       "min": -263,
+       "median": -263,
+       "max": -247
+      },
+      "database.connections": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.customers": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.database_bytes": {
+       "n": 2,
+       "min": 8060928,
+       "median": 8060928,
+       "max": 8388608
+      },
+      "database.documents": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.employees": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.order_items": {
+       "n": 2,
+       "min": 38148,
+       "median": 38148,
+       "max": 38558
+      },
+      "database.orders": {
+       "n": 2,
+       "min": 22762,
+       "median": 22762,
+       "max": 23024
+      },
+      "database.pending": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "database.products": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.document_logs.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.documents.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.documents.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.reports_queued.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "files.static.files": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.AnonPages": {
+       "n": 2,
+       "min": 21524,
+       "median": 21524,
+       "max": 25680
+      },
+      "meminfo_kb.Buffers": {
+       "n": 2,
+       "min": -10268,
+       "median": -10268,
+       "max": 6588
+      },
+      "meminfo_kb.Cached": {
+       "n": 2,
+       "min": -573644,
+       "median": -573644,
+       "max": 503456
+      },
+      "meminfo_kb.Dirty": {
+       "n": 2,
+       "min": -460,
+       "median": -460,
+       "max": 8
+      },
+      "meminfo_kb.MemAvailable": {
+       "n": 2,
+       "min": -85332,
+       "median": -85332,
+       "max": -38908
+      },
+      "meminfo_kb.MemFree": {
+       "n": 2,
+       "min": -600352,
+       "median": -600352,
+       "max": 554428
+      },
+      "meminfo_kb.MemTotal": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.Shmem": {
+       "n": 2,
+       "min": 8116,
+       "median": 8116,
+       "max": 9580
+      },
+      "meminfo_kb.SwapFree": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "meminfo_kb.SwapTotal": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "processes": {
+       "n": 2,
+       "min": -5,
+       "median": -5,
+       "max": 1
+      },
+      "root_fs.free_bytes": {
+       "n": 2,
+       "min": -33763328,
+       "median": -33763328,
+       "max": 19836928
+      },
+      "root_fs.total_bytes": {
+       "n": 2,
+       "min": 0,
+       "median": 0,
+       "max": 0
+      },
+      "threads": {
+       "n": 2,
+       "min": -5,
+       "median": -5,
+       "max": 1
+      }
+     }
+    }
+   },
+   "eshop_low": {
+    "a": {
+     "sessions": [],
+     "measure_s": 0,
+     "offered": {
+      "user_sessions": 0,
+      "planned": 0,
+      "per_s": null,
+      "ratio": null,
+      "ratio_per_session": {
+       "n": 0,
+       "min": null,
+       "median": null,
+       "max": null
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 0,
+      "requests": 0,
+      "ok": 0,
+      "per_s": null,
+      "ok_per_s": null
+     },
+     "event_windows": {
+      "seconds": 0,
+      "requests": 0,
+      "ok": 0,
+      "per_s": null,
+      "ok_share": null
+     },
+     "outside_windows": {
+      "seconds": 0,
+      "requests": 0,
+      "ok": 0,
+      "per_s": null
+     },
+     "dropped_measure": {},
+     "growth": {}
+    },
+    "b": {
+     "sessions": [],
+     "measure_s": 0,
+     "offered": {
+      "user_sessions": 0,
+      "planned": 0,
+      "per_s": null,
+      "ratio": null,
+      "ratio_per_session": {
+       "n": 0,
+       "min": null,
+       "median": null,
+       "max": null
+      }
+     },
+     "delivered": {
+      "admitted_user_sessions": 0,
+      "requests": 0,
+      "ok": 0,
+      "per_s": null,
+      "ok_per_s": null
+     },
+     "event_windows": {
+      "seconds": 0,
+      "requests": 0,
+      "ok": 0,
+      "per_s": null,
+      "ok_share": null
+     },
+     "outside_windows": {
+      "seconds": 0,
+      "requests": 0,
+      "ok": 0,
+      "per_s": null
+     },
+     "dropped_measure": {},
+     "growth": {}
+    }
+   }
+  },
+  "groups": [
+   {
+    "group": "g2-a-20261209T190828Z-1",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796843342.274281,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796843325.813956
+    },
+    "first_session": "g2-a-e09-4",
+    "span_h": 8.026,
+    "records": [
+     {
+      "session_id": "g2-a-e09-4",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+      "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4",
+      "started": "2026-12-09T19:09:24+00:00",
+      "ended": "2026-12-09T20:14:22+00:00"
+     },
+     {
+      "session_id": "g2-a-e11-3",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+      "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628",
+      "started": "2026-12-09T21:50:08+00:00",
+      "ended": "2026-12-09T22:53:28+00:00"
+     },
+     {
+      "session_id": "g2-a-e13-3",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+      "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2",
+      "started": "2026-12-10T02:08:33+00:00",
+      "ended": "2026-12-10T03:10:57+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-a-e09-4",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   },
+   {
+    "group": "g2-a-20261209T190828Z-2",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796882003.4793854,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796881987.711241
+    },
+    "first_session": "g2-a-e17-1",
+    "span_h": 1.043,
+    "records": [
+     {
+      "session_id": "g2-a-e17-1",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+      "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada",
+      "started": "2026-12-10T05:53:40+00:00",
+      "ended": "2026-12-10T06:56:14+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-a-e17-1",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   },
+   {
+    "group": "g2-a-20261210T090952Z-1",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796893841.0197575,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796893825.3242722
+    },
+    "first_session": "g2-a-e09-5",
+    "span_h": 1.044,
+    "records": [
+     {
+      "session_id": "g2-a-e09-5",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+      "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5",
+      "started": "2026-12-10T09:10:57+00:00",
+      "ended": "2026-12-10T10:13:37+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-a-e09-5",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   },
+   {
+    "group": "g2-a-20261210T140443Z-1",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796911524.837965,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796911509.26491
+    },
+    "first_session": "g2-a-e11-4",
+    "span_h": 1.054,
+    "records": [
+     {
+      "session_id": "g2-a-e11-4",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+      "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1",
+      "started": "2026-12-10T14:05:56+00:00",
+      "ended": "2026-12-10T15:09:12+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-a-e11-4",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   },
+   {
+    "group": "g2-b-20261209T191432Z-1",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796843707.9029093,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796843691.4161468
+    },
+    "first_session": "g2-b-e08-3",
+    "span_h": 9.903,
+    "records": [
+     {
+      "session_id": "g2-b-e08-3",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+      "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652",
+      "started": "2026-12-09T19:15:39+00:00",
+      "ended": "2026-12-09T20:18:07+00:00"
+     },
+     {
+      "session_id": "g2-b-e10-3",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+      "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876",
+      "started": "2026-12-09T23:53:16+00:00",
+      "ended": "2026-12-10T00:56:41+00:00"
+     },
+     {
+      "session_id": "g2-b-e12-3",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+      "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f",
+      "started": "2026-12-10T04:07:26+00:00",
+      "ended": "2026-12-10T05:09:50+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-b-e08-3",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   },
+   {
+    "group": "g2-b-20261209T191432Z-2",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796887822.4135156,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796887805.4908357
+    },
+    "first_session": "g2-b-e16-1",
+    "span_h": 1.043,
+    "records": [
+     {
+      "session_id": "g2-b-e16-1",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+      "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25",
+      "started": "2026-12-10T07:30:39+00:00",
+      "ended": "2026-12-10T08:33:13+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-b-e16-1",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   },
+   {
+    "group": "g2-b-20261210T105903Z-1",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796900390.024277,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796900373.7880378
+    },
+    "first_session": "g2-b-e08-4",
+    "span_h": 1.043,
+    "records": [
+     {
+      "session_id": "g2-b-e08-4",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+      "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f",
+      "started": "2026-12-10T11:00:05+00:00",
+      "ended": "2026-12-10T12:02:41+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-b-e08-4",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   },
+   {
+    "group": "g2-b-20261210T151712Z-1",
+    "reset": {
+     "counts": {
+      "cart_items": 405,
+      "customers": 2000,
+      "documents": 500,
+      "employees": 200,
+      "order_items": 7499,
+      "orders": 3000,
+      "products": 5000
+     },
+     "data_sha256": "cfa9b2d0eea9b17e7fe3fbceef923e12a6273bacf613f2acd35817a56631cb97",
+     "documents_bytes": 110376336,
+     "finished_unix": 1796915881.499826,
+     "schema": "hyptcn3/guest-reset/1",
+     "seed": 0,
+     "started_unix": 1796915865.4766405
+    },
+    "first_session": "g2-b-e10-4",
+    "span_h": 1.053,
+    "records": [
+     {
+      "session_id": "g2-b-e10-4",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+      "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0",
+      "started": "2026-12-10T15:18:16+00:00",
+      "ended": "2026-12-10T16:21:27+00:00"
+     }
+    ],
+    "differs_from": null,
+    "levels": {
+     "session": "g2-b-e10-4",
+     "expected": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     },
+     "found": {
+      "products": 5000,
+      "customers": 2000,
+      "employees": 200,
+      "documents": 500,
+      "cart_items": 405,
+      "orders": 3001,
+      "order_items": 7500,
+      "files.documents.files": 500,
+      "files.documents.bytes": 110376336
+     }
+    },
+    "levels_ok": true
+   }
+  ],
+  "drops_not_judged": [],
+  "minimums_met": false,
+  "missing": [
+   "scenario corp_high: 6 of 8 sessions counted on both VMs together (2 missing)",
+   "scenario corp_low: 2 of 8 sessions counted on both VMs together (6 missing)",
+   "scenario eshop_high: 4 of 8 sessions counted on both VMs together (4 missing)",
+   "scenario eshop_low: 0 of 8 sessions counted on both VMs together (8 missing)",
+   "scenario eshop_low: no session counted on VM a",
+   "scenario eshop_low: no session counted on VM b"
+  ],
+  "findings": [],
+  "rules": {
+   "table": "The criterion profiles_load of stage G2 (scripts/gates.py CRITERIA, the lead's G2 skeleton: per profile and intensity, the four scenarios, the offered and the delivered load, the user sessions dropped, and the return to the defined state after the session) and map row 5 with the lead's answer to Q63 (map question 18). Of each session directory given (G2T_RECORDS_RULE) the mode reads session.json, protocol.json, its G2 record, and of a session the table considers events.json, guest/levels_before.json, guest/state_after.json, the group record its G2 record names (values.group, bound by its sha256) and both traffic logs of schema /2 through scripts/traffic_log.py (summarize and read_jsonl: the mode sessions reads only /1). Per session over the measure phase of the logs (the generator's phase): the offered load (the arrivals of user sessions, per second, against the planned ones of the measure intervals), the delivered load (the admitted user sessions, the requests and those answered ok, per second), the load delivered in the event windows of the log audit (proposal 5.3 asks that it be shown: the requests whose start or end lies in a window, scripts/collection_logs.py event_window, and the arrivals in a window, against the window seconds within the measure phase) and outside them, the counts of the drop reasons (scripts/traffic_log.py DROP_REASONS) by phase, and the problems summarize names. The return (Q63): (a) every group of the counted sessions starts from the same reset (the hyptcn3/guest-reset/1 output of the step reset of its start, equal in every field but the times), and the levels of the group's first session (guest/levels_before.json; the first by the start of its run among the G2 records of the group in <--g2-dir>/zaznamy) match it: products, customers, employees, documents and cart_items equal to the reset's counts, orders and order_items one above them (the order of one product of scripts/lab_smoke.py, the preflight check of every capture before its levels), the document files counts.documents with documents_bytes bytes; (b) the growth of every numeric level from guest/levels_before.json to the levels after the session (values.levels_after of the record: labctl levels right after the run), per session and per scenario (minimum, median and maximum); (c) the state of the units of the guest at the end of the segment, guest/state_after.json, every unit of scripts/collection_logs.py REQUIRED_UNITS active with the result success, as the log audit judges it. With --final-protocol (the protocol file that holds the final caps, profiles.*.max_concurrent of the second write of G2, map point C, with the G0 binding of the sessions) a session ran after the final cap when its protocol.json holds that cap for its profile; a user session that a counted session dropped after the final cap, max_concurrent or all_customers_held, is a finding, while the drops of the sessions before it and of the sessions apart are shown apart; without --final-protocol no drop is judged. A session is considered when it is done (skuska/g2.py DONE_RULE) and its record does not leave it out of profiles_load (values.excluded); a session of the fault plan with its fault is shown apart and counts for no minimum; the others count when the host load counts them (values.counted). Per scenario and VM the sums of the counted sessions. The minimums: every scenario of the protocol with at least 8 counted sessions on both VMs together (the skeleton's section 3, as Q65 for realism) and at least one on each VM; (a) for every group of the counted sessions (a group whose first session is not among the inputs is not judged, which is named); (c) for every counted session. Findings, none a refusal: drops after the final cap, problems summarize names in a counted session, a group longer than 18 h (Q63's risk: it drifts from the seeded level by itself), a session that is not done (listed, its files beyond its record not read). Refused by name, each a data error: a directory named twice, a file missing or unreadable, a group record other than the one the G2 record names or without its reset, sessions of protocols with another G0 binding (or a --final-protocol), and an --out that exists (refused before anything is read) or lies inside a session directory. Exit 0: the table is written to --out, a new JSON record with the provenance header of check E, and every minimum is met; 1: the table is written and a minimum is missing, named; 2: a usage or data error, every refusal named on stderr and nothing written.",
+   "records": "The records of the G2 driver decide which session a table counts (packages H1a to H1b5, the lead's answers Q49 and Q60 to Q62). Every session the mode reads is a diagnostic run whose record <--g2-dir>/zaznamy/<session id>.json (schema hyptcn3/g2-session/1, skuska/g2.py Block.record; --g2-dir defaults to skuska/g2.py G2_DIR) names it by its session_id, its directory (values.session_dir, as real paths), its VM and the sha256 of its session.json (values.session_json_sha256); a session without that record, or with the record of another session, is a data error. Of the record the mode reads values.kind, values.excluded.criteria (null, or the criteria and values of G2 whose tables leave the session out, written by the tool that planned it: the ground-truth sessions, Q62; the timing sessions of H4, Q49 and Q51; the parity sessions, Q61), values.counted with values.load.summary.reasons (map point B, skuska/g2.py LOAD_RULE: a session whose measured phase held a heavy process or a run outside its block's plan, or whose samples do not cover it, counts for no table), values.done (skuska/g2.py DONE_RULE), values.beside (the fault hook of skuska/poruchy.py, with the fault and whether it was induced, and any hook that says g2_values false: no value of G2, Q60 and Q61), values.audit, values.group and values.levels_after. A session a rule leaves out of a table is listed with the rule's words and never counted."
+  }
+ },
+ "note": "The table of the offered and delivered load of the G2 sessions per scenario and VM, the drops and the return to the defined state (criterion profiles_load of G2); nothing is scored or detected."
+}

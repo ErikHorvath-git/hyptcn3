@@ -1,0 +1,2280 @@
+{
+ "schema": "hyptcn3/g2-guest-table/1",
+ "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+ "commit_dirty": false,
+ "date": "2026-12-10T23:38:01+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode guest reads saved session files and the records of the G2 driver, and the files of lab/ of each session's commit through git; no VM is contacted",
+ "command": "scripts/campaign_report.py guest /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1 --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/guest.json",
+ "n": 12,
+ "values": {
+  "stage": "G2",
+  "criterion": "guest_matches_repository",
+  "repository": {
+   "path": "/home/eh/projects/hyptcn3",
+   "how": "git rev-parse --verify <commit>^{commit}, git ls-tree -z <commit> lab/ and git show <commit>:lab/<file>, its bytes checked against the blob's object id (GUEST_RULE)"
+  },
+  "commits": {
+   "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e": {
+    "lab": {
+     "lab/dependencies.json": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+     "lab/guest_state.py": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+     "lab/hyptcn-lab-nginx-main.conf": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+     "lab/hyptcn-lab-postgresql.conf": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+     "lab/hyptcn-lab-sysctl.conf": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+     "lab/hyptcn-lab-udrzba.service": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+     "lab/hyptcn-lab-udrzba.timer": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+     "lab/hyptcn-lab@.service": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+     "lab/install.sh": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+     "lab/nginx.conf": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+     "lab/periods.json": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+     "lab/schema.sql": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+     "lab/seed.py": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+     "lab/services.py": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+     "lab/udalosti.py": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654"
+    }
+   }
+  },
+  "sessions": [
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+     "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/session.json",
+      "sha256": "1ff79238196992deefb2f80d9511a1baf9e27fe8c3b61aeff57e67b885725348"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+      "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+     "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/session.json",
+      "sha256": "77944e3bb4fd0a7595205c807514a684000278b1ed42ddeede5a89b40ecf6199"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+      "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+     "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/session.json",
+      "sha256": "fe59b882df0e02ecd87b3f3291c3c5fedc18aa2cb9071042bd9c6917610e62f8"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+      "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+     "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/session.json",
+      "sha256": "6ed75e79fbc98c301c15faee0ad639ffc403c5affc06791cc301dac052551c00"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+      "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+     "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/session.json",
+      "sha256": "dd055bc5352dc2c341e3bb449dcf04db62cf6807a4dce2bc1a2a545c0f884d56"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+      "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+     "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/session.json",
+      "sha256": "35328293c327f7e05f1ee5187cd40da2627f2bdfcce5699d6dd89b41b7f77614"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+      "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+     "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/session.json",
+      "sha256": "e3773e2be2270d3a843a7c3faf3d68f4bfb1df949c051c926387d49d9e36e6ee"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+      "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+     "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/session.json",
+      "sha256": "4fe9528827d98e6a9043c86d76648911f0d672e6078894ea64d2ff7502f0492a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+      "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+     "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/session.json",
+      "sha256": "3b0cd9c49f8c4e82278779a2f7715040a21ad0d2669a53ba5472262fe75a94b6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+      "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+     "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/session.json",
+      "sha256": "81c929d52832fc9dcbea05b64025bd5032028a6ccd09c73d406d27ca9ea6694e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+      "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+     "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/session.json",
+      "sha256": "b45bf3884a6de6774d002ad5d61183db65ab0cf09ececc9f340137be416c7a3a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+      "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+     }
+    ]
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+     "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/session.json",
+      "sha256": "f63ec5435032958c60e789ac2d4c31bf3e9cdb2d4a2c111a4b3dd1851e18ed07"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+      "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+     }
+    ]
+   }
+  ],
+  "table": [
+   {
+    "session": "g2-a-e09-4",
+    "vm": "a",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "bfdb69b9-28cf-40f7-b7c3-901ff73cab8e",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-a-e09-5",
+    "vm": "a",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "e75870c7-8463-4207-95cb-0a4bd5e9e833",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-a-e11-3",
+    "vm": "a",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "bfdb69b9-28cf-40f7-b7c3-901ff73cab8e",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-a-e11-4",
+    "vm": "a",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "35adb366-ff4c-4ca2-a6c1-49922074f3bd",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-a-e13-3",
+    "vm": "a",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "bfdb69b9-28cf-40f7-b7c3-901ff73cab8e",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-a-e17-1",
+    "vm": "a",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "a7507789-71eb-4adf-98cc-dd51878026e3",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "c8e7a045-1cf5-4c7d-ae11-f25fc563c957",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-b-e08-4",
+    "vm": "b",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "50c8560a-353d-4107-9a75-b826ac2d0337",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-b-e10-3",
+    "vm": "b",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "c8e7a045-1cf5-4c7d-ae11-f25fc563c957",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-b-e10-4",
+    "vm": "b",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "ba5fd970-657b-40dc-b1dd-868d88a2f169",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-b-e12-3",
+    "vm": "b",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "c8e7a045-1cf5-4c7d-ae11-f25fc563c957",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   },
+   {
+    "session": "g2-b-e16-1",
+    "vm": "b",
+    "kind": "deck",
+    "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+    "commit_dirty": false,
+    "kernel": "6.1.0-42-cloud-amd64",
+    "boot_id": "8bde0052-a419-41ad-a235-a1d4c2bf382e",
+    "stack_sha256": "7b75f23cec04aeedb0fc3d3b9ca4ed9d798d02c0ae9e4964c1c91682c9761503",
+    "files": [
+     {
+      "path": "/etc/nginx/conf.d/hyptcn-lab.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/etc/nginx/nginx.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/etc/systemd/system/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/dependencies.json",
+      "source": "lab/dependencies.json",
+      "guest_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "commit_sha256": "31bc036da7b333c26c3e785fb756f4b98083848f15e43483e863be3f3c79cbba",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/guest_state.py",
+      "source": "lab/guest_state.py",
+      "guest_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "commit_sha256": "12d3251acb684128b9fb12823cf3d620660fea1951a531564882d2996f1ca78f",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-nginx-main.conf",
+      "source": "lab/hyptcn-lab-nginx-main.conf",
+      "guest_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "commit_sha256": "b1435eaea8a13c4dde6d0ed6c9a0e9b1cf22783b5de337cd7e8c7a3814468307",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-postgresql.conf",
+      "source": "lab/hyptcn-lab-postgresql.conf",
+      "guest_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "commit_sha256": "d803a38898649c281ff97d01ae39edb5cf4e11c4cd1ff85a9633fa96b5a9db73",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-sysctl.conf",
+      "source": "lab/hyptcn-lab-sysctl.conf",
+      "guest_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "commit_sha256": "4bc425dff107d4d4d11b8427d2121c7803f216936cb78afd34e383e69da403da",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.service",
+      "source": "lab/hyptcn-lab-udrzba.service",
+      "guest_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "commit_sha256": "f113f6b6ae314399a893353507ea94850bc488caaa4699603fa5d1fcbd0af715",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer",
+      "guest_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "commit_sha256": "b0b4a9bd19f7c4b6386b006a9fe26ba275daff56cc93d6481b26e8f5784390a3",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/hyptcn-lab@.service",
+      "source": "lab/hyptcn-lab@.service",
+      "guest_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "commit_sha256": "a4e42c6a6681fd7a88b43672d4e31c548f9fef3c0a95e389c0c7884d562a86bd",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/install.sh",
+      "source": "lab/install.sh",
+      "guest_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "commit_sha256": "370ec8be863801bda847d1924481f3e7f6d396d14af27cf62010fa20ddd2e743",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/nginx.conf",
+      "source": "lab/nginx.conf",
+      "guest_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "commit_sha256": "363ce58aaf2a126cf3feeb788217ae4ed45c30d349a52c6c34a65503c8b6f99d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/periods.json",
+      "source": "lab/periods.json",
+      "guest_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "commit_sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/schema.sql",
+      "source": "lab/schema.sql",
+      "guest_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "commit_sha256": "50d967645c47f5d7d5bc9d73030c32800a81934ba991b997ba97b77e85ce8445",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/seed.py",
+      "source": "lab/seed.py",
+      "guest_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "commit_sha256": "835214e3ebd12bbc47e348808b08761b0de72cc18e552bdab98c84922c574079",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/services.py",
+      "source": "lab/services.py",
+      "guest_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "commit_sha256": "6c1a34ba395bef64ffe412dffdd4261914e60e67576ea8db28fcd7df8e69311b",
+      "equal": true
+     },
+     {
+      "path": "/opt/hyptcn-lab/udalosti.py",
+      "source": "lab/udalosti.py",
+      "guest_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "commit_sha256": "9b8b29333f2ec6160a720384caaa386add7f6134619ece1e18c59b8ba36a4654",
+      "equal": true
+     }
+    ],
+    "differ": [],
+    "matches_commit": true,
+    "lab_sha256_matches_commit": true,
+    "lab_sha256_differ": [],
+    "packages": [
+     "nginx\t1.22.1-9+deb12u10",
+     "postgresql\t15+248+deb12u1",
+     "python3\t3.11.2-1+b1",
+     "python3-psycopg2\t2.9.5-1+b1"
+    ],
+    "timers": [
+     "hyptcn-lab-udrzba.timer"
+    ]
+   }
+  ],
+  "by_vm": {
+   "a": {
+    "sessions": [
+     "g2-a-e09-4",
+     "g2-a-e09-5",
+     "g2-a-e11-3",
+     "g2-a-e11-4",
+     "g2-a-e13-3",
+     "g2-a-e17-1"
+    ],
+    "packages": [
+     [
+      "nginx\t1.22.1-9+deb12u10",
+      "postgresql\t15+248+deb12u1",
+      "python3\t3.11.2-1+b1",
+      "python3-psycopg2\t2.9.5-1+b1"
+     ]
+    ],
+    "timers": [
+     [
+      "hyptcn-lab-udrzba.timer"
+     ]
+    ]
+   },
+   "b": {
+    "sessions": [
+     "g2-b-e08-3",
+     "g2-b-e08-4",
+     "g2-b-e10-3",
+     "g2-b-e10-4",
+     "g2-b-e12-3",
+     "g2-b-e16-1"
+    ],
+    "packages": [
+     [
+      "nginx\t1.22.1-9+deb12u10",
+      "postgresql\t15+248+deb12u1",
+      "python3\t3.11.2-1+b1",
+      "python3-psycopg2\t2.9.5-1+b1"
+     ]
+    ],
+    "timers": [
+     [
+      "hyptcn-lab-udrzba.timer"
+     ]
+    ]
+   }
+  },
+  "result": {
+   "met": true,
+   "vms": [
+    "a",
+    "b"
+   ],
+   "sessions_counted": 12,
+   "left_out": 0,
+   "vms_agree": {
+    "packages": true,
+    "timers": true
+   }
+  },
+  "findings": [],
+  "selection": "the sessions of a table (the executor's judgment, G2 preparation, from the records of H1a to H1b4): a session whose driver's record names the criterion in values.excluded.criteria is left out by name (skuska/g2.py Block.record: the ground truth of H1b1 and the worst case of time of H1b4 name event_effects, marked_rows_per_event and invalid_rows.max), and so is, where the criterion's rule says so, a session of H4 or one the driver's record names no audit of; where the rule reads the load, a session whose record says counted false (skuska/g2.py LOAD_RULE: a heavy process or a run outside the block's plan in its measured phase; the skeleton, section 0: nothing that goes into the values or criteria of G2 is measured beside one) counts towards no minimum, but what it shows is judged and a finding in it is a finding (Q51: an invalid predicate is never left out); every other session counts",
+  "rule": "The criterion guest_matches_repository of G2 (the lead's G2 skeleton, map row 1, the lead's answer to Q53): the sha256 of the deployed files of lab/ on both VMs are those of the files of lab/ in the commit. Of each G2 session directory given the mode reads session.json (commit, commit_dirty, vm, guest_before: the identity collection.guest_identity took before the capture, whose stack_manifest holds a sha256sum line of every path of the deployed set, the dpkg-query lines of nginx, postgresql, python3 and python3-psycopg2 and the line of the active timers; lab_sha256, the lab/ of the tree that ran the session), protocol.json (the session's copy, the file session.json protocol_sha256 binds; its vms name the VMs) and the driver's record <g2-dir>/zaznamy/<session>.json (G2TableSession). The files of a commit come from the repository of this script and never from its working tree: git rev-parse --verify <commit>^{commit} must give the commit back, git ls-tree -z <commit> lab/ lists the top-level entries of lab/ (a blob of mode 100644 or 100755 is a deployed file; a tree such as lab/tests is not, as collection.lab_files takes files only), and the sha256 of a file is that of the bytes of git show <commit>:lab/<file>, checked against the blob's object id in the listing (git's hash of 'blob <size>' and a NUL before the bytes), so no filter or text conversion passes unseen; the deployed set of the commit is collection.deployed_paths of its files (/opt/hyptcn-lab/<file> and the three copies lab/install.sh installs). Per session: its VM and the kind of its record, the commit and commit_dirty, and per guest path the guest's sha256, the commit's and whether they are equal (a path of the commit's set without a line, or a line of a path the set lacks, differs too); whether session.json lab_sha256 equals the commit's lab/ (else the session's own check, collection.guest_mismatch against the working tree, compared another lab/); the dpkg lines and the timers of the manifest. Per VM the distinct dpkg and timers values over its sessions, and whether the VMs agree. A session whose record names guest_matches_repository in values.excluded.criteria is left out by name (G2_SELECTION); every other session counts, of every kind, verdict and load (the guest is one for every table of G2). The criterion is met when every VM of the protocol has a session, the guest of every session equals its commit's lab/ and so does its lab_sha256, and each VM shows one dpkg and one timers value over its sessions, the same on every VM; every other outcome is a finding by name. Limits, no finding: the manifest holds the deployed set of the session's own tree only, so a stale file an older deployment left in /opt/hyptcn-lab is not seen; that only labctl deploy deployed is the evidence of lab_trial deploy (map row 1, P4), not of this table. Refused by name, each a data error: a directory without session.json or protocol.json, a session of another role than diagnostic, a protocol.json other than the one session.json binds, a driver's record missing or of another session, a session.json without a stack_manifest of lines or a lab_sha256, a commit that is no full object name or not in the repository, an entry of lab/ at the commit that is no regular file or whose bytes do not give its object id, sessions whose protocols name other VMs or a VM the protocol does not name, a directory named twice, and an --out that exists (refused before anything is read) or lies inside a session directory. Exit 0: the table is written to --out, a new JSON record with the provenance header of check E and the stage G2, and the criterion is met; 1: the table is written and the criterion is not met, every finding named; 2: a usage or data error, every refusal named on stderr and nothing written."
+ },
+ "note": "The deployed files of lab/ on the VMs against the commit of each G2 session (criterion guest_matches_repository of G2); nothing is scored or detected."
+}

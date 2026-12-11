@@ -1,0 +1,2263 @@
+{
+ "schema": "hyptcn3/g2-restarts-table/1",
+ "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+ "commit_dirty": false,
+ "date": "2026-12-10T23:39:09+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode restarts reads saved guest journals, session files, the records of the G2 driver and of the fault injector, and lab/periods.json; no VM is contacted and no RAM image is opened",
+ "command": "scripts/campaign_report.py restarts /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1 --protocol config/collection-v5.json --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/restarts.json",
+ "n": 6,
+ "values": {
+  "stage": "G2",
+  "criterion": "restart_loops_bounded",
+  "protocol": {
+   "path": "/home/eh/projects/hyptcn3/config/collection-v5.json",
+   "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+   "binding_G0": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+   "binding_rule": "gates.stage_sha256 of stage G0 (the hash a record of G0 binds): the protocol without the paths determined_at gives G1 and later stages",
+   "vms": [
+    "a",
+    "b"
+   ],
+   "interval_s": 5
+  },
+  "register": {
+   "path": "/home/eh/projects/hyptcn3/lab/periods.json",
+   "sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d"
+  },
+  "needed": 19,
+  "needed_per_vm": 8,
+  "kills_needed_per_vm": 1,
+  "constants": {
+   "fits_s": [
+    3.0,
+    3.5
+   ],
+   "start_limit_burst": 5,
+   "start_limit_interval_s": 60,
+   "restart_window_s": 60,
+   "guest_clock_s": 1.0,
+   "period_spacings": 5,
+   "period_cv": 0.1
+  },
+  "sessions": [
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+     "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/session.json",
+      "sha256": "1ff79238196992deefb2f80d9511a1baf9e27fe8c3b61aeff57e67b885725348"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+      "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/events.json",
+      "sha256": "3175b2d814ca3a7a698d00aadbae7c3ca27fe89a5819832e318af690329ce280"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/guest/journal_segment.json",
+      "sha256": "a14f6bfde7ec5e2cda281e86d119a9e4a9724d0935cca44122d7722bbc76da2b"
+     },
+     {
+      "name": "guest/g2-a-e09-4-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/guest/g2-a-e09-4-journal-journal.txt.gz",
+      "sha256": "c75c4889ab958592077c4ab57aaa1d04d897585314c116e9e32c4d708a27c2e4"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/guest/g2-a-e09-4-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 334143
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+     "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/session.json",
+      "sha256": "77944e3bb4fd0a7595205c807514a684000278b1ed42ddeede5a89b40ecf6199"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+      "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/events.json",
+      "sha256": "c30cfe795746a3cca1571ae76700c492e823aff698419d9ce16efeb2369fdd41"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/guest/journal_segment.json",
+      "sha256": "e6ca0d8e5fd79d2a2f66a2a639c79bc5f9fcbc74b7cddb1730ba5d6d4fda1e8e"
+     },
+     {
+      "name": "guest/g2-a-e09-5-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/guest/g2-a-e09-5-journal-journal.txt.gz",
+      "sha256": "f9513bb553a924240331338ce6a55c4ba211a9d120382256e02b4fd0d89f33f4"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/guest/g2-a-e09-5-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 332625
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+     "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/session.json",
+      "sha256": "fe59b882df0e02ecd87b3f3291c3c5fedc18aa2cb9071042bd9c6917610e62f8"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+      "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/events.json",
+      "sha256": "943052bc4c0752e79a6fa2d609987bcfb4ab258a5d3f51f1b78bff3d8ab92736"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/guest/journal_segment.json",
+      "sha256": "bfc45c87fba545a26d8b75866e89e5d16f23421f07fb19ca03a1b4112531939e"
+     },
+     {
+      "name": "guest/g2-a-e11-3-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/guest/g2-a-e11-3-journal-journal.txt.gz",
+      "sha256": "0d1e3a661f52d6d21669416fd8e8efb8140bc82a58b5669fcd43b1bdb11cf6e2"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/guest/g2-a-e11-3-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 981919
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+     "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/session.json",
+      "sha256": "6ed75e79fbc98c301c15faee0ad639ffc403c5affc06791cc301dac052551c00"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+      "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/events.json",
+      "sha256": "0c1637a54915334f10e5ff6ca0e100592453fbfee1c3588d9b8d387201c82e39"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/guest/journal_segment.json",
+      "sha256": "6275f9b5abf0e046090e41cba3fb8c36117fc6e524e2218086eb1a6b381474aa"
+     },
+     {
+      "name": "guest/g2-a-e11-4-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/guest/g2-a-e11-4-journal-journal.txt.gz",
+      "sha256": "52106716b23d38761e26d9f2cb60c08d0f1ba1e983607ad58ced49a7dee38340"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/guest/g2-a-e11-4-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 990452
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+     "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/session.json",
+      "sha256": "dd055bc5352dc2c341e3bb449dcf04db62cf6807a4dce2bc1a2a545c0f884d56"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+      "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/events.json",
+      "sha256": "98b91bb184f049bd380cb90f5abdbae6c26a8fcc13226f18d4ed2bf1811ca1ee"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/guest/journal_segment.json",
+      "sha256": "10bdba98ca910fa75f89d0e492d11d11f06167ebd2bf150b3cf562e5d1e69057"
+     },
+     {
+      "name": "guest/g2-a-e13-3-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/guest/g2-a-e13-3-journal-journal.txt.gz",
+      "sha256": "01a256a616588e23b0610ff12c7d1f90f59a9841dbf66d21c6cc2e1a0281fb20"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/guest/g2-a-e13-3-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 87279
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+     "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/session.json",
+      "sha256": "35328293c327f7e05f1ee5187cd40da2627f2bdfcce5699d6dd89b41b7f77614"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+      "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/events.json",
+      "sha256": "753ea129f4b8445855a25f6fea36613302ee6c86c3651f6307e09efdd8fceb05"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/guest/journal_segment.json",
+      "sha256": "31592c46ac54dd7701b2ced1e00bd53e1dcc98ac96115dbf1c2f8ae3c07adfff"
+     },
+     {
+      "name": "guest/g2-a-e17-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/guest/g2-a-e17-1-journal-journal.txt.gz",
+      "sha256": "4db17d986b2cda84c58ae1ba44beb24c098d93b12b25b6462c4b22eeca2e4eda"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/guest/g2-a-e17-1-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 258591
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+     "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/session.json",
+      "sha256": "e3773e2be2270d3a843a7c3faf3d68f4bfb1df949c051c926387d49d9e36e6ee"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+      "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/events.json",
+      "sha256": "5dcec8f9a1995e07174bbdb7d7cb96c0285ad3366ee4f5be57cc1285d29c6cea"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/guest/journal_segment.json",
+      "sha256": "75d5be8f0476ef5c98672a0458186c4d373b48a66426564ceba7fe10e49d6a94"
+     },
+     {
+      "name": "guest/g2-b-e08-3-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/guest/g2-b-e08-3-journal-journal.txt.gz",
+      "sha256": "aeef6fda7802d54009c6f1c7199c9ab6463017c40d7c5b2e429afc4da15c96f2"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/guest/g2-b-e08-3-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 280872
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+     "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/session.json",
+      "sha256": "4fe9528827d98e6a9043c86d76648911f0d672e6078894ea64d2ff7502f0492a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+      "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/events.json",
+      "sha256": "606364847ad020926bec389da8eeea081c84a17a4a076ac4b7247a60df674588"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/guest/journal_segment.json",
+      "sha256": "6fedeb805a981de47650a2d2f9549431091a738ca557489e4874deedc194a406"
+     },
+     {
+      "name": "guest/g2-b-e08-4-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/guest/g2-b-e08-4-journal-journal.txt.gz",
+      "sha256": "dff0c54a56b4048e35c725fbb22081e3a91fc531c5dcd572ae36a50f75cc1ded"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/guest/g2-b-e08-4-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 282129
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+     "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/session.json",
+      "sha256": "3b0cd9c49f8c4e82278779a2f7715040a21ad0d2669a53ba5472262fe75a94b6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+      "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/events.json",
+      "sha256": "b28bdce64165fccc1a37fe9ddb51588216e8982edea7696b77551bae521ece7e"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/guest/journal_segment.json",
+      "sha256": "c77f8f873ff114e74b1ba2007204e7b8c2e6955d81f36556b0a22f9f421b00d6"
+     },
+     {
+      "name": "guest/g2-b-e10-3-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/guest/g2-b-e10-3-journal-journal.txt.gz",
+      "sha256": "6c3964305d619e3fb89f3d9eb491fb98a6e6f7d0912bcc8a9fd6e93fe7a3ba9b"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/guest/g2-b-e10-3-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 923813
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "eshop_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+     "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/session.json",
+      "sha256": "81c929d52832fc9dcbea05b64025bd5032028a6ccd09c73d406d27ca9ea6694e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+      "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/events.json",
+      "sha256": "465f9fa632add1a347ea6785e6244ca0f055a0d7a161fb4883de5cf7b3570a3b"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/guest/journal_segment.json",
+      "sha256": "ff7088edd15b0adb6ce60663793460807c11a4f152957a5f822ea5bec824a5ea"
+     },
+     {
+      "name": "guest/g2-b-e10-4-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/guest/g2-b-e10-4-journal-journal.txt.gz",
+      "sha256": "342b7680a7fce18d470ad3e8ebebd75673da409391e0b60793d44c829d0f96f9"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/guest/g2-b-e10-4-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 920614
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_low",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+     "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/session.json",
+      "sha256": "b45bf3884a6de6774d002ad5d61183db65ab0cf09ececc9f340137be416c7a3a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+      "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/events.json",
+      "sha256": "03bff53c410ca26fa7990df9d5f2ea48f45f0d1b2e3017140e721141d0787b87"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/guest/journal_segment.json",
+      "sha256": "7f68ef787d7aec4ac30e6904a618151a18aa82155b5522f45d50612cb0d16187"
+     },
+     {
+      "name": "guest/g2-b-e12-3-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/guest/g2-b-e12-3-journal-journal.txt.gz",
+      "sha256": "bb7ab180cb0812abfd80a815a71a348035c84bab36bb00f7590d69a4f65402d2"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/guest/g2-b-e12-3-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 108122
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "kind": "deck",
+    "scenario": "corp_high",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1",
+    "status": "counted",
+    "why": null,
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+     "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/session.json",
+      "sha256": "f63ec5435032958c60e789ac2d4c31bf3e9cdb2d4a2c111a4b3dd1851e18ed07"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/protocol.json",
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+      "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+     },
+     {
+      "name": "events.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/events.json",
+      "sha256": "6562a248277e524c04c3a64ce5564a761e16e9bb57bf10b65728fcab0f97fc89"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/guest/journal_segment.json",
+      "sha256": "2fd894e7b3218d0a4b1621d779933b53bf3dc4d958bb400060ecee358d988703"
+     },
+     {
+      "name": "guest/g2-b-e16-1-journal-journal.txt.gz",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/guest/g2-b-e16-1-journal-journal.txt.gz",
+      "sha256": "760125a9bc79bf88bbc711ce23bdd63a5c963109e6916d09dacbd0f3e97c697e"
+     }
+    ],
+    "journal": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/guest/g2-b-e16-1-journal-journal.txt.gz",
+    "journal_why": null,
+    "journal_lines": 319436
+   }
+  ],
+  "occurrences": [
+   {
+    "session": "g2-a-e13-3",
+    "vm": "a",
+    "status": "counted",
+    "counted": true,
+    "occurrence": "event",
+    "type": "zla_konfiguracia_sluzby",
+    "index": 0,
+    "unit": "hyptcn-lab@catalog",
+    "induced": null,
+    "window": {
+     "start_unix": 1796868982.78729,
+     "end_unix": 1796869171.084309,
+     "start_utc": "2026-12-10T02:16:22.787290+00:00",
+     "end_utc": "2026-12-10T02:19:31.084309+00:00"
+    },
+    "assign": {
+     "start_unix": 1796868982.78729,
+     "end_unix": 1796869171.084309,
+     "start_utc": "2026-12-10T02:16:22.787290+00:00",
+     "end_utc": "2026-12-10T02:19:31.084309+00:00"
+    },
+    "stop": {
+     "unix": 1796869109.3720212,
+     "utc": "2026-12-10T02:18:29.372021+00:00"
+    },
+    "loops": 1,
+    "why": [],
+    "loop": {
+     "restarts": [
+      {
+       "unix": 1796868990.352137,
+       "utc": "2026-12-10T02:16:30.352137+00:00"
+      },
+      {
+       "unix": 1796868993.601881,
+       "utc": "2026-12-10T02:16:33.601881+00:00"
+      },
+      {
+       "unix": 1796868996.85192,
+       "utc": "2026-12-10T02:16:36.851920+00:00"
+      },
+      {
+       "unix": 1796869000.102001,
+       "utc": "2026-12-10T02:16:40.102001+00:00"
+      },
+      {
+       "unix": 1796869003.351882,
+       "utc": "2026-12-10T02:16:43.351882+00:00"
+      }
+     ],
+     "spacings": [
+      3.249744,
+      3.250039,
+      3.250081,
+      3.249881
+     ],
+     "delays": [
+      3.224733,
+      3.151362,
+      3.14447,
+      3.144677,
+      3.14921
+     ],
+     "start_limit": {
+      "unix": 1796869003.352104,
+      "utc": "2026-12-10T02:16:43.352104+00:00"
+     },
+     "burst": 5,
+     "fits": true,
+     "bounded": true,
+     "why_not_fits": [],
+     "why_not_bounded": []
+    },
+    "fits": true,
+    "bounded": true,
+    "ok": true
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "status": "counted",
+    "counted": true,
+    "occurrence": "event",
+    "type": "zla_konfiguracia_sluzby",
+    "index": 0,
+    "unit": "hyptcn-lab@catalog",
+    "induced": null,
+    "window": {
+     "start_unix": 1796844200.663795,
+     "end_unix": 1796844563.643952,
+     "start_utc": "2026-12-09T19:23:20.663795+00:00",
+     "end_utc": "2026-12-09T19:29:23.643952+00:00"
+    },
+    "assign": {
+     "start_unix": 1796844200.663795,
+     "end_unix": 1796844563.643952,
+     "start_utc": "2026-12-09T19:23:20.663795+00:00",
+     "end_utc": "2026-12-09T19:29:23.643952+00:00"
+    },
+    "stop": {
+     "unix": 1796844501.2938337,
+     "utc": "2026-12-09T19:28:21.293834+00:00"
+    },
+    "loops": 1,
+    "why": [],
+    "loop": {
+     "restarts": [
+      {
+       "unix": 1796844205.54931,
+       "utc": "2026-12-09T19:23:25.549310+00:00"
+      },
+      {
+       "unix": 1796844208.798797,
+       "utc": "2026-12-09T19:23:28.798797+00:00"
+      },
+      {
+       "unix": 1796844212.048863,
+       "utc": "2026-12-09T19:23:32.048863+00:00"
+      },
+      {
+       "unix": 1796844215.298853,
+       "utc": "2026-12-09T19:23:35.298853+00:00"
+      },
+      {
+       "unix": 1796844218.548821,
+       "utc": "2026-12-09T19:23:38.548821+00:00"
+      }
+     ],
+     "spacings": [
+      3.249487,
+      3.250066,
+      3.24999,
+      3.249968
+     ],
+     "delays": [
+      3.104984,
+      3.114433,
+      3.154211,
+      3.107858,
+      3.14483
+     ],
+     "start_limit": {
+      "unix": 1796844218.549036,
+      "utc": "2026-12-09T19:23:38.549036+00:00"
+     },
+     "burst": 5,
+     "fits": true,
+     "bounded": true,
+     "why_not_fits": [],
+     "why_not_bounded": []
+    },
+    "fits": true,
+    "bounded": true,
+    "ok": true
+   },
+   {
+    "session": "g2-b-e08-4",
+    "vm": "b",
+    "status": "counted",
+    "counted": true,
+    "occurrence": "event",
+    "type": "zla_konfiguracia_sluzby",
+    "index": 0,
+    "unit": "hyptcn-lab@catalog",
+    "induced": null,
+    "window": {
+     "start_unix": 1796900868.283071,
+     "end_unix": 1796901231.257757,
+     "start_utc": "2026-12-10T11:07:48.283071+00:00",
+     "end_utc": "2026-12-10T11:13:51.257757+00:00"
+    },
+    "assign": {
+     "start_unix": 1796900868.283071,
+     "end_unix": 1796901231.257757,
+     "start_utc": "2026-12-10T11:07:48.283071+00:00",
+     "end_utc": "2026-12-10T11:13:51.257757+00:00"
+    },
+    "stop": {
+     "unix": 1796901169.2237117,
+     "utc": "2026-12-10T11:12:49.223712+00:00"
+    },
+    "loops": 1,
+    "why": [],
+    "loop": {
+     "restarts": [
+      {
+       "unix": 1796900874.739553,
+       "utc": "2026-12-10T11:07:54.739553+00:00"
+      },
+      {
+       "unix": 1796900877.98963,
+       "utc": "2026-12-10T11:07:57.989630+00:00"
+      },
+      {
+       "unix": 1796900881.239626,
+       "utc": "2026-12-10T11:08:01.239626+00:00"
+      },
+      {
+       "unix": 1796900884.489824,
+       "utc": "2026-12-10T11:08:04.489824+00:00"
+      },
+      {
+       "unix": 1796900887.739695,
+       "utc": "2026-12-10T11:08:07.739695+00:00"
+      }
+     ],
+     "spacings": [
+      3.250077,
+      3.249996,
+      3.250198,
+      3.249871
+     ],
+     "delays": [
+      3.091101,
+      3.152645,
+      3.145166,
+      3.155906,
+      3.137851
+     ],
+     "start_limit": {
+      "unix": 1796900887.739902,
+      "utc": "2026-12-10T11:08:07.739902+00:00"
+     },
+     "burst": 5,
+     "fits": true,
+     "bounded": true,
+     "why_not_fits": [],
+     "why_not_bounded": []
+    },
+    "fits": true,
+    "bounded": true,
+    "ok": true
+   },
+   {
+    "session": "g2-b-e10-3",
+    "vm": "b",
+    "status": "counted",
+    "counted": true,
+    "occurrence": "event",
+    "type": "zla_konfiguracia_sluzby",
+    "index": 1,
+    "unit": "hyptcn-lab@catalog",
+    "induced": null,
+    "window": {
+     "start_unix": 1796862042.657855,
+     "end_unix": 1796862303.588154,
+     "start_utc": "2026-12-10T00:20:42.657855+00:00",
+     "end_utc": "2026-12-10T00:25:03.588154+00:00"
+    },
+    "assign": {
+     "start_unix": 1796862042.657855,
+     "end_unix": 1796862303.588154,
+     "start_utc": "2026-12-10T00:20:42.657855+00:00",
+     "end_utc": "2026-12-10T00:25:03.588154+00:00"
+    },
+    "stop": {
+     "unix": 1796862241.8544464,
+     "utc": "2026-12-10T00:24:01.854446+00:00"
+    },
+    "loops": 1,
+    "why": [],
+    "loop": {
+     "restarts": [
+      {
+       "unix": 1796862048.54876,
+       "utc": "2026-12-10T00:20:48.548760+00:00"
+      },
+      {
+       "unix": 1796862051.800323,
+       "utc": "2026-12-10T00:20:51.800323+00:00"
+      },
+      {
+       "unix": 1796862055.049676,
+       "utc": "2026-12-10T00:20:55.049676+00:00"
+      },
+      {
+       "unix": 1796862058.29887,
+       "utc": "2026-12-10T00:20:58.298870+00:00"
+      },
+      {
+       "unix": 1796862061.548846,
+       "utc": "2026-12-10T00:21:01.548846+00:00"
+      }
+     ],
+     "spacings": [
+      3.251563,
+      3.249353,
+      3.249194,
+      3.249976
+     ],
+     "delays": [
+      3.074808,
+      3.120805,
+      3.072354,
+      3.119678,
+      3.129371
+     ],
+     "start_limit": {
+      "unix": 1796862061.549057,
+      "utc": "2026-12-10T00:21:01.549057+00:00"
+     },
+     "burst": 5,
+     "fits": true,
+     "bounded": true,
+     "why_not_fits": [],
+     "why_not_bounded": []
+    },
+    "fits": true,
+    "bounded": true,
+    "ok": true
+   },
+   {
+    "session": "g2-b-e10-4",
+    "vm": "b",
+    "status": "counted",
+    "counted": true,
+    "occurrence": "event",
+    "type": "zla_konfiguracia_sluzby",
+    "index": 1,
+    "unit": "hyptcn-lab@catalog",
+    "induced": null,
+    "window": {
+     "start_unix": 1796917540.365618,
+     "end_unix": 1796917803.714539,
+     "start_utc": "2026-12-10T15:45:40.365618+00:00",
+     "end_utc": "2026-12-10T15:50:03.714539+00:00"
+    },
+    "assign": {
+     "start_unix": 1796917540.365618,
+     "end_unix": 1796917803.714539,
+     "start_utc": "2026-12-10T15:45:40.365618+00:00",
+     "end_utc": "2026-12-10T15:50:03.714539+00:00"
+    },
+    "stop": {
+     "unix": 1796917739.508688,
+     "utc": "2026-12-10T15:48:59.508688+00:00"
+    },
+    "loops": 1,
+    "why": [],
+    "loop": {
+     "restarts": [
+      {
+       "unix": 1796917545.22952,
+       "utc": "2026-12-10T15:45:45.229520+00:00"
+      },
+      {
+       "unix": 1796917548.479571,
+       "utc": "2026-12-10T15:45:48.479571+00:00"
+      },
+      {
+       "unix": 1796917551.729561,
+       "utc": "2026-12-10T15:45:51.729561+00:00"
+      },
+      {
+       "unix": 1796917554.979525,
+       "utc": "2026-12-10T15:45:54.979525+00:00"
+      },
+      {
+       "unix": 1796917558.230797,
+       "utc": "2026-12-10T15:45:58.230797+00:00"
+      }
+     ],
+     "spacings": [
+      3.250051,
+      3.24999,
+      3.249964,
+      3.251272
+     ],
+     "delays": [
+      3.134081,
+      3.135887,
+      3.141608,
+      3.140799,
+      3.143564
+     ],
+     "start_limit": {
+      "unix": 1796917558.231703,
+      "utc": "2026-12-10T15:45:58.231703+00:00"
+     },
+     "burst": 5,
+     "fits": true,
+     "bounded": true,
+     "why_not_fits": [],
+     "why_not_bounded": []
+    },
+    "fits": true,
+    "bounded": true,
+    "ok": true
+   },
+   {
+    "session": "g2-b-e12-3",
+    "vm": "b",
+    "status": "counted",
+    "counted": true,
+    "occurrence": "event",
+    "type": "zla_konfiguracia_sluzby",
+    "index": 0,
+    "unit": "hyptcn-lab@catalog",
+    "induced": null,
+    "window": {
+     "start_unix": 1796876159.919094,
+     "end_unix": 1796876357.853627,
+     "start_utc": "2026-12-10T04:15:59.919094+00:00",
+     "end_utc": "2026-12-10T04:19:17.853627+00:00"
+    },
+    "assign": {
+     "start_unix": 1796876159.919094,
+     "end_unix": 1796876357.853627,
+     "start_utc": "2026-12-10T04:15:59.919094+00:00",
+     "end_utc": "2026-12-10T04:19:17.853627+00:00"
+    },
+    "stop": {
+     "unix": 1796876296.1034746,
+     "utc": "2026-12-10T04:18:16.103475+00:00"
+    },
+    "loops": 1,
+    "why": [],
+    "loop": {
+     "restarts": [
+      {
+       "unix": 1796876167.798759,
+       "utc": "2026-12-10T04:16:07.798759+00:00"
+      },
+      {
+       "unix": 1796876171.050244,
+       "utc": "2026-12-10T04:16:11.050244+00:00"
+      },
+      {
+       "unix": 1796876174.299076,
+       "utc": "2026-12-10T04:16:14.299076+00:00"
+      },
+      {
+       "unix": 1796876177.548997,
+       "utc": "2026-12-10T04:16:17.548997+00:00"
+      },
+      {
+       "unix": 1796876180.798897,
+       "utc": "2026-12-10T04:16:20.798897+00:00"
+      }
+     ],
+     "spacings": [
+      3.251485,
+      3.248832,
+      3.249921,
+      3.2499
+     ],
+     "delays": [
+      3.078589,
+      3.119736,
+      3.113756,
+      3.146609,
+      3.145935
+     ],
+     "start_limit": {
+      "unix": 1796876180.799106,
+      "utc": "2026-12-10T04:16:20.799106+00:00"
+     },
+     "burst": 5,
+     "fits": true,
+     "bounded": true,
+     "why_not_fits": [],
+     "why_not_bounded": []
+    },
+    "fits": true,
+    "bounded": true,
+    "ok": true
+   }
+  ],
+  "loops_elsewhere": [],
+  "periodic": [
+   {
+    "session": "g2-a-e09-5",
+    "vm": "a",
+    "source": "python3",
+    "form": "JSON service=udrzba keys=log_compressed,seconds,service,vacuum_error,vacuum_rc",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 535.457665,
+     "median": 581.903017,
+     "mean": 591.008049,
+     "max": 660.058944
+    },
+    "cv": 0.079194,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796894634.172923,
+     "utc": "2026-12-10T09:23:54.172923+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e09-5",
+    "vm": "a",
+    "source": "systemd",
+    "form": "Finished hyptcn-lab-udrzba.service - hyptcn benign lab maintenance (VACUUM ANALYZE, compression of the document log).",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 535.454098,
+     "median": 581.907946,
+     "mean": 591.008254,
+     "max": 660.053288
+    },
+    "cv": 0.079193,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796894634.182094,
+     "utc": "2026-12-10T09:23:54.182094+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e09-5",
+    "vm": "a",
+    "source": "systemd",
+    "form": "Starting hyptcn-lab-udrzba.service - hyptcn benign lab maintenance (VACUUM ANALYZE, compression of the document log)...",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 535.012743,
+     "median": 581.992114,
+     "mean": 591.00001,
+     "max": 660.000529
+    },
+    "cv": 0.079455,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796894633.909316,
+     "utc": "2026-12-10T09:23:53.909316+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e09-5",
+    "vm": "a",
+    "source": "systemd",
+    "form": "hyptcn-lab-udrzba.service: Deactivated successfully.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 535.454116,
+     "median": 581.907925,
+     "mean": 591.008253,
+     "max": 660.053291
+    },
+    "cv": 0.079193,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796894634.181947,
+     "utc": "2026-12-10T09:23:54.181947+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e11-3",
+    "vm": "a",
+    "source": "python3",
+    "form": "worker dependency error: canceling statement due to statement timeout",
+    "lines": 42,
+    "spacings": {
+     "n": 41,
+     "min": 3.803457,
+     "median": 3.994024,
+     "mean": 4.007748,
+     "max": 4.665423
+    },
+    "cv": 0.039454,
+    "covered_by": "worker loop",
+    "first": {
+     "unix": 1796855999.09163,
+     "utc": "2026-12-09T22:39:59.091630+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e11-4",
+    "vm": "a",
+    "source": "python3",
+    "form": "JSON service=udrzba keys=log_compressed,seconds,service,vacuum_error,vacuum_rc",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 538.202635,
+     "median": 654.012358,
+     "mean": 613.607085,
+     "max": 668.881361
+    },
+    "cv": 0.096193,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796911890.78245,
+     "utc": "2026-12-10T14:11:30.782450+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e11-4",
+    "vm": "a",
+    "source": "python3",
+    "form": "worker dependency error: canceling statement due to statement timeout",
+    "lines": 41,
+    "spacings": {
+     "n": 40,
+     "min": 3.812834,
+     "median": 3.959001,
+     "mean": 3.990688,
+     "max": 4.196206
+    },
+    "cv": 0.026546,
+    "covered_by": "worker loop",
+    "first": {
+     "unix": 1796914553.810371,
+     "utc": "2026-12-10T14:55:53.810371+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e11-4",
+    "vm": "a",
+    "source": "systemd",
+    "form": "Finished hyptcn-lab-udrzba.service - hyptcn benign lab maintenance (VACUUM ANALYZE, compression of the document log).",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 538.19186,
+     "median": 653.995313,
+     "mean": 613.60226,
+     "max": 668.883085
+    },
+    "cv": 0.096199,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796911890.81667,
+     "utc": "2026-12-10T14:11:30.816670+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e11-4",
+    "vm": "a",
+    "source": "systemd",
+    "form": "Starting hyptcn-lab-udrzba.service - hyptcn benign lab maintenance (VACUUM ANALYZE, compression of the document log)...",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 540.008764,
+     "median": 654.004823,
+     "mean": 613.601794,
+     "max": 668.995371
+    },
+    "cv": 0.094952,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796911890.434788,
+     "utc": "2026-12-10T14:11:30.434788+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e11-4",
+    "vm": "a",
+    "source": "systemd",
+    "form": "hyptcn-lab-udrzba.service: Deactivated successfully.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 538.191882,
+     "median": 653.995404,
+     "mean": 613.60228,
+     "max": 668.883077
+    },
+    "cv": 0.096199,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796911890.816429,
+     "utc": "2026-12-10T14:11:30.816429+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e13-3",
+    "vm": "a",
+    "source": "systemd",
+    "form": "Stopped hyptcn-lab@catalog.service - hyptcn benign lab catalog.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.24962,
+     "median": 3.250056,
+     "mean": 3.271904,
+     "max": 3.359886
+    },
+    "cv": 0.013445,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796868986.992536,
+     "utc": "2026-12-10T02:16:26.992536+00:00"
+    }
+   },
+   {
+    "session": "g2-a-e13-3",
+    "vm": "a",
+    "source": "systemd",
+    "form": "hyptcn-lab@catalog.service: Failed with result 'exit-code'.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.149438,
+     "median": 3.249874,
+     "mean": 3.244941,
+     "max": 3.323115
+    },
+    "cv": 0.017103,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796868987.127404,
+     "utc": "2026-12-10T02:16:27.127404+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "source": "python3",
+    "form": "JSON service=udrzba keys=log_compressed,seconds,service,vacuum_error,vacuum_rc",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 534.026337,
+     "median": 609.289669,
+     "mean": 606.058463,
+     "max": 681.482728
+    },
+    "cv": 0.09145,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796844024.675312,
+     "utc": "2026-12-09T19:20:24.675312+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "Finished hyptcn-lab-udrzba.service - hyptcn benign lab maintenance (VACUUM ANALYZE, compression of the document log).",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 534.021921,
+     "median": 609.29157,
+     "mean": 606.056948,
+     "max": 681.491537
+    },
+    "cv": 0.091457,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796844024.689612,
+     "utc": "2026-12-09T19:20:24.689612+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "Starting hyptcn-lab-udrzba.service - hyptcn benign lab maintenance (VACUUM ANALYZE, compression of the document log)...",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 535.028165,
+     "median": 607.962738,
+     "mean": 606.003619,
+     "max": 680.996358
+    },
+    "cv": 0.090675,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796844024.230059,
+     "utc": "2026-12-09T19:20:24.230059+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "Stopped hyptcn-lab@catalog.service - hyptcn benign lab catalog.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.249286,
+     "median": 3.249987,
+     "mean": 3.25633,
+     "max": 3.282345
+    },
+    "cv": 0.003995,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796844202.267339,
+     "utc": "2026-12-09T19:23:22.267339+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "hyptcn-lab-udrzba.service: Deactivated successfully.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 534.021927,
+     "median": 609.291577,
+     "mean": 606.056954,
+     "max": 681.491556
+    },
+    "cv": 0.091457,
+    "covered_by": "hyptcn-lab-udrzba.timer",
+    "first": {
+     "unix": 1796844024.689437,
+     "utc": "2026-12-09T19:20:24.689437+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "hyptcn-lab@catalog.service: Failed with result 'exit-code'.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.145052,
+     "median": 3.212996,
+     "mean": 3.220943,
+     "max": 3.296343
+    },
+    "cv": 0.015201,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796844202.444326,
+     "utc": "2026-12-09T19:23:22.444326+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-4",
+    "vm": "b",
+    "source": "systemd",
+    "form": "Stopped hyptcn-lab@catalog.service - hyptcn benign lab catalog.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.195432,
+     "median": 3.24998,
+     "mean": 3.239115,
+     "max": 3.250294
+    },
+    "cv": 0.006743,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796900871.544283,
+     "utc": "2026-12-10T11:07:51.544283+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e08-4",
+    "vm": "b",
+    "source": "systemd",
+    "form": "hyptcn-lab@catalog.service: Failed with result 'exit-code'.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.138064,
+     "median": 3.239458,
+     "mean": 3.218291,
+     "max": 3.267926
+    },
+    "cv": 0.015075,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796900871.648452,
+     "utc": "2026-12-10T11:07:51.648452+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e10-3",
+    "vm": "b",
+    "source": "python3",
+    "form": "worker dependency error: canceling statement due to statement timeout",
+    "lines": 34,
+    "spacings": {
+     "n": 33,
+     "min": 3.806886,
+     "median": 4.04587,
+     "mean": 4.020108,
+     "max": 4.200592
+    },
+    "cv": 0.029999,
+    "covered_by": "worker loop",
+    "first": {
+     "unix": 1796861156.954373,
+     "utc": "2026-12-10T00:05:56.954373+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e10-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "Stopped hyptcn-lab@catalog.service - hyptcn benign lab catalog.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.248849,
+     "median": 3.249973,
+     "mean": 3.259771,
+     "max": 3.298775
+    },
+    "cv": 0.005993,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796862045.250157,
+     "utc": "2026-12-10T00:20:45.250157+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e10-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "hyptcn-lab@catalog.service: Failed with result 'exit-code'.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.12959,
+     "median": 3.205566,
+     "mean": 3.215023,
+     "max": 3.297804
+    },
+    "cv": 0.017066,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796862045.473952,
+     "utc": "2026-12-10T00:20:45.473952+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e10-4",
+    "vm": "b",
+    "source": "python3",
+    "form": "worker dependency error: canceling statement due to statement timeout",
+    "lines": 34,
+    "spacings": {
+     "n": 33,
+     "min": 3.830692,
+     "median": 4.025291,
+     "mean": 4.027961,
+     "max": 4.194347
+    },
+    "cv": 0.026767,
+    "covered_by": "worker loop",
+    "first": {
+     "unix": 1796916654.622811,
+     "utc": "2026-12-10T15:30:54.622811+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e10-4",
+    "vm": "b",
+    "source": "systemd",
+    "form": "Stopped hyptcn-lab@catalog.service - hyptcn benign lab catalog.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.249972,
+     "median": 3.250054,
+     "mean": 3.252086,
+     "max": 3.258628
+    },
+    "cv": 0.001028,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796917541.971076,
+     "utc": "2026-12-10T15:45:41.971076+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e10-4",
+    "vm": "b",
+    "source": "systemd",
+    "form": "hyptcn-lab@catalog.service: Failed with result 'exit-code'.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.144583,
+     "median": 3.248245,
+     "mean": 3.227275,
+     "max": 3.250773
+    },
+    "cv": 0.012828,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796917542.095439,
+     "utc": "2026-12-10T15:45:42.095439+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e12-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "Stopped hyptcn-lab@catalog.service - hyptcn benign lab catalog.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.182182,
+     "median": 3.24986,
+     "mean": 3.236464,
+     "max": 3.253414
+    },
+    "cv": 0.00841,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796876164.616737,
+     "utc": "2026-12-10T04:16:04.616737+00:00"
+    }
+   },
+   {
+    "session": "g2-b-e12-3",
+    "vm": "b",
+    "source": "systemd",
+    "form": "hyptcn-lab@catalog.service: Failed with result 'exit-code'.",
+    "lines": 6,
+    "spacings": {
+     "n": 5,
+     "min": 3.14615,
+     "median": 3.217068,
+     "mean": 3.215788,
+     "max": 3.254812
+    },
+    "cv": 0.012135,
+    "covered_by": "hyptcn-lab@ restart loop",
+    "first": {
+     "unix": 1796876164.72017,
+     "utc": "2026-12-10T04:16:04.720170+00:00"
+    }
+   }
+  ],
+  "by_vm": {
+   "a": {
+    "sessions": [
+     "g2-a-e09-4",
+     "g2-a-e09-5",
+     "g2-a-e11-3",
+     "g2-a-e11-4",
+     "g2-a-e13-3",
+     "g2-a-e17-1"
+    ],
+    "journals": 6,
+    "events": {
+     "occurrences": 1,
+     "counted": 1,
+     "ok": 1
+    },
+    "kills": {
+     "occurrences": 0,
+     "counted": 0,
+     "ok": 0
+    },
+    "periods": [
+     {
+      "name": "hyptcn-lab@ restart loop",
+      "source": "lab/hyptcn-lab@.service:16",
+      "kind": "restart",
+      "period_s": 3.25,
+      "random_s": 0,
+      "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+      "lines": 5,
+      "spacings": {
+       "n": 4,
+       "min": 3.249744,
+       "median": 3.249881,
+       "mean": 3.249936,
+       "max": 3.250081
+      },
+      "why": null
+     },
+     {
+      "name": "nginx access log flush",
+      "source": "lab/nginx.conf:26",
+      "kind": "timer",
+      "period_s": 2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+     },
+     {
+      "name": "hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer:7",
+      "kind": "timer",
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ],
+      "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+      "lines": 37,
+      "spacings": {
+       "n": 31,
+       "min": 397.821087,
+       "median": 621.024364,
+       "mean": 596.747354,
+       "max": 800.582043
+      },
+      "why": null
+     },
+     {
+      "name": "worker loop",
+      "source": "lab/services.py:632",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": [
+       -0.2,
+       0.2
+      ],
+      "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+      "lines": 6426,
+      "spacings": {
+       "n": 6420,
+       "min": 0.805773,
+       "median": 1.038304,
+       "mean": 1.161781,
+       "max": 170.894409
+      },
+      "why": null
+     },
+     {
+      "name": "HTTP server poll",
+      "source": "lab/services.py:709",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "socketserver's poll timeout runs inside the services and logs nothing"
+     },
+     {
+      "name": "event stop health wait",
+      "source": "lab/udalosti.py:1098",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+     },
+     {
+      "name": "control start and stop wait",
+      "source": "lab/udalosti.py:884",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+     },
+     {
+      "name": "zataz_pamate ramp",
+      "source": "lab/udalosti.py:168",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs inside the program of the event zataz_pamate (lab/udalosti.py LOAD_RAMP_PROGRAM), which writes no journal line"
+     },
+     {
+      "name": "control memory writer loop",
+      "source": "lab/udalosti.py:116",
+      "kind": "loop",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+     },
+     {
+      "name": "control process batch loop",
+      "source": "lab/udalosti.py:133",
+      "kind": "loop",
+      "period_s": 0.02,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+     },
+     {
+      "name": "log segment reopen wait",
+      "source": "lab/guest_state.py:155",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl segment between runs; its output goes back to the host"
+     },
+     {
+      "name": "deployment nginx workers wait",
+      "source": "lab/install.sh:114",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "deployment health wait",
+      "source": "lab/install.sh:123",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "PostgreSQL autovacuum launcher",
+      "source": "lab/hyptcn-lab-postgresql.conf:13",
+      "kind": "system",
+      "period_s": 22.333333,
+      "random_s": 0,
+      "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+      "lines": 0,
+      "spacings": null,
+      "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+     },
+     {
+      "name": "PostgreSQL checkpointer",
+      "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+     },
+     {
+      "name": "PostgreSQL background and WAL writers",
+      "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+      "kind": "system",
+      "period_s": 0.2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "they log nothing when they wake"
+     },
+     {
+      "name": "systemd-journald sync",
+      "source": "system: journald.conf SyncIntervalSec (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "journald logs no line for its sync"
+     },
+     {
+      "name": "kernel writeback",
+      "source": "system: vm.dirty_writeback_centisecs (default 500)",
+      "kind": "system",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the kernel's flusher threads log nothing"
+     },
+     {
+      "name": "systemd-timesyncd poll",
+      "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+      "kind": "system",
+      "period_s": 32,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "timesyncd logs a change of its synchronization, not every poll"
+     }
+    ],
+    "autovacuum": {
+     "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+     "interval_s": 5,
+     "bounds_s": [
+      1,
+      4
+     ],
+     "median_s": null,
+     "remainder_s": null,
+     "ok": null,
+     "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start",
+     "taken_over": {
+      "rule": "Q52: PostgreSQL logs a worker start of the autovacuum launcher into the journal only at log_min_messages debug1 (lab_trial JOURNAL), which no G2 session sets, so the table takes over the window's measurement of lab/periods.json (its entry's measured.after, with the property of Q9 the lead accepted); when the journals of a VM do hold such lines, lab_trial.autovacuum_property judges them and a property that fails is a finding",
+      "measured": {
+       "setting": "autovacuum_naptime 67s (lab/hyptcn-lab-postgresql.conf)",
+       "databases": 3,
+       "stage": "skuska",
+       "date": "2026-11-24",
+       "record": "data/results/skuska_labu_20261124T131336Z_okno.json",
+       "path": "values.periods",
+       "run": "03-long-eshop_low",
+       "logging": "log_min_messages debug1 for that run only (docs/ODCHYLKY_V5.sk.md, entry 6)",
+       "spacings": {
+        "n": 179,
+        "min": 22.23158,
+        "median": 22.337974,
+        "mean": 22.339752,
+        "max": 22.444465
+       },
+       "remainder_s": 2.337974
+      }
+     }
+    },
+    "unregistered": [],
+    "loops_elsewhere": 0
+   },
+   "b": {
+    "sessions": [
+     "g2-b-e08-3",
+     "g2-b-e08-4",
+     "g2-b-e10-3",
+     "g2-b-e10-4",
+     "g2-b-e12-3",
+     "g2-b-e16-1"
+    ],
+    "journals": 6,
+    "events": {
+     "occurrences": 5,
+     "counted": 5,
+     "ok": 5
+    },
+    "kills": {
+     "occurrences": 0,
+     "counted": 0,
+     "ok": 0
+    },
+    "periods": [
+     {
+      "name": "hyptcn-lab@ restart loop",
+      "source": "lab/hyptcn-lab@.service:16",
+      "kind": "restart",
+      "period_s": 3.25,
+      "random_s": 0,
+      "journal_line": "systemd's line 'Scheduled restart job' of each hyptcn-lab@ unit; spacings within one loop (restarts at most StartLimitIntervalSec apart)",
+      "lines": 25,
+      "spacings": {
+       "n": 20,
+       "min": 3.248832,
+       "median": 3.249976,
+       "mean": 3.250058,
+       "max": 3.251563
+      },
+      "why": null
+     },
+     {
+      "name": "nginx access log flush",
+      "source": "lab/nginx.conf:26",
+      "kind": "timer",
+      "period_s": 2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "nginx writes its buffered access log without a line of its own; the access log's lines carry the times of the requests, not of the flushes"
+     },
+     {
+      "name": "hyptcn-lab-udrzba.timer",
+      "source": "lab/hyptcn-lab-udrzba.timer:7",
+      "kind": "timer",
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ],
+      "journal_line": "the run's own line {\"service\": \"udrzba\", ...} (lab/services.py udrzba): its time less its seconds is the start of the run",
+      "lines": 37,
+      "spacings": {
+       "n": 31,
+       "min": 361.003026,
+       "median": 592.9654,
+       "mean": 601.147306,
+       "max": 870.008101
+      },
+      "why": null
+     },
+     {
+      "name": "worker loop",
+      "source": "lab/services.py:632",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": [
+       -0.2,
+       0.2
+      ],
+      "journal_line": "the worker's line {\"service\": \"worker\", \"completed\": n} (lab/services.py worker): only a round that completed orders prints one, so a round lasts at most the smallest spacings",
+      "lines": 6065,
+      "spacings": {
+       "n": 6059,
+       "min": 0.152204,
+       "median": 1.038492,
+       "mean": 1.230633,
+       "max": 200.04039
+      },
+      "why": null
+     },
+     {
+      "name": "HTTP server poll",
+      "source": "lab/services.py:709",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "socketserver's poll timeout runs inside the services and logs nothing"
+     },
+     {
+      "name": "event stop health wait",
+      "source": "lab/udalosti.py:1098",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event stop; its output goes back to the host (events.json), not into the journal"
+     },
+     {
+      "name": "control start and stop wait",
+      "source": "lab/udalosti.py:884",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl event start and stop of a control; its output goes back to the host (controls.json), not into the journal"
+     },
+     {
+      "name": "zataz_pamate ramp",
+      "source": "lab/udalosti.py:168",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs inside the program of the event zataz_pamate (lab/udalosti.py LOAD_RAMP_PROGRAM), which writes no journal line"
+     },
+     {
+      "name": "control memory writer loop",
+      "source": "lab/udalosti.py:116",
+      "kind": "loop",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the writer's rounds go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; it writes no journal line"
+     },
+     {
+      "name": "control process batch loop",
+      "source": "lab/udalosti.py:133",
+      "kind": "loop",
+      "period_s": 0.02,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the batch's reports go into its output file in /run/hyptcn-udalosti, which the stop reads into the effect; its short processes write no journal line"
+     },
+     {
+      "name": "log segment reopen wait",
+      "source": "lab/guest_state.py:155",
+      "kind": "loop",
+      "period_s": 0.1,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in labctl segment between runs; its output goes back to the host"
+     },
+     {
+      "name": "deployment nginx workers wait",
+      "source": "lab/install.sh:114",
+      "kind": "loop",
+      "period_s": 0.5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "deployment health wait",
+      "source": "lab/install.sh:123",
+      "kind": "loop",
+      "period_s": 1.0,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "runs in lab/install.sh under labctl deploy; its output is the deploy step's (labctl_deploy.stdout)"
+     },
+     {
+      "name": "PostgreSQL autovacuum launcher",
+      "source": "lab/hyptcn-lab-postgresql.conf:13",
+      "kind": "system",
+      "period_s": 22.333333,
+      "random_s": 0,
+      "journal_line": "the line 'autovacuum: processing database' of each worker start, when PostgreSQL logs it into the journal",
+      "lines": 0,
+      "spacings": null,
+      "why": "at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start"
+     },
+     {
+      "name": "PostgreSQL checkpointer",
+      "source": "system: postgresql.conf checkpoint_timeout (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "PostgreSQL on Debian logs its checkpoints into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal"
+     },
+     {
+      "name": "PostgreSQL background and WAL writers",
+      "source": "system: postgresql.conf bgwriter_delay and wal_writer_delay (default 200ms)",
+      "kind": "system",
+      "period_s": 0.2,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "they log nothing when they wake"
+     },
+     {
+      "name": "systemd-journald sync",
+      "source": "system: journald.conf SyncIntervalSec (default 5min)",
+      "kind": "system",
+      "period_s": 300,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "journald logs no line for its sync"
+     },
+     {
+      "name": "kernel writeback",
+      "source": "system: vm.dirty_writeback_centisecs (default 500)",
+      "kind": "system",
+      "period_s": 5,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "the kernel's flusher threads log nothing"
+     },
+     {
+      "name": "systemd-timesyncd poll",
+      "source": "system: timesyncd.conf PollIntervalMinSec (default 32 s, growing to PollIntervalMaxSec 2048 s)",
+      "kind": "system",
+      "period_s": 32,
+      "random_s": 0,
+      "journal_line": null,
+      "lines": null,
+      "spacings": null,
+      "why": "timesyncd logs a change of its synchronization, not every poll"
+     }
+    ],
+    "autovacuum": {
+     "rule": "the median spacing of the worker starts modulo interval_s lies in [1, 4] s: at least 1 s from every multiple of the collection interval (the lead's answer to Q9, 2026-11-24)",
+     "interval_s": 5,
+     "bounds_s": [
+      1,
+      4
+     ],
+     "median_s": null,
+     "remainder_s": null,
+     "ok": null,
+     "why": "spacing not measured: at its default logging PostgreSQL on Debian logs into its own file (/var/log/postgresql, pg_ctlcluster), not into the journal, and a worker's start only at log_min_messages debug1 (lab_trial long --postgres-debug1 sets both for one run): no line marks a worker start",
+     "taken_over": {
+      "rule": "Q52: PostgreSQL logs a worker start of the autovacuum launcher into the journal only at log_min_messages debug1 (lab_trial JOURNAL), which no G2 session sets, so the table takes over the window's measurement of lab/periods.json (its entry's measured.after, with the property of Q9 the lead accepted); when the journals of a VM do hold such lines, lab_trial.autovacuum_property judges them and a property that fails is a finding",
+      "measured": {
+       "setting": "autovacuum_naptime 67s (lab/hyptcn-lab-postgresql.conf)",
+       "databases": 3,
+       "stage": "skuska",
+       "date": "2026-11-24",
+       "record": "data/results/skuska_labu_20261124T131336Z_okno.json",
+       "path": "values.periods",
+       "run": "03-long-eshop_low",
+       "logging": "log_min_messages debug1 for that run only (docs/ODCHYLKY_V5.sk.md, entry 6)",
+       "spacings": {
+        "n": 179,
+        "min": 22.23158,
+        "median": 22.337974,
+        "mean": 22.339752,
+        "max": 22.444465
+       },
+       "remainder_s": 2.337974
+      }
+     }
+    },
+    "unregistered": [],
+    "loops_elsewhere": 0
+   }
+  },
+  "minimums_met": false,
+  "missing": [
+   "zla_konfiguracia_sluzby: 6 occurrence(s) of counted sessions on both VMs together, fewer than 19",
+   "zla_konfiguracia_sluzby on VM a: 1 occurrence(s) of counted sessions, fewer than 8",
+   "the killed service on VM a: 0 induced kill(s) in counted sessions, fewer than 1",
+   "zla_konfiguracia_sluzby on VM b: 5 occurrence(s) of counted sessions, fewer than 8",
+   "the killed service on VM b: 0 induced kill(s) in counted sessions, fewer than 1"
+  ],
+  "findings": [],
+  "result": {
+   "met": false,
+   "minimums_met": false
+  },
+  "selection": "the sessions of a table (the executor's judgment, G2 preparation, from the records of H1a to H1b4): a session whose driver's record names the criterion in values.excluded.criteria is left out by name (skuska/g2.py Block.record: the ground truth of H1b1 and the worst case of time of H1b4 name event_effects, marked_rows_per_event and invalid_rows.max), and so is, where the criterion's rule says so, a session of H4 or one the driver's record names no audit of; where the rule reads the load, a session whose record says counted false (skuska/g2.py LOAD_RULE: a heavy process or a run outside the block's plan in its measured phase; the skeleton, section 0: nothing that goes into the values or criteria of G2 is measured beside one) counts towards no minimum, but what it shows is judged and a finding in it is a finding (Q51: an invalid predicate is never left out); every other session counts",
+  "rules": {
+   "restarts": "The criterion restart_loops_bounded of G2 (the lead's G2 skeleton, map row 3, the lead's answers Q43, Q52 and Q53): the period of the restarts in the guest's journal at every occurrence of zla_konfiguracia_sluzby and at the killed service (H4) fits lab/periods.json and is bounded (StartLimitBurst), and no other process has a period the register does not name. Of each G2 session directory given the mode reads session.json (its planned events, event_grace_s, lab_sha256), protocol.json (bound as by the mode events, against --protocol), events.json, the driver's record <g2-dir>/zaznamy/<session>.json (G2TableSession), for a fault session the injector's record <g2-dir>/poruchy/<session>.json (schema hyptcn3/g2-fault/1, bound by its session_id, session_dir and vm) and the guest's journal (guest/journal_segment.json, its file bound by gz_sha256, read by lab_trial.journal_lines); and lab/periods.json of this tree, whose sha256 must be that of session.json lab_sha256 (the register deployed in the session's guest). It calls the functions of scripts/lab_trial.py (Q53): journal_lines, RESTART_LINE and _restarts for the loops, periods_of for the measured spacings of every entry of the register per VM, spacing, and autovacuum_property; the measured spacings go into this record and never into lab/periods.json, which is measurement code (Q27). Which sessions count (G2_SELECTION): every session given, of H3 and of H4 (the killed service is an H4 fault), accepted or refused, audited or not (the journal is the evidence); a session whose record names restart_loops_bounded in values.excluded.criteria is left out by name (no record names it today, so the ground truth and the worst case of time count here) and one counted false counts towards no minimum but is judged. The occurrences: every planned event of zla_konfiguracia_sluzby (its record of events.json at the same place) and the kill of the service of every fault session of zabita_sluzba whose injector induced it; their loops by ASSIGN_RULE, each judged by FITS_RULE and BOUNDED_RULE; an occurrence without a loop, without a window or without a journal is not judged, a finding; the loops elsewhere by ELSEWHERE_RULE; the periods by PERIODS_RULE and AUTOVACUUM_RULE_G2. The minimums: the occurrences of zla_konfiguracia_sluzby of counted sessions as Q43 asks of every type, 19 on both VMs together and 8 on each (the executor's judgment: the criterion names every occurrence, and these are the occurrences the deck deals), and the kill of the service once on each VM (the fault plan). The criterion is met when the minimums are met and there is no finding. Refused by name, each a data error: what the mode events refuses, a session.json without lab_sha256 or whose lab/periods.json is not this tree's, an injector's record of another session or schema, guest journal files other than the one the segment binds, and a journal that cannot be read. Exit 0: the table is written to --out, a new JSON record with the provenance header of check E and the stage G2, and the criterion is met; 1: the table is written and the criterion is not met, every finding and missing minimum named; 2: a usage or data error, every refusal named on stderr and nothing written.",
+   "assign": "a loop is the times of the systemd lines 'Scheduled restart job' of one hyptcn-lab@ unit (lab_trial.RESTART_LINE) split where two lie more than RESTART_WINDOW_S = 60 s apart (lab_trial._restarts; lab/hyptcn-lab@.service StartLimitIntervalSec); it belongs to the occurrence of zla_konfiguracia_sluzby of its session whose window (collection_logs.event_window: host start - 1 s to host stop done + event_grace_s) holds its first restart, when the type restarts its unit (collection_logs.EVENT_UNITS: hyptcn-lab@catalog), or to the kill of the service in its session (skuska/poruchy.py zabita_sluzba, the injector's record with the fault induced; its unit hyptcn-lab@docs) when its unit is the killed one and its first restart lies from 1 s before the injector's labctl exec of the kill to RESTART_WINDOW_S after it returned; every other loop is a loop elsewhere",
+   "fits": "Q52, written before the data: a loop fits lab/periods.json ('hyptcn-lab@ restart loop', period_s 3.25: RestartSec=3 and the start of python3; the lab's records 3.2488 to 3.2517 s) when every spacing of its consecutive restarts lies in [3.0, 3.5] s and, at the kill and at a loop elsewhere, every delay from the last line 'Failed with result' of the unit before a restart (since the previous restart, for the first one since the kill began or 60 s before it) to that restart lies in [3.0, 3.5] s too; a loop with nothing to measure (a single restart at an occurrence of zla_konfiguracia_sluzby, no line 'Failed with result' before a restart of the kill) does not fit",
+   "bounded": "Q52, written before the data: a loop is bounded when at most StartLimitBurst = 5 of its restarts lie within any StartLimitIntervalSec = 60 s (lab/hyptcn-lab@.service) and it ends: at an occurrence of zla_konfiguracia_sluzby, whose drop-in keeps the service failing until the stop, the line 'Start request repeated too quickly.' of the unit follows the loop's last restart before the stop call began (host_stop_unix + 1 s for the guest's clock) and no restart of the unit follows that line in the occurrence's window (none in the loop and no second loop of it); at the kill no restart of the unit follows the loop in the session's journal (the unit runs again); a loop elsewhere by the burst alone",
+   "elsewhere": "a loop elsewhere is listed with FITS_RULE and BOUNDED_RULE and, when it lies in the window of an occurrence of a type that restarts its unit by design (collection_logs.EVENT_UNITS, where the log audit admits a restart too), with that occurrence; it is a finding when it does not fit or is not bounded (a period the register does not name) or lies outside every such window (a restart loop no event and no fault explains: the crash loop that ended campaign v4)",
+   "periods": "Q52, written before the data: a period the register does not name is a group of lines of one session's guest journal (lab_trial.journal_lines: the lines with a time) with at least 5 spacings between consecutive lines and a coefficient of variation of the spacings (their population standard deviation over their mean) below 0.1 that no entry of lab/periods.json covers; a group holds the lines of one source and one form: the syslog identifier without its [pid] and, for a message that is a JSON object, its service and its sorted keys, for any other message its text with every run of digits replaced by N; the request lines of the services (collection_logs.SERVICE_LINE: the generator's requests, traffic and no process of the guest) form no group; covered: a line of systemd that names a hyptcn-lab@ unit by 'hyptcn-lab@ restart loop' (its loops are judged by FITS_RULE and BOUNDED_RULE), the udrzba run's line (lab_trial.UDRZBA_LINE) and a line of systemd that names hyptcn-lab-udrzba by 'hyptcn-lab-udrzba.timer', a JSON line of the service worker (lab_trial.WORKER_LINE among them) and the worker's error line (collection_logs.WORKER_ERROR: a round that ends in the statement timeout during zamok_tabulky, about 4 s apart) by 'worker loop', the line of a worker start of autovacuum (lab_trial.AUTOVACUUM_LINE) by 'PostgreSQL autovacuum launcher' and a line of postgres about a checkpoint by 'PostgreSQL checkpointer' (both in the journal only at debug1 logging); a loop that does not fit FITS_RULE is a period the register does not name as well. The coverage was checked on the journals of the lab test before G2 (dokazy/skuska_labu/behy 08, 15, 16, 17 and dokazy/B11/okno_VM 03), the data of no criterion of G2: every periodic group there is covered but postgres's STATEMENT lines of the worker's statements that hit the statement timeout during zamok_tabulky in the two runs with debug1 logging, which no G2 session sets (the executor's judgment: they stay a finding should they appear). Limits (no finding): a process that leaves no line in the journal is not seen (Q52); a period that holds for a part of the session only hides among the lines of its form elsewhere; the lines of one process in different forms fall into different groups",
+   "autovacuum": "Q52: PostgreSQL logs a worker start of the autovacuum launcher into the journal only at log_min_messages debug1 (lab_trial JOURNAL), which no G2 session sets, so the table takes over the window's measurement of lab/periods.json (its entry's measured.after, with the property of Q9 the lead accepted); when the journals of a VM do hold such lines, lab_trial.autovacuum_property judges them and a property that fails is a finding"
+  }
+ },
+ "note": "The restart loops and the periods of the guests' journals of G2 against lab/periods.json (criterion restart_loops_bounded of G2); the spacings measured here never go into lab/periods.json."
+}

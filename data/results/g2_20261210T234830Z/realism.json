@@ -1,0 +1,4316 @@
+{
+ "schema": "hyptcn3/g2-realism-table/1",
+ "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+ "commit_dirty": false,
+ "date": "2026-12-10T23:43:43+00:00",
+ "host": "Linux-7.2.9+deb13-amd64-x86_64-with-glibc2.41",
+ "guest": "none: the mode realism reads saved session files, audit records, guest journals and the records of G2, and the first lines of the traffic logs for the envelope; no VM is contacted",
+ "command": "scripts/campaign_report.py realism /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1 --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/realism.json",
+ "n": 12,
+ "values": {
+  "stage": "G2",
+  "criterion": "traffic_realism",
+  "g2_dir": "/home/eh/hyptcn3-logs/v5/dokazy/G2",
+  "scenarios": [
+   "corp_high",
+   "corp_low",
+   "eshop_high",
+   "eshop_low"
+  ],
+  "vms": [
+   "a",
+   "b"
+  ],
+  "needed": {
+   "per_scenario": 8
+  },
+  "register": {
+   "name": "lab/periods.json",
+   "path": "/home/eh/projects/hyptcn3/lab/periods.json",
+   "bytes": 10691,
+   "sha256": "4c223e2c2a9a140a35845ecb317e2f7bf51c20074966d63439e6a7775badc10d",
+   "entry": {
+    "name": "hyptcn-lab-udrzba.timer",
+    "source": "lab/hyptcn-lab-udrzba.timer:7",
+    "kind": "timer",
+    "period_s": 600,
+    "random_s": [
+     0,
+     300
+    ],
+    "bounded": null,
+    "creates_processes": true,
+    "active": true,
+    "note": "Maintenance in every profile: python3, psql (VACUUM ANALYZE) and gzip of the document log. OnCalendar every 10 minutes, RandomizedDelaySec=300 drawn anew per run, AccuracySec=1s.",
+    "band_s": [
+     298.0,
+     902.0
+    ]
+   }
+  },
+  "sessions": [
+   {
+    "session_id": "g2-a-e09-4",
+    "vm": "a",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+     "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/audit_20261209T201424647260Z.json",
+     "sha256": "bd6a3e6b93a296f03b3425284d817e0e6aa01f2b826261e9695aa480f1e6099d",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:more:25",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=134 trva 7 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (542.86 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=142 trva 5 s, najstarsia snimka vo fronte caka 56 s, fronta 13 snimok (818.84 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=152 trva 0 s, najstarsia snimka vo fronte caka 71 s, fronta 16 snimok (720.54 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=258 trva 11 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (445.81 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=370 trva 5 s, najstarsia snimka vo fronte caka 106 s, fronta 23 snimok (1.06 GiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=386 trva 2 s, najstarsia snimka vo fronte caka 91 s, fronta 20 snimok (945.78 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=398 trva 1 s, najstarsia snimka vo fronte caka 91 s, fronta 20 snimok (858.77 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=412 trva 1 s, najstarsia snimka vo fronte caka 86 s, fronta 19 snimok (819.21 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=436 trva 1 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (302.24 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=572 trva 18 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (698.38 MiB)"
+     ]
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.003084,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "26830 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.834348,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 1516 most requested of 15153 objects got this share of 82323 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.980154,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "106774 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "104655 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.407061,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [120.036, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 15758,
+       "reports": 8193,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 40267 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 7,
+       "spacings_s": {
+        "n": 6,
+        "min": 418.233195,
+        "median": 640.012776,
+        "max": 730.059498
+       },
+       "starts_unix": [
+        1796843596.98905,
+        1796844071.982102,
+        1796844802.0416,
+        1796845460.034091,
+        1796846100.046867,
+        1796846518.280062,
+        1796847192.026279
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "7 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 15610,
+     "planned": 15736.397441,
+     "ratio": 0.991968,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 121,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/session.json",
+       "bytes": 49246,
+       "sha256": "1ff79238196992deefb2f80d9511a1baf9e27fe8c3b61aeff57e67b885725348"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/traffic_requests.jsonl",
+       "bytes": 124231522,
+       "sha256": "28df242b443d16ee319084f86956486d502defff558a53abc44306bd142a352c"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/traffic_intervals.jsonl",
+       "bytes": 3332963,
+       "sha256": "0989efbc5f8315f8e7fa1b5e75a5b610ca5fdacf6a4f29c332d4959b710ca659"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/session.json",
+      "bytes": 49246,
+      "sha256": "1ff79238196992deefb2f80d9511a1baf9e27fe8c3b61aeff57e67b885725348"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-4.json",
+      "bytes": 28259,
+      "sha256": "6a9e1de31cef8f93ea1bf0a1771d3781fa913a3021cc85e42d90651d56ed14e4"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/audit_20261209T201424647260Z.json",
+      "bytes": 7522176,
+      "sha256": "bd6a3e6b93a296f03b3425284d817e0e6aa01f2b826261e9695aa480f1e6099d"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/end.json",
+      "bytes": 5398,
+      "sha256": "0889b2b3fea9f3a601c2fe03201ab6e9dcb8f9d1d8628285e41f38a6898dce7b"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/guest/journal_segment.json",
+      "bytes": 964,
+      "sha256": "a14f6bfde7ec5e2cda281e86d119a9e4a9724d0935cca44122d7722bbc76da2b"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/guest/g2-a-e09-4-journal-journal.txt.gz",
+      "bytes": 5094330,
+      "sha256": "c75c4889ab958592077c4ab57aaa1d04d897585314c116e9e32c4d708a27c2e4"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 7,
+      "spacings_s": {
+       "n": 6,
+       "min": 418.233195,
+       "median": 640.012776,
+       "max": 730.059498
+      },
+      "starts_unix": [
+       1796843596.98905,
+       1796844071.982102,
+       1796844802.0416,
+       1796845460.034091,
+       1796846100.046867,
+       1796846518.280062,
+       1796847192.026279
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "7 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   },
+   {
+    "session_id": "g2-a-e09-5",
+    "vm": "a",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+     "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+     "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.007575,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "26952 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.834296,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 1505 most requested of 15044 objects got this share of 81706 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.98021,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "105964 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "103867 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.407053,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.903, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 15892,
+       "reports": 7983,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 39919 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 6,
+       "spacings_s": {
+        "n": 5,
+        "min": 535.426665,
+        "median": 581.958017,
+        "max": 660.036944
+       },
+       "starts_unix": [
+        1796894633.986923,
+        1796895184.015335,
+        1796895844.052279,
+        1796896426.010296,
+        1796896961.436961,
+        1796897589.017169
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 15790,
+     "planned": 15780.944061,
+     "ratio": 1.000574,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 121,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/session.json",
+       "bytes": 49400,
+       "sha256": "77944e3bb4fd0a7595205c807514a684000278b1ed42ddeede5a89b40ecf6199"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/traffic_requests.jsonl",
+       "bytes": 123798287,
+       "sha256": "b7f682acbda7bf616b27d6fd3cb6fade7d27bb3a3f777fd992dde48180189d97"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/traffic_intervals.jsonl",
+       "bytes": 3235196,
+       "sha256": "84032cf74104d559ddc6770ca39f8d8271e664b9a327f5f409930575ef20d628"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/session.json",
+      "bytes": 49400,
+      "sha256": "77944e3bb4fd0a7595205c807514a684000278b1ed42ddeede5a89b40ecf6199"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e09-5.json",
+      "bytes": 23891,
+      "sha256": "d3c19af246dc04174fc044c51a407c1ed9e863a4bc56d8eec5f405caea4c4cd5"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/audit_20261210T105859309792Z.json",
+      "bytes": 7459201,
+      "sha256": "5e77fb19cb823446720ba8933068226e24ecf012d408d92093d096ecf35804c2"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/end.json",
+      "bytes": 5344,
+      "sha256": "779cadabaef20c625bb4cf1ac4aeaff27a8497bb362a82f1ab5f6cd866944125"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/guest/journal_segment.json",
+      "bytes": 966,
+      "sha256": "e6ca0d8e5fd79d2a2f66a2a639c79bc5f9fcbc74b7cddb1730ba5d6d4fda1e8e"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5/guest/g2-a-e09-5-journal-journal.txt.gz",
+      "bytes": 5062132,
+      "sha256": "f9513bb553a924240331338ce6a55c4ba211a9d120382256e02b4fd0d89f33f4"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 6,
+      "spacings_s": {
+       "n": 5,
+       "min": 535.426665,
+       "median": 581.958017,
+       "max": 660.036944
+      },
+      "starts_unix": [
+       1796894633.986923,
+       1796895184.015335,
+       1796895844.052279,
+       1796896426.010296,
+       1796896961.436961,
+       1796897589.017169
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   },
+   {
+    "session_id": "g2-a-e11-3",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+     "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+     "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 0.999758,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "123929 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "think_time",
+      "value": {
+       "mean": 6.998127,
+       "max": 70.002127,
+       "n": 1135673
+      },
+      "bound": {
+       "mean": 7,
+       "tolerance": 0.026273,
+       "max": 70,
+       "lag_s": 1.0
+      },
+      "ok": true,
+      "note": "1135673 think times of the measure phase, each from the end of the request before it in its user session to its own start; the mean within 4 standard errors of the profile's mean, the maximum at most its max plus 1 s of the generator's own delay"
+     },
+     {
+      "name": "order_share",
+      "value": 0.202314,
+      "bound": {
+       "share": 0.2,
+       "tolerance": 0.006427
+      },
+      "ok": true,
+      "note": "12540 of 61983 user sessions ordered (intensity high); 55279 starting in a window or less than D_max 242 s before one, and 6668 more starting less than D_max before the generator's stop (the request log's end record), left out"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.887452,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 932 most requested of 9311 objects got this share of 735440 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.980045,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "946818 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 4.508717,
+      "bound": 2,
+      "ok": true,
+      "note": "927924 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.969875,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.916, 3720] s"
+     }
+    ],
+    "offered_load": {
+     "offered": 92710,
+     "planned": 92871.161951,
+     "ratio": 0.998265,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 120,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/session.json",
+       "bytes": 49369,
+       "sha256": "fe59b882df0e02ecd87b3f3291c3c5fedc18aa2cb9071042bd9c6917610e62f8"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/traffic_requests.jsonl",
+       "bytes": 852149363,
+       "sha256": "b5a7fd43f59145712ebba4f52c107178ce63565af9b07ac57526bf85e0cf3f8a"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/traffic_intervals.jsonl",
+       "bytes": 9712674,
+       "sha256": "fd64d9ae42547cb5121617bb2f8ef97507fca762b759c25fde155f21363ea6e2"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/session.json",
+      "bytes": 49369,
+      "sha256": "fe59b882df0e02ecd87b3f3291c3c5fedc18aa2cb9071042bd9c6917610e62f8"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-3.json",
+      "bytes": 23874,
+      "sha256": "e3e8ed7be966b97de6526857f10a8f4a4b5c16d80c75aca23cc7c07f34cea628"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3/audit_20261209T235320810762Z.json",
+      "bytes": 4266833,
+      "sha256": "5fb1d4428c8f168d22932be1555130e4d3652170714fd34514546487717c7a91"
+     }
+    ],
+    "considered": true
+   },
+   {
+    "session_id": "g2-a-e11-4",
+    "vm": "a",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+     "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/audit_20261210T151704985873Z.json",
+     "sha256": "95795bf80e18a7b6254ec1ab44087cb8cf4932ca676c8e43caff7431044e8d7f",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.000612,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "124696 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "think_time",
+      "value": {
+       "mean": 7.00177,
+       "max": 70.001776,
+       "n": 1142777
+      },
+      "bound": {
+       "mean": 7,
+       "tolerance": 0.026218,
+       "max": 70,
+       "lag_s": 1.0
+      },
+      "ok": true,
+      "note": "1142777 think times of the measure phase, each from the end of the request before it in its user session to its own start; the mean within 4 standard errors of the profile's mean, the maximum at most its max plus 1 s of the generator's own delay"
+     },
+     {
+      "name": "order_share",
+      "value": 0.201181,
+      "bound": {
+       "share": 0.2,
+       "tolerance": 0.006402
+      },
+      "ok": true,
+      "note": "12567 of 62466 user sessions ordered (intensity high); 55647 starting in a window or less than D_max 242 s before one, and 6584 more starting less than D_max before the generator's stop (the request log's end record), left out"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.886098,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 924 most requested of 9240 objects got this share of 740824 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.980228,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "953327 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 4.508717,
+      "bound": 2,
+      "ok": true,
+      "note": "934478 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.969853,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.98, 3720] s"
+     }
+    ],
+    "offered_load": {
+     "offered": 93262,
+     "planned": 92870.039967,
+     "ratio": 1.004221,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 120,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/session.json",
+       "bytes": 49381,
+       "sha256": "6ed75e79fbc98c301c15faee0ad639ffc403c5affc06791cc301dac052551c00"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/traffic_requests.jsonl",
+       "bytes": 857438217,
+       "sha256": "aca2acf47785574f034c9b0817675acac35a5dedd0bde0609e58d5d052cfa077"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/traffic_intervals.jsonl",
+       "bytes": 9763967,
+       "sha256": "c96741ea00b65345bf829f38408cd4fa47bc235e2c23bbfc47712fbc950e3c40"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/session.json",
+      "bytes": 49381,
+      "sha256": "6ed75e79fbc98c301c15faee0ad639ffc403c5affc06791cc301dac052551c00"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e11-4.json",
+      "bytes": 23828,
+      "sha256": "0c3bab46b7e32af7668959dcbd1953356b5cf902a74f57cef0c09b50a07fddc1"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4/audit_20261210T151704985873Z.json",
+      "bytes": 4237942,
+      "sha256": "95795bf80e18a7b6254ec1ab44087cb8cf4932ca676c8e43caff7431044e8d7f"
+     }
+    ],
+    "considered": true
+   },
+   {
+    "session_id": "g2-a-e13-3",
+    "vm": "a",
+    "scenario": "corp_low",
+    "profile": "corp",
+    "intensity": "low",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+     "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+     "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.004408,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "7030 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.806663,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 445 most requested of 4447 objects got this share of 21403 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.980781,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "32936 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "32303 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 3.472399,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.9, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 5131,
+       "reports": 2548,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 12299 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 6,
+       "spacings_s": {
+        "n": 5,
+        "min": 416.988784,
+        "median": 504.990077,
+        "max": 786.87633
+       },
+       "starts_unix": [
+        1796868843.987092,
+        1796869348.977169,
+        1796869813.977642,
+        1796870470.114792,
+        1796871256.991122,
+        1796871673.979906
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 5079,
+     "planned": 5134.310948,
+     "ratio": 0.989227,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 118,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/session.json",
+       "bytes": 49402,
+       "sha256": "dd055bc5352dc2c341e3bb449dcf04db62cf6807a4dce2bc1a2a545c0f884d56"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/traffic_requests.jsonl",
+       "bytes": 32025702,
+       "sha256": "6e15b888ea82db04b4988cb1fb3d9a7c41149f7d9299b592bc4b4bee91df8530"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/traffic_intervals.jsonl",
+       "bytes": 1512374,
+       "sha256": "ce40f59ffa7c765370d656031c868814c19109b791c1b8fce35e79b892df426a"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/session.json",
+      "bytes": 49402,
+      "sha256": "dd055bc5352dc2c341e3bb449dcf04db62cf6807a4dce2bc1a2a545c0f884d56"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e13-3.json",
+      "bytes": 23955,
+      "sha256": "25208683102c959e84ab9668135305997c394675df9932b21bafcca53facceb2"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/audit_20261210T040729433053Z.json",
+      "bytes": 2362331,
+      "sha256": "95dbd34fc0d54fa50a005dd5fbd88055a3acb24d4e1b012270706a3215c0a8f6"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/end.json",
+      "bytes": 5349,
+      "sha256": "18b4fdeb55e756fe73dd9ef7bf5f15a20bc88777f7d833458f4c808fd49c4bd2"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/guest/journal_segment.json",
+      "bytes": 969,
+      "sha256": "10bdba98ca910fa75f89d0e492d11d11f06167ebd2bf150b3cf562e5d1e69057"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3/guest/g2-a-e13-3-journal-journal.txt.gz",
+      "bytes": 1391603,
+      "sha256": "01a256a616588e23b0610ff12c7d1f90f59a9841dbf66d21c6cc2e1a0281fb20"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 6,
+      "spacings_s": {
+       "n": 5,
+       "min": 416.988784,
+       "median": 504.990077,
+       "max": 786.87633
+      },
+      "starts_unix": [
+       1796868843.987092,
+       1796869348.977169,
+       1796869813.977642,
+       1796870470.114792,
+       1796871256.991122,
+       1796871673.979906
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   },
+   {
+    "session_id": "g2-a-e17-1",
+    "vm": "a",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+     "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+     "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.000548,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "20983 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.832988,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 1184 most requested of 11839 objects got this share of 63798 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.979111,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "101393 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "99275 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 3.123387,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.896, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 15359,
+       "reports": 7644,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 38056 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 6,
+       "spacings_s": {
+        "n": 5,
+        "min": 450.436961,
+        "median": 621.024364,
+        "max": 800.582043
+       },
+       "starts_unix": [
+        1796882420.698643,
+        1796883208.725635,
+        1796883659.162596,
+        1796884459.744639,
+        1796884973.751609,
+        1796885594.775973
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 15312,
+     "planned": 15118.461824,
+     "ratio": 1.012801,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 119,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/session.json",
+       "bytes": 49387,
+       "sha256": "35328293c327f7e05f1ee5187cd40da2627f2bdfcce5699d6dd89b41b7f77614"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/traffic_requests.jsonl",
+       "bytes": 95972447,
+       "sha256": "f01c7f23fabed1f4954e9d950670d51543a9071d51c653e1508e012ef799a371"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/traffic_intervals.jsonl",
+       "bytes": 2754099,
+       "sha256": "a74cf485a505b1212b872678929446434ffb86a0ed3a938baea075c9bc2c6e8a"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/session.json",
+      "bytes": 49387,
+      "sha256": "35328293c327f7e05f1ee5187cd40da2627f2bdfcce5699d6dd89b41b7f77614"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-a-e17-1.json",
+      "bytes": 23887,
+      "sha256": "a6e9a9ea04a4d24480e52c4d2d9b7d6a28cc96f88014c52f446c8437153f0ada"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/audit_20261210T072936544739Z.json",
+      "bytes": 5903371,
+      "sha256": "c3172384693bd71fce2022f87b3371ca2d5bbbaa98ca94ac1eb5cfd8ee0ccb77"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/end.json",
+      "bytes": 5347,
+      "sha256": "f5ed217a40207043e3f55746fceb7f12f804cb59e457382ab98564e0dcfe70ab"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/guest/journal_segment.json",
+      "bytes": 966,
+      "sha256": "31592c46ac54dd7701b2ced1e00bd53e1dcc98ac96115dbf1c2f8ae3c07adfff"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1/guest/g2-a-e17-1-journal-journal.txt.gz",
+      "bytes": 3971150,
+      "sha256": "4db17d986b2cda84c58ae1ba44beb24c098d93b12b25b6462c4b22eeca2e4eda"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 6,
+      "spacings_s": {
+       "n": 5,
+       "min": 450.436961,
+       "median": 621.024364,
+       "max": 800.582043
+      },
+      "starts_unix": [
+       1796882420.698643,
+       1796883208.725635,
+       1796883659.162596,
+       1796884459.744639,
+       1796884973.751609,
+       1796885594.775973
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   },
+   {
+    "session_id": "g2-b-e08-3",
+    "vm": "b",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+     "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/audit_20261209T215009460903Z.json",
+     "sha256": "4870feac129097069294ccede15ae8215fc4af04e0c885fb051b0d2b5e33cdf5",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:zapisovac: 'rename' snimky seq=610 trva 1 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (320.56 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=155 trva 6 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (351.90 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=301 trva 8 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (304.01 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=363 trva 2 s, najstarsia snimka vo fronte caka 141 s, fronta 30 snimok (1.05 GiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=385 trva 1 s, najstarsia snimka vo fronte caka 91 s, fronta 20 snimok (754.86 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=40 trva 10 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (303.87 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=53 trva 18 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (315.48 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=623 trva 6 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (335.95 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=637 trva 6 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (301.02 MiB)",
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=7 trva 1 s, najstarsia snimka vo fronte caka 56 s, fronta 13 snimok (550.30 MiB)"
+     ]
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 0.999209,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "22639 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.830058,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 1301 most requested of 13001 objects got this share of 68847 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.980407,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "114992 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "112739 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.907728,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [120.098, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 17059,
+       "reports": 8853,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 43264 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 6,
+       "spacings_s": {
+        "n": 5,
+        "min": 535.243337,
+        "median": 607.957669,
+        "max": 680.989728
+       },
+       "starts_unix": [
+        1796844024.343312,
+        1796844674.329847,
+        1796845355.319575,
+        1796845911.363622,
+        1796846519.321291,
+        1796847054.564628
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 16931,
+     "planned": 16746.839383,
+     "ratio": 1.010997,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 120,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/session.json",
+       "bytes": 49450,
+       "sha256": "e3773e2be2270d3a843a7c3faf3d68f4bfb1df949c051c926387d49d9e36e6ee"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/traffic_requests.jsonl",
+       "bytes": 104248739,
+       "sha256": "7097d080327c24e2cd85a3f1092458f2e02b80704b1845647ed99bdaaa136f22"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/traffic_intervals.jsonl",
+       "bytes": 2948753,
+       "sha256": "451b89a2f564c1dc47f2fe9bbc49e6ebf6409606ae7d022c9e0936fc748049c4"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/session.json",
+      "bytes": 49450,
+      "sha256": "e3773e2be2270d3a843a7c3faf3d68f4bfb1df949c051c926387d49d9e36e6ee"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-3.json",
+      "bytes": 28197,
+      "sha256": "1d76fe1f8a4b7fa2f656b5d24ca23aa9cb75f8eeb5d6fb0dbbe07692d14b7652"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/audit_20261209T215009460903Z.json",
+      "bytes": 6477489,
+      "sha256": "4870feac129097069294ccede15ae8215fc4af04e0c885fb051b0d2b5e33cdf5"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/end.json",
+      "bytes": 5351,
+      "sha256": "956d58617eb668e461f2c982eefbf75a58aa9144bfeb0eb530af8f285bee2eda"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/guest/journal_segment.json",
+      "bytes": 966,
+      "sha256": "75d5be8f0476ef5c98672a0458186c4d373b48a66426564ceba7fe10e49d6a94"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3/guest/g2-b-e08-3-journal-journal.txt.gz",
+      "bytes": 4311098,
+      "sha256": "aeef6fda7802d54009c6f1c7199c9ab6463017c40d7c5b2e429afc4da15c96f2"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 6,
+      "spacings_s": {
+       "n": 5,
+       "min": 535.243337,
+       "median": 607.957669,
+       "max": 680.989728
+      },
+      "starts_unix": [
+       1796844024.343312,
+       1796844674.329847,
+       1796845355.319575,
+       1796845911.363622,
+       1796846519.321291,
+       1796847054.564628
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   },
+   {
+    "session_id": "g2-b-e08-4",
+    "vm": "b",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+     "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+     "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.008134,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "22698 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.83312,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 1290 most requested of 12894 objects got this share of 69535 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.979803,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "115512 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "113179 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.907726,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [120.089, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 17066,
+       "reports": 8741,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 43888 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 7,
+       "spacings_s": {
+        "n": 6,
+        "min": 439.956252,
+        "median": 592.9654,
+        "max": 698.028461
+       },
+       "starts_unix": [
+        1796900634.459871,
+        1796901074.416123,
+        1796901772.444584,
+        1796902382.463609,
+        1796902975.429009,
+        1796903650.607278,
+        1796904115.463489
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "7 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 16909,
+     "planned": 16746.999728,
+     "ratio": 1.009673,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 120,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/session.json",
+       "bytes": 49421,
+       "sha256": "4fe9528827d98e6a9043c86d76648911f0d672e6078894ea64d2ff7502f0492a"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/traffic_requests.jsonl",
+       "bytes": 104704025,
+       "sha256": "3c114ca1e98fa8b64de6dca2ef0e38bbf52746f63591b9399230cc4a6cb22d69"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/traffic_intervals.jsonl",
+       "bytes": 2890956,
+       "sha256": "93a0cd83a204451e008b61ca434286e80e1afa1619c559130743198886d555c0"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/session.json",
+      "bytes": 49421,
+      "sha256": "4fe9528827d98e6a9043c86d76648911f0d672e6078894ea64d2ff7502f0492a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e08-4.json",
+      "bytes": 23953,
+      "sha256": "2e0126a5795f38fe099936f6187349c4efd9eb6120ef5819da0753100a9c5e0f"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/audit_20261210T124953721341Z.json",
+      "bytes": 6422997,
+      "sha256": "233b84bba69a6bece7c4537c8b43d1b58119a3668a1d4c9ae0dd7d6184c00d8d"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/end.json",
+      "bytes": 5349,
+      "sha256": "c4ab05bb6d0c3eceac367fe738d801a5037f038040bc9d831a4516f4fefbe15f"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/guest/journal_segment.json",
+      "bytes": 966,
+      "sha256": "6fedeb805a981de47650a2d2f9549431091a738ca557489e4874deedc194a406"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4/guest/g2-b-e08-4-journal-journal.txt.gz",
+      "bytes": 4325989,
+      "sha256": "dff0c54a56b4048e35c725fbb22081e3a91fc531c5dcd572ae36a50f75cc1ded"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 7,
+      "spacings_s": {
+       "n": 6,
+       "min": 439.956252,
+       "median": 592.9654,
+       "max": 698.028461
+      },
+      "starts_unix": [
+       1796900634.459871,
+       1796901074.416123,
+       1796901772.444584,
+       1796902382.463609,
+       1796902975.429009,
+       1796903650.607278,
+       1796904115.463489
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "7 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   },
+   {
+    "session_id": "g2-b-e10-3",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+     "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/audit_20261210T020833223620Z.json",
+     "sha256": "04e34d3729b0f574ce6a9685a6119a25fce1eaa71f625c753b8069ee0e9ce036",
+     "accepted": false,
+     "reasons": [
+      "logs: collector_warning_unlisted:zapisovac: 'zapis' snimky seq=372 trva 1 s, najstarsia snimka vo fronte caka 31 s, fronta 8 snimok (395.17 MiB)"
+     ]
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.002933,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "126239 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "think_time",
+      "value": {
+       "mean": 6.996348,
+       "max": 70.006945,
+       "n": 1161789
+      },
+      "bound": {
+       "mean": 7,
+       "tolerance": 0.025975,
+       "max": 70,
+       "lag_s": 1.0
+      },
+      "ok": true,
+      "note": "1161789 think times of the measure phase, each from the end of the request before it in its user session to its own start; the mean within 4 standard errors of the profile's mean, the maximum at most its max plus 1 s of the generator's own delay"
+     },
+     {
+      "name": "order_share",
+      "value": 0.200742,
+      "bound": {
+       "share": 0.2,
+       "tolerance": 0.005964
+      },
+      "ok": true,
+      "note": "14449 of 71978 user sessions ordered (intensity high); 48386 starting in a window or less than D_max 242 s before one, and 5876 more starting less than D_max before the generator's stop (the request log's end record), left out"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.88641,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 930 most requested of 9296 objects got this share of 753261 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.979908,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "1060252 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 4.508717,
+      "bound": 2,
+      "ok": true,
+      "note": "1038949 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.926501,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.921, 3720] s"
+     }
+    ],
+    "offered_load": {
+     "offered": 104311,
+     "planned": 103961.314035,
+     "ratio": 1.003364,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 118,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/session.json",
+       "bytes": 49391,
+       "sha256": "3b0cd9c49f8c4e82278779a2f7715040a21ad0d2669a53ba5472262fe75a94b6"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/traffic_requests.jsonl",
+       "bytes": 875735209,
+       "sha256": "bae3df398443e4436f70f50d9edfbd9b22cb09c26bcf80c258085afddbc14fbb"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/traffic_intervals.jsonl",
+       "bytes": 10191490,
+       "sha256": "400fe8f1babb73695d50093958d69cc9db170d054bcf70c3c37ee8bba32f4e25"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/session.json",
+      "bytes": 49391,
+      "sha256": "3b0cd9c49f8c4e82278779a2f7715040a21ad0d2669a53ba5472262fe75a94b6"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-3.json",
+      "bytes": 24289,
+      "sha256": "dd5ae5eef2b555ebaef35012f5ae725683d23480600a1db64f89c800618ec876"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3/audit_20261210T020833223620Z.json",
+      "bytes": 4452532,
+      "sha256": "04e34d3729b0f574ce6a9685a6119a25fce1eaa71f625c753b8069ee0e9ce036"
+     }
+    ],
+    "considered": true
+   },
+   {
+    "session_id": "g2-b-e10-4",
+    "vm": "b",
+    "scenario": "eshop_high",
+    "profile": "eshop",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+     "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+     "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.002837,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "126320 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "think_time",
+      "value": {
+       "mean": 6.991502,
+       "max": 70.00455,
+       "n": 1159997
+      },
+      "bound": {
+       "mean": 7,
+       "tolerance": 0.025972,
+       "max": 70,
+       "lag_s": 1.0
+      },
+      "ok": true,
+      "note": "1159997 think times of the measure phase, each from the end of the request before it in its user session to its own start; the mean within 4 standard errors of the profile's mean, the maximum at most its max plus 1 s of the generator's own delay"
+     },
+     {
+      "name": "order_share",
+      "value": 0.197265,
+      "bound": {
+       "share": 0.2,
+       "tolerance": 0.005974
+      },
+      "ok": true,
+      "note": "14150 of 71731 user sessions ordered (intensity high); 48826 starting in a window or less than D_max 242 s before one, and 5764 more starting less than D_max before the generator's stop (the request log's end record), left out"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.886577,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 928 most requested of 9271 objects got this share of 752431 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.980002,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "1058219 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 4.508717,
+      "bound": 2,
+      "ok": true,
+      "note": "1037057 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.926501,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.925, 3720] s"
+     }
+    ],
+    "offered_load": {
+     "offered": 104206,
+     "planned": 103791.083985,
+     "ratio": 1.003998,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 118,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/session.json",
+       "bytes": 49405,
+       "sha256": "81c929d52832fc9dcbea05b64025bd5032028a6ccd09c73d406d27ca9ea6694e"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/traffic_requests.jsonl",
+       "bytes": 874486458,
+       "sha256": "8ccb3097f01a6d9f0bbe18b11257480768d4550d6ac44223f7cbc981e68cf1a2"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/traffic_intervals.jsonl",
+       "bytes": 10136019,
+       "sha256": "d33ab5401b65e4ca98b2f2154c4fbd3009eb611b767f120288e8f7eff308d3dd"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/session.json",
+      "bytes": 49405,
+      "sha256": "81c929d52832fc9dcbea05b64025bd5032028a6ccd09c73d406d27ca9ea6694e"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e10-4.json",
+      "bytes": 23910,
+      "sha256": "c27f0617b01201495561456ba77f679205d49242c8858719af1c70ebe3d28ba0"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4/audit_20261210T165019169325Z.json",
+      "bytes": 4442455,
+      "sha256": "7e8d5385085bb77493a6060a635ce9c583e2788b04db76491f88cf59f3284ccf"
+     }
+    ],
+    "considered": true
+   },
+   {
+    "session_id": "g2-b-e12-3",
+    "vm": "b",
+    "scenario": "corp_low",
+    "profile": "corp",
+    "intensity": "low",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+     "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+     "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 1.009091,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "8614 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.819466,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 529 most requested of 5283 objects got this share of 26333 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.980108,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "47557 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "46611 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.873174,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.9, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 7173,
+       "reports": 3614,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 17852 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 6,
+       "spacings_s": {
+        "n": 5,
+        "min": 361.003026,
+        "median": 592.990361,
+        "max": 861.99901
+       },
+       "starts_unix": [
+        1796875835.309265,
+        1796876428.299626,
+        1796877290.298636,
+        1796877651.301662,
+        1796878231.292409,
+        1796879074.292615
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 7154,
+     "planned": 7008.564581,
+     "ratio": 1.020751,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 120,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/session.json",
+       "bytes": 49395,
+       "sha256": "b45bf3884a6de6774d002ad5d61183db65ab0cf09ececc9f340137be416c7a3a"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/traffic_requests.jsonl",
+       "bytes": 39745503,
+       "sha256": "cbd126968bb3d067b8f6072c5025b407f63c13625fc6c82171a10d85428363a0"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/traffic_intervals.jsonl",
+       "bytes": 1694521,
+       "sha256": "da12a064b906c02c32795755d5c5fd2c90fc91a36956d745b6e1f07e3b2458f0"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/session.json",
+      "bytes": 49395,
+      "sha256": "b45bf3884a6de6774d002ad5d61183db65ab0cf09ececc9f340137be416c7a3a"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e12-3.json",
+      "bytes": 23929,
+      "sha256": "e15a1928b6abd911a6296f48c269826c5ab5fca3a39b367aa694d7cd1884df9f"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/audit_20261210T055253124407Z.json",
+      "bytes": 2765054,
+      "sha256": "67ae596763e110676c33e9e541517b636c150d721e39c06bfee2aaff1afb1467"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/end.json",
+      "bytes": 5350,
+      "sha256": "d6ac9ff1eac97b226bc151db3439b2e3b1d7a14126cac47ddc13c9ac7a1d91b5"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/guest/journal_segment.json",
+      "bytes": 969,
+      "sha256": "7f68ef787d7aec4ac30e6904a618151a18aa82155b5522f45d50612cb0d16187"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3/guest/g2-b-e12-3-journal-journal.txt.gz",
+      "bytes": 1713574,
+      "sha256": "bb7ab180cb0812abfd80a815a71a348035c84bab36bb00f7590d69a4f65402d2"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 6,
+      "spacings_s": {
+       "n": 5,
+       "min": 361.003026,
+       "median": 592.990361,
+       "max": 861.99901
+      },
+      "starts_unix": [
+       1796875835.309265,
+       1796876428.299626,
+       1796877290.298636,
+       1796877651.301662,
+       1796878231.292409,
+       1796879074.292615
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   },
+   {
+    "session_id": "g2-b-e16-1",
+    "vm": "b",
+    "scenario": "corp_high",
+    "profile": "corp",
+    "intensity": "high",
+    "kind": "deck",
+    "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1",
+    "record": {
+     "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+     "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+    },
+    "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/protocol.json",
+    "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+    "binding": "fc50f3899e9c7f5c2d396ca782a5c2538de3dedb355753cb8b154a864dcb3f17",
+    "status": "counted",
+    "why": null,
+    "fault": null,
+    "induced": null,
+    "audit": {
+     "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+     "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048",
+     "accepted": true,
+     "reasons": []
+    },
+    "requirements": [
+     {
+      "name": "arrival_cv",
+      "value": 0.996765,
+      "bound": [
+       0.8,
+       1.2
+      ],
+      "ok": true,
+      "note": "25769 spacings of the measure phase's arrivals rescaled by the planned envelope (population standard deviation over the mean; unit Poisson spacings give 1)"
+     },
+     {
+      "name": "object_concentration",
+      "value": 0.83407,
+      "bound": 0.5,
+      "ok": true,
+      "note": "the 1455 most requested of 14550 objects got this share of 78919 requests (top 0.1 of the objects)"
+     },
+     {
+      "name": "success_rate",
+      "value": 0.98023,
+      "bound": {
+       "min": 0.88,
+       "below": 1
+      },
+      "ok": true,
+      "note": "108599 requests of the measure phase outside every window"
+     },
+     {
+      "name": "response_sizes",
+      "value": 5.110777,
+      "bound": 2,
+      "ok": true,
+      "note": "106452 2xx answers outside every window (0 empty ones left out): orders of magnitude between the smallest and the largest"
+     },
+     {
+      "name": "peak_to_mean",
+      "value": 2.545062,
+      "bound": 2,
+      "ok": true,
+      "note": "planned envelope over the measure phase [119.897, 3720] s"
+     },
+     {
+      "name": "background",
+      "value": {
+       "logins": 16546,
+       "reports": 8249,
+       "document_max_to_median": 74.768109
+      },
+      "bound": {
+       "logins_min": 1,
+       "reports_min": 1,
+       "document_max_to_median": 10
+      },
+      "ok": true,
+      "note": "outside every window: 41075 document downloads; the maintenance timer runs in the guest and is not in this log"
+     },
+     {
+      "name": "maintenance_timer",
+      "value": {
+       "runs": 6,
+       "spacings_s": {
+        "n": 5,
+        "min": 445.103956,
+        "median": 531.944565,
+        "max": 870.008101
+       },
+       "starts_unix": [
+        1796888027.272841,
+        1796888472.376797,
+        1796889025.336212,
+        1796889895.344313,
+        1796890427.288878,
+        1796890935.514481
+       ]
+      },
+      "bound": {
+       "runs_min": 2,
+       "spacing_s": [
+        298.0,
+        902.0
+       ],
+       "period_s": 600,
+       "random_s": [
+        0,
+        300
+       ]
+      },
+      "ok": true,
+      "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+     }
+    ],
+    "offered_load": {
+     "offered": 16375,
+     "planned": 16241.042069,
+     "ratio": 1.008248,
+     "ok": true
+    },
+    "no_values": null,
+    "envelope": {
+     "result": "match",
+     "reasons": [],
+     "draws": 1,
+     "knots": 120,
+     "files": [
+      {
+       "name": "session.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/session.json",
+       "bytes": 49394,
+       "sha256": "f63ec5435032958c60e789ac2d4c31bf3e9cdb2d4a2c111a4b3dd1851e18ed07"
+      },
+      {
+       "name": "protocol.json",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/protocol.json",
+       "bytes": 76987,
+       "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+      },
+      {
+       "name": "traffic_requests.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/traffic_requests.jsonl",
+       "bytes": 118801448,
+       "sha256": "ef0aa7ab7a87fd2309de7c97b289483b3a0f375e3736a5211c68495e505c64f8"
+      },
+      {
+       "name": "traffic_intervals.jsonl",
+       "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/traffic_intervals.jsonl",
+       "bytes": 3170547,
+       "sha256": "f77cd9fed6e3570ecfbbc68bd792d335157df47c332bac78043a19bda34d48ff"
+      }
+     ]
+    },
+    "files": [
+     {
+      "name": "session.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/session.json",
+      "bytes": 49394,
+      "sha256": "f63ec5435032958c60e789ac2d4c31bf3e9cdb2d4a2c111a4b3dd1851e18ed07"
+     },
+     {
+      "name": "protocol.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/protocol.json",
+      "bytes": 76987,
+      "sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3"
+     },
+     {
+      "name": "G2 record",
+      "path": "/home/eh/hyptcn3-logs/v5/dokazy/G2/zaznamy/g2-b-e16-1.json",
+      "bytes": 23880,
+      "sha256": "54232fa6739956100548c23b39a132098cbca48bcc545e88a8ea9c0517b42b25"
+     },
+     {
+      "name": "audit record",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/audit_20261210T090945325244Z.json",
+      "bytes": 7221920,
+      "sha256": "bb46d6c29e4cde7b595767b763d7c066aa2e3d181bcb774e3ce2be9402ebf048"
+     },
+     {
+      "name": "end.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/end.json",
+      "bytes": 5354,
+      "sha256": "a7f4820205fccb4b0696d679a57a1b07cd20ad923178ccb93dd15440ccdceecf"
+     },
+     {
+      "name": "guest/journal_segment.json",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/guest/journal_segment.json",
+      "bytes": 966,
+      "sha256": "2fd894e7b3218d0a4b1621d779933b53bf3dc4d958bb400060ecee358d988703"
+     },
+     {
+      "name": "guest journal",
+      "path": "/home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1/guest/g2-b-e16-1-journal-journal.txt.gz",
+      "bytes": 4874424,
+      "sha256": "760125a9bc79bf88bbc711ce23bdd63a5c963109e6916d09dacbd0f3e97c697e"
+     }
+    ],
+    "considered": true,
+    "timer": {
+     "name": "maintenance_timer",
+     "value": {
+      "runs": 6,
+      "spacings_s": {
+       "n": 5,
+       "min": 445.103956,
+       "median": 531.944565,
+       "max": 870.008101
+      },
+      "starts_unix": [
+       1796888027.272841,
+       1796888472.376797,
+       1796889025.336212,
+       1796889895.344313,
+       1796890427.288878,
+       1796890935.514481
+      ]
+     },
+     "bound": {
+      "runs_min": 2,
+      "spacing_s": [
+       298.0,
+       902.0
+      ],
+      "period_s": 600,
+      "random_s": [
+       0,
+       300
+      ]
+     },
+     "ok": true,
+     "note": "6 run(s) of hyptcn-lab-udrzba.timer in the measured phase from the guest journal; every spacing within the band"
+    }
+   }
+  ],
+  "counted_sessions": [
+   "g2-a-e09-4",
+   "g2-a-e09-5",
+   "g2-a-e11-3",
+   "g2-a-e11-4",
+   "g2-a-e13-3",
+   "g2-a-e17-1",
+   "g2-b-e08-3",
+   "g2-b-e08-4",
+   "g2-b-e10-3",
+   "g2-b-e10-4",
+   "g2-b-e12-3",
+   "g2-b-e16-1"
+  ],
+  "apart": [],
+  "by_scenario": {
+   "corp_high": {
+    "sessions": [
+     "g2-a-e09-4",
+     "g2-a-e09-5",
+     "g2-a-e17-1",
+     "g2-b-e08-3",
+     "g2-b-e08-4",
+     "g2-b-e16-1"
+    ],
+    "requirements": {
+     "arrival_cv": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 6,
+        "min": 0.996765,
+        "median": 1.000548,
+        "max": 1.008134
+       }
+      },
+      "bounds": [
+       [
+        0.8,
+        1.2
+       ]
+      ]
+     },
+     "object_concentration": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 6,
+        "min": 0.830058,
+        "median": 0.83312,
+        "max": 0.834348
+       }
+      },
+      "bounds": [
+       0.5
+      ]
+     },
+     "success_rate": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 6,
+        "min": 0.979111,
+        "median": 0.980154,
+        "max": 0.980407
+       }
+      },
+      "bounds": [
+       {
+        "below": 1,
+        "min": 0.88
+       }
+      ]
+     },
+     "response_sizes": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 6,
+        "min": 5.110777,
+        "median": 5.110777,
+        "max": 5.110777
+       }
+      },
+      "bounds": [
+       2
+      ]
+     },
+     "peak_to_mean": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 6,
+        "min": 2.407053,
+        "median": 2.545062,
+        "max": 3.123387
+       }
+      },
+      "bounds": [
+       2
+      ]
+     },
+     "background": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "logins": {
+        "n": 6,
+        "min": 15359,
+        "median": 15892,
+        "max": 17066
+       },
+       "reports": {
+        "n": 6,
+        "min": 7644,
+        "median": 8193,
+        "max": 8853
+       },
+       "document_max_to_median": {
+        "n": 6,
+        "min": 74.768109,
+        "median": 74.768109,
+        "max": 74.768109
+       }
+      },
+      "bounds": [
+       {
+        "document_max_to_median": 10,
+        "logins_min": 1,
+        "reports_min": 1
+       }
+      ]
+     },
+     "maintenance_timer": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "runs": {
+        "n": 6,
+        "min": 6,
+        "median": 6,
+        "max": 7
+       },
+       "spacings_s": {
+        "n": 6,
+        "min": 531.944565,
+        "median": 592.9654,
+        "max": 640.012776
+       }
+      },
+      "bounds": [
+       {
+        "period_s": 600,
+        "random_s": [
+         0,
+         300
+        ],
+        "runs_min": 2,
+        "spacing_s": [
+         298.0,
+         902.0
+        ]
+       }
+      ]
+     },
+     "offered_load": {
+      "sessions": 6,
+      "passed": 6,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 6,
+        "min": 0.991968,
+        "median": 1.008248,
+        "max": 1.012801
+       }
+      },
+      "bounds": [
+       "within offered_load_tolerance of 1"
+      ]
+     }
+    }
+   },
+   "corp_low": {
+    "sessions": [
+     "g2-a-e13-3",
+     "g2-b-e12-3"
+    ],
+    "requirements": {
+     "arrival_cv": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 2,
+        "min": 1.004408,
+        "median": 1.004408,
+        "max": 1.009091
+       }
+      },
+      "bounds": [
+       [
+        0.8,
+        1.2
+       ]
+      ]
+     },
+     "object_concentration": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 2,
+        "min": 0.806663,
+        "median": 0.806663,
+        "max": 0.819466
+       }
+      },
+      "bounds": [
+       0.5
+      ]
+     },
+     "success_rate": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 2,
+        "min": 0.980108,
+        "median": 0.980108,
+        "max": 0.980781
+       }
+      },
+      "bounds": [
+       {
+        "below": 1,
+        "min": 0.88
+       }
+      ]
+     },
+     "response_sizes": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 2,
+        "min": 5.110777,
+        "median": 5.110777,
+        "max": 5.110777
+       }
+      },
+      "bounds": [
+       2
+      ]
+     },
+     "peak_to_mean": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 2,
+        "min": 2.873174,
+        "median": 2.873174,
+        "max": 3.472399
+       }
+      },
+      "bounds": [
+       2
+      ]
+     },
+     "background": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "logins": {
+        "n": 2,
+        "min": 5131,
+        "median": 5131,
+        "max": 7173
+       },
+       "reports": {
+        "n": 2,
+        "min": 2548,
+        "median": 2548,
+        "max": 3614
+       },
+       "document_max_to_median": {
+        "n": 2,
+        "min": 74.768109,
+        "median": 74.768109,
+        "max": 74.768109
+       }
+      },
+      "bounds": [
+       {
+        "document_max_to_median": 10,
+        "logins_min": 1,
+        "reports_min": 1
+       }
+      ]
+     },
+     "maintenance_timer": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "runs": {
+        "n": 2,
+        "min": 6,
+        "median": 6,
+        "max": 6
+       },
+       "spacings_s": {
+        "n": 2,
+        "min": 504.990077,
+        "median": 504.990077,
+        "max": 592.990361
+       }
+      },
+      "bounds": [
+       {
+        "period_s": 600,
+        "random_s": [
+         0,
+         300
+        ],
+        "runs_min": 2,
+        "spacing_s": [
+         298.0,
+         902.0
+        ]
+       }
+      ]
+     },
+     "offered_load": {
+      "sessions": 2,
+      "passed": 2,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 2,
+        "min": 0.989227,
+        "median": 0.989227,
+        "max": 1.020751
+       }
+      },
+      "bounds": [
+       "within offered_load_tolerance of 1"
+      ]
+     }
+    }
+   },
+   "eshop_high": {
+    "sessions": [
+     "g2-a-e11-3",
+     "g2-a-e11-4",
+     "g2-b-e10-3",
+     "g2-b-e10-4"
+    ],
+    "requirements": {
+     "arrival_cv": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 4,
+        "min": 0.999758,
+        "median": 1.000612,
+        "max": 1.002933
+       }
+      },
+      "bounds": [
+       [
+        0.8,
+        1.2
+       ]
+      ]
+     },
+     "think_time": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "mean": {
+        "n": 4,
+        "min": 6.991502,
+        "median": 6.996348,
+        "max": 7.00177
+       },
+       "max": {
+        "n": 4,
+        "min": 70.001776,
+        "median": 70.002127,
+        "max": 70.006945
+       },
+       "n": {
+        "n": 4,
+        "min": 1135673,
+        "median": 1142777,
+        "max": 1161789
+       }
+      },
+      "bounds": [
+       {
+        "lag_s": 1.0,
+        "max": 70,
+        "mean": 7,
+        "tolerance": 0.026273
+       },
+       {
+        "lag_s": 1.0,
+        "max": 70,
+        "mean": 7,
+        "tolerance": 0.026218
+       },
+       {
+        "lag_s": 1.0,
+        "max": 70,
+        "mean": 7,
+        "tolerance": 0.025975
+       },
+       {
+        "lag_s": 1.0,
+        "max": 70,
+        "mean": 7,
+        "tolerance": 0.025972
+       }
+      ]
+     },
+     "order_share": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 4,
+        "min": 0.197265,
+        "median": 0.200742,
+        "max": 0.202314
+       }
+      },
+      "bounds": [
+       {
+        "share": 0.2,
+        "tolerance": 0.006427
+       },
+       {
+        "share": 0.2,
+        "tolerance": 0.006402
+       },
+       {
+        "share": 0.2,
+        "tolerance": 0.005964
+       },
+       {
+        "share": 0.2,
+        "tolerance": 0.005974
+       }
+      ]
+     },
+     "object_concentration": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 4,
+        "min": 0.886098,
+        "median": 0.88641,
+        "max": 0.887452
+       }
+      },
+      "bounds": [
+       0.5
+      ]
+     },
+     "success_rate": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 4,
+        "min": 0.979908,
+        "median": 0.980002,
+        "max": 0.980228
+       }
+      },
+      "bounds": [
+       {
+        "below": 1,
+        "min": 0.88
+       }
+      ]
+     },
+     "response_sizes": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 4,
+        "min": 4.508717,
+        "median": 4.508717,
+        "max": 4.508717
+       }
+      },
+      "bounds": [
+       2
+      ]
+     },
+     "peak_to_mean": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 4,
+        "min": 2.926501,
+        "median": 2.926501,
+        "max": 2.969875
+       }
+      },
+      "bounds": [
+       2
+      ]
+     },
+     "offered_load": {
+      "sessions": 4,
+      "passed": 4,
+      "failed": [],
+      "values": {
+       "value": {
+        "n": 4,
+        "min": 0.998265,
+        "median": 1.003364,
+        "max": 1.004221
+       }
+      },
+      "bounds": [
+       "within offered_load_tolerance of 1"
+      ]
+     }
+    }
+   },
+   "eshop_low": {
+    "sessions": [],
+    "requirements": {
+     "offered_load": {
+      "sessions": 0,
+      "passed": 0,
+      "failed": [],
+      "values": {},
+      "bounds": []
+     }
+    }
+   }
+  },
+  "by_scenario_and_vm": {
+   "corp_high": {
+    "a": {
+     "sessions": [
+      "g2-a-e09-4",
+      "g2-a-e09-5",
+      "g2-a-e17-1"
+     ],
+     "requirements": {
+      "arrival_cv": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 1.000548,
+         "median": 1.003084,
+         "max": 1.007575
+        }
+       },
+       "bounds": [
+        [
+         0.8,
+         1.2
+        ]
+       ]
+      },
+      "object_concentration": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 0.832988,
+         "median": 0.834296,
+         "max": 0.834348
+        }
+       },
+       "bounds": [
+        0.5
+       ]
+      },
+      "success_rate": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 0.979111,
+         "median": 0.980154,
+         "max": 0.98021
+        }
+       },
+       "bounds": [
+        {
+         "below": 1,
+         "min": 0.88
+        }
+       ]
+      },
+      "response_sizes": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 5.110777,
+         "median": 5.110777,
+         "max": 5.110777
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "peak_to_mean": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 2.407053,
+         "median": 2.407061,
+         "max": 3.123387
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "background": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "logins": {
+         "n": 3,
+         "min": 15359,
+         "median": 15758,
+         "max": 15892
+        },
+        "reports": {
+         "n": 3,
+         "min": 7644,
+         "median": 7983,
+         "max": 8193
+        },
+        "document_max_to_median": {
+         "n": 3,
+         "min": 74.768109,
+         "median": 74.768109,
+         "max": 74.768109
+        }
+       },
+       "bounds": [
+        {
+         "document_max_to_median": 10,
+         "logins_min": 1,
+         "reports_min": 1
+        }
+       ]
+      },
+      "maintenance_timer": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "runs": {
+         "n": 3,
+         "min": 6,
+         "median": 6,
+         "max": 7
+        },
+        "spacings_s": {
+         "n": 3,
+         "min": 581.958017,
+         "median": 621.024364,
+         "max": 640.012776
+        }
+       },
+       "bounds": [
+        {
+         "period_s": 600,
+         "random_s": [
+          0,
+          300
+         ],
+         "runs_min": 2,
+         "spacing_s": [
+          298.0,
+          902.0
+         ]
+        }
+       ]
+      },
+      "offered_load": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 0.991968,
+         "median": 1.000574,
+         "max": 1.012801
+        }
+       },
+       "bounds": [
+        "within offered_load_tolerance of 1"
+       ]
+      }
+     }
+    },
+    "b": {
+     "sessions": [
+      "g2-b-e08-3",
+      "g2-b-e08-4",
+      "g2-b-e16-1"
+     ],
+     "requirements": {
+      "arrival_cv": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 0.996765,
+         "median": 0.999209,
+         "max": 1.008134
+        }
+       },
+       "bounds": [
+        [
+         0.8,
+         1.2
+        ]
+       ]
+      },
+      "object_concentration": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 0.830058,
+         "median": 0.83312,
+         "max": 0.83407
+        }
+       },
+       "bounds": [
+        0.5
+       ]
+      },
+      "success_rate": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 0.979803,
+         "median": 0.98023,
+         "max": 0.980407
+        }
+       },
+       "bounds": [
+        {
+         "below": 1,
+         "min": 0.88
+        }
+       ]
+      },
+      "response_sizes": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 5.110777,
+         "median": 5.110777,
+         "max": 5.110777
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "peak_to_mean": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 2.545062,
+         "median": 2.907726,
+         "max": 2.907728
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "background": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "logins": {
+         "n": 3,
+         "min": 16546,
+         "median": 17059,
+         "max": 17066
+        },
+        "reports": {
+         "n": 3,
+         "min": 8249,
+         "median": 8741,
+         "max": 8853
+        },
+        "document_max_to_median": {
+         "n": 3,
+         "min": 74.768109,
+         "median": 74.768109,
+         "max": 74.768109
+        }
+       },
+       "bounds": [
+        {
+         "document_max_to_median": 10,
+         "logins_min": 1,
+         "reports_min": 1
+        }
+       ]
+      },
+      "maintenance_timer": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "runs": {
+         "n": 3,
+         "min": 6,
+         "median": 6,
+         "max": 7
+        },
+        "spacings_s": {
+         "n": 3,
+         "min": 531.944565,
+         "median": 592.9654,
+         "max": 607.957669
+        }
+       },
+       "bounds": [
+        {
+         "period_s": 600,
+         "random_s": [
+          0,
+          300
+         ],
+         "runs_min": 2,
+         "spacing_s": [
+          298.0,
+          902.0
+         ]
+        }
+       ]
+      },
+      "offered_load": {
+       "sessions": 3,
+       "passed": 3,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 3,
+         "min": 1.008248,
+         "median": 1.009673,
+         "max": 1.010997
+        }
+       },
+       "bounds": [
+        "within offered_load_tolerance of 1"
+       ]
+      }
+     }
+    }
+   },
+   "corp_low": {
+    "a": {
+     "sessions": [
+      "g2-a-e13-3"
+     ],
+     "requirements": {
+      "arrival_cv": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 1.004408,
+         "median": 1.004408,
+         "max": 1.004408
+        }
+       },
+       "bounds": [
+        [
+         0.8,
+         1.2
+        ]
+       ]
+      },
+      "object_concentration": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 0.806663,
+         "median": 0.806663,
+         "max": 0.806663
+        }
+       },
+       "bounds": [
+        0.5
+       ]
+      },
+      "success_rate": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 0.980781,
+         "median": 0.980781,
+         "max": 0.980781
+        }
+       },
+       "bounds": [
+        {
+         "below": 1,
+         "min": 0.88
+        }
+       ]
+      },
+      "response_sizes": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 5.110777,
+         "median": 5.110777,
+         "max": 5.110777
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "peak_to_mean": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 3.472399,
+         "median": 3.472399,
+         "max": 3.472399
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "background": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "logins": {
+         "n": 1,
+         "min": 5131,
+         "median": 5131,
+         "max": 5131
+        },
+        "reports": {
+         "n": 1,
+         "min": 2548,
+         "median": 2548,
+         "max": 2548
+        },
+        "document_max_to_median": {
+         "n": 1,
+         "min": 74.768109,
+         "median": 74.768109,
+         "max": 74.768109
+        }
+       },
+       "bounds": [
+        {
+         "document_max_to_median": 10,
+         "logins_min": 1,
+         "reports_min": 1
+        }
+       ]
+      },
+      "maintenance_timer": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "runs": {
+         "n": 1,
+         "min": 6,
+         "median": 6,
+         "max": 6
+        },
+        "spacings_s": {
+         "n": 1,
+         "min": 504.990077,
+         "median": 504.990077,
+         "max": 504.990077
+        }
+       },
+       "bounds": [
+        {
+         "period_s": 600,
+         "random_s": [
+          0,
+          300
+         ],
+         "runs_min": 2,
+         "spacing_s": [
+          298.0,
+          902.0
+         ]
+        }
+       ]
+      },
+      "offered_load": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 0.989227,
+         "median": 0.989227,
+         "max": 0.989227
+        }
+       },
+       "bounds": [
+        "within offered_load_tolerance of 1"
+       ]
+      }
+     }
+    },
+    "b": {
+     "sessions": [
+      "g2-b-e12-3"
+     ],
+     "requirements": {
+      "arrival_cv": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 1.009091,
+         "median": 1.009091,
+         "max": 1.009091
+        }
+       },
+       "bounds": [
+        [
+         0.8,
+         1.2
+        ]
+       ]
+      },
+      "object_concentration": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 0.819466,
+         "median": 0.819466,
+         "max": 0.819466
+        }
+       },
+       "bounds": [
+        0.5
+       ]
+      },
+      "success_rate": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 0.980108,
+         "median": 0.980108,
+         "max": 0.980108
+        }
+       },
+       "bounds": [
+        {
+         "below": 1,
+         "min": 0.88
+        }
+       ]
+      },
+      "response_sizes": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 5.110777,
+         "median": 5.110777,
+         "max": 5.110777
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "peak_to_mean": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 2.873174,
+         "median": 2.873174,
+         "max": 2.873174
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "background": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "logins": {
+         "n": 1,
+         "min": 7173,
+         "median": 7173,
+         "max": 7173
+        },
+        "reports": {
+         "n": 1,
+         "min": 3614,
+         "median": 3614,
+         "max": 3614
+        },
+        "document_max_to_median": {
+         "n": 1,
+         "min": 74.768109,
+         "median": 74.768109,
+         "max": 74.768109
+        }
+       },
+       "bounds": [
+        {
+         "document_max_to_median": 10,
+         "logins_min": 1,
+         "reports_min": 1
+        }
+       ]
+      },
+      "maintenance_timer": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "runs": {
+         "n": 1,
+         "min": 6,
+         "median": 6,
+         "max": 6
+        },
+        "spacings_s": {
+         "n": 1,
+         "min": 592.990361,
+         "median": 592.990361,
+         "max": 592.990361
+        }
+       },
+       "bounds": [
+        {
+         "period_s": 600,
+         "random_s": [
+          0,
+          300
+         ],
+         "runs_min": 2,
+         "spacing_s": [
+          298.0,
+          902.0
+         ]
+        }
+       ]
+      },
+      "offered_load": {
+       "sessions": 1,
+       "passed": 1,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 1,
+         "min": 1.020751,
+         "median": 1.020751,
+         "max": 1.020751
+        }
+       },
+       "bounds": [
+        "within offered_load_tolerance of 1"
+       ]
+      }
+     }
+    }
+   },
+   "eshop_high": {
+    "a": {
+     "sessions": [
+      "g2-a-e11-3",
+      "g2-a-e11-4"
+     ],
+     "requirements": {
+      "arrival_cv": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.999758,
+         "median": 0.999758,
+         "max": 1.000612
+        }
+       },
+       "bounds": [
+        [
+         0.8,
+         1.2
+        ]
+       ]
+      },
+      "think_time": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "mean": {
+         "n": 2,
+         "min": 6.998127,
+         "median": 6.998127,
+         "max": 7.00177
+        },
+        "max": {
+         "n": 2,
+         "min": 70.001776,
+         "median": 70.001776,
+         "max": 70.002127
+        },
+        "n": {
+         "n": 2,
+         "min": 1135673,
+         "median": 1135673,
+         "max": 1142777
+        }
+       },
+       "bounds": [
+        {
+         "lag_s": 1.0,
+         "max": 70,
+         "mean": 7,
+         "tolerance": 0.026273
+        },
+        {
+         "lag_s": 1.0,
+         "max": 70,
+         "mean": 7,
+         "tolerance": 0.026218
+        }
+       ]
+      },
+      "order_share": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.201181,
+         "median": 0.201181,
+         "max": 0.202314
+        }
+       },
+       "bounds": [
+        {
+         "share": 0.2,
+         "tolerance": 0.006427
+        },
+        {
+         "share": 0.2,
+         "tolerance": 0.006402
+        }
+       ]
+      },
+      "object_concentration": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.886098,
+         "median": 0.886098,
+         "max": 0.887452
+        }
+       },
+       "bounds": [
+        0.5
+       ]
+      },
+      "success_rate": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.980045,
+         "median": 0.980045,
+         "max": 0.980228
+        }
+       },
+       "bounds": [
+        {
+         "below": 1,
+         "min": 0.88
+        }
+       ]
+      },
+      "response_sizes": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 4.508717,
+         "median": 4.508717,
+         "max": 4.508717
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "peak_to_mean": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 2.969853,
+         "median": 2.969853,
+         "max": 2.969875
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "offered_load": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.998265,
+         "median": 0.998265,
+         "max": 1.004221
+        }
+       },
+       "bounds": [
+        "within offered_load_tolerance of 1"
+       ]
+      }
+     }
+    },
+    "b": {
+     "sessions": [
+      "g2-b-e10-3",
+      "g2-b-e10-4"
+     ],
+     "requirements": {
+      "arrival_cv": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 1.002837,
+         "median": 1.002837,
+         "max": 1.002933
+        }
+       },
+       "bounds": [
+        [
+         0.8,
+         1.2
+        ]
+       ]
+      },
+      "think_time": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "mean": {
+         "n": 2,
+         "min": 6.991502,
+         "median": 6.991502,
+         "max": 6.996348
+        },
+        "max": {
+         "n": 2,
+         "min": 70.00455,
+         "median": 70.00455,
+         "max": 70.006945
+        },
+        "n": {
+         "n": 2,
+         "min": 1159997,
+         "median": 1159997,
+         "max": 1161789
+        }
+       },
+       "bounds": [
+        {
+         "lag_s": 1.0,
+         "max": 70,
+         "mean": 7,
+         "tolerance": 0.025975
+        },
+        {
+         "lag_s": 1.0,
+         "max": 70,
+         "mean": 7,
+         "tolerance": 0.025972
+        }
+       ]
+      },
+      "order_share": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.197265,
+         "median": 0.197265,
+         "max": 0.200742
+        }
+       },
+       "bounds": [
+        {
+         "share": 0.2,
+         "tolerance": 0.005964
+        },
+        {
+         "share": 0.2,
+         "tolerance": 0.005974
+        }
+       ]
+      },
+      "object_concentration": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.88641,
+         "median": 0.88641,
+         "max": 0.886577
+        }
+       },
+       "bounds": [
+        0.5
+       ]
+      },
+      "success_rate": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 0.979908,
+         "median": 0.979908,
+         "max": 0.980002
+        }
+       },
+       "bounds": [
+        {
+         "below": 1,
+         "min": 0.88
+        }
+       ]
+      },
+      "response_sizes": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 4.508717,
+         "median": 4.508717,
+         "max": 4.508717
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "peak_to_mean": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 2.926501,
+         "median": 2.926501,
+         "max": 2.926501
+        }
+       },
+       "bounds": [
+        2
+       ]
+      },
+      "offered_load": {
+       "sessions": 2,
+       "passed": 2,
+       "failed": [],
+       "values": {
+        "value": {
+         "n": 2,
+         "min": 1.003364,
+         "median": 1.003364,
+         "max": 1.003998
+        }
+       },
+       "bounds": [
+        "within offered_load_tolerance of 1"
+       ]
+      }
+     }
+    }
+   },
+   "eshop_low": {
+    "a": {
+     "sessions": [],
+     "requirements": {
+      "offered_load": {
+       "sessions": 0,
+       "passed": 0,
+       "failed": [],
+       "values": {},
+       "bounds": []
+      }
+     }
+    },
+    "b": {
+     "sessions": [],
+     "requirements": {
+      "offered_load": {
+       "sessions": 0,
+       "passed": 0,
+       "failed": [],
+       "values": {},
+       "bounds": []
+      }
+     }
+    }
+   }
+  },
+  "faults": [],
+  "envelope": {
+   "generator": {
+    "path": "/home/eh/projects/hyptcn3/scripts/host_traffic.py",
+    "sha256": "9443fb1f6566d7b1f30e5fe85b6d80fa57e4b1e1b240bcb2f106ada241f36a4a"
+   },
+   "groups": [
+    {
+     "protocol_sha256": "a8bb7cfe8f139d4ab29d3048caeda0e1b7d20f735e6b02fabad8ce7e3f410ab3",
+     "protocol": "/home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4/protocol.json",
+     "sessions": [
+      "g2-a-e09-4",
+      "g2-a-e09-5",
+      "g2-a-e11-3",
+      "g2-a-e11-4",
+      "g2-a-e13-3",
+      "g2-a-e17-1",
+      "g2-b-e08-3",
+      "g2-b-e08-4",
+      "g2-b-e10-3",
+      "g2-b-e10-4",
+      "g2-b-e12-3",
+      "g2-b-e16-1"
+     ],
+     "counts": {
+      "match": 12,
+      "mismatch": 0,
+      "data_error": 0
+     }
+    }
+   ]
+  },
+  "minimums_met": false,
+  "missing": [
+   "scenario eshop_low: 0 of 8 sessions without a fault counted with values (8 missing)",
+   "scenario eshop_high: 4 of 8 sessions without a fault counted with values (4 missing)",
+   "scenario corp_low: 2 of 8 sessions without a fault counted with values (6 missing)",
+   "scenario corp_high: 6 of 8 sessions without a fault counted with values (2 missing)"
+  ],
+  "findings": [],
+  "rules": {
+   "table": "The criterion traffic_realism of stage G2 (scripts/gates.py CRITERIA, the lead's G2 skeleton: the requirements of proposal 5.7 in every scenario, and P1, the envelope, over every G2 session without a mismatch) and map row 6 with the lead's answer to Q65 (map question 20: every G2 session without a fault passes the section realism, every scenario has at least 8 such sessions, and the table shows the minimum, the median and the maximum of every requirement). Of each session directory given (G2T_RECORDS_RULE) the mode reads session.json, protocol.json and its G2 record, and of a session it considers the audit record the G2 record names (values.audit, bound by its sha256, its values.session_sha256 that of session.json and its values.protocol_sha256 that of protocol.json), end.json and, for a session of the profile corp, the guest journal of its segment (guest/journal_segment.json and the file it names). Per session: the value, the bound and the result of every requirement of the audit's section realism (values.logs.sections.realism, scripts/traffic_log.py realism as the log audit ran it: arrival_cv, think_time, order_share, object_concentration, success_rate, response_sizes, peak_to_mean, background) and of the offered-load check of proposal 5.3 beside them; a session whose audit has no such section has no values (a missing minimum when it counts). The corp background of proposal 5.7 is also the periodic task with a random delay of the guest, the maintenance timer, which the traffic log does not hold and which comes from the journal only: the requirement maintenance_timer takes the runs of hyptcn-lab-udrzba.timer whose start lies in the measured phase of end.json (the line {\"service\": \"udrzba\", ...} of lab/services.py udrzba, its time less its seconds, as scripts/lab_trial.py periods reads it) and needs at least 2 runs and every spacing of consecutive runs within period_s - (the span of random_s) and period_s + (the span of random_s) of its entry in lab/periods.json of this tree, 2 s either way (the executor's judgment). P1 (the mode envelope, ENVELOPE_RULE) runs over every session the mode considers, grouped by the sha256 of each session's protocol.json, since every write of a value of G2 changes those bytes and P1 calls another protocol a data error: each group's protocol is the protocol.json of its sessions, and the generator is this tree's scripts/host_traffic.py, which must be the sessions' own. A session is considered when it is done (skuska/g2.py DONE_RULE) and its record does not leave it out of traffic_realism (values.excluded); a session of the fault plan with its fault is shown apart (its values and its P1), and the others count when the host load counts them (values.counted); a session that is not done is listed, a finding, and neither its audit nor its logs are read. Per scenario, and per scenario and VM, of the counted sessions: for every requirement the sessions, those that pass and fail, and the minimum, median (nearest rank, as scripts/traffic_log.py percentile) and maximum of its value (of each number of a value that is an object) with the bounds. The minimums: every scenario of the protocol with at least 8 counted sessions with values; every requirement, the offered load and (corp) maintenance_timer passed in every counted session; P1 a match in every considered session. A failure is also a finding for the lead first, since a change of the lab or of scripts/traffic_log.py is a new G0 (Q65). Refused by name, each a data error: a directory named twice, a file missing or unreadable, an audit record other than the one the G2 record names or that does not bind the session, sessions of protocols with different G0 bindings, and an --out that exists (refused before anything is read) or lies inside a session directory. Exit 0: the table is written to --out, a new JSON record with the provenance header of check E, and every minimum is met; 1: the table is written and a minimum is missing, named; 2: a usage or data error, every refusal named on stderr and nothing written.",
+   "envelope": "The lead's answer to question Q30 (2026-11-24) and point 3 of his comments on B10 (dokazy/B10/PRIPOMIENKY.md): the audit does not redraw the envelope of the traffic (scripts/collection_logs.py says so in its rule); this mode, outside the measurement code, redraws it over the sessions of G2, the sessions of both rehearsals and, after an ending that closes a campaign and before the records are committed, every accepted session. Of each session directory it reads session.json, the sha256 of its protocol.json and the first line of traffic_requests.jsonl and of traffic_intervals.jsonl, the header the generator writes into both (scripts/host_traffic.py SessionRecorder.header), no score; every file it reads is listed with its sha256. It draws the envelope as the generator's v5 run draws it (prepare_v5): host_traffic.draw_envelope with profiles[traffic.profile].arrivals of the protocol, random.Random(traffic.seeds.traffic of session.json), traffic.dur_s and traffic.warmup_s as floats (collection.traffic_command passes them as --dur and --warmup-s) and scenario_rule.min_peak_to_mean of the protocol, after the generator's refusals that decide whether it draws at all, in its order and with its words. Each header must carry exactly that envelope (every knot equal as a number, no tolerance; a boolean is no number) and the protocol's profiles[traffic.profile] as profile_parameters, and agree with session.json on session_id, profile, scenario, the traffic seed (seeds.traffic, config.seed), config.dur and warmup_s (also config.warmup_s). Also bound (the executor's judgment, G2 preparation): the two headers agree with each other on all of these and on run_id; session.json agrees with itself (scenario and seed equal those of its traffic block); and its span is the planned run of the protocol, traffic.dur_s = warmup_s + cycles x interval_s and traffic.warmup_s = warmup_s (collection._v5_traffic). A session is a data error, without a verdict, when a file is missing or unreadable, the first line of a log is not its v5 header, a field of session.json the redraw or a binding reads is absent or not of its type, the protocol is not the session's: its sha256 differs from that of the session's protocol.json, from session.json protocol_sha256 or from the protocol_sha256 of a header (P1 of the G2 preparation), or the generator that draws here is not the session's: the sha256 of scripts/host_traffic.py differs from the one session.json source_sha256 recorded (the executor's judgment, G2 preparation: another generator's envelope says nothing of this one's). Every other difference makes it a mismatch, each named, the generator's refusal of the planned run among them (no header of that run can exist); a session with none is a match (the executor's judgment, G2 preparation). Exit 0: every session matches; 1: at least one mismatch and no data error; 2: a usage error, nothing written, or at least one data error, whose record still names every mismatch (a mismatch in a run that ends 2 is a mismatch as in a run that ends 1; the executor's judgment, G2 preparation). A mismatch is a deviation of the campaign, written in docs/ODCHYLKY_V5.sk.md beside the ending record and naming that record, and a finding for the lead; the campaign code does not call this mode (the lead's reading of Q30, point 3).",
+   "records": "The records of the G2 driver decide which session a table counts (packages H1a to H1b5, the lead's answers Q49 and Q60 to Q62). Every session the mode reads is a diagnostic run whose record <--g2-dir>/zaznamy/<session id>.json (schema hyptcn3/g2-session/1, skuska/g2.py Block.record; --g2-dir defaults to skuska/g2.py G2_DIR) names it by its session_id, its directory (values.session_dir, as real paths), its VM and the sha256 of its session.json (values.session_json_sha256); a session without that record, or with the record of another session, is a data error. Of the record the mode reads values.kind, values.excluded.criteria (null, or the criteria and values of G2 whose tables leave the session out, written by the tool that planned it: the ground-truth sessions, Q62; the timing sessions of H4, Q49 and Q51; the parity sessions, Q61), values.counted with values.load.summary.reasons (map point B, skuska/g2.py LOAD_RULE: a session whose measured phase held a heavy process or a run outside its block's plan, or whose samples do not cover it, counts for no table), values.done (skuska/g2.py DONE_RULE), values.beside (the fault hook of skuska/poruchy.py, with the fault and whether it was induced, and any hook that says g2_values false: no value of G2, Q60 and Q61), values.audit, values.group and values.levels_after. A session a rule leaves out of a table is listed with the rule's words and never counted."
+  }
+ },
+ "note": "The table of the realism requirements of proposal 5.7 over the G2 sessions per scenario and VM, with P1 per protocol (criterion traffic_realism of G2); nothing is scored or detected."
+}

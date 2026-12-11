@@ -1,0 +1,112 @@
+{
+ "schema": "hyptcn3/g2-copy/1",
+ "commit": "d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e",
+ "date": "2026-12-11T00:08:22+00:00",
+ "host": "debian",
+ "guest": "none: the answer of the independent verifier of the G2 record",
+ "command": "dokazy/G2/overenie.py /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/overenie_g2f.json /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/overenie.json data/results/overenie_G2_20261211T000822Z.json",
+ "n": 11,
+ "source": "/home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/overenie_g2f.json",
+ "source_sha256": "6fa01ee89ba42c4d53177b46a3516ff028c0c3474ff8513d66eb0496b8f0fa43",
+ "values": {
+  "model": "claude-opus-5-5",
+  "verdicts": {
+   "guest_matches_repository": "confirmed",
+   "event_effects": "confirmed",
+   "restart_loops_bounded": "confirmed",
+   "marked_rows_per_event": "confirmed",
+   "profiles_load": "confirmed",
+   "traffic_realism": "confirmed",
+   "ground_truth_under_load": "not_evaluated",
+   "controls_paired": "not_evaluated",
+   "live_fault_injections": "not_evaluated",
+   "worst_case_timing": "confirmed",
+   "live_archive_parity": "confirmed"
+  },
+  "findings": [
+   {
+    "criterion": "marked_rows_per_event",
+    "severity": "should_fix",
+    "kind": "value",
+    "summary": "Keeping invalid_rows.max 2 and 590/720 is consistent with the governance, but the record cites the wrong rule for it and leaves out two pre-written rules that point the other way. Three rules decide in favour of keeping. (1) ZADANIE_F §1 point 1 has precedence over RIADENIE and POKYNY, and under it any change of invalid_rows.max or coverage 590/720 is an escalation to the lead. Only the early-stop rates may be derived from the pilot. (2) The lead's Q142 plan has the new G2 give the G3a/G3b values, and the executor's Q142 point 6 ('Hranice pokrytia, invalid_rows.max a G3b ostávajú') went unopposed. (3) The lead's Q60 says 'hodnoty G2 sa zapíšu raz'. The record instead rests the decision only on the owner's consent point 8c. That point is a condition of the owner's advance confirmation of G4, not a rule over protocol values. Two things are not named. First, the lead's Q49 addition, written before the data, says 'pri λ = 0 je nález aj zápis'. The marked table's own rule text says the same: 'At lambda = 0 it is a finding ... and also a write: max 0'. Not applying it is an unrecorded deviation from a rule, and relative to that rule's result (0 and 656/720) keeping 2 and 590/720 is the looser gate. Second, λ = 0 meets the reopen condition of decision D4 (NAVRH 12, D4: 'ak G2 nameria, že udalosti zoznam procesov netrhajú'). D4 is the owner's decision. No question in OTAZKY after Q140 raises this.",
+    "evidence": "marked.log: 'invalid_rows.max proposal: 0 (lambda 0 over 72 boundaries ...) min_score_coverage 0.9111111111 (656/720)'. The marked.json model rule: 'At lambda = 0 it is a finding (the condition under which decision D4 is reopened, proposal 12) and also a write: max 0'. OTAZKY line 1114 (the lead, 2026-11-24T23:05Z): 'K Q49: pri λ = 0 je nález aj zápis'. NAVRH_PROTOKOL_V5 §12, row D4. My script over the 14 audits found facts.invalid_rows [] and rule_closed_seq [] in every one, so λ = 0. The protocol holds every value of hodnoty_G2_20261206T173239Z (invalid_rows.max 2, min_score_coverage 0.8194444444444444, and the rest), G3a and G3b. config/collection-v5.json sha256 a8bb7cfe… equals protocol_sha256_after of hodnoty_G3b_20261207T014848Z.",
+    "suggested_fix": "In the marked_rows_per_event evidence, name ZADANIE_F §1 point 1 and the lead's Q142 plan (with executor point 6, and Q60) as the rule that keeps the values. Keep 8c as the owner's condition only. State that the Q49 rule would write 0 and 656/720, and that λ = 0 meets D4's reopen condition. Add an ODCHYLKY row, and put a Q to the lead with the default 'keep 2 and 590/720'."
+   },
+   {
+    "criterion": "worst_case_timing",
+    "severity": "should_fix",
+    "kind": "record",
+    "summary": "The BFQ numbers claim more than the files show. (a) 'The median PSI io fell from 33 to 23' holds only for VM b's pair (e10-3 to e10-4). VM a's pair (e11-3 to e11-4) did not change, and the other captures beside an audit before BFQ already had medians of 25.7 to 28.8. (b) 'Audits under BFQ took 47 to 65 min (68 to 101 before)' compares different layouts. The 47.1 min (w01-5) and 50.0 min (w02-4) audits ran with no capture beside them, and w02-4's audit ran beside the f-zataz-a-1 audit that was started by hand. The 'before' range leaves out e09-4, whose audit also ran alone and took 58.7 min. Compared like for like, beside a capture it is 59.3 and 65.5 min under BFQ against 69.0 to 101.4 before, and alone it is 47.1 against 58.7. (c) 'The process walk takes 0.2 to 0.3 ms per snapshot': the medians are 0.207 to 0.218 ms, but the maximum per session reaches 0.585 ms (e09-5) and 0.913 ms (w02-4).",
+    "evidence": "Median PSI io avg10 over each capture window from host_monitor.jsonl: e10-3 34.0 (33.3 over the whole monitor) to e10-4 22.9 (22.6); e11-3 30.7 to e11-4 30.8; e09-5 28.0, e13-3 26.8, e17-1 27.8, e08-4 25.7, e12-3 28.7, e16-1 28.8, w01-5 24.5, w02-4 20.5, e09-4 64.9, e08-3 65.6. Audit durations, from the start in the file name to the file mtime: e09-4 58.7 (b's capture ended 20:17:47, b then waited for the lock), e08-3 90.0, e11-3 101.4, e10-3 84.4, e13-3 81.9, e12-3 73.0, e17-1 69.0, e16-1 73.9, e09-5 74.9, e08-4 90.5; under BFQ e11-4 59.3, e10-4 65.5, w01-5 47.1 (b idle until 20:27), w02-4 50.0 (f_zataz_a_audit log 20:53:34 to 22:04:41). tasks_walk duration_us per session [min, median, max] from all 10080 sidecars: [135..204, 207..218, 254..913].",
+    "suggested_fix": "Restate the BFQ effect per pair and per layout (b: 33 to 23; a: unchanged; audits beside a capture 59 to 66 against 69 to 101 min; alone 47 against 59 min). Give the walk time as median about 0.21 ms, max 0.91 ms."
+   },
+   {
+    "criterion": "worst_case_timing",
+    "severity": "should_fix",
+    "kind": "record",
+    "summary": "The record calls the rejections of e09-4 and e08-3 faults of the environment. Their cause, two captures overlapping, is the campaign's own planned staggered launch (consent point 3, ZADANIE_F F3.1, ODCHYLKY 47: a, then b 5 min later). In the pilot the two captures started 6 min apart and still had 35 and 10 unlisted writer warnings. So the claim in ODCHYLKY 47 and ZADANIE_F §3 that a staggered start solves the writer warnings does not hold under mq-deadline. BFQ was never measured in this layout: its measurement pair ran a capture beside an audit. In the campaign, the first session of each VM at launch is therefore exposed in the same way. e10-3 (a capture beside the other VM's audit) is the campaign's steady-state layout. Under mq-deadline it produced 1 unlisted warning in 9 such captures, which the lead's 14:10Z decision treated as a campaign risk, not a one-off fault.",
+    "evidence": "e09-4 collect.log: 35 unlisted lines (21 queue warnings, 19:23:23 to 20:11:28Z, plus 14 'dobieham frontu' lines up to 20:13:53Z), all while e08-3 captured (19:17:52 to 20:17:47Z). e08-3: 10 unlisted, 19:18:27 to 20:11:32Z, all while e09-4 captured (19:11:38 to 20:11:33Z). Both logs: '720 zverejnenych, 0 zlyhanych, 0 zahodenych'. Block logs: a started 19:08:26Z, b 19:14:31Z. e10-3: one warning, seq 372 at 00:27:08Z, 60 s after the allowed seq 360 write (33 s), during a's e11-3 audit (23:53:20 to 01:34:46Z). host_monitor at that time: sda util 100%, PSI io 68 to 82.",
+    "suggested_fix": "In worst_case_timing and in the live_fault_injections evidence, describe the first pair as the launch layout (staggered start, mq-deadline), not as an environment fault. State that BFQ was not tested with overlapping captures. Carry this risk into the predregistration/G4 (the first session per VM at launch)."
+   },
+   {
+    "criterion": "worst_case_timing",
+    "severity": "should_fix",
+    "kind": "record",
+    "summary": "The 'not evaluated' list of the full G2 minimums is incomplete and in one point inverted. Q58 (map point 13) defines 'naraz' as full-snapshot cycles of a and b overlapping in time and 'posunuté' as not overlapping. The pilot ran only the shifted mode (the first pair, both attempts rejected). The simultaneous mode never ran, yet the record names only 'the shifted mode' as not evaluated. The record also leaves out what the old record named: 2 pairs per mode, timing sessions of kind cas (none ran), and a capture beside the other VM's archive. That last case occurred only for about 4 min, in e10-4.",
+    "evidence": "The overview's collection windows: e09-4 seq 0 at 19:11:38Z and seq 360 at 19:41:38Z; e08-3 seq 0 at 19:17:52Z and seq 360 at 19:47:52Z, so no overlap. No other pilot captures ran concurrently. e10-4 capture until 16:20:26Z against e11-4's archive 16:16:19 to 16:45:56Z (archive_receipt mtime). The old gate_G2_20261207T002927Z worst_case_timing lists '... and a capture beside the archive of the other VM's session' and 'timing sessions (kind cas) ... none ran'.",
+    "suggested_fix": "Replace the list with: simultaneous mode not run; shifted mode only in the rejected first pair; no 2 pairs per mode; no timing sessions (cas); zataz_pamate across a full snapshot not planned; capture beside the other VM's archive about 4 min (e10-4)."
+   },
+   {
+    "criterion": "live_archive_parity",
+    "severity": "should_fix",
+    "kind": "record",
+    "summary": "Two details of the parity evidence are inaccurate. '12-06 under mq-deadline it scored 62 and 97 rows' is wrong: w01-4's watch scored 62 rows (98 processed) and w02-3's scored 66 (99 processed), and the old record says 97 and 98 equal rows. 'Stopped by LAG_RULE after 2 rows' counts the SIGTERM row: the watch processed 1 snapshot (seq 0, warming_up), and seq 1 is 'input_error: snapshot_extraction: supervisor received signal 15'. The comparison result itself (catch-up equal to replay on 720 rows, 656 scored, difference 0.0) holds.",
+    "evidence": "dokazy/G2/parita/g2-a-w01-4/watch/status.json: processed 98, scored 62. g2-b-w02-3/watch/status.json: processed 99, scored 66. g2-a-w01-5/watch.json: ended_by 'lag', lag {limit_rows 4, snapshots 15, processed 1, behind 14}. g2-b-w02-4: {snapshots 6, processed 1, behind 5}. Waits of the first row: 72.6 s and 27.97 s.",
+    "suggested_fix": "Write 'scored 62 and 66 rows (98 and 99 processed)' and 'stopped after its first row, the second being the stop's SIGTERM', as the old record did."
+   },
+   {
+    "criterion": "live_fault_injections",
+    "severity": "should_fix",
+    "kind": "other",
+    "summary": "Q146 times the w02-4 stall of the cart service at 20:43:30 to 20:44:02Z. Neither the guest nor the generator data show a stall before 20:43:47. The real window, about 20:43:47 to 20:44:07Z, coincides exactly with the HDD reads, which strengthens the cause. The criteria file itself states no times.",
+    "evidence": "Journal lines per second of the cart/orders service (python3[481]): 15 to 48 per second from 20:43:10 to 20:43:47, then 1 to 8 per second from 20:43:48; 'connection pool exhausted' from 20:43:58.600Z; recovery 20:44:03 to 20:44:07. traffic_intervals: max latency 784 ms in the interval starting 20:43:42, then 10011, 10009 and 9730 ms in the intervals starting 20:43:47, 52 and 57. nginx 'upstream timed out' from 20:43:58 with a 10 s timeout. host_monitor sdb: reads 4.5 to 70 MB/s at 100% util from 20:43:49 to 20:44:07, none before or after.",
+    "suggested_fix": "Correct the stall window to about 20:43:47 to 20:44:07Z in dennik/F.md, Q146 and the coming ODCHYLKY row."
+   }
+  ],
+  "random_sessions": [
+   "g2-b-e08-3",
+   "g2-a-e11-3",
+   "g2-a-e09-5"
+  ],
+  "rejections_environment": {
+   "g2-a-e09-4": "Cause confirmed, label refuted in part. The audit's only reasons are 35 unlisted collector writer warnings ('more:25' plus 10 named). Every one falls inside e08-3's capture (19:17:52 to 20:17:47Z) or e09-4's queue drain right after it. Median PSI io during the capture was 64.9, against 20.5 to 34.0 in every capture without an overlap. Data were complete (720 published, 0 failed, 0 dropped), with 0 invalid rows, 0 rows closed by a rule, cycle times within bounds and majflt 0. The cause is host SSD write contention from two overlapping captures, not the measured code. It is not a transient fault, though: the captures started 6 min apart, the campaign's own staggered-launch layout (ODCHYLKY 47), so the record should call it a layout risk.",
+   "g2-b-e08-3": "Same as e09-4. There are 10 unlisted writer warnings, 19:18:27 to 20:11:32Z, all inside e09-4's capture (19:11:38 to 20:11:33Z). The two allowed seq 0 and 360 writes (33 s and 93 s) stay within the patterns. Median PSI io was 65.6. Data complete, 0 invalid rows. The cause is confirmed (contention from overlapping captures). As with e09-4, it is the planned launch layout rather than a one-off environment fault.",
+   "g2-b-e10-3": "Confirmed as host I/O contention, not a code defect. The only reason is one unlisted writer warning (seq 372, 00:27:08Z, 1 s write, 31 s queue wait, 395 MiB). It came 60 s after the allowed seq 360 full-snapshot write, while a's e11-3 audit ran (23:53:20 to 01:34:46Z). sda was 100% busy with PSI io 68 to 82 at 00:26 to 00:27Z. Otherwise 0 invalid rows and walk consistent 720/720. This is the campaign's steady layout (a capture beside the other VM's audit), a recurring risk under mq-deadline (1 in 9 such captures), which the lead answered with BFQ, rather than an isolated environment fault.",
+   "g2-b-w02-4": "Confirmed as an environment fault. The reasons are journal_error_or_loss (Tracebacks from 20:44:02Z, 'connection pool exhausted' from 20:43:58Z), nginx upstream timeouts from 20:43:58, and request_failed / service_request_count. The guest's cart/orders service throughput collapsed at 20:43:48. Client latency reached 10 s in the intervals starting 20:43:47 to 20:43:57. The host HDD sdb, which holds the VM disks, read 4.5 to 70 MB/s at 100% util from 20:43:49 to 20:44:07Z (about 0.7 to 0.8 GB), with no such reads before or after. The collector shows no deviation: delta max 1192.8 ms within the bound, tasks_walk consistent 720/720, 0 invalid rows, majflt 0. The lead confirmed in his Q146 answer that the reads were his push_logy.sh. The HDD read window (20:43:48 to 20:44:08) is confirmed. The stated stall start 20:43:30 is not: the stall begins about 20:43:47. I could not check the SSH sessions in the host journal: without sudo, journalctl shows no system or other-user entries. The audit's refusal does not touch the parity comparison: the replay uses the audit's features npz, and the catch-up uses the read-only raw/."
+  },
+  "checked": [
+   "The evidence directory data/results/g2_20261210T234830Z: MANIFEST.sha256 verifies. The source tabulky_20261210T233801Z/MANIFEST verifies. The two manifests are equal except prehlad.json/vstupy_g2.json. The embedded prehlad text has sha256 94f44e3e…, equal to the source file and its manifest. g2_tabulky_f.sh differs from the first run only by the majflt line, which became a comment.",
+   "The first run tabulky_20261210T233134Z/majflt.log: exit 2, 'audit.collector_majflt_max is 0, not null …'.",
+   "kriteria_g2f.json equals kriteria_g2f_koncept.json with @@RULE@@ replaced by gates.NOT_EVALUATED_RULE and @@G2DIR@@ by g2_20261210T234830Z. The three not-evaluated items pass gates.not_evaluated, and their text equals NOT_EVALUATED_RULE exactly.",
+   "gates.write_record(G2) in the clone, into a scratch results directory holding copies of the G0, G1, addendum, G2 and G4 records, with a stand-in verification (not_evaluated for the three, confirmed for the rest): written, self-check passed, problems []. protocol_sha256 is 338010809d1f… (= stage_sha256(G2) now, and = the old G2 record's), measurement_sha256 is 53e2384f… (= the G0 record of 20261209T082623Z). Turning controls_paired to 'confirmed' gives the problem 'verification confirmed: controls_paired'. gates.status: G0 valid; G1 valid through addendum_G1_20261209T105043Z; the new G2 valid.",
+   "Stage bindings now: G0 fc50f3899e9c… = its record; G1 51d131ee22db… = its record. The protocol holds every value of hodnoty_G2_20261206T173239Z, G3a_20261207, G3b_20261207 and G1_20261203. The file sha256 a8bb7cfe… is the one every pilot audit ran with.",
+   "Package F, my script over all 14 audits (latest audit, JSON and npz quality_json) and all 10080 sidecars: every session has facts.invalid_rows [], rule_closed_seq [], quality.invalid_input_seq [], tolerated [] and behavior_valid_rows 720. In the npz, process_walk is 'layer' 720/720 with process_layer.used true and attempts 1 in 720/720, and 0 rows with truncated_traversals. Sidecar tasks_walk: consistent 720/720 per session, every one on the first attempt (stop null). layer_snapshot_mismatch rows per session: 3 to 22, not invalidating, by design.",
+   "Major faults from the sidecars directly: capture.rusage.majflt is max 0, sum 0, none missing, over 720 cycles in each of the 14 sessions. Every audit has audit_bounds.collector_majflt_max 0 and values.collector_majflt {max 0, sum 0, cycles 720}, and no reason names majflt. This replacement evidence is adequate, and stronger than stated: it is the same count the majflt table would read.",
+   "Timing from the overview: delta max 900.591 to 1192.834 ms, full max 2054.955 to 2877.217 ms, over_bound 0, skipped_slots 0, lateness max 0.001792 s.",
+   "Collector warnings per collect.log: the accepted sessions have 3 to 5 warnings, all allowed. e10-4 has no writer warning at all, but neither do e17-1, e08-4 and e16-1 under mq-deadline. The current sda scheduler is [bfq] (sdb is mq-deadline). The block logs from 14:04:42Z on show '[bfq]'.",
+   "Tables: events 36 occurrences, 0 invalid, per type 4/3/6/9/8/6. restarts: a 1 and b 5, fit and bounded. marked: λ 0 over 72 boundaries. load: ratio 0.9968 to 1.0129, nothing dropped. realism: all requirements in 6/2/4 sessions. envelope 12 match, generator 9443fb1f. guest: 12 match d8c4b4d. Every count in the criteria evidence matches its log.",
+   "Parity: watch ended_by lag in both sessions (first row waited 72.6 s and 27.97 s). The catch-up dobeh equals the replay: holds true, seq_both 720, scored_both 656, largest_relative_difference 0.0, all findings_by_kind 0, for both sessions.",
+   "Three random sessions, drawn with random.Random(20261211).sample over the 14 sorted session ids: g2-b-e08-3, g2-a-e11-3, g2-a-e09-5. For each, the session.json sha matches its G2 record; the audit and features sha match the record; the audit binds the session sha and protocol a8bb7cfe; sidecars 0, 359 and 719 hash equal to the audit's source_sha256; collect.log ends with '720 snimok, 0 chyb, 0 zmeskanych slotov'; the host_monitor header names the session and covers the capture; and each session appears in the guest, events, restarts, marked, load, realism and envelope tables and the overview with the same cycle maxima and audit file.",
+   "Not-evaluated criteria: the pilot's G2 records are kind deck (12) and parita (2) only. Their events are only the six event types; session.json has no control or fault fields and no controls.json; data/diagnostics holds only G2 and F/f-zataz-a-1 (a diagnostic fork loop outside the G2 records). No ground-truth, control or fault session ran, and none of the three is claimed as passed.",
+   "Minimums named per criterion: event_effects, restart_loops_bounded (killed service), marked_rows_per_event, profiles_load and traffic_realism (eshop_low) name what the shortened G2 did not meet; worst_case_timing is incomplete (see finding).",
+   "Owner consents (point 8c) and suhlas_bfq; ZADANIE_F §1, §3 and §6; the lead's answers to Q49/Q60 (2026-11-24), Q125 to Q131, Q142/Q143, Q145 to Q147; KOSTRA §2, §4 and §5; NAVRH 6.3, 10.3, 10.9 and 12 (D4); ODCHYLKY rows 35 to 51."
+  ],
+  "unverified": [
+   "The cgroup claims about live processes (e10-4 captured beside an audit with io.bfq.weight 20 in system.slice; the watch's IOWeight=20 'now takes effect' under BFQ) cannot be reproduced now. Only the code (scripts/collection.py background command with IOWeight=20) and the block log headers ('pcc-sudo systemd-run --scope') support them.",
+   "The time BFQ was switched on (14:01:39Z): only the consent file and the block logs from 14:04:42Z show '[bfq]'. No earlier scheduler state is recorded.",
+   "The SSH sessions of eh from 100.113.83.105 at 20:43 to 20:44Z: the host system journal is not visible without sudo (journalctl shows 'No entries' plus the hint about the adm/systemd-journal groups). The cause rests on the host_monitor HDD reads and the lead's Q146 answer.",
+   "The restarts table's period fit against lab/periods.json was not recomputed independently from the guest journals (taken from restarts.json/log).",
+   "The full test suite and check_claims were not run (forbidden by the brief)."
+  ]
+ }
+}

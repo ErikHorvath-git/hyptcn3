@@ -1,0 +1,21 @@
+# commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e
+# date 2026-12-10T23:38:01Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py guest /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1 --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/guest.json
+g2-a-e09-4 vm a commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-a-e09-5 vm a commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-a-e11-3 vm a commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-a-e11-4 vm a commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-a-e13-3 vm a commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-a-e17-1 vm a commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-b-e08-3 vm b commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-b-e08-4 vm b commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-b-e10-3 vm b commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-b-e10-4 vm b commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-b-e12-3 vm b commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+g2-b-e16-1 vm b commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e: matches
+guest_matches_repository: met; 12 session(s), 0 left out, 0 finding(s)
+campaign_report: guest: 12 session(s); record /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/guest.json
+exit 0

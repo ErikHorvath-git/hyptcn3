@@ -1,0 +1,17 @@
+# commit d8c4b4dcad0a322ef2796a1fdc9f8c544d06661e
+# date 2026-12-10T23:39:10Z
+# host debian
+# directory /home/eh/projects/hyptcn3
+# git status --porcelain:
+# command /home/eh/projects/hyptcn3/.venv/bin/python -B scripts/campaign_report.py load /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e09-5 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e11-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e13-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/a/g2-a-e17-1 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e08-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e10-4 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e12-3 /home/eh/projects/hyptcn3/data/diagnostics/G2/b/g2-b-e16-1 --g2-dir /home/eh/hyptcn3-logs/v5/dokazy/G2 --final-protocol config/collection-v5.json --out /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/load.json
+corp_high VM a: 3 session(s); offered 6.827728 user sessions/s (ratio to the plan 0.996768), delivered 45.327026 requests/s (44.357951 ok), in event windows 52.792216 requests/s; dropped none
+corp_high VM b: 3 session(s); offered 6.580535 user sessions/s (ratio to the plan 1.009686), delivered 43.681821 requests/s (42.789999 ok), in event windows 48.308397 requests/s; dropped none
+corp_low VM a: 1 session(s); offered 1.951862 user sessions/s (ratio to the plan 0.999042), delivered 12.927097 requests/s (12.680858 ok), in event windows 16.070079 requests/s; dropped none
+corp_low VM b: 1 session(s); offered 2.392154 user sessions/s (ratio to the plan 1.012872), delivered 15.958153 requests/s (15.632997 ok), in event windows 14.301739 requests/s; dropped none
+eshop_high VM a: 2 session(s); offered 34.509425 user sessions/s (ratio to the plan 1.001489), delivered 350.758257 requests/s (343.186579 ok), in event windows 374.028267 requests/s; dropped none
+eshop_high VM b: 2 session(s); offered 35.062159 user sessions/s (ratio to the plan 1.002474), delivered 357.387576 requests/s (338.852989 ok), in event windows 350.534346 requests/s; dropped none
+eshop_low VM a: 0 session(s); offered None user sessions/s (ratio to the plan None), delivered None requests/s (None ok), in event windows None requests/s; dropped none
+eshop_low VM b: 0 session(s); offered None user sessions/s (ratio to the plan None), delivered None requests/s (None ok), in event windows None requests/s; dropped none
+profiles_load minimums: missing: scenario corp_high: 6 of 8 sessions counted on both VMs together (2 missing); scenario corp_low: 2 of 8 sessions counted on both VMs together (6 missing); scenario eshop_high: 4 of 8 sessions counted on both VMs together (4 missing); scenario eshop_low: 0 of 8 sessions counted on both VMs together (8 missing); scenario eshop_low: no session counted on VM a; scenario eshop_low: no session counted on VM b; 12 of 12 session(s) counted, 8 group(s), 0 finding(s)
+campaign_report: load: 12 session(s); record /home/eh/hyptcn3-logs/v5/dokazy/F/zaznam_g2/tabulky_20261210T233801Z/load.json
+exit 1
