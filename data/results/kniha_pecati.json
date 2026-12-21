@@ -1,15 +1,340 @@
 {
- "command": "python -m tcn.pecat zaloz",
- "commit": "35b3dc45787a6d0d004de8e70c3acf1e79657a8b",
+ "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_90_b_test_benign_corp_low/campaign_audit_20261221T160905234397Z.json --mode campaign",
+ "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
  "commit_dirty": true,
- "date": "2026-11-24T22:18:43+00:00",
+ "date": "2026-12-21T17:24:51+00:00",
  "guest": null,
  "host": "debian",
- "n": 0,
+ "n": 18,
  "note": "Kniha pečatí testovacích rolí protokolu v5 (balík B7c); nie je to meranie. guest je null: kniha neopisuje hosťa, iba archívy príznakov a finálne behy.",
  "schema": "hyptcn3/seal-ledger/2",
  "values": {
-  "archives": {},
+  "archives": {
+   "04ebc254110cf3b129769d67e42e4064fcf9b2dec363f17a644cbc6949177964": {
+    "content_sha256": "5c6f482e7976c8b55e9b38622a5531783177bb497405a178cd155ef4c77a290b",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_77_a_test_controls_eshop_low/campaign_audit_20261219T195638503985Z.npz",
+    "group": "v5-test_controls-1",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_controls",
+    "scenario": "eshop_low",
+    "session": "20261211T061623566924Z_server-normal-v5_77_a_test_controls_eshop_low",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_77_a_test_controls_eshop_low/campaign_audit_20261219T195638503985Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-19T21:01:11+00:00"
+    }
+   },
+   "267f61831f20306d7989ba48c2fb3d742ea95caaec7b4dc9289d592645093a9a": {
+    "content_sha256": "131e55623fcc5257fc0553e7b7df242af59ff0a471af46846c9bdb07c1b2ec16",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_81_a_test_benign_corp_high/campaign_audit_20261220T084942150271Z.npz",
+    "group": "v5-test_benign-2",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "corp_high",
+    "session": "20261211T061623566924Z_server-normal-v5_81_a_test_benign_corp_high",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_81_a_test_benign_corp_high/campaign_audit_20261220T084942150271Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-20T10:44:50+00:00"
+    }
+   },
+   "644599c4db683e7fb223c7bdf4848303a9655a2ae915cbb8856846ed43966b85": {
+    "content_sha256": "b36780c91408f62a77fb9cad5cc5f56deb81bfd03e7adedb7a3721f8dbd7582f",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_73_b_test_benign_corp_high/campaign_audit_20261219T011805574328Z.npz",
+    "group": "v5-test_benign-1",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "corp_high",
+    "session": "20261211T061623566924Z_server-normal-v5_73_b_test_benign_corp_high",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_73_b_test_benign_corp_high/campaign_audit_20261219T011805574328Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-19T02:51:45+00:00"
+    }
+   },
+   "6498e5c9e2b910c854bd424043c592f9725260f978553b2687a33dcdff9c8088": {
+    "content_sha256": "32ef16d0ab60c2bdb119187dfcd313d682a82fbee6278c62a3df480a167edafd",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_79_a_test_benign_eshop_high-r1/campaign_audit_20261220T035152529048Z.npz",
+    "group": "v5-test_benign-2",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "eshop_high",
+    "session": "20261211T061623566924Z_server-normal-v5_79_a_test_benign_eshop_high-r1",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_79_a_test_benign_eshop_high-r1/campaign_audit_20261220T035152529048Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-20T05:34:49+00:00"
+    }
+   },
+   "6561184b0aeeacab72e8f5b1709f36b65c32ee1497095aa78da59e055da33e75": {
+    "content_sha256": "1559931e6b56441b0b36f2b485338ba629df1f5e4d6ac78145ea7b808fd57a2c",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_82_b_test_controls_corp_high-r1/campaign_audit_20261220T135217090468Z.npz",
+    "group": "v5-test_controls-2",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_controls",
+    "scenario": "corp_high",
+    "session": "20261211T061623566924Z_server-normal-v5_82_b_test_controls_corp_high-r1",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_82_b_test_controls_corp_high-r1/campaign_audit_20261220T135217090468Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-20T15:38:27+00:00"
+    }
+   },
+   "660a190b5e97cbb7d097c705191eda138c14e106e6409506fb643dbd2adc94c2": {
+    "content_sha256": "aae547695224c96e978520aad7eb077b0ad262b2ee67cc01c093fe254dad234a",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_90_b_test_benign_corp_low/campaign_audit_20261221T160905234397Z.npz",
+    "group": "v5-test_benign-4",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "corp_low",
+    "session": "20261211T061623566924Z_server-normal-v5_90_b_test_benign_corp_low",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_90_b_test_benign_corp_low/campaign_audit_20261221T160905234397Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-21T17:24:51+00:00"
+    }
+   },
+   "6d65d13a50dc2c7f7ffd9c2c477309bcf5b482881eb4251307fb36c23cd5d080": {
+    "content_sha256": "69c0a11b957ada9e60446ed8af95b1e168208d726411c42f59db44b0eb1b611b",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_89_b_test_benign_corp_high/campaign_audit_20261221T132825061263Z.npz",
+    "group": "v5-test_benign-4",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "corp_high",
+    "session": "20261211T061623566924Z_server-normal-v5_89_b_test_benign_corp_high",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_89_b_test_benign_corp_high/campaign_audit_20261221T132825061263Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-21T15:05:33+00:00"
+    }
+   },
+   "7200b2a9336b9fd4dc1f9bbfed489ba692c280a7d458f07ff1b91415115bc910": {
+    "content_sha256": "ba26bbd4ff80ce217ef90f387dacda256d1a533625d7856989a4895309ef8128",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_86_a_test_benign_eshop_high-r1/campaign_audit_20261221T060327086292Z.npz",
+    "group": "v5-test_benign-3",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "eshop_high",
+    "session": "20261211T061623566924Z_server-normal-v5_86_a_test_benign_eshop_high-r1",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_86_a_test_benign_eshop_high-r1/campaign_audit_20261221T060327086292Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-21T08:03:19+00:00"
+    }
+   },
+   "75e2b9364b47512eb9af642b9efd1eab0098e1b5d401cec5a3c9db842386e93c": {
+    "content_sha256": "eaff3b7177ff7b01ed876c25371397b6199581dfdbaf5fd12d5753f507494a71",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_74_b_test_benign_corp_low/campaign_audit_20261219T035641857943Z.npz",
+    "group": "v5-test_benign-1",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "corp_low",
+    "session": "20261211T061623566924Z_server-normal-v5_74_b_test_benign_corp_low",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_74_b_test_benign_corp_low/campaign_audit_20261219T035641857943Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-19T05:07:54+00:00"
+    }
+   },
+   "82547046ed09dc614a46674afdf40035343220e2524da0b5de61c158033e6193": {
+    "content_sha256": "b16d079743e2967c41400c86ae507543e6c8ee2d63ce0218eb11a45060411f96",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_88_b_test_benign_eshop_low/campaign_audit_20261221T113525723769Z.npz",
+    "group": "v5-test_benign-4",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "eshop_low",
+    "session": "20261211T061623566924Z_server-normal-v5_88_b_test_benign_eshop_low",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_88_b_test_benign_eshop_low/campaign_audit_20261221T113525723769Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-21T12:25:07+00:00"
+    }
+   },
+   "9275ed4a3482724c5a31a2d62f4ff49b3146223ad3cbf4ada6cb5040c9650fd4": {
+    "content_sha256": "0646626a3e173addbeeee6bc704efb094d0be691dcd558e7aa9a6ac6de98f999",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_78_a_test_controls_corp_low/campaign_audit_20261219T231141837348Z.npz",
+    "group": "v5-test_controls-1",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_controls",
+    "scenario": "corp_low",
+    "session": "20261211T061623566924Z_server-normal-v5_78_a_test_controls_corp_low",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_78_a_test_controls_corp_low/campaign_audit_20261219T231141837348Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-20T00:32:10+00:00"
+    }
+   },
+   "9f6342447a285d39c54340fd8869c4f5120b47fc7e065b05e4aefb56f2dc051d": {
+    "content_sha256": "ddfcdf48c4c8bbe70a33677c1e78f3e309764aacc263d47300cee0405217be6c",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_75_b_test_benign_eshop_high-r1/campaign_audit_20261219T092855025120Z.npz",
+    "group": "v5-test_benign-1",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "eshop_high",
+    "session": "20261211T061623566924Z_server-normal-v5_75_b_test_benign_eshop_high-r1",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_75_b_test_benign_eshop_high-r1/campaign_audit_20261219T092855025120Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-19T11:21:15+00:00"
+    }
+   },
+   "a352fc3644564b792b0389e9c0fe1cad9445e6bed8985d316c98389ecc1c4b8f": {
+    "content_sha256": "a53e4d9f3bce72aad83e79587cb484da4a935187a6d2301ddcc4104f0815fd02",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_84_b_test_controls_eshop_low/campaign_audit_20261220T231115446697Z.npz",
+    "group": "v5-test_controls-2",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_controls",
+    "scenario": "eshop_low",
+    "session": "20261211T061623566924Z_server-normal-v5_84_b_test_controls_eshop_low",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_84_b_test_controls_eshop_low/campaign_audit_20261220T231115446697Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-21T00:27:32+00:00"
+    }
+   },
+   "b7ce5ce186d782998213ba2e5e3236989a7c44c6273ba6c5dd92727f63172387": {
+    "content_sha256": "eacb769b4745517aded81ab4d37170703f9e8d9bbf10c01a6285bd8177dca406",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_76_a_test_controls_eshop_high-r2/campaign_audit_20261219T170218939362Z.npz",
+    "group": "v5-test_controls-1",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_controls",
+    "scenario": "eshop_high",
+    "session": "20261211T061623566924Z_server-normal-v5_76_a_test_controls_eshop_high-r2",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_76_a_test_controls_eshop_high-r2/campaign_audit_20261219T170218939362Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-19T18:53:06+00:00"
+    }
+   },
+   "c16a517c290bdad4322e10ff77f3f277bb8b22bf66b8e616b311b1abe596ae66": {
+    "content_sha256": "90cd7ece541eda43fb0dc66c15af4d40d08436eee963b0ba49ed75bd14a4f400",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_87_a_test_benign_eshop_low/campaign_audit_20261221T090811405472Z.npz",
+    "group": "v5-test_benign-3",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "eshop_low",
+    "session": "20261211T061623566924Z_server-normal-v5_87_a_test_benign_eshop_low",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_87_a_test_benign_eshop_low/campaign_audit_20261221T090811405472Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-21T10:30:45+00:00"
+    }
+   },
+   "c93a26214a769f145963c688600a7b4747de77b2b638276e6b8532da0ec453c5": {
+    "content_sha256": "a5814b31ad5c2900b04c4f5b42f4140772aa8ddcd4cf5e95979e979ba1648788",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_80_a_test_benign_eshop_low/campaign_audit_20261220T063934116139Z.npz",
+    "group": "v5-test_benign-2",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "eshop_low",
+    "session": "20261211T061623566924Z_server-normal-v5_80_a_test_benign_eshop_low",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_80_a_test_benign_eshop_low/campaign_audit_20261220T063934116139Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-20T07:46:14+00:00"
+    }
+   },
+   "d58cb3aa2bc9aa205b79bba5abe9b6806032343ea91339657a592a4e5bc529cd": {
+    "content_sha256": "c22c218c6beddbb83bad2ca42bf50621587fe10d8b1dc141c211855ce8438609",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_85_a_test_benign_corp_low/campaign_audit_20261221T013155494120Z.npz",
+    "group": "v5-test_benign-3",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_benign",
+    "scenario": "corp_low",
+    "session": "20261211T061623566924Z_server-normal-v5_85_a_test_benign_corp_low",
+    "vm": "a",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/a/20261211T061623566924Z_server-normal-v5_85_a_test_benign_corp_low/campaign_audit_20261221T013155494120Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-21T02:31:02+00:00"
+    }
+   },
+   "f14ab505438e2dfa532b9f39343beeb6d79f84788e7dbd52575665f6eced06a6": {
+    "content_sha256": "05912a0b4a046c2144303579a1b24470f01cbd85b3baeb0335349335e3838d99",
+    "content_why": null,
+    "features": "/home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_83_b_test_controls_eshop_high-r1/campaign_audit_20261220T195259030539Z.npz",
+    "group": "v5-test_controls-2",
+    "mode": "campaign",
+    "plan": "server-normal-v5",
+    "protocol_sha256": "3465e33d0845f71dc802aa64e045c85db52ee85e91ff21bfc2cc1a48da288843",
+    "role": "test_controls",
+    "scenario": "eshop_high",
+    "session": "20261211T061623566924Z_server-normal-v5_83_b_test_controls_eshop_high-r1",
+    "vm": "b",
+    "written": {
+     "command": "python -m tcn.pecat zapis --audit /home/eh/projects/hyptcn3/data/collections/20261211T061623566924Z_server-normal-v5/b/20261211T061623566924Z_server-normal-v5_83_b_test_controls_eshop_high-r1/campaign_audit_20261220T195259030539Z.json --mode campaign",
+     "commit": "2a47bb1ec4099f1c5064b6568cee0759bccc30cb",
+     "date": "2026-12-20T22:07:51+00:00"
+    }
+   }
+  },
   "created": {
    "command": "python -m tcn.pecat zaloz",
    "commit": "35b3dc45787a6d0d004de8e70c3acf1e79657a8b",
