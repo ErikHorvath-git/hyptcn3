@@ -82,3 +82,42 @@ def test_a_run_without_space_and_without_an_archiver_is_refused(tmp_path):
     t.dir = tmp_path
     with pytest.raises(ValueError, match="no archiver left"):
         t.space_gate([Archiver(False)], free=lambda: 0)
+
+
+def test_the_stagger_and_the_hdd_list_name_vms_of_the_test_only():
+    assert dummy_v6.parse_stagger("v6b=900", ["v6a", "v6b"]) == {"v6b": 900}
+    assert dummy_v6.parse_stagger("", ["v6a", "v6b"]) == {}
+    for bad in ("v6a=900", "v6c=900", "v6b=0", "v6b=x", "v6b=900,v6b=60"):
+        with pytest.raises(ValueError, match="invalid stagger"):
+            dummy_v6.parse_stagger(bad, ["v6a", "v6b"])
+    assert dummy_v6.parse_vms("v6b", ["v6a", "v6b"]) == ["v6b"]
+    with pytest.raises(ValueError, match="invalid VM list"):
+        dummy_v6.parse_vms("v6b,v6b", ["v6a", "v6b"])
+
+
+def test_a_vm_on_the_hdd_writes_through_a_link_and_its_raw_may_be_deleted_there_only(tmp_path, monkeypatch):
+    base, home = tmp_path / "collections" / "dummy-v6", tmp_path / "hdd"
+    monkeypatch.setattr(dummy_v6, "BASE", base)
+    monkeypatch.setattr(dummy_v6, "RAW_HOME", home)
+    t = make_test(hdd_output="v6b", raw="delete")
+    t.dir = base / t.id
+    link = t.vm_base("v6b")
+    assert link == t.dir / "v6b" and link.is_symlink() and link.resolve() == home / t.id / "v6b"
+    assert not t.vm_base("v6a").is_symlink()
+    for vm in ("v6a", "v6b"):
+        (t.vm_base(vm) / f"s_{vm}" / "raw").mkdir(parents=True)
+        (t.vm_base(vm) / f"s_{vm}" / "session.json").write_text("{}")
+    assert t.peers(t.vm_base("v6a") / "s_v6a") == [link / "s_v6b"]
+    assert t.place_raw(link / "s_v6b").startswith("deleted") and not (home / t.id / "v6b" / "s_v6b" / "raw").exists()
+    stray = tmp_path / "elsewhere" / "s"
+    (stray / "raw").mkdir(parents=True)
+    with pytest.raises(ValueError, match="refusing to delete"):
+        t.place_raw(stray)
+
+
+def test_the_compressed_size_is_counted_as_it_streams(tmp_path):
+    (tmp_path / "raw").mkdir()
+    (tmp_path / "raw" / "a.vmicd").write_bytes(b"\0" * 2**20)
+    size = dummy_v6.compressed_size(tmp_path)
+    assert size and size < 2**16
+    assert dummy_v6.compressed_size(tmp_path / "missing") is None

@@ -139,6 +139,10 @@ def v6_problems(p):
     if type(h.get("zaloha_vm")) is dict:
         if not all(type(h["zaloha_vm"].get(k)) in (int, float) for k in ("every_s", "jitter_s", "rate_mb_s")):
             out.append("v6.H.types.zaloha_vm lacks every_s, jitter_s or rate_mb_s")
+    io = v.get("audit", {}).get("zberac_io") if type(v.get("audit")) is dict else None
+    if type(io) is not dict or not all(type(io.get(k)) in (int, float) and io[k] >= 0
+                                       for k in ("util_pct", "before_s", "after_s", "min_s")):
+        out.append("v6.audit.zberac_io lacks util_pct, before_s, after_s or min_s")
     v0 = v.get("V0")
     if type(v0) is not dict or not all(type(v0.get(k)) in (int, float) for k in ("health_every_s", "metrics_every_s")):
         out.append("v6.V0 lacks health_every_s or metrics_every_s")

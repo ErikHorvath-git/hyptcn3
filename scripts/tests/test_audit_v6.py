@@ -1,5 +1,7 @@
-"""Protocol v6 audit classes (scripts/audit_v6.py CLASS_RULE, UNKNOWN_RULE, IDENTITY_RULE, ROLLING_RULE, LABEL_RULE)."""
+"""Protocol v6 audit classes (scripts/audit_v6.py CLASS_RULE, UNKNOWN_RULE, IDENTITY_RULE, ROLLING_RULE, LABEL_RULE,
+TIMEOUT_RULE, ZBERAC_IO_RULE)."""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -180,7 +182,8 @@ def test_nginx_mismatches_of_client_timeouts_only_are_class_c(tmp_path):
     classes = audit_v6.classify(reasons)
     evidence = audit_v6.timeout_rule(classes, reasons, session, "s", [])
     assert classes["accepted"] and classes["A"] == [] and classes["unclassified"] == []
-    assert evidence["nginx_mismatch"] == {"reported": 1, "recounted": 1, "client_timeouts": 1, "applied": True}
+    assert evidence["nginx_mismatch"] == {"reported": 1, "recounted": 1, "client_timeouts": 1, "applied": True,
+                                          "in_zberac_io": 0, "outside_zberac_io": 1}
 
 
 def test_a_mismatch_of_an_answered_request_keeps_class_a(tmp_path):
@@ -199,7 +202,8 @@ def test_a_count_the_recount_does_not_reproduce_keeps_class_a(tmp_path):
     classes = audit_v6.classify(reasons)
     evidence = audit_v6.timeout_rule(classes, reasons, session, "s", [])
     assert not classes["accepted"]
-    assert evidence["nginx_mismatch"] == {"reported": 5, "recounted": 1, "client_timeouts": 1, "applied": False}
+    assert evidence["nginx_mismatch"] == {"reported": 5, "recounted": 1, "client_timeouts": 1, "applied": False,
+                                          "in_zberac_io": 0, "outside_zberac_io": 1}
 
 
 def test_a_missing_nginx_segment_keeps_class_a(tmp_path):
@@ -216,3 +220,100 @@ def test_a_deliberate_client_error_answered_as_intended_is_no_failure_window(tmp
     (tmp_path / "r.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     windows = audit_v6.failure_windows(tmp_path / "r.jsonl", [], 0)
     assert [(w["kind"], w["requests"]) for w in windows] == [("request_failed", 1)]
+
+
+IO_RULE = {"util_pct": 90, "before_s": 5, "after_s": 120, "min_s": 5}
+
+
+def sidecars(directory, fulls):
+    """raw/ of a session with one collector sidecar per time; `fulls` are the times of full snapshots."""
+    raw = directory / "raw"
+    raw.mkdir(parents=True)
+    for i, t in enumerate(fulls):
+        (raw / f"{i:06d}.json").write_text(json.dumps({"schema": "vmicollect/1", "timestamp_unix": t,
+                                                        "output": {"full": True}}))
+    (raw / "000099.json").write_text(json.dumps({"schema": "vmicollect/1", "timestamp_unix": T0 + 5,
+                                                  "output": {"full": False}}))
+
+
+def monitor(directory, busy, start=T0 - 30, seconds=1200):
+    """host_monitor.jsonl of a session whose disk sda is fully busy (and writes 100 MB/s) in the seconds `busy`."""
+    from datetime import datetime, timezone
+    rows = [{"type": "header", "paths": [str(directory)]}]
+    io_ms = sectors = 0
+    for i in range(seconds):
+        t = start + i
+        if any(a <= t < b for a, b in busy):
+            io_ms, sectors = io_ms + 1000, sectors + 100e6 / 512
+        rows.append({"type": "sample", "t_utc": datetime.fromtimestamp(t, timezone.utc).isoformat(),
+                     "disks": {"sda": {"io_ms": io_ms, "sectors_written": sectors}}})
+    (directory / "host_monitor.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+@pytest.fixture
+def sda(monkeypatch):
+    monkeypatch.setattr(audit_v6, "disk_of", lambda path: "sda")
+
+
+def test_a_saturated_output_disk_after_a_full_snapshot_is_a_zberac_io_window(tmp_path, sda):
+    own = tmp_path / "own"
+    own.mkdir()
+    sidecars(own, [T0])
+    monitor(own, [(T0 + 1, T0 + 40), (T0 + 600, T0 + 640)])  # The second burst follows no full snapshot.
+    windows, evidence = audit_v6.io_windows(own, [], IO_RULE, 60, (T0 - 30, T0 + 1170))
+    assert [(w["kind"], w["busy_seconds"], w["full_snapshots_of"]) for w in windows] == [("zberac_io", 39, ["own"])]
+    assert windows[0]["horizon_end_unix"] == windows[0]["end_unix"] + 60 and windows[0]["disk"] == "sda"
+    assert evidence["sessions"]["own"] == {"source": "raw", "full_snapshots": 1, "disk": "sda"}
+
+
+def test_each_collector_is_judged_on_the_disk_of_its_own_output(tmp_path, monkeypatch):
+    own, peer = tmp_path / "own", tmp_path / "peer"
+    for d in (own, peer):
+        d.mkdir()
+    monkeypatch.setattr(audit_v6, "disk_of", lambda path: "sdb" if Path(path).name == "peer" else "sda")
+    sidecars(own, [T0])
+    sidecars(peer, [T0 + 600])
+    monitor(own, [(T0 + 601, T0 + 630)])  # Only sda (the own output's disk) is busy, after the peer's full snapshot.
+    assert audit_v6.io_windows(own, [peer], IO_RULE, 0, None)[0] == []
+
+
+def test_a_full_snapshot_of_a_peer_collector_opens_a_window_too(tmp_path, sda):
+    own, peer, gone = tmp_path / "own", tmp_path / "peer", tmp_path / "gone"
+    for d in (own, peer, gone):
+        d.mkdir()
+    sidecars(own, [])
+    sidecars(peer, [T0 + 600])
+    monitor(own, [(T0 + 601, T0 + 630)])
+    windows, evidence = audit_v6.io_windows(own, [peer, gone], IO_RULE, 0, None)
+    assert [w["full_snapshots_of"] for w in windows] == [["peer"]]
+    assert evidence["sessions"]["gone"] == {"source": None, "full_snapshots": 0}
+
+
+def test_a_short_burst_after_a_full_snapshot_is_no_window(tmp_path, sda):
+    sidecars(tmp_path, [T0])
+    monitor(tmp_path, [(T0 + 1, T0 + 4)])
+    assert audit_v6.io_windows(tmp_path, [], IO_RULE, 0, None)[0] == []
+
+
+def test_failures_inside_a_zberac_io_window_count_there_and_make_no_request_failed_window(tmp_path):
+    rows = [dict(request("r1", "timeout", None, "2026-12-24T17:15:55+00:00", "2026-12-24T17:16:05+00:00"),
+                 phase="measure"),
+            dict(request("r2", "http_error", 504, "2026-12-24T17:30:00+00:00", "2026-12-24T17:30:01+00:00"),
+                 phase="measure")]
+    (tmp_path / "r.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    io = [{"kind": "zberac_io", "start_unix": T0, "end_unix": T0 + 40, "failed_requests": 0}]
+    windows = audit_v6.failure_windows(tmp_path / "r.jsonl", [], 0, io)
+    assert [(w["kind"], w["requests"]) for w in windows] == [("request_failed", 1)] and io[0]["failed_requests"] == 1
+
+
+def test_timeouts_are_counted_inside_and_outside_the_zberac_io_windows(tmp_path):
+    session = timeout_session(tmp_path, [request("r1", "timeout", None),
+                                         request("r2", "timeout", None, "2026-12-24T17:40:00+00:00",
+                                                 "2026-12-24T17:40:10+00:00")],
+                              [line("r1", 499, T0 + 11.5), line("r2", 499, T0 + 1500)])
+    reasons = ["logs: nginx_mismatch:r1", "logs: nginx_mismatch:r2"]
+    classes = audit_v6.classify(reasons)
+    io = [{"kind": "zberac_io", "start_unix": T0 + 2, "end_unix": T0 + 40}]
+    evidence = audit_v6.timeout_rule(classes, reasons, session, "s", [], io)
+    assert classes["accepted"]
+    assert (evidence["nginx_mismatch"]["in_zberac_io"], evidence["nginx_mismatch"]["outside_zberac_io"]) == (1, 1)

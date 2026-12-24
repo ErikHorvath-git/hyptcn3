@@ -1180,6 +1180,13 @@
       "control_tolerance_rel": {
         "processes": 0.15,
         "MemAvailable_kb": 0.1
+      },
+      "zberac_io": {
+        "util_pct": 90,
+        "before_s": 5,
+        "after_s": 120,
+        "min_s": 5,
+        "note": "ZBERAC_IO_RULE of scripts/audit_v6.py (the lead's note 2026-12-24T20:25:25Z, point 2a): seconds the collector's output disk is busy at least util_pct, starting from before_s before to after_s after a full snapshot of any collector, lasting at least min_s. Judgment from dummy D0 (host_monitor of v6a): sda reached 90 % for more than 6 s only at the two simultaneous full snapshots (37 s and 56 s, 2264 and 3268 MB); every other run lasted at most 6 s and 293 MB."
       }
     }
   }

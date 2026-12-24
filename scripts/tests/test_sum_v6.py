@@ -187,3 +187,9 @@ def test_every_ssh_diag_script_parses_in_bash():
     steps.ssh_diag_start(step)
     for script in target.scripts:
         assert subprocess.run(["bash", "-n", "-c", script], capture_output=True).returncode == 0, script
+
+
+def test_a_protocol_without_the_zberac_io_rule_is_refused():
+    broken = json.loads(json.dumps(protocol()))
+    del broken["v6"]["audit"]["zberac_io"]["min_s"]
+    assert "v6.audit.zberac_io lacks util_pct, before_s, after_s or min_s" in sum_v6.v6_problems(broken)

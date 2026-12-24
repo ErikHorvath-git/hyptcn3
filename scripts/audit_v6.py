@@ -2,7 +2,7 @@
 lead's design ~/hyptcn3-logs/v6/NAVRH_PROTOKOL_V6_PREVADZKA.sk.md section 4, assignment ZADANIE_G section 2.4).
 
     python -m scripts.audit_v6 classify --protocol P --session DIR --audit AUDIT.json [--executed sum_vykonany.jsonl ...]
-                                        [--v0 v0_<vm>.jsonl] --out audit_v6.json
+                                        [--v0 v0_<vm>.jsonl] [--peer SESSION_DIR ...] --out audit_v6.json
 
 The v5 audit (scripts/collection.py audit_session) runs unchanged and decides its reasons as before; this module only
 sorts them (CLASS_RULE):
@@ -29,6 +29,17 @@ archiver of skuska/dummy_v6.py too), the bursts of the V0 bots (v0_<vm>.jsonl, g
 the failed requests of the profile clients outside every event window (traffic_requests.jsonl, joined over 10 s gaps);
 every scored snapshot time gets the labels whose window holds it. The labels serve the secondary analysis (the false
 alarm rate with and without masking the noise windows) and are no input of a model.
+
+ZBERAC_IO_RULE (the lead's note of 2026-12-24T20:25:25Z, point 2): the collector's own writes are an effect of the
+observer, not noise of the environment, and get their own label zberac_io, which the analysis can mask and report
+for VO1/E5. Its windows are the runs of host monitor seconds (host_monitor.jsonl of the session) in which the disk
+that holds a collector's output is busy at least zberac_io.util_pct, starting within before_s/after_s of a full
+snapshot of that collector, for every collector of the host (the session's own and those of the --peer sessions
+running beside it; their raw sidecars, or after raw/ is gone the je_plna rows of their audited features), lasting at
+least min_s, joined over gaps under 10 s. The host monitor records every disk, so a peer writing to another disk
+(D2: v6b on the HDD) is judged on that disk. A failed profile request inside such a window counts in it and makes no request_failed window, and
+the timeouts TIMEOUT_RULE moves to class C are counted inside and outside these windows (dummy D0 17:15:53-17:16:49Z:
+both full snapshots at once on the SSD of both qcow2 images, sda 100 % busy for 56 s, 3268 MB written).
 
 ROLLING_RULE (controls, design section 4): the return predicate of a control compares the levels at its start with
 the median of the levels sampled in the rolling_median_s before it (rolling_levels), within a tolerance relative to
@@ -162,8 +173,9 @@ def bot_windows(v0_rows, start, end, horizon_s):
              "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times) if n >= BURST_MIN]
 
 
-def failure_windows(requests_path, event_windows, horizon_s):
-    """Windows of failed profile requests outside every event window (the C state of request_failed)."""
+def failure_windows(requests_path, event_windows, horizon_s, io_windows=()):
+    """Windows of failed profile requests outside every event window (the C state of request_failed); a failure inside
+    a zberac_io window counts there instead (ZBERAC_IO_RULE)."""
     times = []
     if requests_path is None or not Path(requests_path).exists():
         return []
@@ -180,8 +192,14 @@ def failure_windows(requests_path, event_windows, horizon_s):
             if r.get("intended_status") is not None and r.get("status") == r["intended_status"]:
                 continue  # A deliberate client error of the v5 profiles, answered as intended, is no failure.
             t = unix(r["t_start_utc"])
-            if not any(a <= t <= b for a, b in event_windows):
-                times.append(t)
+            if any(a <= t <= b for a, b in event_windows):
+                continue
+            t_end = unix(r["t_end_utc"]) if r.get("t_end_utc") else t
+            io = next((w for w in io_windows if t <= w["end_unix"] and t_end >= w["start_unix"]), None)
+            if io is not None:
+                io["failed_requests"] += 1
+                continue
+            times.append(t)
     return [{"source": "C", "layer": "C", "kind": "request_failed", "start_unix": a, "end_unix": b,
              "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times)]
 
@@ -202,7 +220,7 @@ def reported_count(reasons, key):
 
 
 def nginx_recount(session_dir, session_id, event_windows):
-    """{key: [(rid, client outcome)]} of the comparisons nginx_mismatch and nginx_timestamp of collection_logs
+    """{key: [(rid, client outcome, client start, client end)]} of the comparisons nginx_mismatch and nginx_timestamp of collection_logs
     correlation, repeated over the whole session: the last client record of each rid (traffic_requests.jsonl) against
     each nginx line of the session's segment with that rid; the health polls without a rid, unknown rids and requests
     inside an event window (as the v5 audit's `during`, here by the session's events) are left out as there."""
@@ -222,16 +240,21 @@ def nginx_recount(session_dir, session_id, event_windows):
                 continue
             if not (row.get("forwarded_rid") == row["rid"] and row.get("status") == req.get("status")
                     and row.get("method") == req.get("method") and row.get("uri") == req.get("route")):
-                out["nginx_mismatch"].append((row["rid"], req.get("outcome")))
+                out["nginx_mismatch"].append((row["rid"], req.get("outcome"), *span(req)))
             if not unix(req["t_start_utc"]) - 1 <= float(row["msec"]) <= unix(req["t_end_utc"]) + 1:
-                out["nginx_timestamp"].append((row["rid"], req.get("outcome")))
+                out["nginx_timestamp"].append((row["rid"], req.get("outcome"), *span(req)))
     return out
 
 
-def timeout_rule(classes, reasons, session_dir, session_id, event_windows):
+def span(request):
+    return unix(request["t_start_utc"]), unix(request["t_end_utc"])
+
+
+def timeout_rule(classes, reasons, session_dir, session_id, event_windows, io=()):
     """TIMEOUT_RULE: moves nginx_mismatch and nginx_timestamp from class A to C when the recount (nginx_recount) finds
     exactly as many as the v5 audit counted and every one of them belongs to a request its client recorded as a
-    timeout; otherwise they stay class A and unclassified. Returns the evidence per key."""
+    timeout; otherwise they stay class A and unclassified. Returns the evidence per key, with the requests inside and
+    outside the zberac_io windows `io` (ZBERAC_IO_RULE)."""
     evidence = {}
     if not any(r == f"logs: {k}" or str(r).startswith(f"logs: {k}:") for r in classes["A"] for k in TIMEOUT_KEYS):
         return evidence
@@ -244,16 +267,112 @@ def timeout_rule(classes, reasons, session_dir, session_id, event_windows):
         if not named:
             continue
         found = recount[key]
-        timeouts = sum(outcome == "timeout" for _, outcome in found)
+        timeouts = sum(f[1] == "timeout" for f in found)
         applied = reported_count(reasons, key) == len(found) == timeouts
+        inside = sum(any(a <= w["end_unix"] and b >= w["start_unix"] for w in io) for _, _, a, b in found)
         evidence[key] = {"reported": reported_count(reasons, key), "recounted": len(found), "client_timeouts": timeouts,
-                         "applied": applied}
+                         "applied": applied, "in_zberac_io": inside, "outside_zberac_io": len(found) - inside}
         if applied:
             classes["A"] = [r for r in classes["A"] if r not in named]
             classes["unclassified"] = [r for r in classes["unclassified"] if r not in named]
             classes["C"] += named
     classes["accepted"] = not classes["A"]
     return evidence
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# ZBERAC_IO_RULE.
+
+def full_snapshot_times(session_dir):
+    """(source, [unix]) of the full snapshots of one session: its raw sidecars (schema vmicollect/1, output.full), or
+    without raw/ the je_plna rows of the features its audit_v6.json names; (None, []) when neither is there."""
+    session_dir = Path(session_dir)
+    raw = session_dir / "raw"
+    if raw.is_dir():
+        times = []
+        for path in sorted(raw.glob("*.json")):
+            try:
+                doc = json.loads(path.read_text())
+            except ValueError:
+                continue
+            if doc.get("schema") == "vmicollect/1" and doc.get("output", {}).get("full"):
+                times.append(float(doc["timestamp_unix"]))
+        return "raw", times
+    v6 = session_dir / "audit_v6.json"
+    if v6.exists():
+        audit = json.loads(Path(json.loads(v6.read_text())["audit"]).read_text())
+        features = audit.get("values", audit).get("features")
+        if features and Path(features).exists():
+            from features import archive
+            from features.snapshot import MENA
+            data = archive.load(features)
+            column = MENA.index("je_plna")
+            return "features", [float(t) for t, row in zip(data["casy"], data["matica"]) if row[column] > 0]
+    return None, []
+
+
+def disk_of(path):
+    """The whole disk (e.g. sda) that holds `path`, from its device number in /sys/dev/block."""
+    import os
+    dev = os.stat(path).st_dev
+    node = Path(f"/sys/dev/block/{os.major(dev)}:{os.minor(dev)}").resolve()
+    return node.parent.name if (node / "partition").exists() else node.name
+
+
+def disk_busy(monitor_path, disk):
+    """[(unix, util_pct, written_MB)] of `disk` per host monitor sample (deltas of io_ms and sectors_written)."""
+    out, prev = [], None
+    for row in read_jsonl(monitor_path):
+        if row.get("type") != "sample" or disk not in (row.get("disks") or {}):
+            continue
+        t, d = unix(row["t_utc"]), row["disks"][disk]
+        if prev is not None and t > prev[0]:
+            out.append((t, 100 * (d["io_ms"] - prev[1]["io_ms"]) / ((t - prev[0]) * 1000),
+                        (d["sectors_written"] - prev[1]["sectors_written"]) * 512 / 1e6))
+        prev = (t, d)
+    return out
+
+
+def io_windows(session_dir, peers, rule, horizon_s, measure):
+    """(windows, evidence) of ZBERAC_IO_RULE for one session: per collector (the session's and its peers') the disk
+    that holds its output, and that disk's busy seconds in the session's host monitor after its full snapshots."""
+    session_dir = Path(session_dir)
+    evidence = {"sessions": {}}
+    fulls = {}  # disk -> [(time, session name)]
+    for directory in [session_dir, *peers]:
+        source, times = full_snapshot_times(directory)
+        row = evidence["sessions"][Path(directory).name] = {"source": source, "full_snapshots": len(times)}
+        if not times:
+            continue
+        try:
+            row["disk"] = disk_of(directory)
+        except OSError as exc:
+            row["error"] = f"{type(exc).__name__}: {exc}"
+            continue
+        fulls.setdefault(row["disk"], []).extend((t, Path(directory).name) for t in times)
+    monitor = session_dir / "host_monitor.jsonl"
+    if not monitor.exists():
+        return [], dict(evidence, error="no host_monitor.jsonl")
+    windows = []
+    for disk, items in sorted(fulls.items()):
+        busy = [(t, w) for t, util, w in disk_busy(monitor, disk) if util >= rule["util_pct"]]
+        runs = []
+        for t, written in busy:
+            if runs and t - runs[-1][1] < JOIN_GAP_S:
+                runs[-1] = [runs[-1][0], t, runs[-1][2] + written, runs[-1][3] + 1]
+            else:
+                runs.append([t, t, written, 1])
+        for start, end, written, seconds in runs:
+            near = sorted({name for t, name in items if t - rule["before_s"] <= start <= t + rule["after_s"]})
+            if not near or seconds < rule["min_s"]:
+                continue
+            if measure is not None and not (start <= measure[1] and end >= measure[0]):
+                continue
+            windows.append({"source": "host_monitor", "layer": "zberac", "kind": "zberac_io", "start_unix": start,
+                            "end_unix": end, "horizon_end_unix": end + horizon_s, "disk": disk,
+                            "busy_seconds": seconds, "written_mb": round(written), "full_snapshots_of": near,
+                            "failed_requests": 0})
+    return sorted(windows, key=lambda w: w["start_unix"]), evidence
 
 
 def row_labels(times, windows):
@@ -344,7 +463,7 @@ def snapshot_times(values):
     return [float(t) for t in archive.load(path)["casy"]]
 
 
-def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None):
+def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None, peers=()):
     session_dir = Path(session_dir)
     audit = json.loads(Path(audit_path).read_text())
     values = audit.get("values", audit)
@@ -357,19 +476,20 @@ def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None):
     measure_end = end.get("measure_end_unix")
     events = [(origin + e["start_s"] - 1, origin + e["start_s"] + e["duration_s"] + p["events"]["grace_s"])
               for e in meta.get("events") or []] if origin else []
-    timeouts = timeout_rule(classes, reasons, session_dir, meta["session_id"], events)
+    measure = (origin, measure_end) if origin and measure_end else None
+    io, io_evidence = io_windows(session_dir, peers, p["v6"]["audit"]["zberac_io"], horizon, measure)
+    timeouts = timeout_rule(classes, reasons, session_dir, meta["session_id"], events, io)
     executed = [row for path in executed_paths for row in read_jsonl(path)]
-    windows = noise_windows(executed, meta["session_id"], horizon,
-                            (origin, measure_end) if origin and measure_end else None)
+    windows = noise_windows(executed, meta["session_id"], horizon, measure)
     if v0_path and Path(v0_path).exists() and origin and measure_end:
         windows += bot_windows(read_jsonl(v0_path), origin, measure_end, horizon)
-    windows += failure_windows(session_dir / "traffic_requests.jsonl", events, horizon)
+    windows += failure_windows(session_dir / "traffic_requests.jsonl", events, horizon, io) + io
     times = snapshot_times(values)
     labels = row_labels(times, windows) if times else None
     noise_rows = None if labels is None else sum(1 for row in labels if row)
     return {"schema": SCHEMA, "session_id": meta["session_id"], "session_dir": str(session_dir),
             "audit": str(audit_path), "v5_accepted": values.get("accepted"), "accepted": classes["accepted"],
-            "classes": classes, "timeout_rule": timeouts, "dropped_trials": dropped_trials(classes["B"], meta),
+            "classes": classes, "timeout_rule": timeouts, "zberac_io": io_evidence, "dropped_trials": dropped_trials(classes["B"], meta),
             "windows": sorted(windows, key=lambda w: w["start_unix"]),
             "window_counts": {k: sum(w["kind"] == k for w in windows) for k in sorted({w["kind"] for w in windows})},
             "rows": None if labels is None else {"total": len(labels), "labelled": noise_rows},
@@ -385,10 +505,12 @@ def main(argv=None):
     c.add_argument("--audit", type=Path, required=True)
     c.add_argument("--executed", type=Path, action="append", default=[])
     c.add_argument("--v0", type=Path)
+    c.add_argument("--peer", type=Path, action="append", default=[],
+                   help="a session directory of another collector of the host (ZBERAC_IO_RULE)")
     c.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     p = json.loads(a.protocol.read_text())
-    result = audit_session(p, a.session, a.audit, a.executed, a.v0)
+    result = audit_session(p, a.session, a.audit, a.executed, a.v0, a.peer)
     with a.out.open("x") as out:
         json.dump(result, out, indent=1, sort_keys=True)
         out.write("\n")

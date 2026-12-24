@@ -3,7 +3,7 @@ section 6, assignment ZADANIE_G_2026-12-24 section 2.7). A dummy test NEVER COUN
 
     sudo .venv/bin/python -m skuska.dummy_v6 run --protocol config/dummy-v6.json --test D1 --runs 3 [--cycles 720]
          [--vms v6a,v6b] [--scenarios v6a=eshop_low:corp_high:eshop_high,v6b=corp_low] [--scale V3=2,H=2]
-         [--no-events] [--raw keep|move|delete]
+         [--no-events] [--raw keep|move|delete] [--stagger v6b=900] [--hdd-output v6b]
 
 TEST_RULE: one test is one boot of every VM (the group start of the campaign, scripts/campaign.py start_steps: labctl
 stop, start, reset to the seeded level, pretouch, the step clock; the database is reset only here, at the start of
@@ -21,6 +21,12 @@ the protocol's events section (collection.diagnostic_events checks them as it ch
     session's raw/ compressed as the cold packs of v5 compress it (tar | zstd -9 --long=30 -T1, counted, not kept) and
     then raw/ by --raw: keep it, move it to the HDD (RAW_HOME, the default without the owner's consent) or delete it
     (only with the owner's consent, which the operator names in --raw delete).
+STAGGER_RULE (the lead's note of 2026-12-24T20:25:25Z, point 2b): --stagger VM=S starts the VM's capture of every run S
+seconds after the run starts, so the full snapshots of the collectors (every 1800 s) do not fall together; a run ends
+when its last VM ends. HDD_RULE (the same point): --hdd-output VM puts the VM's output on the HDD (RAW_HOME/<test>/<vm>,
+the place --raw move uses, which the owner's consent dummy_mazanie covers too) and links <test>/<vm> to it, to
+measure the collector's output apart from the SSD of the qcow2 images. The v6 audit of each session gets every other
+session of the test as a peer (ZBERAC_IO_RULE of scripts/audit_v6.py).
 Every step leaves a line in <test>/dummy_v6.jsonl and the summary in <test>/summary.json; nothing here writes
 data/results/. The driver runs as root (the eBPF capture needs it) and gives every file it creates to the operator.
 """
@@ -70,6 +76,8 @@ class Test:
         self.uid = int(os.environ.get("SUDO_UID", os.getuid()))
         self.gid = int(os.environ.get("SUDO_GID", os.getgid()))
         self.vms = args.vms.split(",")
+        self.stagger, self.hdd = parse_stagger(getattr(args, "stagger", ""), self.vms), \
+            parse_vms(getattr(args, "hdd_output", ""), self.vms)
         self.summary = {"schema": "hyptcn3/dummy-v6-test/1", "test": args.test, "id": self.id, "dataset": "none",
                         "protocol": str(args.protocol), "protocol_sha256": collection.digest(args.protocol),
                         "commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain")),
@@ -199,7 +207,7 @@ class Test:
     def capture(self, session):
         """One run of one VM: scripts/collection.py run (root) and beside it the noise executor (the owner)."""
         vm = session["vm"]
-        base = self.mkdir(self.dir / vm)
+        base = self.vm_base(vm)
         out = base / session["id"]
         command = [PYTHON, ROOT / "scripts/collection.py", "--protocol", self.args.protocol, "run",
                    "--role", "diagnostic", "--vm", vm, "--group", f"{self.id}-{vm}", "--scenario", session["scenario"],
@@ -227,6 +235,25 @@ class Test:
                 os.killpg(noise.pid, signal.SIGKILL)
         self.log("run-end", session=session["id"], vm=vm, rc=rc, noise_rc=noise.returncode)
         return {"session": session["id"], "vm": vm, "dir": str(out), "rc": rc, "noise_rc": noise.returncode}
+
+    def vm_base(self, vm):
+        """The directory of a VM's sessions, <test>/<vm>; by HDD_RULE a link to RAW_HOME/<test>/<vm>, so the collector's
+        guard (collection.dummy_base: a path under data/collections/dummy-*) holds and the bytes land on the HDD."""
+        link = self.dir / vm
+        if vm not in self.hdd:
+            return self.mkdir(link)
+        target = self.mkdir(RAW_HOME / self.id / vm)
+        if not link.is_symlink():
+            self.mkdir(self.dir)
+            link.symlink_to(target)
+            if os.geteuid() == 0:
+                os.lchown(link, self.uid, self.gid)
+        return link
+
+    def peers(self, out):
+        """Every other session directory of the test (ZBERAC_IO_RULE)."""
+        return sorted(d for vm in self.vms for d in self.vm_base(vm).iterdir()
+                      if d.is_dir() and (d / "session.json").exists() and d.resolve() != Path(out).resolve())
 
     def after(self, result):
         """The archiver of a finished run (TEST_RULE): audit, v6 audit, compressed size, raw/; one at a time."""
@@ -261,6 +288,7 @@ class Test:
             self.child(self.as_owner([PYTHON, "-m", "scripts.audit_v6", "--protocol", self.args.protocol, "classify",
                                       "--session", out, "--audit", report,
                                       *[x for path in executed if path.exists() for x in ("--executed", path)],
+                                      *[x for peer in self.peers(out) for x in ("--peer", peer)],
                                       "--v0", self.dir / "v0" / f"v0_{result['vm']}.jsonl", "--out", v6]),
                        self.dir / f"audit_v6_{out.name}.log", 600)
             if v6.exists():
@@ -272,15 +300,8 @@ class Test:
             result["cycles"] = cycle_stats(raw, self.p["interval_s"])
             result["raw_bytes"] = sum(f.stat().st_size for f in raw.rglob("*") if f.is_file())
             started = time.time()
-            tar = subprocess.Popen(collection.background_command(["tar", "-C", out, "-cf", "-", "raw"]),
-                                   stdout=subprocess.PIPE)
-            packed = subprocess.run(collection.background_command(ZSTD), stdin=tar.stdout, stdout=subprocess.PIPE,
-                                    check=False)
-            tar.stdout.close()
-            tar.wait()
-            result.update(compressed_bytes=len(packed.stdout) if packed.returncode == 0 else None,
-                          compress_s=round(time.time() - started, 1), codec=" ".join(ZSTD))
-            del packed
+            result.update(compressed_bytes=compressed_size(out), compress_s=round(time.time() - started, 1),
+                          codec=" ".join(ZSTD))
             moved_start = time.time()
             result["raw"] = self.place_raw(out)
             self.archivator(out, started, moved_start, time.time(), result)
@@ -307,8 +328,10 @@ class Test:
         if mode == "delete":
             # The owner's consent of 2026-12-24 (buffer dummy_mazanie, ~/hyptcn3-logs/v6/dokazy/G/): raw/ of a dummy
             # session under data/collections/dummy-v6/ only, after the audit, the features and the compressed size.
-            if not (out / "raw").resolve().is_relative_to(BASE) or not out.resolve().is_relative_to(BASE):
-                raise ValueError(f"refusing to delete raw/ outside {BASE}: {out}")
+            # HDD_RULE: a session written to the HDD lies under RAW_HOME/<test>, where --raw move puts raw/ too.
+            roots = (BASE, RAW_HOME / self.id)
+            if not any((out / "raw").resolve().is_relative_to(r) and out.resolve().is_relative_to(r) for r in roots):
+                raise ValueError(f"refusing to delete raw/ outside {BASE} and {RAW_HOME / self.id}: {out}")
             shutil.rmtree(out / "raw")
             return "deleted (the owner's consent dummy_mazanie, --raw delete)"
         target = self.mkdir(RAW_HOME / self.id / out.parent.name / out.name)
@@ -348,13 +371,15 @@ class Test:
                 results = [None] * len(batch)
 
                 def one(i, s):
+                    if self.stagger.get(s["vm"]) and self.halt.wait(self.stagger[s["vm"]]):  # STAGGER_RULE.
+                        return
                     results[i] = self.capture(s)
                 threads = [threading.Thread(target=one, args=(i, s)) for i, s in enumerate(batch)]
                 for th in threads:
                     th.start()
                 for th in threads:
                     th.join()
-                for result in results:
+                for result in filter(None, results):
                     self.summary["runs"].append(result)
                     th = threading.Thread(target=self.after, args=(result,))
                     th.start()
@@ -401,6 +426,40 @@ class Test:
 
 # SPACE_RULE: the raw/ of one run of one VM (D0 2026-12-24: 23.6 GiB at a low rate; v5 at a high rate up to ~33 GiB).
 RUN_RAW_GIB = 36
+
+
+def compressed_size(out):
+    """The bytes of <out>/raw as tar | zstd (ZSTD) writes them, counted as they stream, None when either fails.
+    Holding the compressed run (~2.5 GB) in memory, as the driver of D0 and D1 did, took the host's RAM."""
+    tar = subprocess.Popen(collection.background_command(["tar", "-C", str(out), "-cf", "-", "raw"]),
+                           stdout=subprocess.PIPE)
+    packed = subprocess.Popen(collection.background_command(ZSTD), stdin=tar.stdout, stdout=subprocess.PIPE)
+    tar.stdout.close()
+    size = 0
+    for chunk in iter(lambda: packed.stdout.read(1 << 20), b""):
+        size += len(chunk)
+    return size if packed.wait() == 0 and tar.wait() == 0 else None
+
+
+def parse_vms(text, vms):
+    """The VMs of a comma list (HDD_RULE); each must be a VM of the test."""
+    names = [x for x in (text or "").split(",") if x]
+    if any(name not in vms for name in names) or len(set(names)) != len(names):
+        raise ValueError(f"invalid VM list {text!r}: each VM once, out of {', '.join(vms)}")
+    return names
+
+
+def parse_stagger(text, vms):
+    """{VM: seconds} of STAGGER_RULE (VM=S,...); every VM of the test, S a positive integer, the first VM never."""
+    out = {}
+    for item in (text or "").split(","):
+        if not item:
+            continue
+        vm, _, seconds = item.partition("=")
+        if vm not in vms or vm == vms[0] or vm in out or not seconds.isdigit() or int(seconds) < 1:
+            raise ValueError(f"invalid stagger {item!r}: VM=SECONDS for a VM other than {vms[0]}, once")
+        out[vm] = int(seconds)
+    return out
 
 
 def nearest_rank(values, q):
@@ -470,6 +529,9 @@ def main(argv=None):
     r.add_argument("--scenarios", default="v6a=eshop_low:corp_high:eshop_high,v6b=corp_low")
     r.add_argument("--scale", default="")
     r.add_argument("--no-events", action="store_true")
+    r.add_argument("--stagger", default="", help="VM=SECONDS,...: the VM's capture starts that late in every run "
+                                                 "(STAGGER_RULE)")
+    r.add_argument("--hdd-output", default="", help="VM,...: the VM's output on the HDD (HDD_RULE)")
     r.add_argument("--raw", choices=["keep", "move", "delete"], default="delete",
                    help="raw/ after the audit, the features and the compressed size; delete by the owner's consent "
                         "dummy_mazanie (2026-12-24), move to the HDD, or keep")
