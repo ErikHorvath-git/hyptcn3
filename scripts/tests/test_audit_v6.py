@@ -317,3 +317,77 @@ def test_timeouts_are_counted_inside_and_outside_the_zberac_io_windows(tmp_path)
     evidence = audit_v6.timeout_rule(classes, reasons, session, "s", [], io)
     assert classes["accepted"]
     assert (evidence["nginx_mismatch"]["in_zberac_io"], evidence["nginx_mismatch"]["outside_zberac_io"]) == (1, 1)
+
+
+RULE = {"max": 3, "backoff_s": [0.5, 1.0, 2.0]}
+
+
+def tries(rid, statuses, gaps, start=100.0, intended=None):
+    """The request records of one step and its retries: statuses per try, the gap before each retry."""
+    out, t = [], start
+    for k, status in enumerate(statuses):
+        if k:
+            t += gaps[k - 1]
+        outcome = "ok" if status == 200 else "timeout" if status is None else "http_error"
+        out.append({"type": "request", "rid": rid + (f"-r{k}" if k else ""), "status": status, "outcome": outcome,
+                    "intended_status": intended, "t_start_mono": round(t, 6), "t_end_mono": round(t + .01, 6),
+                    **({"retry": k} if k else {})})
+        t += .01
+    return out
+
+
+def retry_log(tmp_path, rows):
+    path = tmp_path / "traffic_requests.jsonl"
+    path.write_text("".join(json.dumps(r) + "\n" for r in [{"type": "header"}] + rows))
+    return path
+
+
+def test_retries_after_a_5xx_with_their_back_offs_pass_and_are_counted(tmp_path):
+    """RETRY_RULE: three retries of a 502 after 0.5, 1 and 2 s plus the generator's delay, one retry that got its 200,
+    and a step without retry; the share of the retries in every request."""
+    rows = (tries("u1-0001", [502, 502, 502, 502], [.5, 1.3, 2.9]) + tries("u2-0001", [503, 200], [.6])
+            + tries("u3-0001", [200], []))
+    found = audit_v6.retry_check(retry_log(tmp_path, rows), RULE)
+    assert (found["requests"], found["retries"], found["steps_retried"]) == (7, 4, 2)
+    assert found["share"] == round(4 / 7, 6) and found["steps_by_retries"] == {"1": 1, "3": 1}
+    assert not any(found["deviations"].values()) and found["gap_s"]["3"]["bound"] == [2.0, 3.0]
+
+
+@pytest.mark.parametrize("rows, kind", [
+    (tries("u1-0001", [502] * 5, [.5, 1, 2, 2]), "over_max"),
+    (tries("u1-0001", [404, 404], [.5], intended=None), "after_no_5xx"),
+    (tries("u1-0001", [503, 503], [.5], intended=503), "after_no_5xx"),
+    (tries("u1-0001", [200, 200], [.5]), "previous_missing"),
+    (tries("u1-0001", [502, 502], [.3]), "backoff"),
+    (tries("u1-0001", [502, 502], [1.6]), "backoff"),
+])
+def test_a_retry_the_rule_does_not_admit_is_a_deviation_of_its_kind(tmp_path, rows, kind):
+    """RETRY_RULE: more retries than max, a retry after a 4xx or an intended 5xx, after an answered try (2xx) or
+    outside its back-off plus RETRY_LAG_S is a deviation of its kind."""
+    found = audit_v6.retry_check(retry_log(tmp_path, rows), RULE)
+    assert found["deviations"][kind] >= 1 and found["examples"][0]["kind"] == kind
+
+
+def test_a_retry_after_a_timeout_is_admitted(tmp_path):
+    """RETRY_RULE: the lead's note admits a retry after a timeout too (the generator retries only 5xx)."""
+    found = audit_v6.retry_check(retry_log(tmp_path, tries("u1-0001", [None, 200], [.7])), RULE)
+    assert not any(found["deviations"].values())
+
+
+def test_a_deviation_of_the_retries_is_class_c_and_never_refuses(tmp_path):
+    """RETRY_RULE in audit_session: a retry 0.3 s after its 502 (back-off 0.5 s) is the class C reason
+    "generator: retry_5xx:backoff"; the session stays accepted and carries the evidence."""
+    retry_log(tmp_path, tries("u1-0001", [502, 502], [.3]))
+    (tmp_path / "session.json").write_text(json.dumps({"session_id": "s", "events": []}))
+    (tmp_path / "audit.json").write_text(json.dumps({"values": {"reasons": [], "accepted": True}}))
+    p = {"analysis": {"horizon_s": 10}, "events": {"grace_s": 0},
+         "v6": {"V0": {"retry_5xx": RULE},
+                "audit": {"zberac_io": {"util_pct": 90, "before_s": 5, "after_s": 120, "min_s": 5}}}}
+    result = audit_v6.audit_session(p, tmp_path, tmp_path / "audit.json")
+    assert result["classes"]["C"] == ["generator: retry_5xx:backoff"] and result["accepted"]
+    assert (result["retry_5xx"]["retries"], result["retry_5xx"]["deviations"]["backoff"]) == (1, 1)
+
+
+def test_without_a_rule_or_a_log_there_is_no_retry_evidence(tmp_path):
+    assert audit_v6.retry_check(tmp_path / "missing.jsonl", RULE) is None
+    assert audit_v6.retry_check(retry_log(tmp_path, []), None) is None

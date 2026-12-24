@@ -20,7 +20,8 @@ WINDOWS_RULE (the lead's note of 2026-12-24T20:25:25Z, point 3): per test the pl
 (sum_vykonany_<vm>.jsonl, its start to its end against the session's origin) that overlaps a protected window of an
 event or a control of its session (scripts/sum_v6.py protected, v6.exclusion_s); the target is 0. Beside it the
 zberac_io windows of each session (ZBERAC_IO_RULE of scripts/audit_v6.py) and the TIMEOUT_RULE timeouts inside and
-outside them.
+outside them, and the retries of V0 per session (RETRY_RULE of scripts/audit_v6.py: requests, retries, their share,
+deviations by kind; the lead's note of 2026-12-24T22:56:06Z).
 
 SIZE_RULE (criterion 6): per session the bytes of raw/ and of raw/ compressed as the cold packs of v5 compress it
 (tar | zstd -9 --long=30 -T1), from the driver's after record; the ratio and the bytes of one run.
@@ -150,7 +151,7 @@ def svg_ecdf(kind, bucket, clean, path):
 def windows_check(test_dirs, p):
     """WINDOWS_RULE over the test directories."""
     out = {"events_planned": 0, "events_dropped": 0, "controls_planned": 0, "controls_dropped": 0,
-           "v2v3_executed": 0, "violations": [], "zberac_io": {}}
+           "v2v3_executed": 0, "violations": [], "zberac_io": {}, "retry_5xx": {}}
     for test_dir in test_dirs:
         test_dir = Path(test_dir)
         sessions = {s["id"]: s for s in json.loads((test_dir / "sessions.json").read_text())}
@@ -181,6 +182,9 @@ def windows_check(test_dirs, p):
             out["zberac_io"][doc["session_id"]] = {"windows": len(io), "busy_seconds": sum(w["busy_seconds"] for w in io),
                                                    "failed_requests": sum(w["failed_requests"] for w in io),
                                                    "timeouts_in_out": timeouts}
+            retry = doc.get("retry_5xx")  # RETRY_RULE of scripts/audit_v6.py; None before it or under v5.
+            out["retry_5xx"][doc["session_id"]] = None if retry is None else {
+                k: retry[k] for k in ("requests", "retries", "share", "deviations")}
     return out
 
 

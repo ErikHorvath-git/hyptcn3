@@ -35,6 +35,19 @@ def test_the_zberac_io_windows_and_the_dropped_trials_are_summed_per_session(tmp
     out = dummy_v6_report.windows_check([tmp_path], P)
     assert out["events_dropped"] == 1 and out["zberac_io"]["s"] == {
         "windows": 1, "busy_seconds": 57, "failed_requests": 140, "timeouts_in_out": {"nginx_mismatch": [30, 0]}}
+    assert out["retry_5xx"]["s"] is None  # An audit before RETRY_RULE has no retry evidence.
+
+
+def test_the_retries_of_v0_are_reported_per_session(tmp_path):
+    """RETRY_RULE in the report: requests, retries, their share and the deviations of each audited session."""
+    (tmp_path / "sessions.json").write_text(json.dumps([{"id": "s", "events": []}]))
+    (tmp_path / "v6a" / "s").mkdir(parents=True)
+    retry = {"requests": 556817, "retries": 93642, "share": .168174, "steps_retried": 31338,
+             "deviations": {"over_max": 0, "previous_missing": 0, "after_no_5xx": 0, "backoff": 0}}
+    (tmp_path / "v6a" / "s" / "audit_v6.json").write_text(json.dumps({
+        "session_id": "s", "dropped_trials": [], "windows": [], "retry_5xx": retry}))
+    out = dummy_v6_report.windows_check([tmp_path], P)
+    assert out["retry_5xx"]["s"] == {k: retry[k] for k in ("requests", "retries", "share", "deviations")}
 
 
 def test_ks_is_the_largest_ecdf_difference():

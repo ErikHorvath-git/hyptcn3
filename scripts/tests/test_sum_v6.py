@@ -193,3 +193,13 @@ def test_a_protocol_without_the_zberac_io_rule_is_refused():
     broken = json.loads(json.dumps(protocol()))
     del broken["v6"]["audit"]["zberac_io"]["min_s"]
     assert "v6.audit.zberac_io lacks util_pct, before_s, after_s or min_s" in sum_v6.v6_problems(broken)
+
+
+@pytest.mark.parametrize("change", [{"max": 4}, {"backoff_s": [0.5, 1.0, 3.0]}, {"backoff_s": [0.2, 1.0, 2.0]},
+                                    {"backoff_s": [0.5, 1.0]}])
+def test_a_retry_rule_outside_the_leads_bounds_is_refused(change):
+    """RETRY_RULE (the lead's note of 2026-12-24T22:56:06Z): at most 3 retries per step, each back-off in [0.5, 2] s."""
+    broken = json.loads(json.dumps(protocol()))
+    broken["v6"]["V0"]["retry_5xx"].update(change)
+    assert "v6.V0.retry_5xx needs max 0..3 and a back-off in [0.5, 2] s per retry (RETRY_RULE)" in \
+        sum_v6.v6_problems(broken)

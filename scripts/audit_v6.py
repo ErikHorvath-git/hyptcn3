@@ -41,6 +41,15 @@ least min_s, joined over gaps under 10 s. The host monitor records every disk, s
 the timeouts TIMEOUT_RULE moves to class C are counted inside and outside these windows (dummy D0 17:15:53-17:16:49Z:
 both full snapshots at once on the SSD of both qcow2 images, sda 100 % busy for 56 s, 3268 MB written).
 
+RETRY_RULE (the lead's note of 2026-12-24T22:56:06Z on RETRY_THINK_RULE): the retries of layer V0 (v6.V0.retry_5xx,
+scripts/host_traffic.py UserClient.request) are checked, not taken on trust. Each request record with "retry" k >= 1
+(rid <rid>-r<k>) must have k at most retry_5xx.max (a retry is a repetition: the first sending of a step is no retry),
+its try k - 1 in the log, that try answered 5xx not intended by its step or timed out, and its start at least
+backoff_s[k - 1] and at most backoff_s[k - 1] + RETRY_LAG_S after that try's end (the generator's own delay, as
+THINK_LAG_S of think_time; dummy D1 run 1 of v6a: 93642 retries, delay at most 0.53 s). A deviation is class C,
+"generator: retry_5xx:<kind>" (over_max; previous_missing: try k - 1 not in the log or answered 2xx; after_no_5xx;
+backoff), never A. The evidence counts the requests, the retries and their share per session.
+
 ROLLING_RULE (controls, design section 4): the return predicate of a control compares the levels at its start with
 the median of the levels sampled in the rolling_median_s before it (rolling_levels), within a tolerance relative to
 that median (relative_tolerance), not with a fixed band around the session's levels_before.
@@ -202,6 +211,65 @@ def failure_windows(requests_path, event_windows, horizon_s, io_windows=()):
             times.append(t)
     return [{"source": "C", "layer": "C", "kind": "request_failed", "start_unix": a, "end_unix": b,
              "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times)]
+
+
+RETRY_LAG_S = 1.0  # RETRY_RULE: the generator's own delay after a back-off (scripts/traffic_log.py THINK_LAG_S).
+RETRY_KINDS = ("over_max", "previous_missing", "after_no_5xx", "backoff")
+
+
+def retry_check(requests_path, rule):
+    """RETRY_RULE: the evidence of the retries of one session's request log and its deviations by kind; None without
+    a rule (v5) or a log."""
+    if rule is None or requests_path is None or not Path(requests_path).exists():
+        return None
+    limit, backoff = rule["max"], [float(x) for x in rule["backoff_s"]]
+    requests, failed, retries = 0, {}, []  # failed: rid -> (retry, may_retry, t_end_mono) of tries not answered 2xx.
+    with Path(requests_path).open() as rows:
+        for line in rows:
+            if '"type": "request"' not in line and '"type":"request"' not in line:
+                continue
+            requests += 1
+            if ('"outcome": "ok"' in line or '"outcome":"ok"' in line) and '"retry"' not in line:
+                continue
+            r = json.loads(line)
+            if r.get("type") != "request":
+                continue
+            k = r.get("retry") or 0
+            may = (r.get("outcome") == "timeout" or r.get("outcome") == "http_error" and type(r.get("status")) is int
+                   and r["status"] >= 500 and r["status"] != r.get("intended_status"))
+            failed[r["rid"]] = (k, may, r.get("t_end_mono"))
+            if k:
+                retries.append((r["rid"], k, r.get("t_start_mono")))
+    kinds, examples, gaps, chains = {kind: 0 for kind in RETRY_KINDS}, [], {}, {}
+    for rid, k, start in retries:
+        base = rid.rsplit("-r", 1)[0]
+        before = failed.get(base if k == 1 else f"{base}-r{k - 1}")
+        kind = None
+        if k > limit:
+            kind = "over_max"
+        elif before is None:
+            kind = "previous_missing"
+        elif not before[1]:
+            kind = "after_no_5xx"
+        else:
+            gap = start - before[2]
+            gaps.setdefault(k, []).append(gap)
+            if not backoff[k - 1] <= gap <= backoff[k - 1] + RETRY_LAG_S:
+                kind = "backoff"
+        if kind:
+            kinds[kind] += 1
+            if len(examples) < 5:
+                examples.append({"rid": rid, "retry": k, "kind": kind})
+        chains[base] = max(chains.get(base, 0), k)
+    lengths = {}
+    for k in chains.values():
+        lengths[str(k)] = lengths.get(str(k), 0) + 1
+    return {"requests": requests, "retries": len(retries), "share": round(len(retries) / requests, 6) if requests else None,
+            "steps_retried": len(chains), "steps_by_retries": dict(sorted(lengths.items())),
+            "gap_s": {str(k): {"n": len(g), "min": round(min(g), 4), "median": round(statistics.median(g), 4),
+                               "max": round(max(g), 4), "bound": [backoff[k - 1], backoff[k - 1] + RETRY_LAG_S]}
+                      for k, g in sorted(gaps.items())},
+            "deviations": kinds, "examples": examples}
 
 
 TIMEOUT_KEYS = ("nginx_mismatch", "nginx_timestamp")
@@ -479,6 +547,10 @@ def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None, p
     measure = (origin, measure_end) if origin and measure_end else None
     io, io_evidence = io_windows(session_dir, peers, p["v6"]["audit"]["zberac_io"], horizon, measure)
     timeouts = timeout_rule(classes, reasons, session_dir, meta["session_id"], events, io)
+    retry = retry_check(session_dir / "traffic_requests.jsonl",
+                        (p["v6"].get("V0") or {}).get("retry_5xx")) if is_v6(p) else None
+    if retry:  # RETRY_RULE: a deviation of the generator is class C, never a refusal.
+        classes["C"] += [f"generator: retry_5xx:{kind}" for kind, n in retry["deviations"].items() if n]
     executed = [row for path in executed_paths for row in read_jsonl(path)]
     windows = noise_windows(executed, meta["session_id"], horizon, measure)
     if v0_path and Path(v0_path).exists() and origin and measure_end:
@@ -489,7 +561,7 @@ def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None, p
     noise_rows = None if labels is None else sum(1 for row in labels if row)
     return {"schema": SCHEMA, "session_id": meta["session_id"], "session_dir": str(session_dir),
             "audit": str(audit_path), "v5_accepted": values.get("accepted"), "accepted": classes["accepted"],
-            "classes": classes, "timeout_rule": timeouts, "zberac_io": io_evidence, "dropped_trials": dropped_trials(classes["B"], meta),
+            "classes": classes, "timeout_rule": timeouts, "retry_5xx": retry, "zberac_io": io_evidence, "dropped_trials": dropped_trials(classes["B"], meta),
             "windows": sorted(windows, key=lambda w: w["start_unix"]),
             "window_counts": {k: sum(w["kind"] == k for w in windows) for k in sorted({w["kind"] for w in windows})},
             "rows": None if labels is None else {"total": len(labels), "labelled": noise_rows},

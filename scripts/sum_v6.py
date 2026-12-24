@@ -148,6 +148,10 @@ def v6_problems(p):
         out.append("v6.V0 lacks health_every_s or metrics_every_s")
     elif type(v0.get("bots")) is not dict or type(v0.get("retry_5xx")) is not dict:
         out.append("v6.V0 lacks bots or retry_5xx")
+    elif not (type(v0["retry_5xx"].get("max")) is int and 0 <= v0["retry_5xx"]["max"] <= 3
+              and type(v0["retry_5xx"].get("backoff_s")) is list and len(v0["retry_5xx"]["backoff_s"]) >= v0["retry_5xx"]["max"]
+              and all(type(x) in (int, float) and .5 <= x <= 2 for x in v0["retry_5xx"]["backoff_s"])):
+        out.append("v6.V0.retry_5xx needs max 0..3 and a back-off in [0.5, 2] s per retry (RETRY_RULE)")
     return out
 
 
