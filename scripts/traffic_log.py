@@ -1370,7 +1370,10 @@ def realism(requests_path, intervals_path, protocol, scenario, *, windows=()):
                             (t_start_mono - t_end_mono, 6 decimals; finding F6 of the B5b verification: not the
                             drawn think_s), their mean within think_mean_tolerance_se standard errors (sample standard
                             deviation over sqrt(n)) of profiles.eshop.think_s.mean, their maximum at most think_s.max
-                            plus THINK_LAG_S
+                            plus THINK_LAG_S; RETRY_THINK_RULE (protocol v6, dummy D1): a request with "retry" k >= 1
+                            is the k-th repetition of its step after a 5xx (v6.V0.retry_5xx), sent after the back-off,
+                            not after a think, so it has no think time; the step after it starts at the end of the
+                            last try plus its own think, which stays counted (v5 records carry no retry)
       order_share (eshop)   of the admitted user sessions that arrived in the measure phase and did not start in
                             [window start - D_max, window end] of any window nor in [stop - D_max, stop], the share
                             that place an order (POST /api/orders without an intended status), within
@@ -1497,7 +1500,8 @@ def realism(requests_path, intervals_path, protocol, scenario, *, windows=()):
                                 {"mean": design["mean"], "tolerance": _round(tolerance), "max": design["max"],
                                  "lag_s": THINK_LAG_S}, good,
                                 f"{len(thinks)} think times of the measure phase, each from the end of the request "
-                                "before it in its user session to its own start; the mean within "
+                                "before it in its user session to its own start (a retry of a 5xx has none); the mean "
+                                "within "
                                 f"{limit['think_mean_tolerance_se']:g} standard errors of the profile's mean, the "
                                 f"maximum at most its max plus {THINK_LAG_S:g} s of the generator's own delay"))
 
@@ -1600,7 +1604,7 @@ class _RealismScan:
         self.eshop, self.corp, self.windows = profile == "eshop", profile == "corp", windows
         self.arrivals, self.arrival_error = [], None
         self.phase_error = self.outside_error = None
-        self.user_ids, self.user_of, self.measure = {}, array("l"), bytearray()
+        self.user_ids, self.user_of, self.measure, self.retry = {}, array("l"), bytearray(), bytearray()
         self.starts, self.ends = Values(), Values()
         self.user_error, self.orders, self.order_errors, self.position = None, array("l"), {}, 0
         self.objects, self.object_error = Counter(), None
@@ -1645,6 +1649,7 @@ class _RealismScan:
             self.user_error = error
             return
         self.user_of.append(user)
+        self.retry.append(bool(r.get("retry")))  # RETRY_THINK_RULE.
         self.starts.append(r.get("t_start_mono", MISSING))
         self.ends.append(r.get("t_end_mono", MISSING))
         self.measure.append(r.get("phase") == "measure")
@@ -1722,7 +1727,8 @@ class _RealismScan:
     def thinks(self):
         """The realized think times of think_time in its order: the user sessions in the order of their first requests,
         the requests of each sorted by t_start_mono (stable), the start of each of the measure phase but the first minus
-        the end of the one before it, to 6 decimals; what that computation raises, at its place."""
+        the end of the one before it, to 6 decimals, but none for a retry (RETRY_THINK_RULE); what that computation
+        raises, at its place."""
         if self.user_error is not None:
             raise self.user_error
         users = len(self.user_ids)
@@ -1735,7 +1741,7 @@ class _RealismScan:
         for position, user in enumerate(self.user_of):
             order[fill[user]] = position
             fill[user] += 1
-        starts, ends, measure, thinks = self.starts, self.ends, self.measure, []
+        starts, ends, measure, retry, thinks = self.starts, self.ends, self.measure, self.retry, []
 
         def start(i):
             value = starts[i]
@@ -1746,7 +1752,7 @@ class _RealismScan:
             rows = order[bounds[user]:bounds[user + 1]].tolist()
             rows.sort(key=start)
             for before, i in zip(rows, rows[1:]):
-                if measure[i]:
+                if measure[i] and not retry[i]:
                     if ends[before] is MISSING:
                         raise KeyError("t_end_mono")
                     thinks.append(round(starts[i] - ends[before], 6))

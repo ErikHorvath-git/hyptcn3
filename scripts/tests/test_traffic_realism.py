@@ -252,6 +252,45 @@ def test_the_think_time_is_that_of_the_request_times_not_the_logged_draw(tmp_pat
     assert max(times) < 1 and not found["ok"]
 
 
+def test_a_retry_of_a_5xx_has_no_think_time(tmp_path, p):
+    """RETRY_THINK_RULE (protocol v6, dummy D1 run 1 of v6a: 93642 retries put the mean at 5.93 s, without their
+    back-offs 7.01 s): a request with "retry" k >= 1 repeats its step after the back-off of v6.V0.retry_5xx, not
+    after a think. The clean session of eshop with three tries of 0.5 s back-off after one request of the measure
+    phase in every user session: think_time counts the same think times as without them, the start of the step
+    after the last try minus that try's end; counting the back-offs too would give another mean."""
+    d = session(tmp_path, p, "steady")
+    rows = records(d)
+    clean = requirement(realism(d, p), "think_time")
+    out, backoffs = [], []
+    for r in rows:
+        out.append(r)
+        if r.get("type") != "request" or r["phase"] != "measure" or r.get("think_s") is None:
+            continue
+        mine = sorted((x for x in rows if x.get("type") == "request" and x["user_session"] == r["user_session"]),
+                      key=lambda x: x["t_start_mono"])
+        after = [x for x in mine if x["t_start_mono"] > r["t_start_mono"]]
+        room = (after[0]["t_start_mono"] if after else r["t_end_mono"] + 10) - r["t_end_mono"]
+        if room < 1 or any(x.get("retry") and x["user_session"] == r["user_session"] for x in out):
+            continue  # One chain of tries per user session, where the think before the next step leaves room.
+        end = r["t_end_mono"]
+        for k in (1, 2):  # Two retries of 0.2 s back-off each, 0.01 s long, within the think before the next step.
+            start = round(end + .2, 6)
+            out.append({**r, "rid": f"{r['rid']}-r{k}", "retry": k, "t_start_mono": start,
+                        "t_end_mono": round(start + .01, 6), "duration_ms": 10.0})
+            backoffs.append(.2)
+            end = round(start + .01, 6)
+        if after:  # The next step starts at the end of the last try plus its own think.
+            shift = round(end - r["t_end_mono"], 6)
+            for x in after:
+                x["t_start_mono"], x["t_end_mono"] = round(x["t_start_mono"] + shift, 6), round(x["t_end_mono"] + shift, 6)
+    assert backoffs
+    evidence.jsonl(d / "traffic_requests.jsonl", out)
+    found = requirement(realism(d, p), "think_time")
+    assert found["value"] == clean["value"] and found["ok"]
+    with_backoffs = sum(backoffs) + clean["value"]["mean"] * clean["value"]["n"]
+    assert round(with_backoffs / (clean["value"]["n"] + len(backoffs)), 6) != found["value"]["mean"]
+
+
 # Package B10, F7 of the B5b verification (its mutants M18 to M21, M23, M28 and M29): the other side of each two-sided
 # bound, and each part of the background on its own; one log each that breaks the requirement and nothing else.
 GONE = evidence.Step("detail", "GET", "/api/catalog/7", 7, 404, 40, 404)  # A deliberate 404 on the top object.
