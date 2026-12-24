@@ -3,7 +3,7 @@ section 6, assignment ZADANIE_G_2026-12-24 section 2.7). A dummy test NEVER COUN
 
     sudo .venv/bin/python -m skuska.dummy_v6 run --protocol config/dummy-v6.json --test D1 --runs 3 [--cycles 720]
          [--vms v6a,v6b] [--scenarios v6a=eshop_low:corp_high:eshop_high,v6b=corp_low] [--scale V3=2,H=2]
-         [--no-events] [--raw keep|move|delete] [--stagger v6b=900] [--hdd-output v6b]
+         [--no-events] [--controls-run N] [--raw keep|move|delete] [--stagger v6b=900] [--hdd-output v6b]
 
 TEST_RULE: one test is one boot of every VM (the group start of the campaign, scripts/campaign.py start_steps: labctl
 stop, start, reset to the seeded level, pretouch, the step clock; the database is reset only here, at the start of
@@ -11,7 +11,8 @@ the test, never between its runs: the design's section 5 keeps it growing) and `
 collected at the same time, each by its own collector (scripts/collection.py run --role diagnostic, as root, the
 output under data/collections/dummy-v6/<test>/<vm>, never data/results). Every run of a VM gets three events drawn by
 the protocol's events section (collection.diagnostic_events checks them as it checks every --events) unless
---no-events. Beside the runs:
+--no-events; the run named by --controls-run gets controls instead, also with --no-events (CONTROLS_RUN_RULE). Beside
+the runs:
   - the noise plan of the whole test (scripts/sum_v6.py plan_test), drawn before the first run and written to
     plan_sumu.jsonl, and per run and VM its executor (sum_v6 run, as the VM's owner) from the run's measurement start;
     the host steps H run with the first VM;
@@ -21,6 +22,14 @@ the protocol's events section (collection.diagnostic_events checks them as it ch
     session's raw/ compressed as the cold packs of v5 compress it (tar | zstd -9 --long=30 -T1, counted, not kept) and
     then raw/ by --raw: keep it, move it to the HDD (RAW_HOME, the default without the owner's consent) or delete it
     (only with the owner's consent, which the operator names in --raw delete).
+CONTROLS_RUN_RULE (the lead's requirement for D1R: the controls and their protected windows checked in the field): with
+--controls-run N (1 to --runs; 0 or absent: none, and never in D0) every VM's session of run N is a run of controls
+as a session of role test_controls is: no events and controls.slots_per_session controls (3), each a kind of
+controls.kinds at most once, at least one of class A and at least one of class B (with one of the kind's doses), of
+polarity control, drawn from the session's stream; their times are drawn as the events' are and checked by
+collection.diagnostic_controls (the rule of every --controls), which the collector checks again. sessions.json
+records them as session.json does, so the noise plan (sum_v6.plan_test, its protected windows) keeps the V2 and V3
+steps out of [start - exclusion_s[0], end + exclusion_s[1]] of each, as of an event.
 STAGGER_RULE (the lead's note of 2026-12-24T20:25:25Z, point 2b): --stagger VM=S starts the VM's capture of every run S
 seconds after the run starts, so the full snapshots of the collectors (every 1800 s) do not fall together; a run ends
 when its last VM ends. HDD_RULE (the same point): --hdd-output VM puts the VM's output on the HDD (RAW_HOME/<test>/<vm>,
@@ -187,9 +196,42 @@ class Test:
                 return items
         raise ValueError("no three events fit the protocol's events rule in 500 draws")
 
+    def draw_controls(self, rng):
+        """CONTROLS_RUN_RULE: slots_per_session controls of distinct kinds, at least one of class A and at least one of
+        class B (a dose of the kind's doses), polarity control, as collection.diagnostic_controls states them."""
+        c, e = self.p["controls"], self.p["events"]
+        slots = c["slots_per_session"]
+        by_class = {cls: sorted(k for k, v in c["kinds"].items() if v["class"] == cls) for cls in ("A", "B")}
+        if slots < 2 or not by_class["A"] or not by_class["B"]:
+            raise ValueError("a run of controls needs at least two slots and kinds of class A and of class B")
+        kinds = [rng.choice(by_class["A"]), rng.choice(by_class["B"])]
+        kinds += rng.sample(sorted(set(c["kinds"]) - set(kinds)), slots - 2)
+        rng.shuffle(kinds)
+        doses = {kind: None if c["kinds"][kind]["doses"] is None else rng.choice(c["kinds"][kind]["doses"])
+                 for kind in kinds}
+        # The paired negatives are left out of a dummy test: it checks only that controls run and their windows hold.
+        for _ in range(500):
+            items, t = [], e["first_s"]
+            for kind in kinds:
+                duration = round(rng.uniform(*c["duration_s"]), 3)
+                t = round(t + rng.uniform(0, 600), 3)
+                items.append({"kind": kind, "polarity": "control", "dose": doses[kind], "start_s": t,
+                              "duration_s": duration})
+                t = t + duration + e["min_gap_s"]
+            try:
+                return collection.diagnostic_controls(self.p, json.dumps(items), self.args.cycles)
+            except ValueError:
+                continue
+        raise ValueError(f"no {slots} controls fit the protocol's controls rule in 500 draws")
+
     def sessions(self):
-        """The runs of the test: [{id, vm, run, scenario, seed, events, length_s}] in the order they run."""
-        out = []
+        """The runs of the test: [{id, vm, run, scenario, seed, events, controls, length_s}] in the order they run;
+        every VM's session of run --controls-run holds controls and no events (CONTROLS_RUN_RULE)."""
+        out, controls_run = [], self.args.controls_run
+        if type(controls_run) is not int or not 0 <= controls_run <= self.args.runs:
+            raise ValueError(f"invalid --controls-run {controls_run}: a run of the test (1 to {self.args.runs}) or 0")
+        if controls_run and self.args.test == "D0":
+            raise ValueError("D0 has no run of controls: its run holds the D0 sequence")
         scenarios = dict(item.split("=") for item in self.args.scenarios.split(",")) if self.args.scenarios else {}
         for run in range(1, self.args.runs + 1):
             for vm in self.vms:
@@ -198,23 +240,36 @@ class Test:
                 scenario = cycle[(run - 1) % len(cycle)]
                 if scenario not in self.p["scenarios"]:
                     raise ValueError(f"unknown scenario {scenario}")
-                events = self.draw_events(rng)
+                if run == controls_run:
+                    events, controls = None, self.draw_controls(rng)
+                else:
+                    events, controls = self.draw_events(rng), []
                 out.append({"id": f"{self.id}_{run}_{vm}_{scenario}", "vm": vm, "run": run, "scenario": scenario,
-                            "seed": rng.randrange(2**62), "events": events or [], "controls": [],
+                            "seed": rng.randrange(2**62), "events": events or [], "controls": controls,
                             "length_s": self.args.cycles * self.p["interval_s"]})
         return out
 
-    def capture(self, session):
-        """One run of one VM: scripts/collection.py run (root) and beside it the noise executor (the owner)."""
+    def collect_command(self, session, base):
+        """The collector's command line of one run: --events with its events, --controls with its controls (each
+        as the collector takes it, CONTROLS_RUN_RULE), neither for a run with none."""
         vm = session["vm"]
-        base = self.vm_base(vm)
-        out = base / session["id"]
         command = [PYTHON, ROOT / "scripts/collection.py", "--protocol", self.args.protocol, "run",
                    "--role", "diagnostic", "--vm", vm, "--group", f"{self.id}-{vm}", "--scenario", session["scenario"],
                    "--seed", str(session["seed"]), "--collections-dir", base, "--session-id", session["id"],
                    "--campaign-id", self.id, "--cycles", str(self.args.cycles)]
         if session["events"]:
             command += ["--events", json.dumps(session["events"])]
+        if session["controls"]:
+            command += ["--controls", json.dumps([{k: x[k] for k in collection.DIAGNOSTIC_CONTROL_KEYS}
+                                                  for x in session["controls"]])]
+        return command
+
+    def capture(self, session):
+        """One run of one VM: scripts/collection.py run (root) and beside it the noise executor (the owner)."""
+        vm = session["vm"]
+        base = self.vm_base(vm)
+        out = base / session["id"]
+        command = self.collect_command(session, base)
         noise = subprocess.Popen(self.as_owner(
             [PYTHON, "-m", "scripts.sum_v6", "--protocol", self.args.protocol, "run", "--plan", self.dir / "plan_sumu.jsonl",
              "--session", session["id"], "--vm", vm, "--executed", self.dir / f"sum_vykonany_{vm}.jsonl",
@@ -222,7 +277,8 @@ class Test:
              *(["--host-steps"] if vm == self.vms[0] else [])]),
             cwd=ROOT, stdout=(self.dir / f"sum_run_{session['id']}.log").open("x"), stderr=subprocess.STDOUT,
             start_new_session=True)
-        self.log("run-start", session=session["id"], vm=vm, scenario=session["scenario"], events=session["events"])
+        self.log("run-start", session=session["id"], vm=vm, scenario=session["scenario"], events=session["events"],
+                 controls=session["controls"])
         timeout = self.p["warmup_s"] + self.args.cycles * self.p["interval_s"] + RUN_SLACK_S
         try:
             rc = self.child(command, self.dir / f"run_{session['id']}.log", timeout)
@@ -529,6 +585,8 @@ def main(argv=None):
     r.add_argument("--scenarios", default="v6a=eshop_low:corp_high:eshop_high,v6b=corp_low")
     r.add_argument("--scale", default="")
     r.add_argument("--no-events", action="store_true")
+    r.add_argument("--controls-run", type=int, default=0,
+                   help="CONTROLS_RUN_RULE: the run (1 to --runs) whose sessions hold controls and no events; 0: none")
     r.add_argument("--stagger", default="", help="VM=SECONDS,...: the VM's capture starts that late in every run "
                                                  "(STAGGER_RULE)")
     r.add_argument("--hdd-output", default="", help="VM,...: the VM's output on the HDD (HDD_RULE)")
