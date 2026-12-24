@@ -1,8 +1,8 @@
 """Criteria 4 and 6 of the dummy tests of protocol v6 from their records (the lead's design
 ~/hyptcn3-logs/v6/NAVRH_PROTOKOL_V6_PREVADZKA.sk.md section 6). A dummy test never counts towards a dataset.
 
-    .venv/bin/python -m skuska.dummy_v6_report --test-dir data/collections/dummy-v6/<test> --out DIR [--test-dir ...]
-                                               [--audit-name audit_v6.json]
+    .venv/bin/python -m skuska.dummy_v6_report --protocol config/dummy-v6.json --test-dir data/collections/dummy-v6/<test>
+                                               --out DIR [--test-dir ...] [--audit-name audit_v6.json]
 
 --audit-name names the v6 audit file of each session: audit_v6.json is the driver's; a later classification of the
 same audit (scripts.audit_v6 classify --out, e.g. after TIMEOUT_RULE for D0) is written beside it under another name.
@@ -15,6 +15,13 @@ and for the per-bin changed ratio and entropy (perbin, every bin of every row) t
 Kolmogorov-Smirnov statistic D, and one ECDF chart per type (SVG). Full snapshots (je_plna) and invalid rows are left
 out: they carry no differences.
 
+WINDOWS_RULE (the lead's note of 2026-12-24T20:25:25Z, point 3): per test the planned events and controls
+(sessions.json), those the v6 audit dropped (class B, dropped_trials) and every executed V2/V3 step
+(sum_vykonany_<vm>.jsonl, its start to its end against the session's origin) that overlaps a protected window of an
+event or a control of its session (scripts/sum_v6.py protected, v6.exclusion_s); the target is 0. Beside it the
+zberac_io windows of each session (ZBERAC_IO_RULE of scripts/audit_v6.py) and the TIMEOUT_RULE timeouts inside and
+outside them.
+
 SIZE_RULE (criterion 6): per session the bytes of raw/ and of raw/ compressed as the cold packs of v5 compress it
 (tar | zstd -9 --long=30 -T1), from the driver's after record; the ratio and the bytes of one run.
 """
@@ -26,6 +33,7 @@ import numpy as np
 
 from features import archive
 from features.snapshot import MENA
+from scripts import sum_v6
 
 COLUMNS = ("mem_changed_ratio", "mem_entropy_mean")
 PERBIN = {"perbin_changed_ratio": 0, "perbin_entropy_mean": 2}  # The planes of perbin (features/perbin.py).
@@ -139,6 +147,43 @@ def svg_ecdf(kind, bucket, clean, path):
     Path(path).write_text("\n".join(parts))
 
 
+def windows_check(test_dirs, p):
+    """WINDOWS_RULE over the test directories."""
+    out = {"events_planned": 0, "events_dropped": 0, "controls_planned": 0, "controls_dropped": 0,
+           "v2v3_executed": 0, "violations": [], "zberac_io": {}}
+    for test_dir in test_dirs:
+        test_dir = Path(test_dir)
+        sessions = {s["id"]: s for s in json.loads((test_dir / "sessions.json").read_text())}
+        rows = [json.loads(line) for path in sorted(test_dir.glob("sum_vykonany_*.jsonl"))
+                for line in path.read_text().splitlines() if line.strip()]
+        origins = {r["session"]: r["origin_unix"] for r in rows if r.get("kind") == "origin"}
+        for s in sessions.values():
+            out["events_planned"] += len(s.get("events") or [])
+            out["controls_planned"] += len(s.get("controls") or [])
+        for r in rows:
+            if r.get("layer") not in sum_v6.WINDOWED or not r.get("executed") or r.get("session") not in origins:
+                continue
+            out["v2v3_executed"] += 1
+            origin, session = origins[r["session"]], sessions.get(r["session"], {})
+            hit = sum_v6.overlaps(r["start_unix"] - origin, r["end_unix"] - origin,
+                                  sum_v6.protected(session, p["v6"]["exclusion_s"]))
+            if hit:
+                out["violations"].append({"step": r["id"], "type": r["type"], "window_s": list(hit),
+                                          "step_s": [r["start_unix"] - origin, r["end_unix"] - origin]})
+        for v6 in sorted(test_dir.glob("*/*/audit_v6.json")):
+            doc = json.loads(v6.read_text())
+            dropped = doc.get("dropped_trials") or []
+            out["events_dropped"] += sum(d["trial"] == "event" for d in dropped)
+            out["controls_dropped"] += sum(d["trial"] == "control" for d in dropped)
+            io = [w for w in doc["windows"] if w["kind"] == "zberac_io"]
+            timeouts = {k: [v.get("in_zberac_io"), v.get("outside_zberac_io")]
+                        for k, v in (doc.get("timeout_rule") or {}).items() if isinstance(v, dict)}
+            out["zberac_io"][doc["session_id"]] = {"windows": len(io), "busy_seconds": sum(w["busy_seconds"] for w in io),
+                                                   "failed_requests": sum(w["failed_requests"] for w in io),
+                                                   "timeouts_in_out": timeouts}
+    return out
+
+
 def sizes(test_dirs):
     """SIZE_RULE from the driver's after records (dummy_v6.jsonl)."""
     out = []
@@ -159,6 +204,7 @@ def main(argv=None):
     ap.add_argument("--test-dir", type=Path, action="append", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--audit-name", default="audit_v6.json", help="the v6 audit file of each session")
+    ap.add_argument("--protocol", type=Path, required=True, help="the protocol of the tests (v6.exclusion_s)")
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     stats, samples, clean = visible(a.test_dir, a.audit_name)
@@ -166,7 +212,8 @@ def main(argv=None):
         svg_ecdf(kind, bucket, clean[kind], a.out / f"kriterium4_{kind}.svg")
     doc = {"schema": "hyptcn3/dummy-v6-report/1", "tests": [str(p) for p in a.test_dir], "audit_name": a.audit_name,
            "criterion_4": stats,
-           "criterion_6": sizes(a.test_dir)}
+           "criterion_6": sizes(a.test_dir),
+           "windows": windows_check(a.test_dir, json.loads(a.protocol.read_text()))}
     (a.out / "kriteria_4_6.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: [v["vms"]] + [round(v[m]["ks_d"], 3) for m in ("mem_changed_ratio", "perbin_changed_ratio")]
                       for k, v in stats.items()}))
