@@ -343,6 +343,7 @@ class Test:
         archiver = []
         try:
             for run in range(1, self.args.runs + 1):
+                self.space_gate(archiver)
                 batch = [s for s in sessions if s["run"] == run]
                 results = [None] * len(batch)
 
@@ -376,6 +377,30 @@ class Test:
             self.write("summary.json", self.summary)
             self.log("test-end", id=self.id)
         return 0
+
+
+    def space_gate(self, archiver, poll_s=60, free=None):
+        """SPACE_RULE: a run starts only when the disk of the test holds the collector's reserve (min_free_gib) and the
+        raw/ of one run of every VM (RUN_RAW_GIB each); until then it waits for the archiver to delete raw/ of earlier
+        runs (in v5 too the next session of a group started after the audit of the one before). With no archiver left
+        to free space it refuses: the run would reach the reserve and the collector would stop."""
+        free = free or (lambda: shutil.disk_usage(self.dir).free)
+        need = (self.p["min_free_gib"] + len(self.vms) * RUN_RAW_GIB) * 2**30
+        if free() >= need:
+            return 0
+        start = time.monotonic()
+        self.log("space-wait", free_bytes=free(), need_bytes=need)
+        while free() < need:
+            if not any(th.is_alive() for th in archiver):
+                raise ValueError(f"disk below {need} bytes for the next run and no archiver left to free it")
+            time.sleep(poll_s)
+        waited = round(time.monotonic() - start, 1)
+        self.log("space-ok", free_bytes=free(), need_bytes=need, waited_s=waited)
+        return waited
+
+
+# SPACE_RULE: the raw/ of one run of one VM (D0 2026-12-24: 23.6 GiB at a low rate; v5 at a high rate up to ~33 GiB).
+RUN_RAW_GIB = 36
 
 
 def nearest_rank(values, q):

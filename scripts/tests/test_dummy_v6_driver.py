@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+import pytest
+
 from scripts import collection, sum_v6
 from skuska import dummy_v6
 
@@ -53,3 +55,30 @@ def test_cycle_stats_count_missed_deadlines_and_read_errors(tmp_path):
     assert stats["missed_deadlines"] == 2 and stats["read_errors"] == 2
     assert stats["delta_ms"]["max"] == 5200 and stats["full_ms"]["p50"] == 800
     assert dummy_v6.nearest_rank([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], .95) == 10
+
+
+class Archiver:
+    def __init__(self, alive):
+        self.alive = alive
+
+    def is_alive(self):
+        return self.alive
+
+
+def test_a_run_waits_for_the_archiver_to_free_the_space_of_one_run_per_vm(tmp_path, monkeypatch):
+    t = make_test()
+    t.dir = tmp_path
+    need = (t.p["min_free_gib"] + 2 * dummy_v6.RUN_RAW_GIB) * 2**30
+    assert t.space_gate([], free=lambda: need) == 0
+    levels = iter([need - 1, need - 1, need - 1, need, need])
+    monkeypatch.setattr(dummy_v6.time, "sleep", lambda s: None)
+    assert t.space_gate([Archiver(True)], free=lambda: next(levels)) >= 0
+    events = [json.loads(line)["event"] for line in (tmp_path / "dummy_v6.jsonl").read_text().splitlines()]
+    assert events == ["space-wait", "space-ok"]
+
+
+def test_a_run_without_space_and_without_an_archiver_is_refused(tmp_path):
+    t = make_test()
+    t.dir = tmp_path
+    with pytest.raises(ValueError, match="no archiver left"):
+        t.space_gate([Archiver(False)], free=lambda: 0)
