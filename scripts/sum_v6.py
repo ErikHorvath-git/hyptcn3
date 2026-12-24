@@ -440,7 +440,7 @@ class Steps:
 
     # -- V2 ------------------------------------------------------------------------------------------------------
     def ssh_diag_start(self, s):
-        script = "; ".join(f"echo '### {c}'; {c}" for c in s["params"]["commands"])
+        script = "; ".join(f"echo {shlex.quote('### ' + c)}; {c}" for c in s["params"]["commands"])
         rc, out, err = self.t.ssh(script, timeout=120)
         tail = s["params"]["tail_s"]
         rc2, out2, _ = self.t.ssh(f"timeout {tail:.0f} tail -f /var/log/hyptcn-lab/nginx-access.jsonl | wc -l",

@@ -16,6 +16,13 @@ sorts them (CLASS_RULE):
      major faults, the traffic realism, the host monitor. Never a refusal; a label of the session and of its windows.
 A reason no rule names is class A and listed as unclassified (UNKNOWN_RULE): a new reason never passes unseen.
 
+TIMEOUT_RULE: nginx_mismatch and nginx_timestamp (the nginx line of a request differs from its client record) have no
+rule. The v5 audit exempts them inside an event window, because a client timeout leaves nginx 499 or the late upstream
+status and a late timestamp; in v6 a noise step or the host's load slows the guest outside events too (dummy D0,
+2026-12-24 17:16Z: both full snapshots at once and log_spam). They become class C only when a recount over the whole
+session finds exactly the number the v5 audit counted and each of them is a request its client recorded as a timeout;
+otherwise they stay class A and unclassified.
+
 LABEL_RULE: the windows of a session are the executed noise steps (sum_vykonany.jsonl of scripts/sum_v6.py: start to
 end plus the horizon analysis.horizon_s; its own steps and every host step H that overlaps its measurement, the
 archiver of skuska/dummy_v6.py too), the bursts of the V0 bots (v0_<vm>.jsonl, gaps under 10 s join a burst) and
@@ -127,14 +134,16 @@ def join(times, gap=JOIN_GAP_S):
 def noise_windows(executed_rows, session_id, horizon_s, measure=None):
     """Windows of the executed noise steps of a session (LABEL_RULE): its own steps, and every step of layer H (the
     host's, the archiver's too) whose time overlaps the session's measurement (start, end), whichever session
-    planned it: the host's load reaches every VM."""
+    planned it: the host's load reaches every VM; a host step outside the measurement labels no session, its own
+    neither."""
     out = []
     for row in executed_rows:
         if not row.get("executed") or "start_unix" not in row:
             continue
-        host = row.get("layer") == "H" and measure is not None and row["start_unix"] < measure[1] \
-            and row["end_unix"] + horizon_s > measure[0]
-        if row.get("session") != session_id and not host:
+        if row.get("layer") == "H" and measure is not None:
+            if not (row["start_unix"] < measure[1] and row["end_unix"] + horizon_s > measure[0]):
+                continue  # The archiver names its session but runs after its measurement.
+        elif row.get("session") != session_id:
             continue
         out.append({"source": "noise", "layer": row["layer"], "kind": row["type"], "id": row["id"],
                     "start_unix": row["start_unix"], "end_unix": row["end_unix"],
@@ -142,10 +151,15 @@ def noise_windows(executed_rows, session_id, horizon_s, measure=None):
     return out
 
 
+BURST_MIN = 5  # Bot requests joined into one window from this many on are a burst.
+
+
 def bot_windows(v0_rows, start, end, horizon_s):
+    """Windows of the bursts of the V0 bots. The single bot requests are background of ordinary operation like the
+    health checks (design section 7.1: V0 and V1 are part of clean operation) and label nothing."""
     times = [r["t_unix"] for r in v0_rows if r.get("kind") == "bot" and start <= r.get("t_unix", 0) <= end]
-    return [{"source": "V0", "layer": "V0", "kind": "bot_burst" if n >= 5 else "bot", "start_unix": a, "end_unix": b,
-             "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times)]
+    return [{"source": "V0", "layer": "V0", "kind": "bot_burst", "start_unix": a, "end_unix": b,
+             "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times) if n >= BURST_MIN]
 
 
 def failure_windows(requests_path, event_windows, horizon_s):
@@ -163,11 +177,83 @@ def failure_windows(requests_path, event_windows, horizon_s):
                 continue
             if r.get("type") != "request" or r.get("outcome") == "ok" or r.get("phase") != "measure":
                 continue
+            if r.get("intended_status") is not None and r.get("status") == r["intended_status"]:
+                continue  # A deliberate client error of the v5 profiles, answered as intended, is no failure.
             t = unix(r["t_start_utc"])
             if not any(a <= t <= b for a, b in event_windows):
                 times.append(t)
     return [{"source": "C", "layer": "C", "kind": "request_failed", "start_unix": a, "end_unix": b,
              "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times)]
+
+
+TIMEOUT_KEYS = ("nginx_mismatch", "nginx_timestamp")
+
+
+def reported_count(reasons, key):
+    """How many problems of `key` the v5 log audit counted (traffic_log.Problems: LIMIT details, the rest key:more:N)."""
+    count = 0
+    for reason in reasons:
+        reason = str(reason)
+        if reason.startswith(f"logs: {key}:more:"):
+            count += int(reason.rsplit(":", 1)[1])
+        elif reason == f"logs: {key}" or reason.startswith(f"logs: {key}:"):
+            count += 1
+    return count
+
+
+def nginx_recount(session_dir, session_id, event_windows):
+    """{key: [(rid, client outcome)]} of the comparisons nginx_mismatch and nginx_timestamp of collection_logs
+    correlation, repeated over the whole session: the last client record of each rid (traffic_requests.jsonl) against
+    each nginx line of the session's segment with that rid; the health polls without a rid, unknown rids and requests
+    inside an event window (as the v5 audit's `during`, here by the session's events) are left out as there."""
+    import gzip
+    requests = {}
+    for row in read_jsonl(Path(session_dir) / "traffic_requests.jsonl"):
+        if row.get("type") == "request" and row.get("rid"):
+            requests[row["rid"]] = row
+    during = {rid for rid, r in requests.items()
+              if any(a <= unix(r["t_start_utc"]) <= b or a <= unix(r["t_end_utc"]) <= b for a, b in event_windows)}
+    out = {key: [] for key in TIMEOUT_KEYS}
+    with gzip.open(Path(session_dir) / "guest" / f"{session_id}-nginx-access.jsonl.gz", "rt") as lines:
+        for line in lines:
+            row = json.loads(line)
+            req = requests.get(row.get("rid"))
+            if req is None or row["rid"] in during:
+                continue
+            if not (row.get("forwarded_rid") == row["rid"] and row.get("status") == req.get("status")
+                    and row.get("method") == req.get("method") and row.get("uri") == req.get("route")):
+                out["nginx_mismatch"].append((row["rid"], req.get("outcome")))
+            if not unix(req["t_start_utc"]) - 1 <= float(row["msec"]) <= unix(req["t_end_utc"]) + 1:
+                out["nginx_timestamp"].append((row["rid"], req.get("outcome")))
+    return out
+
+
+def timeout_rule(classes, reasons, session_dir, session_id, event_windows):
+    """TIMEOUT_RULE: moves nginx_mismatch and nginx_timestamp from class A to C when the recount (nginx_recount) finds
+    exactly as many as the v5 audit counted and every one of them belongs to a request its client recorded as a
+    timeout; otherwise they stay class A and unclassified. Returns the evidence per key."""
+    evidence = {}
+    if not any(r == f"logs: {k}" or str(r).startswith(f"logs: {k}:") for r in classes["A"] for k in TIMEOUT_KEYS):
+        return evidence
+    try:
+        recount = nginx_recount(session_dir, session_id, event_windows)
+    except (OSError, ValueError, KeyError) as exc:
+        return {"error": f"{type(exc).__name__}: {exc}"}
+    for key in TIMEOUT_KEYS:
+        named = [r for r in classes["A"] if r == f"logs: {key}" or str(r).startswith(f"logs: {key}:")]
+        if not named:
+            continue
+        found = recount[key]
+        timeouts = sum(outcome == "timeout" for _, outcome in found)
+        applied = reported_count(reasons, key) == len(found) == timeouts
+        evidence[key] = {"reported": reported_count(reasons, key), "recounted": len(found), "client_timeouts": timeouts,
+                         "applied": applied}
+        if applied:
+            classes["A"] = [r for r in classes["A"] if r not in named]
+            classes["unclassified"] = [r for r in classes["unclassified"] if r not in named]
+            classes["C"] += named
+    classes["accepted"] = not classes["A"]
+    return evidence
 
 
 def row_labels(times, windows):
@@ -271,6 +357,7 @@ def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None):
     measure_end = end.get("measure_end_unix")
     events = [(origin + e["start_s"] - 1, origin + e["start_s"] + e["duration_s"] + p["events"]["grace_s"])
               for e in meta.get("events") or []] if origin else []
+    timeouts = timeout_rule(classes, reasons, session_dir, meta["session_id"], events)
     executed = [row for path in executed_paths for row in read_jsonl(path)]
     windows = noise_windows(executed, meta["session_id"], horizon,
                             (origin, measure_end) if origin and measure_end else None)
@@ -282,7 +369,7 @@ def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None):
     noise_rows = None if labels is None else sum(1 for row in labels if row)
     return {"schema": SCHEMA, "session_id": meta["session_id"], "session_dir": str(session_dir),
             "audit": str(audit_path), "v5_accepted": values.get("accepted"), "accepted": classes["accepted"],
-            "classes": classes, "dropped_trials": dropped_trials(classes["B"], meta),
+            "classes": classes, "timeout_rule": timeouts, "dropped_trials": dropped_trials(classes["B"], meta),
             "windows": sorted(windows, key=lambda w: w["start_unix"]),
             "window_counts": {k: sum(w["kind"] == k for w in windows) for k in sorted({w["kind"] for w in windows})},
             "rows": None if labels is None else {"total": len(labels), "labelled": noise_rows},

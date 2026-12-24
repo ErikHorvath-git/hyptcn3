@@ -168,3 +168,22 @@ def test_a_halt_before_the_start_records_a_step_not_executed(tmp_path):
     clock, steps, out = Clock(), FakeSteps(), tmp_path / "sum_vykonany.jsonl"
     sum_v6.execute_step(steps, STEP, 1000.0, out, clock=clock.time, sleep=clock.sleep, halt=halt)
     assert steps.calls == [] and json.loads(out.read_text())["executed"] is False
+
+
+def test_every_ssh_diag_script_parses_in_bash():
+    import subprocess
+
+    class Recorder:
+        def __init__(self):
+            self.scripts = []
+
+        def ssh(self, command, timeout=0):
+            self.scripts.append(command)
+            return 0, "### x", ""
+
+    target = Recorder()
+    steps = sum_v6.Steps(target)
+    step = dict(STEP, params={"commands": sum_v6.SSH_DIAG, "tail_s": 60})
+    steps.ssh_diag_start(step)
+    for script in target.scripts:
+        assert subprocess.run(["bash", "-n", "-c", script], capture_output=True).returncode == 0, script
