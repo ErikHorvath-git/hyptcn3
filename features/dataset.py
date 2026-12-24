@@ -15,6 +15,10 @@ Controls (package B7c, the executor's points for B7): a session of role test_con
 controls.json (design B8 1.4; its log audit refuses a session without it), and its record names the file and its
 sha256 (controls, controls_sha256), as events.json; controls_of(record) is the reader that checks the hash, and the
 production check of training (safeguard/training.py validate_index) checks it too.
+
+Dummy runs (protocol v6, phase G; design NAVRH_PROTOKOL_V6_PREVADZKA section 6). A dummy test never enters a corpus: a
+protocol or a session that says "dataset": "none", or a campaign, session or session directory named with the prefix
+"dummy-", is refused by name before anything of it is read further (dummy_reason).
 """
 import argparse
 import hashlib
@@ -35,10 +39,37 @@ LEGACY_ROLES = ("train", "dev", "calibration", "test_benign")
 EVERY_SCENARIO_EVERY_GROUP = "every_scenario_every_group"  # The allocation rule of schemas 1 and 2.
 CONTROL_ROLE = "test_controls"  # Its sessions keep controls.json (scripts/protocol_v5.py CONTROL_ROLE).
 CONTROLS_FILE = "controls.json"
+NO_DATASET = "none"  # The "dataset" of a dummy test's configuration (config/dummy-v6.json).
+DUMMY_PREFIX = "dummy-"  # The prefix of a dummy campaign's name, its sessions and its output directory.
 
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def dummy_reason(protocol=None, meta=None, directory=None):
+    """Why this protocol, session metadata or session directory belongs to a dummy test, else None (design v6 section
+    6). A dummy test says "dataset": "none" in its protocol or session, or names its campaign, a session or a directory
+    on the session's path with a "_"-separated part that starts with DUMMY_PREFIX."""
+    for source, value in (("protocol", protocol), ("session", meta)):
+        if type(value) is dict and value.get("dataset") == NO_DATASET:
+            return f'{source} says "dataset": "{NO_DATASET}"'
+    names = []
+    if type(meta) is dict:
+        names += [(key, meta.get(key)) for key in ("campaign_id", "session_id")]
+    if directory is not None:
+        names += [("directory", part) for part in Path(directory).parts]
+    for key, name in names:
+        if type(name) is str and any(part.startswith(DUMMY_PREFIX) for part in name.split("_")):
+            return f"{key} {name} has the dummy prefix {DUMMY_PREFIX}"
+    return None
+
+
+def refuse_dummy(protocol=None, meta=None, directory=None):
+    """ValueError by name when dummy_reason finds a dummy test: its data never enters a corpus."""
+    reason = dummy_reason(protocol, meta, directory)
+    if reason is not None:
+        raise ValueError("a dummy test never enters a corpus: " + reason)
 
 
 def allocation(protocol, mode):
@@ -91,6 +122,7 @@ def build(audits, protocol, protocol_sha, *, mode=None):
     refused under schemas 1 and 2 (allocation()). A session that holds no planned row is refused; a planned row
     without a session is an allocation mismatch with its reason, and the index is then not complete."""
     from scripts.protocol_v5 import plans_events  # Under schema 3 every protocol has an events section.
+    refuse_dummy(protocol=protocol)
     rule, roles, rows = allocation(protocol, mode)
     planned = None if rows is None else {row_key(row): row for row in rows}
     records, seen_ids, seen_features = [], set(), set()
@@ -102,8 +134,10 @@ def build(audits, protocol, protocol_sha, *, mode=None):
         if v.get("accepted") is not True or v["protocol_sha256"] != protocol_sha:
             raise ValueError("unaccepted audit or protocol mismatch: " + str(path))
         directory = Path(v["session_dir"])
+        refuse_dummy(directory=directory)
         meta_path = directory / "session.json"
         m = json.loads(meta_path.read_text())
+        refuse_dummy(meta=m)
         environments.add((m["guest_before"]["stack_sha256"], m["collector_sha256"]))
         if v.get("session_sha256") != sha(meta_path):
             raise ValueError("session metadata changed since audit")

@@ -322,3 +322,35 @@ def test_log_audit_is_repeated_where_the_session_keeps_its_logs(tmp_path, case):
         assert row["log_audit"] == f"{NOT_REPEATED['detached']} ({tmp_path / 'archive-raw'})"
         return
     assert row["log_audit"] == "repeated"
+
+
+def test_a_protocol_without_a_dataset_is_refused_before_any_session_is_read(tmp_path):
+    audit = record(tmp_path, "train", 0)
+    with pytest.raises(ValueError, match='dummy test never enters a corpus: protocol says "dataset": "none"'):
+        dataset.build([audit], protocol() | {"dataset": "none"}, "protocol-test")
+
+
+@pytest.mark.parametrize("field, value, message", [
+    ("dataset", "none", 'session says "dataset": "none"'),
+    ("campaign_id", "20261224T150000000000Z_dummy-v6-d1", "campaign_id .* has the dummy prefix dummy-"),
+    ("session_id", "dummy-v6-d0_1_a_train_eshop_low", "session_id .* has the dummy prefix dummy-")])
+def test_a_dummy_session_is_refused_by_name(tmp_path, field, value, message):
+    audit = record(tmp_path, "train", 0)
+    meta = audit.parent / "session.json"
+    meta.write_text(json.dumps(json.loads(meta.read_text()) | {field: value}))
+    with pytest.raises(ValueError, match="dummy test never enters a corpus: " + message):
+        dataset.build([audit], protocol(), "protocol-test")
+
+
+def test_a_session_under_the_dummy_output_directory_is_refused(tmp_path):
+    (tmp_path / "dummy-v6").mkdir()
+    audit = record(tmp_path / "dummy-v6", "train", 0)
+    with pytest.raises(ValueError, match="directory dummy-v6 has the dummy prefix"):
+        dataset.build([audit], protocol(), "protocol-test")
+
+
+def test_only_a_name_part_that_starts_with_the_prefix_is_dummy():
+    assert dataset.dummy_reason(meta={"campaign_id": "20261221T192103477870Z_server-normal-v5"},
+                                directory="/data/collections/x_server-normal-v5_94_b") is None
+    assert dataset.dummy_reason(meta={"session_id": "s_nodummy-1", "dataset": "benign"}) is None
+    assert dataset.dummy_reason(directory="/data/collections/dummy-v6/a") == "directory dummy-v6 has the dummy prefix dummy-"
