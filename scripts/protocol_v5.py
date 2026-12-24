@@ -253,7 +253,12 @@ TOP_LEVEL = ("schema", "name", "profile", "interval_s", "max_gap_s", "bin_bytes"
              "min_score_coverage", "invalid_rows", "replacement", "group_prefix", "group_sessions", "roles",
              "interleave", "scenarios", "scenario_rule", "profiles", "events", "full_snapshot_guard", "controls",
              "streams", "audit", "exceptions", "analysis", "rehearsal", "determined_at")
-OPTIONAL = ("vms_note", "note")
+# Protocol v6 (phase G, design NAVRH_PROTOKOL_V6_PREVADZKA): "dataset" says "none" for a dummy test, whose sessions
+# never enter a corpus (features/dataset.py refuse_dummy) and are written under data/collections/dummy-*
+# (scripts/collection.py dummy_base); "v6" holds the noise layers and the audit classes, which scripts/sum_v6.py and
+# scripts/audit_v6.py check (v6_problems).
+OPTIONAL = ("vms_note", "note", "dataset", "v6")
+NO_DATASET = "none"
 
 
 class Each:
@@ -416,6 +421,10 @@ def layout_problems(p):
             out.append("unknown protocol key: " + key)
         elif key in required and key not in p:
             out.append("missing protocol key: " + key)
+    if "dataset" in p and p["dataset"] != NO_DATASET:
+        out.append(f'invalid dataset: only "{NO_DATASET}" (a dummy test) is allowed')
+    if "v6" in p and type(p["v6"]) is not dict:
+        out.append("invalid v6: not an object")
     for section in sorted(INNER):
         if type(p.get(section)) is dict:
             _walk(p[section], INNER[section], section, out)

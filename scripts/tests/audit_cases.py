@@ -399,6 +399,14 @@ RAM_CASES = [
     Case("guest_changed", "incomplete capture or changed guest identity (another guest after the capture)",
          ["incomplete capture or changed guest identity", "logs: guest_identity_changed"],
          _end(lambda doc: doc["guest_after"].update(boot_id="another-boot"))),
+    # Protocol v6 (scripts/audit_v6.py IDENTITY_RULE): a timer or package line of the manifest that changed during the
+    # capture is the state of a maintained server there (class C), the guest's identity under v5.
+    Case("guest_drift", "guest packages or timers changed during capture (v6) or the guest identity (v5)",
+         lambda p: (["guest packages or timers changed during capture: -timers: ; +timers: apt-daily.timer"]
+                    if type(p.get("v6")) is dict else
+                    ["incomplete capture or changed guest identity", "logs: guest_identity_changed"]),
+         _end(lambda doc: doc["guest_after"].update(stack_manifest=[
+             "timers: apt-daily.timer" if line == "timers: " else line for line in doc["guest_after"]["stack_manifest"]]))),
     Case("profile_changed", "kernel profile changed since capture", ["kernel profile changed since capture"],
          _profile),
     Case("collector_settings", "collector binary or temporal settings mismatch",
@@ -486,6 +494,11 @@ POSITIVE_CONTROL = ("judged only for a pilot under a protocol with events.pilot_
                     "scripts/tests/audit_cases_logs.py (controls:unreadable, control_not_executed, "
                     "control_without_effect, controls_differ_from_plan:missing; package B8, skeleton addendum)")
 UNREACHABLE = {
+    # Protocol v6 (scripts/audit_v6.py IDENTITY_RULE): only a protocol with a v6 section writes it; the case
+    # guest_drift expects it there, and the self-test of config/dummy-v6.json runs that case.
+    "guest packages or timers changed during capture: <drift>": (
+        "only under a protocol with a v6 section; the self-test protocol is v5, where the same change is the guest "
+        "identity (case guest_drift)"),
     "positive control: events.json missing or unreadable": POSITIVE_CONTROL,
     "positive control not executed: <type>": POSITIVE_CONTROL,
     "positive control not detected: <type> <hits>/<rows> rows": POSITIVE_CONTROL,

@@ -1,0 +1,315 @@
+"""Protocol v6 audit: the classes A/B/C of the v5 audit's reasons and the labels of the noise windows (phase G; the
+lead's design ~/hyptcn3-logs/v6/NAVRH_PROTOKOL_V6_PREVADZKA.sk.md section 4, assignment ZADANIE_G section 2.4).
+
+    python -m scripts.audit_v6 classify --protocol P --session DIR --audit AUDIT.json [--executed sum_vykonany.jsonl ...]
+                                        [--v0 v0_<vm>.jsonl] --out audit_v6.json
+
+The v5 audit (scripts/collection.py audit_session) runs unchanged and decides its reasons as before; this module only
+sorts them (CLASS_RULE):
+  A  validity of the measurement: integrity and hashes, read errors, a missed deadline (a slot not taken before the
+     next one: "collector cycle exceeded period", a timing gap, missed slots), VM identity, mlock, the protocol hash,
+     torn evidence, the scored rows under the gate. A session with a reason of class A is refused.
+  B  validity of an inserted trial: an event or a control that did not run, had no effect or found its preconditions
+     unmet. The event or the control is dropped from the evaluation, the session stays.
+  C  state of the environment: failed requests, restarts outside events, nginx and journal errors, unknown requests,
+     QEMU swap, the cycle-time bounds of v5 (0.5 s lateness, 1.5 s delta, 3.5 s full), collector queue waits and
+     major faults, the traffic realism, the host monitor. Never a refusal; a label of the session and of its windows.
+A reason no rule names is class A and listed as unclassified (UNKNOWN_RULE): a new reason never passes unseen.
+
+LABEL_RULE: the windows of a session are the executed noise steps (sum_vykonany.jsonl of scripts/sum_v6.py: start to
+end plus the horizon analysis.horizon_s; its own steps and every host step H that overlaps its measurement, the
+archiver of skuska/dummy_v6.py too), the bursts of the V0 bots (v0_<vm>.jsonl, gaps under 10 s join a burst) and
+the failed requests of the profile clients outside every event window (traffic_requests.jsonl, joined over 10 s gaps);
+every scored snapshot time gets the labels whose window holds it. The labels serve the secondary analysis (the false
+alarm rate with and without masking the noise windows) and are no input of a model.
+
+ROLLING_RULE (controls, design section 4): the return predicate of a control compares the levels at its start with
+the median of the levels sampled in the rolling_median_s before it (rolling_levels), within a tolerance relative to
+that median (relative_tolerance), not with a fixed band around the session's levels_before.
+"""
+import argparse
+import json
+import re
+import statistics
+from datetime import datetime
+from pathlib import Path
+
+SCHEMA = "hyptcn3/audit-v6/1"
+CLASSES = ("A", "B", "C")
+JOIN_GAP_S = 10.0  # Requests closer than this form one window (LABEL_RULE).
+
+# CLASS_RULE: (class, regular expression over the reason) in order; the first match decides.
+RULES = [
+    # B: inserted trials (events and controls) of the log audit and of the collection.
+    ("B", r"^logs: (event_not_started|event_not_stopped|event_not_executed|event_without_effect|events|executed|"
+          r"expected|control_[a-z_]+|negative_[a-z_]+)(:|$)"),
+    # C: the environment.
+    ("C", r"^logs: (request_failed|nginx_unknown_request|journal_error_or_loss|service_restarted_outside_event|"
+          r"service_restarted|nginx_error_log_nonempty|qemu_swap|monitor|traffic|offered_load|"
+          r"nginx_request_count|service_request_count|forwarded_rid|service_catalog_call|"
+          r"collector_warning_unlisted|traffic_phase_times_disagree|outcome|status|requests|rid|auth)(:|$)"),
+    ("C", r"^collector cycle time above the audit bound$"),
+    ("C", r"^cycle start later than the audit bound$"),
+    ("C", r"^collector waited for queue memory: "),
+    ("C", r"^collector major faults per cycle above the audit bound$"),
+    ("C", r"^QEMU (swap was not disabled|memory was swapped) before start$"),
+    ("C", r"^periodicity"),
+    ("C", r"^guest packages or timers changed during capture"),
+    # A: the measurement.
+    ("A", r"^(protocol hash mismatch|incomplete capture or changed guest identity|kernel profile changed since capture|"
+          r"collector binary or temporal settings mismatch|collector memory locking differs from session settings|"
+          r"deployed guest files differ from lab/|bin width differs from protocol|image/sidecar count mismatch|"
+          r"snapshot count differs from assigned protocol|sequence must start at zero and be contiguous|"
+          r"full snapshot cadence differs from protocol|sidecar VM identity differs from session|sequence gap|"
+          r"collector cycle exceeded period|historical capture without protocol/session provenance)"),
+    ("A", r"^(image checksum mismatch|read errors/fill/missed slots): "),
+    ("A", r"^collector major fault count is not an integer"),
+    ("A", r"^(role|rows|sequence|timing:gap|timing:period|invalid_rows|rule_closed|integrity|coverage)"),
+    ("A", r"^logs: (protocol_hash|torn_evidence|collector_errors_or_missed_slots|collector_hash|collector_exit_code|"
+          r"collector_end_missing_or_duplicate|collector_error_log|evidence_unreadable|missing_evidence|"
+          r"missing_manifest_entry|snapshot_outside_measure|invalid_measure_interval|boot_id|kernel|guest_after|"
+          r"schema|session_id|config|traffic_config|completed|final|child_exit|measure|cycles|"
+          r"session_schema|end_schema|session_identity|incomplete_capture|guest_identity_changed|"
+          r"[a-z_]+:unreadable)(:|$)"),
+]
+_COMPILED = [(c, re.compile(r)) for c, r in RULES]
+
+
+def classify_reason(reason):
+    """(class, unclassified) of one reason of the v5 audit by CLASS_RULE and UNKNOWN_RULE."""
+    for cls, pattern in _COMPILED:
+        if pattern.search(reason):
+            return cls, False
+    return "A", True
+
+
+def classify(reasons):
+    """{"A": [...], "B": [...], "C": [...], "unclassified": [...], "accepted": bool} of a list of reasons."""
+    out = {c: [] for c in CLASSES}
+    out["unclassified"] = []
+    for reason in reasons:
+        cls, unknown = classify_reason(str(reason))
+        out[cls].append(reason)
+        if unknown:
+            out["unclassified"].append(reason)
+    out["accepted"] = not out["A"]
+    return out
+
+
+def dropped_trials(reasons_b, session):
+    """The events and controls class B drops (by the type or kind a reason names; all of them when it names none)."""
+    names = {r.split(":", 2)[2] if r.count(":") >= 2 else None for r in reasons_b}
+    out = []
+    for key, field in (("events", "type"), ("controls", "kind")):
+        for item in session.get(key) or []:
+            if None in names or item.get(field) in names:
+                out.append({"trial": key[:-1], "name": item.get(field), "start_s": item.get("start_s")})
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+
+def unix(stamp):
+    return datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).timestamp()
+
+
+def join(times, gap=JOIN_GAP_S):
+    """[(start, end, count)] of sorted times joined over gaps under `gap`."""
+    out = []
+    for t in sorted(times):
+        if out and t - out[-1][1] < gap:
+            out[-1] = (out[-1][0], t, out[-1][2] + 1)
+        else:
+            out.append((t, t, 1))
+    return out
+
+
+def noise_windows(executed_rows, session_id, horizon_s, measure=None):
+    """Windows of the executed noise steps of a session (LABEL_RULE): its own steps, and every step of layer H (the
+    host's, the archiver's too) whose time overlaps the session's measurement (start, end), whichever session
+    planned it: the host's load reaches every VM."""
+    out = []
+    for row in executed_rows:
+        if not row.get("executed") or "start_unix" not in row:
+            continue
+        host = row.get("layer") == "H" and measure is not None and row["start_unix"] < measure[1] \
+            and row["end_unix"] + horizon_s > measure[0]
+        if row.get("session") != session_id and not host:
+            continue
+        out.append({"source": "noise", "layer": row["layer"], "kind": row["type"], "id": row["id"],
+                    "start_unix": row["start_unix"], "end_unix": row["end_unix"],
+                    "horizon_end_unix": row["end_unix"] + horizon_s, "effect": row.get("effect")})
+    return out
+
+
+def bot_windows(v0_rows, start, end, horizon_s):
+    times = [r["t_unix"] for r in v0_rows if r.get("kind") == "bot" and start <= r.get("t_unix", 0) <= end]
+    return [{"source": "V0", "layer": "V0", "kind": "bot_burst" if n >= 5 else "bot", "start_unix": a, "end_unix": b,
+             "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times)]
+
+
+def failure_windows(requests_path, event_windows, horizon_s):
+    """Windows of failed profile requests outside every event window (the C state of request_failed)."""
+    times = []
+    if requests_path is None or not Path(requests_path).exists():
+        return []
+    with Path(requests_path).open() as rows:
+        for line in rows:
+            if '"outcome": "ok"' in line or '"outcome":"ok"' in line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if r.get("type") != "request" or r.get("outcome") == "ok" or r.get("phase") != "measure":
+                continue
+            t = unix(r["t_start_utc"])
+            if not any(a <= t <= b for a, b in event_windows):
+                times.append(t)
+    return [{"source": "C", "layer": "C", "kind": "request_failed", "start_unix": a, "end_unix": b,
+             "horizon_end_unix": b + horizon_s, "requests": n} for a, b, n in join(times)]
+
+
+def row_labels(times, windows):
+    """[[labels]] of every snapshot time: the kinds whose window [start, horizon_end] holds it."""
+    return [sorted({w["kind"] for w in windows if w["start_unix"] <= t <= w["horizon_end_unix"]}) for t in times]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# IDENTITY_RULE (v6): the guest's identity is its kernel, boot, machine and the hashes of the deployed lab files; the
+# package versions and the active timers of the identity's manifest are the state of a maintained server, which the
+# security updates and the administrator of layers V1 and V2 change by design: a change of them is class C.
+
+def is_v6(p):
+    return type(p) is dict and type(p.get("v6")) is dict
+
+
+def identity_core(identity):
+    """(kernel, boot_id, machine_id, the sha256 lines of the manifest) of a guest identity."""
+    if type(identity) is not dict:
+        return None
+    manifest = identity.get("stack_manifest") if type(identity.get("stack_manifest")) is list else []
+    files = tuple(line for line in manifest if type(line) is str and re.fullmatch(r"[0-9a-f]{64}  /\S+", line))
+    return identity.get("kernel"), identity.get("boot_id"), identity.get("machine_id"), files
+
+
+def identity_drift(before, after):
+    """The manifest lines (packages, timers) that differ between two identities: [("-", line) | ("+", line)]."""
+    def rest(identity):
+        manifest = identity.get("stack_manifest") if type(identity) is dict else None
+        core = set(identity_core(identity)[3]) if type(identity) is dict else set()
+        return [line for line in (manifest if type(manifest) is list else []) if line not in core]
+    b, a = rest(before), rest(after)
+    return [("-", line) for line in b if line not in a] + [("+", line) for line in a if line not in b]
+
+
+def same_guest(p, before, after):
+    """True when the guest is the same by the rule of the protocol: v6 IDENTITY_RULE, else the whole identity."""
+    return identity_core(before) == identity_core(after) if is_v6(p) else before == after
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# ROLLING_RULE.
+
+def rolling_levels(samples, now, window_s):
+    """{part: median} of the level samples [(unix, {part: value})] in [now - window_s, now); None without one."""
+    inside = [levels for t, levels in samples if now - window_s <= t < now]
+    if not inside:
+        return None
+    parts = sorted(set.intersection(*(set(levels) for levels in inside)))
+    return {part: statistics.median(levels[part] for levels in inside) for part in parts}
+
+
+def relative_tolerance(levels, relative):
+    """{part: [-r * |median|, r * |median|]} for the parts `relative` names (the guest's level_part band)."""
+    return {part: [-relative[part] * abs(levels[part]), relative[part] * abs(levels[part])]
+            for part in sorted(relative) if part in levels}
+
+
+def predicate(now_levels, samples, now, window_s, relative):
+    """(passed, median, band) of the return predicate by ROLLING_RULE; passed is None without samples."""
+    median = rolling_levels(samples, now, window_s)
+    if median is None:
+        return None, None, None
+    band = relative_tolerance(median, relative)
+    passed = all(band[p][0] <= now_levels[p] - median[p] <= band[p][1] for p in band if p in now_levels)
+    return passed, median, band
+
+
+# ---------------------------------------------------------------------------------------------------------------
+
+def read_jsonl(path):
+    out = []
+    for line in Path(path).read_text().splitlines():
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+def snapshot_times(values):
+    """The snapshot times of the audited feature archive (features/archive.py casy), None without one."""
+    path = values.get("features")
+    if not path or not Path(path).exists():
+        return None
+    from features import archive
+    return [float(t) for t in archive.load(path)["casy"]]
+
+
+def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None):
+    session_dir = Path(session_dir)
+    audit = json.loads(Path(audit_path).read_text())
+    values = audit.get("values", audit)
+    meta = json.loads((session_dir / "session.json").read_text())
+    end = json.loads((session_dir / "end.json").read_text()) if (session_dir / "end.json").exists() else {}
+    reasons = list(values.get("reasons") or [])
+    classes = classify(reasons)
+    horizon = p["analysis"]["horizon_s"]
+    origin = end.get("measure_start_unix")
+    measure_end = end.get("measure_end_unix")
+    events = [(origin + e["start_s"] - 1, origin + e["start_s"] + e["duration_s"] + p["events"]["grace_s"])
+              for e in meta.get("events") or []] if origin else []
+    executed = [row for path in executed_paths for row in read_jsonl(path)]
+    windows = noise_windows(executed, meta["session_id"], horizon,
+                            (origin, measure_end) if origin and measure_end else None)
+    if v0_path and Path(v0_path).exists() and origin and measure_end:
+        windows += bot_windows(read_jsonl(v0_path), origin, measure_end, horizon)
+    windows += failure_windows(session_dir / "traffic_requests.jsonl", events, horizon)
+    times = snapshot_times(values)
+    labels = row_labels(times, windows) if times else None
+    noise_rows = None if labels is None else sum(1 for row in labels if row)
+    return {"schema": SCHEMA, "session_id": meta["session_id"], "session_dir": str(session_dir),
+            "audit": str(audit_path), "v5_accepted": values.get("accepted"), "accepted": classes["accepted"],
+            "classes": classes, "dropped_trials": dropped_trials(classes["B"], meta),
+            "windows": sorted(windows, key=lambda w: w["start_unix"]),
+            "window_counts": {k: sum(w["kind"] == k for w in windows) for k in sorted({w["kind"] for w in windows})},
+            "rows": None if labels is None else {"total": len(labels), "labelled": noise_rows},
+            "measure_start_unix": origin, "measure_end_unix": measure_end}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--protocol", type=Path, required=True)
+    sub = ap.add_subparsers(dest="command", required=True)
+    c = sub.add_parser("classify")
+    c.add_argument("--session", type=Path, required=True)
+    c.add_argument("--audit", type=Path, required=True)
+    c.add_argument("--executed", type=Path, action="append", default=[])
+    c.add_argument("--v0", type=Path)
+    c.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args(argv)
+    p = json.loads(a.protocol.read_text())
+    result = audit_session(p, a.session, a.audit, a.executed, a.v0)
+    with a.out.open("x") as out:
+        json.dump(result, out, indent=1, sort_keys=True)
+        out.write("\n")
+    print(json.dumps({k: result[k] for k in ("session_id", "v5_accepted", "accepted", "window_counts")}
+                     | {"A": len(result["classes"]["A"]), "B": len(result["classes"]["B"]),
+                        "C": len(result["classes"]["C"]), "unclassified": result["classes"]["unclassified"]}))
+    return 0 if result["accepted"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

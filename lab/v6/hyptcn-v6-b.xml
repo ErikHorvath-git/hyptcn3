@@ -1,0 +1,41 @@
+<domain type="kvm">
+  <name>hyptcn-v6-b</name>
+  <description>hyptcn3 benign persistent lab</description>
+  <uuid>aadd7049-517a-4bf2-9f13-332bc57053c5</uuid>
+  <memory unit="MiB">2048</memory>
+  <vcpu>2</vcpu>
+  <os>
+    <type arch="x86_64" machine="q35">hvm</type>
+    <boot dev="hd" />
+  </os>
+  <features>
+    <acpi />
+  </features>
+  <cpu mode="host-passthrough" />
+  <devices>
+    <disk type="file" device="disk">
+      <driver name="qemu" type="qcow2" discard="unmap" />
+      <source file="/mnt/ssd/hyptcn3-work/vms/hyptcn-v6-b.qcow2" />
+      <target dev="vda" bus="virtio" />
+    </disk>
+    <interface type="user">
+      <backend type="passt" />
+      <model type="virtio" />
+      <portForward proto="tcp" address="127.0.0.1">
+        <range start="18091" to="8080" />
+      </portForward>
+      <portForward proto="tcp" address="127.0.0.1">
+        <range start="18093" to="22" />
+      </portForward>
+      <portForward proto="tcp" address="127.0.0.1">
+        <range start="18095" to="9100" />
+      </portForward>
+    </interface>
+    <channel type="unix">
+      <target type="virtio" name="org.qemu.guest_agent.0" />
+    </channel>
+    <serial type="pty">
+      <target port="0" />
+    </serial>
+  </devices>
+</domain>

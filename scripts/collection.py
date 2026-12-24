@@ -43,12 +43,14 @@ from features.acceptance import assignment, flagged_seq, judge, periodic_run, pr
 from features.audit_policy import audit_bounds, event_types, exceptions_record, register, tolerate
 from features.qualification import column_summary
 from scripts.collection_logs import audit_logs, event_window, line_count
-from scripts import protocol_v5
+from scripts import audit_v6, protocol_v5
 from lab.udalosti import CONTROLS as CONTROL_TYPES, TYPES as EVENT_TYPES
 
 DEFAULT = ROOT / "config/collection-v2.json"
 COLLECTIONS = ROOT / "data/collections"  # Global lock; diagnostics only change the session base.
 DIAGNOSTICS = ROOT / "data/diagnostics"
+DUMMY_PREFIX = "dummy-"  # A dummy test's output base: data/collections/dummy-* (features/dataset.py DUMMY_PREFIX).
+DUMMY_SELFTESTS = COLLECTIONS / "dummy-v6" / "selftest"  # The audit self-test records of a dummy protocol.
 SESSION_SCHEMA = "hyptcn3/collection-session/2"
 END_SCHEMA = "hyptcn3/collection-end/2"
 MEASUREMENT_DIRS = ("features", "guestparse", "safeguard", "scripts", "lab", "vmicollect")
@@ -1192,10 +1194,28 @@ def host_timers():
     return out
 
 
+def is_dummy(p):
+    """True for the protocol of a dummy test (protocol v6, design section 6): "dataset": "none"."""
+    return type(p) is dict and p.get("dataset") == protocol_v5.NO_DATASET
+
+
+def dummy_base(base):
+    """True when `base` lies in a directory data/collections/dummy-* (a dummy test's output, never data/results)."""
+    base = Path(base).absolute()
+    return base.is_relative_to(COLLECTIONS) and base != COLLECTIONS and \
+        base.relative_to(COLLECTIONS).parts[0].startswith(DUMMY_PREFIX)
+
+
+def dummy_selftests(p):
+    """Where the audit self-test records of a protocol live: DUMMY_SELFTESTS for a dummy test, else None (the
+    default data/results of scripts/audit_selftest.py)."""
+    return DUMMY_SELFTESTS if is_dummy(p) else None
+
+
 def run_session(a, p):
     # No capture without a passed self-test of the audit checks for this code and this protocol file.
     from scripts.audit_selftest import require_selftest
-    require_selftest(a.protocol)
+    require_selftest(a.protocol, dummy_selftests(p))
     if os.geteuid() != 0:
         raise ValueError("host eBPF capture needs sudo; plan and audit do not")
     # Protocol v5 (schema 3): what the command line and the protocol decide, before anything is touched; a planned
@@ -1218,7 +1238,12 @@ def run_session(a, p):
     if vm and not diagnostic:
         # One directory per VM: <campaign>/<vm>/<session>; a single-VM protocol keeps <session>.
         base = base / (campaign or STANDALONE) / vm
-    if diagnostic != base.is_relative_to(DIAGNOSTICS):
+    if is_dummy(p):
+        # A dummy test (protocol v6, "dataset": "none"): diagnostic runs only, under data/collections/dummy-*.
+        if not diagnostic or not dummy_base(base):
+            raise ValueError("a dummy protocol (\"dataset\": \"none\") takes diagnostic runs under "
+                             "data/collections/dummy-* only")
+    elif diagnostic != base.is_relative_to(DIAGNOSTICS):
         raise ValueError("diagnostic runs (and only they) must use a directory under data/diagnostics")
     if getattr(a, "cycles", None) and not diagnostic:
         raise ValueError("--cycles is only allowed for diagnostic runs")
@@ -1425,16 +1450,51 @@ class Controls:
     (labctl keeps them in its replies, a malformed one as false), and the occurrence is executed only when it
     started, both calls succeeded and the stack is healthy afterwards. The log audit reads nothing else of it."""
 
-    def __init__(self, p, planned, step, levels=None):
-        self.p, self.step, self.levels, self.active = p, step, levels, None
+    # Protocol v6 (scripts/audit_v6.py ROLLING_RULE): the levels are sampled every LEVEL_SAMPLE_S while no control
+    # runs, and a start compares with their median over v6.audit.rolling_median_s within the relative tolerance.
+    LEVEL_SAMPLE_S = 60
+
+    def __init__(self, p, planned, step, levels=None, clock=time.time):
+        self.p, self.step, self.levels, self.active, self.clock = p, step, levels, None, clock
         self.records = [control_record(item) for item in planned]
+        self.rolling = p["v6"]["audit"] if audit_v6.is_v6(p) else None
+        self.samples, self.sampled = [], None
+
+    def sample(self, now):
+        """One level sample (labctl levels) when LEVEL_SAMPLE_S passed since the last one (v6 only)."""
+        if self.rolling is None or self.sampled is not None and now - self.sampled < self.LEVEL_SAMPLE_S:
+            return
+        self.sampled = now
+        try:
+            levels = lab_json(self.p, "levels", timeout=60)
+        except (subprocess.SubprocessError, OSError, ValueError):
+            return
+        parts = {k: levels[k] for k in self.rolling["control_tolerance_rel"] if type(levels.get(k)) in (int, float)}
+        if parts:
+            self.samples.append((now, parts))
+
+    def start_levels(self, record):
+        """(levels, tolerance) of a control's start: v5 the session's levels_before and controls.baseline; v6 the
+        rolling median and the relative band (its record keeps both and the sample count), levels_before and
+        controls.baseline when no sample lies in the window yet."""
+        if self.rolling is None:
+            return self.levels, self.p["controls"]["baseline"]
+        median = audit_v6.rolling_levels(self.samples, self.clock(), self.rolling["rolling_median_s"])
+        if median is None:
+            record["baseline_v6"] = {"rule": "levels_before (no sample in the window)", "samples": 0}
+            return self.levels, self.p["controls"]["baseline"]
+        band = audit_v6.relative_tolerance(median, self.rolling["control_tolerance_rel"])
+        record["baseline_v6"] = {"rule": "rolling median", "median": median, "band": band,
+                                 "samples": sum(1 for t, _ in self.samples
+                                                if self.clock() - self.rolling["rolling_median_s"] <= t)}
+        return dict(self.levels or {}, **median), band
 
     def call(self, record, action):
         arguments = ["event", "--event", action, record["kind"], "--polarity", record["polarity"],
                      *(["--dose", str(record["dose"])] if record.get("dose") is not None else [])]
         if action == "start":
-            arguments += ["--levels", json.dumps(self.levels, sort_keys=True),
-                          "--tolerance", json.dumps(self.p["controls"]["baseline"])]
+            levels, tolerance = self.start_levels(record)
+            arguments += ["--levels", json.dumps(levels, sort_keys=True), "--tolerance", json.dumps(tolerance)]
         try:
             return lab_json(self.p, *arguments, timeout=240)
         except (subprocess.SubprocessError, OSError, ValueError) as exc:
@@ -1448,6 +1508,7 @@ class Controls:
                 if not self.stop():
                     raise ValueError("lab not restored after control " + record["kind"])
             return
+        self.sample(now)
         for index, record in enumerate(self.records):
             if "host_start_unix" not in record and now >= origin + record["start_s"]:
                 self.active = index  # Before the call: an interruption must still stop it.
@@ -1614,8 +1675,10 @@ def capture_session(p, out, metadata, cycles):
         # Request errors or a logging failure (rc 1/3) are audit reasons, not a broken capture.
         status["traffic_rc"] = status["traffic"]["rc"]
         status["guest_after"] = guest_identity(p)
-        if status["guest_after"] != metadata["guest_before"]:
+        if not audit_v6.same_guest(p, metadata["guest_before"], status["guest_after"]):
             raise ValueError("guest rebooted or changed during capture")
+        if status["guest_after"] != metadata["guest_before"]:  # Protocol v6 only: packages or timers (class C).
+            status["guest_drift"] = audit_v6.identity_drift(metadata["guest_before"], status["guest_after"])
         if qemu_process(p["domain"]) != metadata["host_context"]["qemu"]:
             raise ValueError("VM process restarted during capture")
         status["host_memory_after"] = host_memory(metadata["host_context"]["qemu"])
@@ -1912,8 +1975,11 @@ def audit_session(directory, p, protocol_path, output=None):
         end = json.loads((directory / "end.json").read_text()) if (directory / "end.json").exists() else {}
         completed, after = need(end, "end.json", "completed"), need(end, "end.json", "guest_after")
         before = need(metadata, session, "guest_before")
-        if present(completed) and not completed or present(after, before) and after != before:
+        if present(completed) and not completed or present(after, before) and not audit_v6.same_guest(p, before, after):
             reasons.append("incomplete capture or changed guest identity")
+        elif present(after, before) and after != before:  # Protocol v6 (scripts/audit_v6.py IDENTITY_RULE).
+            reasons.append("guest packages or timers changed during capture: "
+                           + "; ".join(f"{sign}{line}" for sign, line in audit_v6.identity_drift(before, after))[:300])
         hashes = {str(f.relative_to(directory / "profile")): digest(f)
                   for f in (directory / "profile").rglob("*") if f.is_file()}
         profile = need(metadata, session, "profile_sha256")

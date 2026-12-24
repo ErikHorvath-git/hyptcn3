@@ -1,0 +1,388 @@
+"""The driver of the dummy tests of protocol v6 (phase G; the lead's design ~/hyptcn3-logs/v6/NAVRH_PROTOKOL_V6_PREVADZKA.sk.md
+section 6, assignment ZADANIE_G_2026-12-24 section 2.7). A dummy test NEVER COUNTS towards a dataset.
+
+    sudo .venv/bin/python -m skuska.dummy_v6 run --protocol config/dummy-v6.json --test D1 --runs 3 [--cycles 720]
+         [--vms v6a,v6b] [--scenarios v6a=eshop_low:corp_high:eshop_high,v6b=corp_low] [--scale V3=2,H=2]
+         [--no-events] [--raw keep|move|delete]
+
+TEST_RULE: one test is one boot of every VM (the group start of the campaign, scripts/campaign.py start_steps: labctl
+stop, start, reset to the seeded level, pretouch, the step clock; the database is reset only here, at the start of
+the test, never between its runs: the design's section 5 keeps it growing) and `runs` runs after each other, the VMs
+collected at the same time, each by its own collector (scripts/collection.py run --role diagnostic, as root, the
+output under data/collections/dummy-v6/<test>/<vm>, never data/results). Every run of a VM gets three events drawn by
+the protocol's events section (collection.diagnostic_events checks them as it checks every --events) unless
+--no-events. Beside the runs:
+  - the noise plan of the whole test (scripts/sum_v6.py plan_test), drawn before the first run and written to
+    plan_sumu.jsonl, and per run and VM its executor (sum_v6 run, as the VM's owner) from the run's measurement start;
+    the host steps H run with the first VM;
+  - the V0 background of every VM (sum_v6 background, as the VM's owner) over the whole test;
+  - the archiver (H): after a run, as the next one collects, the audit of each session (scripts/collection.py audit,
+    as the owner under nice and ionice, as the campaign runs it), the v6 audit (scripts/audit_v6.py), the size of the
+    session's raw/ compressed as the cold packs of v5 compress it (tar | zstd -9 --long=30 -T1, counted, not kept) and
+    then raw/ by --raw: keep it, move it to the HDD (RAW_HOME, the default without the owner's consent) or delete it
+    (only with the owner's consent, which the operator names in --raw delete).
+Every step leaves a line in <test>/dummy_v6.jsonl and the summary in <test>/summary.json; nothing here writes
+data/results/. The driver runs as root (the eBPF capture needs it) and gives every file it creates to the operator.
+"""
+import argparse
+import hashlib
+import json
+import os
+import random
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+from scripts import campaign, collection, protocol_v5, sum_v6
+from scripts.audit_selftest import measurement_sha256
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = collection.COLLECTIONS / "dummy-v6"
+RAW_HOME = Path("/home/eh/hyptcn3-v6-dummy-raw")  # On sdb (the HDD); --raw move puts raw/ here.
+PYTHON = str(ROOT / ".venv/bin/python")
+ZSTD = ["zstd", "-q", "-9", "--long=30", "-T1", "-c"]  # The codec of the cold packs of v5 (dokazy/K, Pokyn K).
+RUN_SLACK_S = 1800  # Beyond warmup and cycles, what a run may take (preflight, segment, journal).
+
+
+def utc(unix=None):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() if unix is None else unix))
+
+
+def stamp():
+    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+
+
+class Test:
+    def __init__(self, args, p):
+        self.args, self.p = args, p
+        self.id = f"dummy-v6-{args.test.lower()}-{stamp()}"
+        self.dir = BASE / self.id
+        self.log_lock = threading.Lock()
+        self.halt = threading.Event()
+        self.uid = int(os.environ.get("SUDO_UID", os.getuid()))
+        self.gid = int(os.environ.get("SUDO_GID", os.getgid()))
+        self.vms = args.vms.split(",")
+        self.summary = {"schema": "hyptcn3/dummy-v6-test/1", "test": args.test, "id": self.id, "dataset": "none",
+                        "protocol": str(args.protocol), "protocol_sha256": collection.digest(args.protocol),
+                        "commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain")),
+                        "measurement_sha256": measurement_sha256(), "runs": [], "started": utc()}
+
+    # -- files ---------------------------------------------------------------------------------------------------
+    def own(self, path):
+        if os.geteuid() == 0:
+            os.chown(path, self.uid, self.gid)
+
+    def mkdir(self, path):
+        path = Path(path)
+        for parent in reversed([path, *path.parents]):
+            if not parent.exists():
+                parent.mkdir()
+                self.own(parent)
+        return path
+
+    def log(self, event, **values):
+        with self.log_lock:
+            path = self.dir / "dummy_v6.jsonl"
+            new = not path.exists()
+            with path.open("a") as out:
+                out.write(json.dumps({"date": utc(), "event": event, **values}, sort_keys=True, default=str) + "\n")
+            if new:
+                self.own(path)
+        print(f"{utc()} {event} {json.dumps(values, default=str)[:300]}", flush=True)
+
+    def write(self, name, doc):
+        path = self.dir / name
+        path.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str) + "\n")
+        self.own(path)
+        return path
+
+    # -- children ------------------------------------------------------------------------------------------------
+    def as_owner(self, command):
+        return collection.user_command(command)
+
+    def child(self, command, log, timeout):
+        """rc of a child with its output in `log` (the campaign's run_child: own session, a timeout, a stop)."""
+        log = Path(log)
+        rc = campaign.run_child(command, log, timeout=timeout, guard=self.guard)
+        self.own(log)
+        return rc
+
+    def guard(self):
+        if self.halt.is_set():
+            raise InterruptedError("dummy test halted")
+
+    # -- the test ------------------------------------------------------------------------------------------------
+    def readiness(self):
+        if not collection.is_dummy(self.p):
+            raise ValueError('the dummy driver takes only a protocol with "dataset": "none"')
+        problems = sum_v6.v6_problems(self.p)
+        if problems:
+            raise ValueError("; ".join(problems))
+        from scripts.audit_selftest import require_selftest
+        require_selftest(self.args.protocol, collection.dummy_selftests(self.p))
+        if os.geteuid() != 0:
+            raise ValueError("the eBPF capture needs root: run the driver through sudo")
+        for vm in self.vms:
+            collection.for_vm(self.p, vm)
+
+    def start_vm(self, vm):
+        """TEST_RULE: the group start of the campaign, once per test and VM, with the reset to the seeded level."""
+        pv = collection.for_vm(self.p, vm)
+        directory = self.mkdir(self.dir / "start" / vm)
+        self.mkdir(directory / "logs")
+        steps = []
+        for verb in ("stop", "start"):
+            steps.append({"step": verb, "date": utc(), "printed": campaign.lab_step(directory, pv, verb)})
+        qemu = collection.qemu_process(pv["domain"])
+        seed = protocol_v5.reset_seed(self.p)
+        reset = campaign.guest_record(campaign.lab_step(directory, pv, "reset", "--seed", str(seed)), "reset",
+                                      "hyptcn3/guest-reset/1")
+        pretouch = campaign.guest_record(campaign.lab_step(directory, pv, "pretouch"), "pretouch",
+                                         "hyptcn3/guest-pretouch/1")
+        clock = campaign.group_clock(directory, pv)
+        identity = collection.guest_identity(pv)
+        for log in (directory / "logs").iterdir():
+            self.own(log)
+        record = {"vm": vm, "domain": pv["domain"], "qemu": qemu, "identity": identity, "reset": reset,
+                  "pretouch": pretouch, "clock": clock, "steps": [s["step"] for s in steps]}
+        self.write(f"start_{vm}.json", record)
+        self.log("vm-started", vm=vm, boot_id=identity["boot_id"], qemu=qemu)
+        return record
+
+    def draw_events(self, rng):
+        """Three events of the protocol's types, checked by collection.diagnostic_events (the rule of every
+        --events); None with --no-events."""
+        if self.args.no_events:
+            return None
+        e, length = self.p["events"], self.args.cycles * self.p["interval_s"]
+        types = sorted(e["types"])
+        for _ in range(500):
+            starts, items, t = [], [], e["first_s"]
+            for kind in rng.sample(types, 3):
+                duration = round(rng.uniform(*e["duration_s"]), 3)
+                t = round(t + rng.uniform(0, 600), 3)
+                items.append({"type": kind, "start_s": t, "duration_s": duration})
+                t = t + duration + e["min_gap_s"]
+            try:
+                collection.diagnostic_events(self.p, json.dumps(items), self.args.cycles)
+            except ValueError:
+                continue
+            if items[-1]["start_s"] + items[-1]["duration_s"] + e["tail_s"] <= length:
+                return items
+        raise ValueError("no three events fit the protocol's events rule in 500 draws")
+
+    def sessions(self):
+        """The runs of the test: [{id, vm, run, scenario, seed, events, length_s}] in the order they run."""
+        out = []
+        scenarios = dict(item.split("=") for item in self.args.scenarios.split(",")) if self.args.scenarios else {}
+        for run in range(1, self.args.runs + 1):
+            for vm in self.vms:
+                rng = random.Random(sum_v6.seed_of(self.p, "dummy", self.id, vm, run))
+                cycle = scenarios.get(vm, "eshop_low").split(":")
+                scenario = cycle[(run - 1) % len(cycle)]
+                if scenario not in self.p["scenarios"]:
+                    raise ValueError(f"unknown scenario {scenario}")
+                events = self.draw_events(rng)
+                out.append({"id": f"{self.id}_{run}_{vm}_{scenario}", "vm": vm, "run": run, "scenario": scenario,
+                            "seed": rng.randrange(2**62), "events": events or [], "controls": [],
+                            "length_s": self.args.cycles * self.p["interval_s"]})
+        return out
+
+    def capture(self, session):
+        """One run of one VM: scripts/collection.py run (root) and beside it the noise executor (the owner)."""
+        vm = session["vm"]
+        base = self.mkdir(self.dir / vm)
+        out = base / session["id"]
+        command = [PYTHON, ROOT / "scripts/collection.py", "--protocol", self.args.protocol, "run",
+                   "--role", "diagnostic", "--vm", vm, "--group", f"{self.id}-{vm}", "--scenario", session["scenario"],
+                   "--seed", str(session["seed"]), "--collections-dir", base, "--session-id", session["id"],
+                   "--campaign-id", self.id, "--cycles", str(self.args.cycles)]
+        if session["events"]:
+            command += ["--events", json.dumps(session["events"])]
+        noise = subprocess.Popen(self.as_owner(
+            [PYTHON, "-m", "scripts.sum_v6", "--protocol", self.args.protocol, "run", "--plan", self.dir / "plan_sumu.jsonl",
+             "--session", session["id"], "--vm", vm, "--executed", self.dir / f"sum_vykonany_{vm}.jsonl",
+             "--origin-file", out / "traffic_before.json", "--origin-wait-s", "3600",
+             *(["--host-steps"] if vm == self.vms[0] else [])]),
+            cwd=ROOT, stdout=(self.dir / f"sum_run_{session['id']}.log").open("x"), stderr=subprocess.STDOUT,
+            start_new_session=True)
+        self.log("run-start", session=session["id"], vm=vm, scenario=session["scenario"], events=session["events"])
+        timeout = self.p["warmup_s"] + self.args.cycles * self.p["interval_s"] + RUN_SLACK_S
+        try:
+            rc = self.child(command, self.dir / f"run_{session['id']}.log", timeout)
+        finally:
+            if noise.poll() is None:  # The executor's steps end with the run; their stops still run.
+                os.killpg(noise.pid, signal.SIGTERM)
+            try:
+                noise.wait(STOP_WAIT_S)
+            except subprocess.TimeoutExpired:
+                os.killpg(noise.pid, signal.SIGKILL)
+        self.log("run-end", session=session["id"], vm=vm, rc=rc, noise_rc=noise.returncode)
+        return {"session": session["id"], "vm": vm, "dir": str(out), "rc": rc, "noise_rc": noise.returncode}
+
+    def after(self, result):
+        """The archiver of a finished run (TEST_RULE): audit, v6 audit, compressed size, raw/."""
+        out = Path(result["dir"])
+        if not (out / "session.json").exists():
+            result["audit"] = "no session"
+            return result
+        report = out / f"dummy_audit_{stamp()}.json"
+        rc = self.child(collection.background_command(self.as_owner(
+            [PYTHON, ROOT / "scripts/collection.py", "--protocol", self.args.protocol, "audit", out, "--out", report])),
+            self.dir / f"audit_{out.name}.log", max(600, self.args.cycles * 15))
+        result.update(audit_rc=rc, audit=str(report) if report.exists() else None)
+        if report.exists():
+            v6 = out / "audit_v6.json"
+            executed = [self.dir / f"sum_vykonany_{vm}.jsonl" for vm in self.vms] + [self.dir / "sum_vykonany_host.jsonl"]
+            self.child(self.as_owner([PYTHON, "-m", "scripts.audit_v6", "--protocol", self.args.protocol, "classify",
+                                      "--session", out, "--audit", report,
+                                      *[x for path in executed if path.exists() for x in ("--executed", path)],
+                                      "--v0", self.dir / "v0" / f"v0_{result['vm']}.jsonl", "--out", v6]),
+                       self.dir / f"audit_v6_{out.name}.log", 600)
+            if v6.exists():
+                doc = json.loads(v6.read_text())
+                result.update(v6_accepted=doc["accepted"], classes={k: len(doc["classes"][k]) for k in ("A", "B", "C")},
+                              unclassified=doc["classes"]["unclassified"], windows=doc["window_counts"])
+        raw = out / "raw"
+        if raw.is_dir():
+            result["raw_bytes"] = sum(f.stat().st_size for f in raw.rglob("*") if f.is_file())
+            started = time.time()
+            tar = subprocess.Popen(collection.background_command(["tar", "-C", out, "-cf", "-", "raw"]),
+                                   stdout=subprocess.PIPE)
+            packed = subprocess.run(collection.background_command(ZSTD), stdin=tar.stdout, stdout=subprocess.PIPE,
+                                    check=False)
+            tar.stdout.close()
+            tar.wait()
+            result.update(compressed_bytes=len(packed.stdout) if packed.returncode == 0 else None,
+                          compress_s=round(time.time() - started, 1), codec=" ".join(ZSTD))
+            del packed
+            moved_start = time.time()
+            result["raw"] = self.place_raw(out)
+            self.archivator(out, started, moved_start, time.time(), result)
+        self.log("after", **result)
+        return result
+
+    def archivator(self, out, started, moved_start, end, result):
+        """The archiver as a step of layer H in sum_vykonany_host.jsonl (the lead's answer of 2026-12-24T14:22:36Z):
+        the compression of raw/ and its move or deletion are the host's real load during the next run."""
+        path = self.dir / "sum_vykonany_host.jsonl"
+        new = not path.exists()
+        for kind, a, b in (("archivator_kompresia", started, moved_start), ("archivator_presun", moved_start, end)):
+            sum_v6.record_line(path, {"schema": sum_v6.EXECUTED_SCHEMA, "id": f"{out.name}:{kind}", "session": out.name,
+                                      "vm": result["vm"], "layer": "H", "type": kind, "executed": True,
+                                      "start_unix": round(a, 3), "end_unix": round(b, 3), "effect": True,
+                                      "evidence": {k: result.get(k) for k in ("raw_bytes", "compressed_bytes", "raw")}})
+        if new:
+            self.own(path)
+
+    def place_raw(self, out):
+        mode = self.args.raw
+        if mode == "keep":
+            return "kept"
+        if mode == "delete":
+            shutil.rmtree(out / "raw")
+            return "deleted (the owner's consent, --raw delete)"
+        target = self.mkdir(RAW_HOME / self.id / out.parent.name / out.name)
+        shutil.move(str(out / "raw"), str(target / "raw"))
+        return f"moved to {target / 'raw'}"
+
+    def run(self):
+        self.readiness()
+        self.mkdir(self.dir)
+        self.mkdir(self.dir / "v0")
+        self.log("test-start", id=self.id, args=vars(self.args), commit=self.summary["commit"],
+                 dirty=self.summary["dirty"])
+        sessions = self.sessions()
+        self.write("sessions.json", sessions)
+        if self.args.test == "D0":  # D0_RULE of scripts/sum_v6.py: every type once in the first VM's run.
+            plan = sum_v6.plan_d0(self.p, sessions[0], sessions[0]["vm"])
+        else:
+            plan = sum_v6.plan_test(self.p, sessions, sum_v6.parse_scale(self.args.scale))
+        sum_v6.write_plan(self.dir / "plan_sumu.jsonl", plan)
+        self.own(self.dir / "plan_sumu.jsonl")
+        self.log("plan", **plan["header"])
+        self.summary["plan"] = plan["header"]
+        starts = {}
+        for vm in self.vms:
+            starts[vm] = self.start_vm(vm)
+        self.summary["starts"] = {vm: {"boot_id": s["identity"]["boot_id"]} for vm, s in starts.items()}
+        stop = self.dir / "v0" / "STOP"
+        background = [subprocess.Popen(self.as_owner(
+            [PYTHON, "-m", "scripts.sum_v6", "--protocol", self.args.protocol, "background", "--vm", vm,
+             "--out", self.dir / "v0", "--stop-file", stop]), cwd=ROOT, start_new_session=True,
+            stdout=(self.dir / f"v0_{vm}.log").open("x"), stderr=subprocess.STDOUT) for vm in self.vms]
+        archiver = []
+        try:
+            for run in range(1, self.args.runs + 1):
+                batch = [s for s in sessions if s["run"] == run]
+                results = [None] * len(batch)
+
+                def one(i, s):
+                    results[i] = self.capture(s)
+                threads = [threading.Thread(target=one, args=(i, s)) for i, s in enumerate(batch)]
+                for th in threads:
+                    th.start()
+                for th in threads:
+                    th.join()
+                for result in results:
+                    self.summary["runs"].append(result)
+                    th = threading.Thread(target=self.after, args=(result,))
+                    th.start()
+                    archiver.append(th)
+                for vm, start in starts.items():  # TEST_RULE: one boot per test; a reboot ends it.
+                    now = collection.guest_identity(collection.for_vm(self.p, vm))
+                    if now["boot_id"] != start["identity"]["boot_id"]:
+                        raise ValueError(f"VM {vm} rebooted during the test")
+            for th in archiver:
+                th.join()
+        finally:
+            stop.touch()
+            self.own(stop)
+            for proc in background:
+                try:
+                    proc.wait(30)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid, signal.SIGTERM)
+            self.summary["ended"] = utc()
+            self.write("summary.json", self.summary)
+            self.log("test-end", id=self.id)
+        return 0
+
+
+STOP_WAIT_S = 400  # The executor's stops (the longest guest command 180 s, twice) after a run ends.
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="command", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--protocol", type=Path, required=True)
+    r.add_argument("--test", required=True, choices=["D0", "D1", "D2", "D1R"])
+    r.add_argument("--runs", type=int, default=3)
+    r.add_argument("--cycles", type=int, default=720)
+    r.add_argument("--vms", default="v6a,v6b")
+    r.add_argument("--scenarios", default="v6a=eshop_low:corp_high:eshop_high,v6b=corp_low")
+    r.add_argument("--scale", default="")
+    r.add_argument("--no-events", action="store_true")
+    r.add_argument("--raw", choices=["keep", "move", "delete"], default="move")
+    a = ap.parse_args(argv)
+    a.protocol = a.protocol.resolve()
+    if a.test == "D0":  # One run, no events: the D0 sequence fills the run.
+        a.runs, a.no_events = 1, True
+    p = collection.protocol(a.protocol)
+    test = Test(a, p)
+    for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(signum, lambda *_: test.halt.set())
+    return test.run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

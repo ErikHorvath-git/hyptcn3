@@ -74,7 +74,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from features.audit_policy import audit_bounds, tolerate
-from scripts import host_monitor, traffic_log
+from scripts import audit_v6, host_monitor, traffic_log
 from scripts.protocol_v5 import (CONTROL_RECORD_CLASS, CONTROL_ROLE, CONTROLS_SCHEMA, SCHEMA as SCHEMA_3,
                                  plans_events)
 
@@ -473,8 +473,8 @@ def audit_logs(directory, *, snapshot_times=(), archived_raw=False):
         # capture_session writes "interrupted" always and "error" only when the capture failed.
         check(end.get("completed") is True and end.get("interrupted") is False and "error" not in end,
               "incomplete_capture")
-        check("guest_after" in end and "guest_before" in meta and end["guest_after"] == meta["guest_before"],
-              "guest_identity_changed")
+        check("guest_after" in end and "guest_before" in meta
+              and audit_v6.same_guest(protocol, meta["guest_before"], end["guest_after"]), "guest_identity_changed")
         for name in ("collector", "traffic", "monitor"):
             rc = end.get(name + "_rc", end.get(name, {}).get("rc"))
             if name == "traffic" and v5:

@@ -1007,7 +1007,7 @@ def prepare_v5(args):
                  rate_source=source, seeds=seeds, protocol_sha256=hashlib.sha256(raw).hexdigest(),
                  warmup_s=args.warmup_s, dur=args.dur, envelope=envelope, draws=draws, cap=params["max_concurrent"],
                  arrivals=arrival_times(envelope, rate, random.Random(seeds["traffic_arrivals"])),
-                 lab=Lab(args.profile, params))
+                 lab=Lab(args.profile, params), retry=retry_rule(doc))
 
 
 class SessionMetrics(Metrics):
@@ -1162,18 +1162,45 @@ class PassiveCloseHandler(urllib.request.HTTPHandler):
 PASSIVE_CLOSE = urllib.request.build_opener(PassiveCloseHandler).open  # urlopen with PassiveCloseResponse (B22).
 
 
+def retry_rule(doc):
+    """Protocol v6 (layer V0 of the design NAVRH_PROTOKOL_V6_PREVADZKA section 3): (max, back-off seconds) of the
+    retries of a request answered 5xx when the protocol's v6.V0.retry_5xx names them, else None (v5: no retry)."""
+    rule = doc.get("v6", {}).get("V0", {}).get("retry_5xx") if type(doc.get("v6")) is dict else None
+    if rule is None:
+        return None
+    backoff = rule.get("backoff_s") if type(rule) is dict else None
+    if (type(rule.get("max")) is not int or not 0 <= rule["max"] <= 5 or type(backoff) is not list
+            or len(backoff) < rule["max"] or not all(type(x) in (int, float) and 0 <= x <= 30 for x in backoff)):
+        raise ValueError("invalid v6.V0.retry_5xx: {max: 0..5, backoff_s: max numbers in [0, 30]}")
+    return rule["max"], tuple(float(x) for x in backoff)
+
+
 class UserClient:
     """The HTTP side of a v5 run: sends one step, measures it and logs its request record (design B5b 1.4). The
     request ends when its response is read; then its connection closes, since package B22 after the server's FIN
     (PassiveCloseResponse)."""
 
-    def __init__(self, target, metrics, recorder, opener=PASSIVE_CLOSE):
+    def __init__(self, target, metrics, recorder, opener=PASSIVE_CLOSE, retry=None, sleep=time.sleep):
         self.target, self.metrics, self.recorder, self.opener = target.rstrip("/"), metrics, recorder, opener
+        self.retry, self.sleep = retry, sleep
 
     def request(self, n, seq, step):
+        """One step; under protocol v6 (retry_rule) a 5xx the step did not intend is sent again after its back-off,
+        at most max times, each try its own request record with rid <rid>-r<k> and "retry": k."""
+        reply = self._once(n, seq, step, 0)
+        tries, backoff = self.retry or (0, ())
+        for k in range(1, tries + 1):
+            if not (reply.outcome == "http_error" and type(reply.status) is int and reply.status >= 500
+                    and reply.status != step.intended_status):
+                break
+            self.sleep(backoff[k - 1])
+            reply = self._once(n, seq, step, k)
+        return reply
+
+    def _once(self, n, seq, step, retry):
         rec = self.recorder
         user_session = f"{rec.run_id}-u{n}"
-        rid = f"{user_session}-{seq:04d}"
+        rid = f"{user_session}-{seq:04d}" + (f"-r{retry}" if retry else "")
         headers = {"User-Agent": "hyptcn-host-traffic/4", "X-Request-ID": rid}
         data = None
         if isinstance(step.body, Upload):
@@ -1217,7 +1244,8 @@ class UserClient:
                             "t_start_mono": round(start[2], 6), "t_end_mono": round(end_mono - rec.origin, 6),
                             "duration_ms": round(elapsed * 1000, 3), "response_bytes": nbytes,
                             "user_session": user_session, "step": step.step, "object": step.object,
-                            "intended_status": step.intended_status, "think_s": step.think_s})
+                            "intended_status": step.intended_status, "think_s": step.think_s,
+                            **({"retry": retry} if retry else {})})
         finally:
             if response is not None:
                 response.close()  # After the request's record: since package B22 it waits for the server's FIN.
@@ -1522,7 +1550,8 @@ def main_v5(parser, args, run):
     recorder = SessionRecorder(args, run, stop, files, wake)
     metrics = SessionMetrics(recorder.origin, utc(recorder.origin_wall))
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=run.cap, thread_name_prefix="user-session")
-    loop = OpenLoop(run, recorder, UserClient(args.target, metrics, recorder), stop, pool.submit)
+    loop = OpenLoop(run, recorder, UserClient(args.target, metrics, recorder, retry=getattr(run, "retry", None)),
+                    stop, pool.submit)
     scheduler = threading.Thread(target=loop.serve, name="scheduler")
 
     def save(final=False):
