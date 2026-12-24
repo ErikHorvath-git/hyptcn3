@@ -912,6 +912,9 @@ V5_LOAD_MODEL = ("open loop: user sessions arrive as a non-homogeneous Poisson p
                  "envelope(t), at most max_concurrent in progress")
 V5_NO_PILOT = "protocol schema 3 has no pilot"
 DIAGNOSTIC_EVENT_KEYS = ("type", "start_s", "duration_s")  # One event of --events (design B5b section 4).
+# One control of --controls (protocol v6 only, diagnostic_controls): the plan's item of test_controls without its class
+# and phases, which follow from the kind and the times.
+DIAGNOSTIC_CONTROL_KEYS = ("kind", "polarity", "dose", "start_s", "duration_s")
 # --mode and --attempt of `run` (package B9): required for a session of a planned role under schema 3, refused for a
 # diagnostic run and under schemas 1 and 2.
 ATTEMPTS = "1 for the planned session, 2 or later for a replacement (protocol_v5.replacement)"
@@ -991,6 +994,83 @@ def diagnostic_events(p, text, cycles):
     return events
 
 
+def diagnostic_controls(p, text, cycles):
+    """The controls of a diagnostic run under protocol v6 (CONTROLS_RUN_RULE of skuska/dummy_v6.py): --controls, a
+    JSON list of {kind, polarity, dose, start_s, duration_s} in time order, or None when `text` is None.
+
+    Only a protocol v6 (a v6 section) takes them: v5 runs controls only in a planned session of role test_controls.
+    Each control is checked as the plan times the controls of test_controls (protocol_v5._items and _times): exactly
+    slots_per_session controls, a kind of controls.kinds at most once, polarity control or negative, the dose null
+    for a kind of class A and one of its doses for class B, a duration of at least min_duration_s and within
+    controls.duration_s, a start at events.first_s or later and events.min_gap_s after the end of the control before
+    it, no start inside the guard of a full snapshot (full_snapshot_guard), events.tail_s after the last end within
+    the session of `cycles` rows. Beyond the plan, the horizon of each control (start_s + controls.horizon_s, the
+    rows scripts/controls.py and features/qualification.py read as its own) ends before the next control starts and
+    within the session; the plan's numbers keep it so (min_gap_s above horizon_s), here it is checked. Times are
+    taken on the plan's grid of 1 ms. Returns the controls as the plan states them (kind, polarity, class, dose,
+    start_s, duration_s, start_phase_s, stop_phase_s); ValueError "invalid --controls: <the rule>" otherwise.
+    """
+    if text is None:
+        return None
+
+    def bad(rule):
+        raise ValueError("invalid --controls: " + rule)
+    if not audit_v6.is_v6(p):
+        bad("only a protocol v6 (a v6 section) takes controls in a diagnostic run; v5 runs them only in a planned "
+            f"session of role {protocol_v5.CONTROL_ROLE}")
+    try:
+        items = json.loads(text)
+    except ValueError:
+        bad("not JSON")
+    if type(items) is not list or any(type(x) is not dict or set(x) != set(DIAGNOSTIC_CONTROL_KEYS) for x in items):
+        bad("not a JSON list of {kind, polarity, dose, start_s, duration_s}")
+    c, e, ms = p["controls"], p["events"], protocol_v5._ms
+    if len(items) != c["slots_per_session"]:
+        bad(f"{len(items)} controls, the protocol has {c['slots_per_session']} slots per session")
+    guards = protocol_v5.guards(dict(p, cycles=cycles))
+    length = ms(cycles * p["interval_s"])
+    controls, end, horizon, seen = [], None, None, set()
+    for item in items:
+        kind, polarity, dose = item["kind"], item["polarity"], item["dose"]
+        start, duration = item["start_s"], item["duration_s"]
+        if type(kind) is not str or kind not in c["kinds"]:
+            bad(f"unknown control kind {kind}")
+        if kind in seen:
+            bad(f"{kind} twice in one session")
+        seen.add(kind)
+        if type(polarity) is not str or polarity not in protocol_v5.CONTROL_RECORD_CLASS:
+            bad(f"{kind}: polarity {polarity}, not one of {', '.join(protocol_v5.CONTROL_RECORD_CLASS)}")
+        k = c["kinds"][kind]
+        if k["class"] == "A" and dose is not None:
+            bad(f"{kind} is of class A and has no dose (null), not {dose}")
+        if k["class"] == "B" and (type(dose) is not int or dose not in k["doses"]):
+            bad(f"{kind} is of class B: its dose is one of {json.dumps(k['doses'])}, not {dose}")
+        if not all(type(v) in (int, float) and math.isfinite(v) for v in (start, duration)):
+            bad(f"{kind}: start_s and duration_s are seconds")
+        if duration < c["min_duration_s"]:
+            bad(f"{kind} lasts {duration:g} s, under min_duration_s {c['min_duration_s']:g} s")
+        if not c["duration_s"][0] <= duration <= c["duration_s"][1]:
+            bad(f"{kind} lasts {duration:g} s, outside duration_s {json.dumps(c['duration_s'])}")
+        if start < e["first_s"]:
+            bad(f"{kind} starts at {start:g} s, before first_s {e['first_s']:g} s")
+        if end is not None and ms(start) < end + ms(e["min_gap_s"]):
+            bad(f"{kind} starts less than min_gap_s {e['min_gap_s']:g} s after the control before it ends")
+        if horizon is not None and ms(start) < horizon:
+            bad(f"{kind} starts at {start:g} s, inside the horizon_s {c['horizon_s']:g} s of the control before it")
+        guard = next((t for t, low, high in guards if low <= ms(start) < high), None)
+        if guard is not None:
+            bad(f"{kind} starts at {start:g} s inside the guard of the full snapshot at {guard / 1000:g} s")
+        end, horizon = ms(start) + ms(duration), ms(start) + ms(c["horizon_s"])
+        if horizon > length:
+            bad(f"the horizon_s {c['horizon_s']:g} s of {kind} ends after the session ({length / 1000:g} s)")
+        controls.append({"kind": kind, "polarity": polarity, "class": k["class"], "dose": dose,
+                         **protocol_v5._timing(p, ms(start), ms(duration))})
+    if end is not None and end + ms(e["tail_s"]) > length:
+        bad(f"the last control ends less than tail_s {e['tail_s']:g} s before the end of the session "
+            f"({length / 1000:g} s)")
+    return controls
+
+
 def v5_run(a, p):
     """What a session of a schema-3 protocol runs (design B5b section 4): v5_arguments(), then for a session of a
     planned role v5_planned().
@@ -1002,16 +1082,16 @@ def v5_run(a, p):
     session of protocol_v5.plan(p, mode), found by role, group, scenario, cycles and VM, is attempt 1, and attempt
     N >= 2 is protocol_v5.replacement of it; --seed must be that attempt's seed. The readiness records the mode needs
     must be valid instead of an accepted pilot (SESSION_GATES: G0 to G4 for the campaign, G0 to G2 for the
-    rehearsal), and --rate, --events, --cycles and --pilot-report are refused. A diagnostic run takes the protocol's
-    rate or, where it is null, --rate (exactly one of them), its events from --events (diagnostic_events) or none,
-    its length from --cycles or pilot_cycles as before and its seeds from --seed (diagnostic_seeds); it refuses
+    rehearsal), and --rate, --events, --controls, --cycles and --pilot-report are refused. A diagnostic run takes the
+    protocol's rate or, where it is null, --rate (exactly one of them), its events from --events (diagnostic_events)
+    or under protocol v6 its controls from --controls (diagnostic_controls, never both) or neither, its length from --cycles or pilot_cycles as before and its seeds from --seed (diagnostic_seeds); it refuses
     --mode and --attempt (it has no planned session), is written under data/diagnostics and never becomes corpus.
 
     Returns {"cycles", "events", "traffic"}: the session's length, its events as session.json records them, and the
     traffic block of session.json, from which traffic_command() makes the generator's command line (design B5b
     1.3); dur_s, the span of the generator's envelope, is the planned run: warmup_s and cycles intervals. A session
-    of role test_controls has "controls" too: its planned controls as session.json records them (package B8). A
-    session of a planned role has "plan_mode" and "attempt" too, which session.json records (package B9).
+    of role test_controls, and a diagnostic run with --controls, has "controls" too: its planned controls as
+    session.json records them (package B8). A session of a planned role has "plan_mode" and "attempt" too, which session.json records (package B9).
     """
     run = v5_arguments(a, p)
     return run if a.role == "diagnostic" else v5_planned(a, p)
@@ -1040,7 +1120,7 @@ def v5_arguments(a, p):
     mode, attempt = getattr(a, "mode", None), getattr(a, "attempt", None)
     if a.role != "diagnostic":
         for value, flag in ((given, "--rate"), (getattr(a, "events", None), "--events"),
-                            (getattr(a, "cycles", None), "--cycles")):
+                            (getattr(a, "controls", None), "--controls"), (getattr(a, "cycles", None), "--cycles")):
             if value is not None:
                 raise ValueError(flag + " is only allowed for diagnostic runs")
         # Package B9: the plan and the attempt of the session, both named on the command line (no default).
@@ -1065,10 +1145,15 @@ def v5_arguments(a, p):
     cycles = getattr(a, "cycles", None) or p["pilot_cycles"]
     if type(cycles) is not int or cycles < 1:
         raise ValueError("invalid --cycles: a positive number of snapshots")
+    if getattr(a, "events", None) is not None and getattr(a, "controls", None) is not None:
+        # CONTROLS_RUN_RULE (skuska/dummy_v6.py): a run of controls holds no events, as a session of test_controls.
+        raise ValueError("--controls and --events exclude each other: a run of controls holds no events")
     events = diagnostic_events(p, getattr(a, "events", None), cycles)
+    controls = diagnostic_controls(p, getattr(a, "controls", None), cycles)
     traffic = _v5_traffic(a, p, given if rate is None else rate, "command line" if rate is None else "protocol",
                           diagnostic_seeds(p, a), cycles)
-    return {"cycles": cycles, "events": events, "traffic": traffic}
+    return {"cycles": cycles, "events": events, **({"controls": controls} if controls is not None else {}),
+            "traffic": traffic}
 
 
 def v5_planned(a, p):
@@ -1224,6 +1309,8 @@ def run_session(a, p):
     v5 = v5_arguments(a, p) if schema3 else None
     if not schema3 and (getattr(a, "rate", None) is not None or getattr(a, "events", None) is not None):
         raise ValueError("--rate and --events are only allowed for diagnostic runs under protocol schema 3")
+    if not schema3 and getattr(a, "controls", None) is not None:
+        raise ValueError("--controls is only allowed for diagnostic runs under protocol v6")
     for flag in ("mode", "attempt"):
         if not schema3 and getattr(a, flag, None) is not None:
             raise ValueError("--" + flag + PLANNED_ONLY)
@@ -2226,6 +2313,9 @@ def main(argv=None):
                           "when the scenario's rate is null and refused when it is a number")
     run.add_argument("--events", help="Diagnostic runs under schema 3 only: JSON list of {type, start_s, duration_s}, "
                                       "checked against the protocol's events (none without it)")
+    run.add_argument("--controls", help="Diagnostic runs under protocol v6 only, never with --events: JSON list of "
+                                        "{kind, polarity, dose, start_s, duration_s}, checked as the plan times the "
+                                        "controls of test_controls (diagnostic_controls; none without it)")
     audit = sub.add_parser("audit")
     audit.add_argument("directory", type=Path)
     audit.add_argument("--out", type=Path)
