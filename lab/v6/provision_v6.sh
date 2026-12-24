@@ -43,10 +43,20 @@ APT::Periodic::Unattended-Upgrade "1";
 EOF
 cat > /etc/apt/apt.conf.d/52hyptcn-v6-unattended <<'EOF'
 // Protocol v6 (design section 3, V1): security updates only, never an automatic reboot; the kernel is held.
+// #clear empties the list of 50unattended-upgrades first: without it the pattern below is appended to Debian's
+// default origins (bookworm itself too), and the first run of D0 2026-12-24 upgraded ~150 packages of the point
+// releases (dennik/G.md).
+#clear Unattended-Upgrade::Origins-Pattern;
 Unattended-Upgrade::Origins-Pattern { "origin=Debian,codename=${distro_codename}-security,label=Debian-Security"; };
 Unattended-Upgrade::Automatic-Reboot "false";
 Unattended-Upgrade::Remove-Unused-Kernel-Packages "false";
 EOF
+
+echo "== the current point release once, before the guest is frozen (the kernel stays held)"
+# A maintained server is up to date; afterwards unattended-upgrades brings the security deltas only.
+apt-get upgrade -y -q -o Dpkg::Options::=--force-confold
+# grep -m1 closes the pipe early: the dry run's SIGPIPE must not end the script under pipefail.
+{ unattended-upgrade --dry-run -v 2>&1 || true; } | grep -m1 'Allowed origins' || true
 
 echo "== timers of Debian 12 back on"
 systemctl unmask systemd-tmpfiles-clean.timer
@@ -137,6 +147,9 @@ timers = subprocess.run(["systemctl", "list-units", "--type=timer", "--state=act
 json.dump({"schema": "hyptcn3/v6-guest/1", "provisioned_unix": time.time(), "held": held,
            "hostname": open("/etc/hostname").read().strip(), "machine_id": open("/etc/machine-id").read().strip(),
            "timers": sorted(line.split()[0] for line in timers if line.strip()),
+           "packages": dict(line.split(" ", 1) for line in subprocess.run(
+               ["dpkg-query", "-W", "-f", "${Package} ${Version}\n", "nginx", "postgresql-15", "python3.11", "libc6",
+                "systemd", "linux-image-cloud-amd64"], capture_output=True, text=True).stdout.splitlines()),
            "worker_memory_max": sys.argv[2], "deployable": sys.argv[3].split()}, open(sys.argv[1], "w"), indent=1)
 EOF
 cat "$MARK"

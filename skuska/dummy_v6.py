@@ -62,6 +62,10 @@ class Test:
         self.id = f"dummy-v6-{args.test.lower()}-{stamp()}"
         self.dir = BASE / self.id
         self.log_lock = threading.Lock()
+        # One audit, compression or move on the host at a time (as v5: skuska/g2.py host_audit_lock): two VMs, two
+        # collectors and two audits together would leave the host's memory short (15.5 GiB, MemAvailable ~4.3 GB
+        # with one VM collected and audited in v5, dennik/K.md).
+        self.archive_lock = threading.Lock()
         self.halt = threading.Event()
         self.uid = int(os.environ.get("SUDO_UID", os.getuid()))
         self.gid = int(os.environ.get("SUDO_GID", os.getgid()))
@@ -225,7 +229,23 @@ class Test:
         return {"session": session["id"], "vm": vm, "dir": str(out), "rc": rc, "noise_rc": noise.returncode}
 
     def after(self, result):
-        """The archiver of a finished run (TEST_RULE): audit, v6 audit, compressed size, raw/."""
+        """The archiver of a finished run (TEST_RULE): audit, v6 audit, compressed size, raw/; one at a time."""
+        with self.archive_lock:
+            waited = self.memory_gate()
+            if waited:
+                result["memory_wait_s"] = waited
+            return self._after(result)
+
+    def memory_gate(self, need_kib=None, most_s=7200):
+        """Seconds waited until MemAvailable reaches need_kib (the v5 packer's gate, dennik/K.md), at most most_s."""
+        start, need_kib = time.time(), need_kib or MEMORY_GATE_KIB
+        while time.time() - start < most_s and not self.halt.is_set():
+            if mem_available_kib() >= need_kib:
+                break
+            time.sleep(30)
+        return round(time.time() - start)
+
+    def _after(self, result):
         out = Path(result["dir"])
         if not (out / "session.json").exists():
             result["audit"] = "no session"
@@ -249,6 +269,7 @@ class Test:
                               unclassified=doc["classes"]["unclassified"], windows=doc["window_counts"])
         raw = out / "raw"
         if raw.is_dir():
+            result["cycles"] = cycle_stats(raw, self.p["interval_s"])
             result["raw_bytes"] = sum(f.stat().st_size for f in raw.rglob("*") if f.is_file())
             started = time.time()
             tar = subprocess.Popen(collection.background_command(["tar", "-C", out, "-cf", "-", "raw"]),
@@ -284,8 +305,12 @@ class Test:
         if mode == "keep":
             return "kept"
         if mode == "delete":
+            # The owner's consent of 2026-12-24 (buffer dummy_mazanie, ~/hyptcn3-logs/v6/dokazy/G/): raw/ of a dummy
+            # session under data/collections/dummy-v6/ only, after the audit, the features and the compressed size.
+            if not (out / "raw").resolve().is_relative_to(BASE) or not out.resolve().is_relative_to(BASE):
+                raise ValueError(f"refusing to delete raw/ outside {BASE}: {out}")
             shutil.rmtree(out / "raw")
-            return "deleted (the owner's consent, --raw delete)"
+            return "deleted (the owner's consent dummy_mazanie, --raw delete)"
         target = self.mkdir(RAW_HOME / self.id / out.parent.name / out.name)
         shutil.move(str(out / "raw"), str(target / "raw"))
         return f"moved to {target / 'raw'}"
@@ -353,6 +378,54 @@ class Test:
         return 0
 
 
+def nearest_rank(values, q):
+    """The q-quantile by nearest rank (as scripts/soft_rt_check.py and the audit's publication p95)."""
+    ordered = sorted(values)
+    return ordered[max(0, -(-int(q * 100) * len(ordered) // 100) - 1)] if ordered else None
+
+
+def cycle_stats(raw, interval_s):
+    """Criterion 1 of the design's section 6 from the collector's sidecars (schema vmicollect/1): the cycle time
+    (capture.total_ms) of delta and full snapshots (p50, p95, max, the share of the interval its p95 takes), the
+    missed deadlines (a cycle of at least the interval, skipped slots), the read errors and the lateness."""
+    delta, full, lateness, skipped, read_errors, exceeded = [], [], [], 0, 0, 0
+    for path in sorted(Path(raw).glob("*.json")):
+        try:
+            doc = json.loads(path.read_text())
+        except ValueError:
+            continue
+        if doc.get("schema") != "vmicollect/1":
+            continue
+        total = doc.get("capture", {}).get("total_ms")
+        if type(total) in (int, float):
+            (full if doc.get("output", {}).get("full") else delta).append(total)
+            exceeded += total >= interval_s * 1000
+        late = doc.get("sched", {}).get("lateness_s")
+        if type(late) in (int, float):
+            lateness.append(late)
+        skipped += doc.get("sched", {}).get("skipped_before") or 0
+        read_errors += (doc.get("stats", {}).get("read_errors") or 0) + (doc.get("stats", {}).get("filled_zero") or 0)
+    both = delta + full
+    return {"frames": len(both), "delta_ms": {"p50": nearest_rank(delta, .5), "p95": nearest_rank(delta, .95),
+                                              "max": max(delta, default=None)},
+            "full_ms": {"p50": nearest_rank(full, .5), "p95": nearest_rank(full, .95), "max": max(full, default=None)},
+            "all_p95_ms": nearest_rank(both, .95),
+            "p95_share_of_interval": None if not both else round(nearest_rank(both, .95) / (interval_s * 1000), 4),
+            "missed_deadlines": exceeded + skipped, "cycles_over_interval": exceeded, "skipped_slots": skipped,
+            "read_errors": read_errors, "lateness_s": {"p95": nearest_rank(lateness, .95),
+                                                       "max": max(lateness, default=None)}}
+
+
+MEMORY_GATE_KIB = 3 * 2**20  # 3 GiB MemAvailable before an audit, a compression or a move starts.
+
+
+def mem_available_kib():
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        if line.startswith("MemAvailable:"):
+            return int(line.split()[1])
+    return 0
+
+
 STOP_WAIT_S = 400  # The executor's stops (the longest guest command 180 s, twice) after a run ends.
 
 
@@ -372,7 +445,9 @@ def main(argv=None):
     r.add_argument("--scenarios", default="v6a=eshop_low:corp_high:eshop_high,v6b=corp_low")
     r.add_argument("--scale", default="")
     r.add_argument("--no-events", action="store_true")
-    r.add_argument("--raw", choices=["keep", "move", "delete"], default="move")
+    r.add_argument("--raw", choices=["keep", "move", "delete"], default="delete",
+                   help="raw/ after the audit, the features and the compressed size; delete by the owner's consent "
+                        "dummy_mazanie (2026-12-24), move to the HDD, or keep")
     a = ap.parse_args(argv)
     a.protocol = a.protocol.resolve()
     if a.test == "D0":  # One run, no events: the D0 sequence fills the run.

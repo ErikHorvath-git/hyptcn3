@@ -417,22 +417,26 @@ class Steps:
     # -- V1 (D0 only) --------------------------------------------------------------------------------------------
     def v1_timer_start(self, s):
         unit = s["params"]["unit"]
-        rc, out, err = self.t.guest(f"systemctl show -p NRestarts,InactiveExitTimestampMonotonic --value {unit}.service"
-                                    f" | tr '\\n' ' '; systemctl start --no-block {unit}.service; sleep 2; "
-                                    f"systemctl is-active {unit}.service || true")
-        return rc, {"unit": unit, "before": out.strip()[:200], "stderr": err[-300:]}, rc == 0
+        rc, out, err = self.t.guest(f"systemctl show -p InvocationID {unit}.service; "
+                                    f"systemctl start --no-block {unit}.service; sleep 2; "
+                                    f"systemctl show -p ActiveState {unit}.service")
+        ev = dict(line.split("=", 1) for line in out.split() if "=" in line)
+        ev.update(unit=unit, stderr=err[-300:])
+        s["_invocation"] = ev.get("InvocationID")  # The run before this step; the stop asks for another one.
+        return rc, ev, rc == 0
 
     def v1_timer_stop(self, s):
         unit = s["params"]["unit"]
-        # A oneshot unit may still run (apt-daily-upgrade): wait up to STEP_TIMEOUT_S - 30 s for its end.
-        rc, out, _ = self.t.guest(f"for i in $(seq 1 {STEP_TIMEOUT_S - 30}); do "
-                                  f"[ \"$(systemctl is-active {unit}.service)\" = activating ] || break; sleep 1; done; "
-                                  f"systemctl show -p Result,ExecMainStatus,ExecMainExitTimestamp --value {unit}.service"
-                                  f" | tr '\\n' ' '; journalctl -u {unit}.service --since '-10 min' --no-pager -o cat "
-                                  f"| tail -3", timeout=STEP_TIMEOUT_S + 30)
-        fields = out.split()
-        return rc, {"result": out.strip()[:400]}, rc == 0 and bool(fields) and fields[0] == "success" \
-            and fields[1] == "0" and len(fields) > 2 and fields[2] not in ("", "n/a")
+        # A oneshot unit may still run (apt-daily-upgrade installs updates): wait at most 90 s (labctl exec allows a
+        # guest command 120 s); a run still active then has started, which is the step's effect, and counts.
+        rc, out, _ = self.t.guest(f"for i in $(seq 1 90); do [ \"$(systemctl show -p ActiveState --value "
+                                  f"{unit}.service)\" = activating ] || break; sleep 1; done; systemctl show "
+                                  f"-p InvocationID -p ActiveState -p Result -p ExecMainStatus {unit}.service")
+        ev = dict(line.split("=", 1) for line in out.split() if "=" in line)
+        started = s.get("_invocation") != ev.get("InvocationID") and bool(ev.get("InvocationID"))
+        done = ev.get("Result") == "success" and ev.get("ExecMainStatus") == "0"
+        running = ev.get("ActiveState") in ("activating", "active")
+        return rc, ev, rc == 0 and started and (done or running)
 
     # -- V2 ------------------------------------------------------------------------------------------------------
     def ssh_diag_start(self, s):
