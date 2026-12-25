@@ -4,7 +4,7 @@
     python -m scripts.sum_v6 plan      --protocol P --sessions SESSIONS.json --out plan_sumu.jsonl [--scale V3=2,H=2]
     python -m scripts.sum_v6 plan-d0   --protocol P --session-id ID --vm V [--length-s 3600] --out plan_sumu.jsonl
     python -m scripts.sum_v6 run       --protocol P --plan plan_sumu.jsonl --session ID --vm V --executed F
-                                       (--origin-unix T | --origin-file FILE) [--host-steps]
+                                       (--origin-unix T | --origin-file FILE) [--host-steps | --only-host]
     python -m scripts.sum_v6 step      --protocol P --vm V --type TYPE [--duration-s D] --executed F
     python -m scripts.sum_v6 background --protocol P --vm V --out DIR --stop-file FILE
     python -m scripts.sum_v6 provision --protocol P --vm V
@@ -829,10 +829,17 @@ def origin_of(args):
     return path.stat().st_mtime
 
 
+def selected_steps(steps, session, vm, host_steps=False, only_host=False):
+    """The steps of one session and VM an executor runs: without H, with H (--host-steps, D0) or only H (--only-host,
+    HOST_RULE of skuska/dummy_v6.py: the host's steps in an executor of their own, which the end of the host VM's
+    session does not stop)."""
+    return [s for s in steps if s["session"] == session and s["vm"] == vm
+            and ((s["layer"] == "H") if only_host else (s["layer"] != "H" or host_steps))]
+
+
 def run(args, p):
     plan = read_plan(args.plan)
-    selected = [s for s in plan["steps"] if s["session"] == args.session
-                and (s["vm"] == args.vm) and (s["layer"] != "H" or args.host_steps)]
+    selected = selected_steps(plan["steps"], args.session, args.vm, args.host_steps, args.only_host)
     origin = origin_of(args)
     halt = threading.Event()
     for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
@@ -966,7 +973,9 @@ def main(argv=None):
     r.add_argument("--origin-unix", type=float)
     r.add_argument("--origin-file")
     r.add_argument("--origin-wait-s", type=float, default=1800)
-    r.add_argument("--host-steps", action="store_true", help="also the H steps of the session")
+    hosts = r.add_mutually_exclusive_group()
+    hosts.add_argument("--host-steps", action="store_true", help="also the H steps of the session")
+    hosts.add_argument("--only-host", action="store_true", help="only the H steps of the session (HOST_RULE)")
     st = sub.add_parser("step")
     st.add_argument("--vm", required=True)
     st.add_argument("--type", required=True, choices=[t for layer in LAYERS for t in TYPES[layer]])

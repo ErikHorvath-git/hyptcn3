@@ -15,7 +15,11 @@ the protocol's events section (collection.diagnostic_events checks them as it ch
 the runs:
   - the noise plan of the whole test (scripts/sum_v6.py plan_test), drawn before the first run and written to
     plan_sumu.jsonl, and per run and VM its executor (sum_v6 run, as the VM's owner) from the run's measurement start;
-    the host steps H run with the first VM;
+    HOST_RULE: the host steps H (planned into the sessions of the first VM) run in an executor of their own from the
+    first VM's measurement start to the end of the whole run (sum_v6 run --only-host, sum_vykonany_h.jsonl), so the
+    end of the first VM's session does not take the host noise of the others with it (D1 run 3: v6a's generator
+    died, its executor stopped and H zaloha_vm and davka_cpu never ran beside v6b); D0 keeps them in the first VM's
+    executor (its D0 sequence);
   - the V0 background of every VM (sum_v6 background, as the VM's owner) over the whole test;
   - the archiver (H): after a run, as the next one collects, the audit of each session (scripts/collection.py audit,
     as the owner under nice and ionice, as the campaign runs it), the v6 audit (scripts/audit_v6.py), the size of the
@@ -285,7 +289,7 @@ class Test:
             [PYTHON, "-m", "scripts.sum_v6", "--protocol", self.args.protocol, "run", "--plan", self.dir / "plan_sumu.jsonl",
              "--session", session["id"], "--vm", vm, "--executed", self.dir / f"sum_vykonany_{vm}.jsonl",
              "--origin-file", out / "traffic_before.json", "--origin-wait-s", "3600",
-             *(["--host-steps"] if vm == self.vms[0] else [])]),
+             *(["--host-steps"] if vm == self.vms[0] and self.args.test == "D0" else [])]),
             cwd=ROOT, stdout=(self.dir / f"sum_run_{session['id']}.log").open("x"), stderr=subprocess.STDOUT,
             start_new_session=True)
         self.log("run-start", session=session["id"], vm=vm, scenario=session["scenario"], events=session["events"],
@@ -294,14 +298,23 @@ class Test:
         try:
             rc = self.child(command, self.dir / f"run_{session['id']}.log", timeout)
         finally:
-            if noise.poll() is None:  # The executor's steps end with the run; their stops still run.
-                os.killpg(noise.pid, signal.SIGTERM)
-            try:
-                noise.wait(STOP_WAIT_S)
-            except subprocess.TimeoutExpired:
-                os.killpg(noise.pid, signal.SIGKILL)
+            end_executor(noise)  # The executor's steps end with the run; their stops still run.
         self.log("run-end", session=session["id"], vm=vm, rc=rc, noise_rc=noise.returncode)
         return {"session": session["id"], "vm": vm, "dir": str(out), "rc": rc, "noise_rc": noise.returncode}
+
+    def host_executor(self, batch):
+        """HOST_RULE: the executor of the H steps of a run (None in D0, or with no session of the host VM)."""
+        host_vm = self.p["vms"][0]["name"]  # The planner's host VM (sum_v6.plan_test).
+        session = next((s for s in batch if s["vm"] == host_vm), None)
+        if self.args.test == "D0" or session is None:
+            return None
+        origin = self.vm_base(host_vm) / session["id"] / "traffic_before.json"
+        return session["id"], subprocess.Popen(self.as_owner(
+            [PYTHON, "-m", "scripts.sum_v6", "--protocol", self.args.protocol, "run", "--plan", self.dir / "plan_sumu.jsonl",
+             "--session", session["id"], "--vm", host_vm, "--executed", self.dir / "sum_vykonany_h.jsonl",
+             "--origin-file", origin, "--origin-wait-s", "3600", "--only-host"]),
+            cwd=ROOT, stdout=(self.dir / f"sum_h_{session['id']}.log").open("x"), stderr=subprocess.STDOUT,
+            start_new_session=True)
 
     def vm_base(self, vm):
         """The directory of a VM's sessions, <test>/<vm>; by HDD_RULE a link to RAW_HOME/<test>/<vm>, so the collector's
@@ -351,7 +364,8 @@ class Test:
         result.update(audit_rc=rc, audit=str(report) if report.exists() else None)
         if report.exists():
             v6 = out / "audit_v6.json"
-            executed = [self.dir / f"sum_vykonany_{vm}.jsonl" for vm in self.vms] + [self.dir / "sum_vykonany_host.jsonl"]
+            executed = [self.dir / f"sum_vykonany_{vm}.jsonl" for vm in self.vms] + [
+                self.dir / "sum_vykonany_host.jsonl", self.dir / "sum_vykonany_h.jsonl"]
             self.child(self.as_owner([PYTHON, "-m", "scripts.audit_v6", "--protocol", self.args.protocol, "classify",
                                       "--session", out, "--audit", report,
                                       *[x for path in executed if path.exists() for x in ("--executed", path)],
@@ -444,11 +458,14 @@ class Test:
                     if self.stagger.get(s["vm"]) and self.halt.wait(self.stagger[s["vm"]]):  # STAGGER_RULE.
                         return
                     results[i] = self.capture(s)
+                host = self.host_executor(batch)
                 threads = [threading.Thread(target=one, args=(i, s)) for i, s in enumerate(batch)]
                 for th in threads:
                     th.start()
                 for th in threads:
                     th.join()
+                if host:
+                    self.log("host-noise-end", session=host[0], rc=end_executor(host[1]))
                 for result in filter(None, results):
                     self.summary["runs"].append(result)
                     th = threading.Thread(target=self.after, args=(result,))
@@ -537,6 +554,19 @@ def run_raw_gib(scenario):
     if scenario not in RUN_RAW_GIB:
         raise ValueError(f"SPACE_RULE has no raw size of scenario {scenario!r}: measure it and add it to RUN_RAW_GIB")
     return RUN_RAW_GIB[scenario]
+
+
+def end_executor(proc):
+    """rc of a noise executor stopped at the end of its run: SIGTERM to its group (its steps' stops still run),
+    SIGKILL after STOP_WAIT_S."""
+    if proc.poll() is None:
+        os.killpg(proc.pid, signal.SIGTERM)
+    try:
+        proc.wait(STOP_WAIT_S)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+    return proc.returncode
 
 
 def device(path):

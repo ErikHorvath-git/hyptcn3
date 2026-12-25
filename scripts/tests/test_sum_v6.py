@@ -203,3 +203,14 @@ def test_a_retry_rule_outside_the_leads_bounds_is_refused(change):
     broken["v6"]["V0"]["retry_5xx"].update(change)
     assert "v6.V0.retry_5xx needs max 0..3 and a back-off in [0.5, 2] s per retry (RETRY_RULE)" in \
         sum_v6.v6_problems(broken)
+
+
+def test_an_executor_runs_its_vm_steps_with_or_without_h_or_only_h():
+    """HOST_RULE: --only-host takes the H steps of the session alone; the VM's own executor then runs without them."""
+    steps = [{"session": "s", "vm": "v6a", "layer": layer, "id": layer} for layer in ("V2", "V3", "H")] + [
+        {"session": "s", "vm": "v6b", "layer": "V3", "id": "other vm"},
+        {"session": "t", "vm": "v6a", "layer": "H", "id": "other session"}]
+    ids = lambda **kw: [x["id"] for x in sum_v6.selected_steps(steps, "s", "v6a", **kw)]  # noqa: E731
+    assert ids() == ["V2", "V3"]
+    assert ids(host_steps=True) == ["V2", "V3", "H"]
+    assert ids(only_host=True) == ["H"]

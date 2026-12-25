@@ -328,3 +328,32 @@ def test_the_raised_limit_reaches_a_plain_child(monkeypatch):
         assert t.nofile()["child_soft"] >= 13850
     finally:
         dummy_v6.resource.setrlimit(dummy_v6.resource.RLIMIT_NOFILE, (soft, hard))
+
+
+class Proc:
+    pid, returncode = 4242, 0
+
+    def poll(self):
+        return 0
+
+    def wait(self, timeout=None):
+        return 0
+
+
+def test_the_host_steps_run_in_an_executor_of_their_own_until_the_run_ends(tmp_path, monkeypatch):
+    """HOST_RULE: the H steps of a run do not end with the first VM's session (D1 run 3)."""
+    t = make_test()
+    t.dir = tmp_path
+    started = []
+    monkeypatch.setattr(dummy_v6.subprocess, "Popen", lambda command, **kw: started.append(command) or Proc())
+    sid, proc = t.host_executor(batch(t))
+    [command] = started
+    assert sid.endswith("_1_v6a_eshop_low") and "--only-host" in command and "--host-steps" not in command
+    assert str(tmp_path / "sum_vykonany_h.jsonl") in map(str, command)
+    assert dummy_v6.end_executor(proc) == 0
+
+
+def test_d0_keeps_its_host_steps_in_the_first_vms_executor(tmp_path):
+    t = make_test("D0", runs=1, no_events=True)
+    t.dir = tmp_path
+    assert t.host_executor(batch(t)) is None
