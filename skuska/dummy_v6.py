@@ -34,8 +34,12 @@ STAGGER_RULE (the lead's note of 2026-12-24T20:25:25Z, point 2b): --stagger VM=S
 seconds after the run starts, so the full snapshots of the collectors (every 1800 s) do not fall together; a run ends
 when its last VM ends. HDD_RULE (the same point): --hdd-output VM puts the VM's output on the HDD (RAW_HOME/<test>/<vm>,
 the place --raw move uses, which the owner's consent dummy_mazanie covers too) and links <test>/<vm> to it, to
-measure the collector's output apart from the SSD of the qcow2 images. The v6 audit of each session gets every other
-session of the test as a peer (ZBERAC_IO_RULE of scripts/audit_v6.py).
+measure the collector's output apart from the SSD of the qcow2 images. SPACE_RULE: a run starts only when every disk
+its VMs write to holds the collector's reserve and the raw/ of the run's scenarios there (RUN_RAW_GIB). NOFILE_RULE:
+the driver raises its limit of open files to the largest max_concurrent of the protocol's profiles and a margin before
+the first run, and refuses unless a command run as the owner (as the collector runs the traffic generator) sees it
+(D1 run 3: the generator of eshop_high reached the 1024 a unit gets and died). The v6 audit of each session gets every
+other session of the test as a peer (ZBERAC_IO_RULE of scripts/audit_v6.py).
 Every step leaves a line in <test>/dummy_v6.jsonl and the summary in <test>/summary.json; nothing here writes
 data/results/. The driver runs as root (the eBPF capture needs it) and gives every file it creates to the operator.
 """
@@ -44,6 +48,7 @@ import hashlib
 import json
 import os
 import random
+import resource
 import shutil
 import signal
 import subprocess
@@ -400,7 +405,10 @@ class Test:
         self.mkdir(self.dir / "v0")
         self.log("test-start", id=self.id, args=vars(self.args), commit=self.summary["commit"],
                  dirty=self.summary["dirty"])
+        self.log("nofile", **self.nofile())
         sessions = self.sessions()
+        for s in sessions:
+            run_raw_gib(s["scenario"])
         self.write("sessions.json", sessions)
         if self.args.test == "D0":  # D0_RULE of scripts/sum_v6.py: every type once in the first VM's run.
             plan = sum_v6.plan_d0(self.p, sessions[0], sessions[0]["vm"])
@@ -422,8 +430,8 @@ class Test:
         archiver = []
         try:
             for run in range(1, self.args.runs + 1):
-                self.space_gate(archiver)
                 batch = [s for s in sessions if s["run"] == run]
+                self.space_gate(archiver, batch)
                 results = [None] * len(batch)
 
                 def one(i, s):
@@ -460,28 +468,73 @@ class Test:
         return 0
 
 
-    def space_gate(self, archiver, poll_s=60, free=None):
-        """SPACE_RULE: a run starts only when the disk of the test holds the collector's reserve (min_free_gib) and the
-        raw/ of one run of every VM (RUN_RAW_GIB each); until then it waits for the archiver to delete raw/ of earlier
-        runs (in v5 too the next session of a group started after the audit of the one before). With no archiver left
-        to free space it refuses: the run would reach the reserve and the collector would stop."""
-        free = free or (lambda: shutil.disk_usage(self.dir).free)
-        need = (self.p["min_free_gib"] + len(self.vms) * RUN_RAW_GIB) * 2**30
-        if free() >= need:
+    def nofile(self):
+        """NOFILE_RULE: {need, soft_before, hard, owner_soft}. The generator holds a socket per request in flight, at
+        most one per user session in progress (max_concurrent); when the guest slows down they pile up (D1 run 3 v6a
+        eshop_high, 2026-12-25T02:14Z: 1021 in flight under the soft limit 1024 of a systemd unit, then EMFILE)."""
+        need = max(int(prof["max_concurrent"]) for prof in self.p["profiles"].values()) + NOFILE_MARGIN
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        if soft < need:
+            if hard != resource.RLIM_INFINITY and hard < need:
+                raise ValueError(f"the hard limit of open files {hard} is below {need} (NOFILE_RULE)")
+            resource.setrlimit(resource.RLIMIT_NOFILE, (need, hard))
+        seen = int(subprocess.run(self.as_owner(
+            [PYTHON, "-c", "import resource; print(resource.getrlimit(resource.RLIMIT_NOFILE)[0])"]),
+            capture_output=True, text=True, check=True).stdout)
+        if seen < need:
+            raise ValueError(f"a command run as the owner gets {seen} open files, NOFILE_RULE needs {need}")
+        return {"need": need, "soft_before": soft, "hard": hard, "owner_soft": seen}
+
+    def space_gate(self, archiver, batch, poll_s=60, free=None):
+        """SPACE_RULE: a run starts only when every disk its VMs write to (the SSD of the test, the HDD of HDD_RULE)
+        holds the collector's reserve (min_free_gib) and the raw/ of the run of each VM writing there (RUN_RAW_GIB of
+        its scenario); until then it waits for the archiver to delete raw/ of earlier runs (in v5 too the next session
+        of a group started after the audit of the one before). With no archiver left to free space it refuses: the run
+        would reach the reserve and the collector would stop."""
+        free = free or (lambda path: shutil.disk_usage(path).free)
+        disks = {}
+        for s in batch:
+            path = existing(RAW_HOME if s["vm"] in self.hdd else self.dir)
+            disk = disks.setdefault(device(path), {"path": path, "need": self.p["min_free_gib"] * 2**30})
+            disk["need"] += run_raw_gib(s["scenario"]) * 2**30
+
+        def short():
+            return {str(d["path"]): {"free_bytes": free(d["path"]), "need_bytes": d["need"]}
+                    for d in disks.values() if free(d["path"]) < d["need"]}
+        if not short():
             return 0
         start = time.monotonic()
-        self.log("space-wait", free_bytes=free(), need_bytes=need)
-        while free() < need:
+        self.log("space-wait", disks=short())
+        while short():
             if not any(th.is_alive() for th in archiver):
-                raise ValueError(f"disk below {need} bytes for the next run and no archiver left to free it")
+                raise ValueError(f"disks short of the next run and no archiver left to free them: {short()}")
             time.sleep(poll_s)
         waited = round(time.monotonic() - start, 1)
-        self.log("space-ok", free_bytes=free(), need_bytes=need, waited_s=waited)
+        self.log("space-ok", disks={str(d["path"]): d["need"] for d in disks.values()}, waited_s=waited)
         return waited
 
 
-# SPACE_RULE: the raw/ of one run of one VM (D0 2026-12-24: 23.6 GiB at a low rate; v5 at a high rate up to ~33 GiB).
-RUN_RAW_GIB = 36
+# SPACE_RULE: the raw/ of one run (720 cycles) of one VM by scenario, the largest measured in D0 and D1 and ~10 % more:
+# eshop_low 23.7 GiB (D1 run 1), corp_low 29.1 GiB (D1 run 3), corp_high 43.7 GiB (D1 run 2). eshop_high has no full
+# run in v6 (D1 run 3 stopped, NOFILE_RULE): it takes corp_high's value (an assumption, not a measurement).
+RUN_RAW_GIB = {"eshop_low": 26, "corp_low": 32, "corp_high": 48, "eshop_high": 48}
+NOFILE_MARGIN = 1024  # NOFILE_RULE: the generator's logs, the collector's files and the libraries beside the sockets.
+
+
+def run_raw_gib(scenario):
+    if scenario not in RUN_RAW_GIB:
+        raise ValueError(f"SPACE_RULE has no raw size of scenario {scenario!r}: measure it and add it to RUN_RAW_GIB")
+    return RUN_RAW_GIB[scenario]
+
+
+def device(path):
+    return os.stat(path).st_dev
+
+
+def existing(path):
+    """The path or its nearest parent that exists (the disk a directory to be made will be on)."""
+    path = Path(path)
+    return next(p for p in (path, *path.parents) if p.exists())
 
 
 def compressed_size(out):

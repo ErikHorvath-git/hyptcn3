@@ -158,23 +158,92 @@ class Archiver:
         return self.alive
 
 
-def test_a_run_waits_for_the_archiver_to_free_the_space_of_one_run_per_vm(tmp_path, monkeypatch):
+def batch(t, run=1):
+    return [s for s in t.sessions() if s["run"] == run]
+
+
+def test_a_run_waits_for_the_archiver_to_free_the_space_of_its_scenarios(tmp_path, monkeypatch):
     t = make_test()
     t.dir = tmp_path
-    need = (t.p["min_free_gib"] + 2 * dummy_v6.RUN_RAW_GIB) * 2**30
-    assert t.space_gate([], free=lambda: need) == 0
+    need = (t.p["min_free_gib"] + dummy_v6.RUN_RAW_GIB["eshop_low"] + dummy_v6.RUN_RAW_GIB["corp_low"]) * 2**30
+    assert t.space_gate([], batch(t), free=lambda path: need) == 0
     levels = iter([need - 1, need - 1, need - 1, need, need])
     monkeypatch.setattr(dummy_v6.time, "sleep", lambda s: None)
-    assert t.space_gate([Archiver(True)], free=lambda: next(levels)) >= 0
+    assert t.space_gate([Archiver(True)], batch(t), free=lambda path: next(levels)) >= 0
     events = [json.loads(line)["event"] for line in (tmp_path / "dummy_v6.jsonl").read_text().splitlines()]
     assert events == ["space-wait", "space-ok"]
+
+
+def test_a_run_of_a_high_scenario_needs_its_larger_raw(tmp_path):
+    t = make_test()
+    t.dir = tmp_path
+    low = (t.p["min_free_gib"] + dummy_v6.RUN_RAW_GIB["eshop_low"] + dummy_v6.RUN_RAW_GIB["corp_low"]) * 2**30
+    with pytest.raises(ValueError, match="no archiver left"):
+        t.space_gate([], batch(t, run=2), free=lambda path: low)
+
+
+def test_a_vm_on_the_hdd_needs_its_raw_on_the_hdd_only(tmp_path, monkeypatch):
+    ssd, hdd = tmp_path / "ssd", tmp_path / "hdd"
+    ssd.mkdir(), hdd.mkdir()
+    monkeypatch.setattr(dummy_v6, "RAW_HOME", hdd / "raw")
+    monkeypatch.setattr(dummy_v6, "device", {ssd: 1, hdd: 2}.get)
+    t = make_test(hdd_output="v6b")
+    t.dir = ssd
+    gib, reserve = 2**30, t.p["min_free_gib"]
+    sizes = {ssd: (reserve + dummy_v6.RUN_RAW_GIB["eshop_low"]) * gib,
+             hdd: (reserve + dummy_v6.RUN_RAW_GIB["corp_low"]) * gib}
+    assert t.space_gate([], batch(t), free=lambda path: sizes[path]) == 0
+    sizes[hdd] -= 1
+    with pytest.raises(ValueError, match=str(hdd)):
+        t.space_gate([], batch(t), free=lambda path: sizes[path])
+
+
+def test_a_scenario_without_a_raw_size_is_refused():
+    with pytest.raises(ValueError, match="no raw size of scenario 'nove'"):
+        dummy_v6.run_raw_gib("nove")
 
 
 def test_a_run_without_space_and_without_an_archiver_is_refused(tmp_path):
     t = make_test()
     t.dir = tmp_path
     with pytest.raises(ValueError, match="no archiver left"):
-        t.space_gate([Archiver(False)], free=lambda: 0)
+        t.space_gate([Archiver(False)], batch(t), free=lambda path: 0)
+
+
+class Limits:
+    def __init__(self, soft, hard):
+        self.soft, self.hard, self.RLIMIT_NOFILE, self.RLIM_INFINITY = soft, hard, 7, -1
+
+    def getrlimit(self, which):
+        return self.soft, self.hard
+
+    def setrlimit(self, which, limits):
+        self.soft, self.hard = limits
+
+
+def test_the_driver_raises_its_open_files_to_the_generators_cap(monkeypatch):
+    t = make_test()
+    need = max(prof["max_concurrent"] for prof in t.p["profiles"].values()) + dummy_v6.NOFILE_MARGIN
+    limits = Limits(1024, 524288)
+    monkeypatch.setattr(dummy_v6, "resource", limits)
+    monkeypatch.setattr(t, "as_owner", lambda command: ["echo", str(limits.soft)])
+    assert t.nofile() == {"need": need, "soft_before": 1024, "hard": 524288, "owner_soft": need}
+    assert limits.soft == need > 12000
+
+
+def test_a_hard_limit_below_the_cap_is_refused(monkeypatch):
+    t = make_test()
+    monkeypatch.setattr(dummy_v6, "resource", Limits(1024, 4096))
+    with pytest.raises(ValueError, match="hard limit of open files 4096"):
+        t.nofile()
+
+
+def test_a_limit_the_owner_does_not_get_is_refused(monkeypatch):
+    t = make_test()
+    monkeypatch.setattr(dummy_v6, "resource", Limits(1024, 524288))
+    monkeypatch.setattr(t, "as_owner", lambda command: ["echo", "1024"])
+    with pytest.raises(ValueError, match="as the owner gets 1024 open files"):
+        t.nofile()
 
 
 def test_the_stagger_and_the_hdd_list_name_vms_of_the_test_only():
