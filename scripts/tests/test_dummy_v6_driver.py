@@ -283,3 +283,27 @@ def test_the_compressed_size_is_counted_as_it_streams(tmp_path):
     size = dummy_v6.compressed_size(tmp_path)
     assert size and size < 2**16
     assert dummy_v6.compressed_size(tmp_path / "missing") is None
+
+
+def test_a_failed_owner_probe_names_its_exit_code_and_error(monkeypatch):
+    t = make_test()
+    monkeypatch.setattr(dummy_v6, "resource", Limits(1024, 524288))
+    monkeypatch.setattr(t, "as_owner", lambda command: ["sh", "-c", "echo runuser: nope >&2; exit 1"])
+    with pytest.raises(ValueError, match="rc 1, stdout '', stderr 'runuser: nope"):
+        t.nofile()
+
+
+def test_an_error_that_ends_the_driver_is_in_its_records(tmp_path, monkeypatch):
+    """ERROR_RULE: the cause stays readable to the operator, not only in the journal of the root unit."""
+    monkeypatch.setattr(dummy_v6, "BASE", tmp_path)
+    monkeypatch.setattr(dummy_v6.signal, "signal", lambda *args: None)  # main's handlers stay out of pytest.
+
+    def fail(self):
+        raise RuntimeError("probe broke")
+    monkeypatch.setattr(dummy_v6.Test, "run", fail)
+    with pytest.raises(RuntimeError, match="probe broke"):
+        dummy_v6.main(["run", "--protocol", str(ROOT / "config/dummy-v6.json"), "--test", "D2", "--runs", "1"])
+    [log] = tmp_path.glob("dummy-v6-d2-*/dummy_v6.jsonl")
+    record = json.loads(log.read_text().splitlines()[-1])
+    assert record["event"] == "test-error" and record["error"] == "RuntimeError: probe broke"
+    assert "Traceback" in record["traceback"]

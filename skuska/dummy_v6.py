@@ -41,7 +41,9 @@ the first run, and refuses unless a command run as the owner (as the collector r
 (D1 run 3: the generator of eshop_high reached the 1024 a unit gets and died). The v6 audit of each session gets every
 other session of the test as a peer (ZBERAC_IO_RULE of scripts/audit_v6.py).
 Every step leaves a line in <test>/dummy_v6.jsonl and the summary in <test>/summary.json; nothing here writes
-data/results/. The driver runs as root (the eBPF capture needs it) and gives every file it creates to the operator.
+data/results/. ERROR_RULE: an exception that ends the driver is written there too (test-error: its type, message and
+traceback), since the journal of the root unit is closed to the operator (D2 2026-12-25T04:35:17Z ended right after
+test-start and its cause stayed in the journal). The driver runs as root (the eBPF capture needs it) and gives every file it creates to the operator.
 """
 import argparse
 import hashlib
@@ -55,6 +57,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from pathlib import Path
 
 from scripts import campaign, collection, protocol_v5, sum_v6
@@ -478,9 +481,13 @@ class Test:
             if hard != resource.RLIM_INFINITY and hard < need:
                 raise ValueError(f"the hard limit of open files {hard} is below {need} (NOFILE_RULE)")
             resource.setrlimit(resource.RLIMIT_NOFILE, (need, hard))
-        seen = int(subprocess.run(self.as_owner(
+        probe = subprocess.run(self.as_owner(
             [PYTHON, "-c", "import resource; print(resource.getrlimit(resource.RLIMIT_NOFILE)[0])"]),
-            capture_output=True, text=True, check=True).stdout)
+            capture_output=True, text=True)
+        if probe.returncode != 0 or not probe.stdout.strip().isdigit():
+            raise ValueError(f"the probe of the owner's open files failed: rc {probe.returncode}, stdout "
+                             f"{probe.stdout[-300:]!r}, stderr {probe.stderr[-600:]!r} (NOFILE_RULE)")
+        seen = int(probe.stdout)
         if seen < need:
             raise ValueError(f"a command run as the owner gets {seen} open files, NOFILE_RULE needs {need}")
         return {"need": need, "soft_before": soft, "hard": hard, "owner_soft": seen}
@@ -654,7 +661,12 @@ def main(argv=None):
     test = Test(a, p)
     for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(signum, lambda *_: test.halt.set())
-    return test.run()
+    try:
+        return test.run()
+    except BaseException as error:  # ERROR_RULE.
+        test.mkdir(test.dir)
+        test.log("test-error", error=f"{type(error).__name__}: {error}", traceback=traceback.format_exc())
+        raise
 
 
 if __name__ == "__main__":
