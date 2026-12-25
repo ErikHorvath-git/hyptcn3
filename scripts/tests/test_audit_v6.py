@@ -266,6 +266,48 @@ def test_a_saturated_output_disk_after_a_full_snapshot_is_a_zberac_io_window(tmp
     assert evidence["sessions"]["own"] == {"source": "raw", "full_snapshots": 1, "disk": "sda"}
 
 
+def test_a_busy_run_joined_before_the_snapshot_is_cut_to_begin_at_before_s(tmp_path, sda):
+    """ZBERAC_IO_RULE, dummy D1 run 2: single busy seconds of the base load joined the run, which began 17 s before
+    the full snapshot; the run is a window cut to begin before_s (5 s) before the snapshot."""
+    own = tmp_path / "own"
+    own.mkdir()
+    sidecars(own, [T0])
+    monitor(own, [(T0 - 17, T0 - 16), (T0 - 10, T0 - 9), (T0 - 3, T0 + 40)])
+    windows, _ = audit_v6.io_windows(own, [], IO_RULE, 60, (T0 - 30, T0 + 1170))
+    assert [(w["start_unix"], w["busy_seconds"]) for w in windows] == [(T0 - 3, 43)]
+    assert windows[0]["start_unix"] >= T0 - IO_RULE["before_s"]
+
+
+def test_a_busy_run_that_ends_before_the_snapshot_is_no_window(tmp_path, sda):
+    own = tmp_path / "own"
+    own.mkdir()
+    sidecars(own, [T0])
+    monitor(own, [(T0 - 60, T0 - 20)])
+    assert audit_v6.io_windows(own, [], IO_RULE, 60, (T0 - 30, T0 + 1170))[0] == []
+
+
+def test_the_event_windows_are_those_the_v5_audit_stored():
+    """TIMEOUT_RULE, dummy D1 run 2 of v6a: the recount leaves out the windows of the executed events the v5 audit
+    stored, not those of the plan (171 against the audit's 157 nginx_mismatch); without them there are none."""
+    values = {"logs": {"sections": {"events": {"windows": [[10, 20.5], [30, 40]]}}}}
+    assert audit_v6.v5_event_windows(values) == [(10.0, 20.5), (30.0, 40.0)]
+    assert audit_v6.v5_event_windows({"logs": {"sections": {}}}) is None
+    assert audit_v6.v5_event_windows({"logs": {"sections": {"events": {"windows": [[1, 2, 3]]}}}}) is None
+
+
+def test_audit_session_gives_timeout_rule_the_stored_windows(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(audit_v6, "timeout_rule", lambda classes, reasons, d, sid, events, io=(): seen.append(events) or {})
+    (tmp_path / "session.json").write_text(json.dumps({"session_id": "s", "events": [{"start_s": 1, "duration_s": 1}]}))
+    (tmp_path / "end.json").write_text(json.dumps({"measure_start_unix": 1000.0, "measure_end_unix": 2000.0}))
+    (tmp_path / "audit.json").write_text(json.dumps({"values": {"reasons": [], "accepted": True, "logs": {
+        "sections": {"events": {"windows": [[1500, 1600]]}}}}}))
+    p = {"analysis": {"horizon_s": 10}, "events": {"grace_s": 60},
+         "v6": {"audit": {"zberac_io": {"util_pct": 90, "before_s": 5, "after_s": 120, "min_s": 5}}}}
+    audit_v6.audit_session(p, tmp_path, tmp_path / "audit.json")
+    assert seen == [[(1500.0, 1600.0)]]
+
+
 def test_each_collector_is_judged_on_the_disk_of_its_own_output(tmp_path, monkeypatch):
     own, peer = tmp_path / "own", tmp_path / "peer"
     for d in (own, peer):

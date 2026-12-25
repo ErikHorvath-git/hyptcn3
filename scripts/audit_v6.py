@@ -21,7 +21,8 @@ rule. The v5 audit exempts them inside an event window, because a client timeout
 status and a late timestamp; in v6 a noise step or the host's load slows the guest outside events too (dummy D0,
 2026-12-24 17:16Z: both full snapshots at once and log_spam). They become class C only when a recount over the whole
 session finds exactly the number the v5 audit counted and each of them is a request its client recorded as a timeout;
-otherwise they stay class A and unclassified.
+otherwise they stay class A and unclassified. The recount leaves out the event windows the v5 audit stored
+(v5_event_windows: the executed times with their grace), the plan's only when the audit holds none.
 
 LABEL_RULE: the windows of a session are the executed noise steps (sum_vykonany.jsonl of scripts/sum_v6.py: start to
 end plus the horizon analysis.horizon_s; its own steps and every host step H that overlaps its measurement, the
@@ -33,8 +34,9 @@ alarm rate with and without masking the noise windows) and are no input of a mod
 ZBERAC_IO_RULE (the lead's note of 2026-12-24T20:25:25Z, point 2): the collector's own writes are an effect of the
 observer, not noise of the environment, and get their own label zberac_io, which the analysis can mask and report
 for VO1/E5. Its windows are the runs of host monitor seconds (host_monitor.jsonl of the session) in which the disk
-that holds a collector's output is busy at least zberac_io.util_pct, starting within before_s/after_s of a full
-snapshot of that collector, for every collector of the host (the session's own and those of the --peer sessions
+that holds a collector's output is busy at least zberac_io.util_pct, overlapping [t - before_s, t + after_s] of a full
+snapshot t of that collector and cut to begin at t - before_s at the earliest (dummy D1 run 2: at a base load of 40 %
+on sda single busy seconds before the snapshot joined the run, which then began 17 s before it), for every collector of the host (the session's own and those of the --peer sessions
 running beside it; their raw sidecars, or after raw/ is gone the je_plna rows of their audited features), lasting at
 least min_s, joined over gaps under 10 s. The host monitor records every disk, so a peer writing to another disk
 (D2: v6b on the HDD) is judged on that disk. A failed profile request inside such a window counts in it and makes no request_failed window, and
@@ -424,16 +426,22 @@ def io_windows(session_dir, peers, rule, horizon_s, measure):
     windows = []
     for disk, items in sorted(fulls.items()):
         busy = [(t, w) for t, util, w in disk_busy(monitor, disk) if util >= rule["util_pct"]]
-        runs = []
+        runs = []  # [[(time, written MB)] of busy seconds joined over gaps under JOIN_GAP_S]
         for t, written in busy:
-            if runs and t - runs[-1][1] < JOIN_GAP_S:
-                runs[-1] = [runs[-1][0], t, runs[-1][2] + written, runs[-1][3] + 1]
+            if runs and t - runs[-1][-1][0] < JOIN_GAP_S:
+                runs[-1].append((t, written))
             else:
-                runs.append([t, t, written, 1])
-        for start, end, written, seconds in runs:
-            near = sorted({name for t, name in items if t - rule["before_s"] <= start <= t + rule["after_s"]})
-            if not near or seconds < rule["min_s"]:
+                runs.append([(t, written)])
+        for run in runs:
+            start, end = run[0][0], run[-1][0]
+            near = [(t, name) for t, name in items if start <= t + rule["after_s"] and end >= t - rule["before_s"]]
+            if not near:
                 continue
+            clip = min(t for t, _ in near) - rule["before_s"]  # The observer's writes start with its snapshot.
+            run = [x for x in run if x[0] >= clip]
+            if len(run) < rule["min_s"]:
+                continue
+            start, written, seconds, near = run[0][0], sum(w for _, w in run), len(run), sorted({n for _, n in near})
             if measure is not None and not (start <= measure[1] and end >= measure[0]):
                 continue
             windows.append({"source": "host_monitor", "layer": "zberac", "kind": "zberac_io", "start_unix": start,
@@ -531,6 +539,19 @@ def snapshot_times(values):
     return [float(t) for t in archive.load(path)["casy"]]
 
 
+def v5_event_windows(values):
+    """[(start, end)] of the event windows the v5 audit exempted (values.logs.sections.events.windows: the executed
+    times of the events with their grace), or None when the audit holds none (dummy D1 run 2 of v6a: the windows of
+    the plan gave 171 nginx_mismatch against the audit's 157, these give 157)."""
+    try:
+        windows = values["logs"]["sections"]["events"]["windows"]
+    except (KeyError, TypeError):
+        return None
+    if type(windows) is not list or not all(type(w) in (list, tuple) and len(w) == 2 for w in windows):
+        return None
+    return [(float(a), float(b)) for a, b in windows]
+
+
 def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None, peers=()):
     session_dir = Path(session_dir)
     audit = json.loads(Path(audit_path).read_text())
@@ -542,8 +563,10 @@ def audit_session(p, session_dir, audit_path, executed_paths=(), v0_path=None, p
     horizon = p["analysis"]["horizon_s"]
     origin = end.get("measure_start_unix")
     measure_end = end.get("measure_end_unix")
-    events = [(origin + e["start_s"] - 1, origin + e["start_s"] + e["duration_s"] + p["events"]["grace_s"])
-              for e in meta.get("events") or []] if origin else []
+    events = v5_event_windows(values)  # TIMEOUT_RULE: the windows the v5 audit exempted; the plan only without them.
+    if events is None:
+        events = [(origin + e["start_s"] - 1, origin + e["start_s"] + e["duration_s"] + p["events"]["grace_s"])
+                  for e in meta.get("events") or []] if origin else []
     measure = (origin, measure_end) if origin and measure_end else None
     io, io_evidence = io_windows(session_dir, peers, p["v6"]["audit"]["zberac_io"], horizon, measure)
     timeouts = timeout_rule(classes, reasons, session_dir, meta["session_id"], events, io)
