@@ -2,6 +2,7 @@
 cycle statistics of criterion 1, without root, VMs or a capture."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -226,8 +227,8 @@ def test_the_driver_raises_its_open_files_to_the_generators_cap(monkeypatch):
     need = max(prof["max_concurrent"] for prof in t.p["profiles"].values()) + dummy_v6.NOFILE_MARGIN
     limits = Limits(1024, 524288)
     monkeypatch.setattr(dummy_v6, "resource", limits)
-    monkeypatch.setattr(t, "as_owner", lambda command: ["echo", str(limits.soft)])
-    assert t.nofile() == {"need": need, "soft_before": 1024, "hard": 524288, "owner_soft": need}
+    monkeypatch.setattr(t, "limit_probe", lambda: ["echo", str(limits.soft)])
+    assert t.nofile() == {"need": need, "soft_before": 1024, "hard": 524288, "child_soft": need}
     assert limits.soft == need > 12000
 
 
@@ -238,11 +239,11 @@ def test_a_hard_limit_below_the_cap_is_refused(monkeypatch):
         t.nofile()
 
 
-def test_a_limit_the_owner_does_not_get_is_refused(monkeypatch):
+def test_a_limit_a_child_does_not_get_is_refused(monkeypatch):
     t = make_test()
     monkeypatch.setattr(dummy_v6, "resource", Limits(1024, 524288))
-    monkeypatch.setattr(t, "as_owner", lambda command: ["echo", "1024"])
-    with pytest.raises(ValueError, match="as the owner gets 1024 open files"):
+    monkeypatch.setattr(t, "limit_probe", lambda: ["echo", "1024"])
+    with pytest.raises(ValueError, match="a child of the driver gets 1024 open files"):
         t.nofile()
 
 
@@ -288,7 +289,7 @@ def test_the_compressed_size_is_counted_as_it_streams(tmp_path):
 def test_a_failed_owner_probe_names_its_exit_code_and_error(monkeypatch):
     t = make_test()
     monkeypatch.setattr(dummy_v6, "resource", Limits(1024, 524288))
-    monkeypatch.setattr(t, "as_owner", lambda command: ["sh", "-c", "echo runuser: nope >&2; exit 1"])
+    monkeypatch.setattr(t, "limit_probe", lambda: ["sh", "-c", "echo runuser: nope >&2; exit 1"])
     with pytest.raises(ValueError, match="rc 1, stdout '', stderr 'runuser: nope"):
         t.nofile()
 
@@ -307,3 +308,23 @@ def test_an_error_that_ends_the_driver_is_in_its_records(tmp_path, monkeypatch):
     record = json.loads(log.read_text().splitlines()[-1])
     assert record["event"] == "test-error" and record["error"] == "RuntimeError: probe broke"
     assert "Traceback" in record["traceback"]
+
+
+def test_the_limit_probe_is_a_plain_child_never_runuser(monkeypatch):
+    """runuser resets RLIMIT_NOFILE (util-linux 2.38+): the probe of D2 through it stopped the driver at its start."""
+    t = make_test()
+    monkeypatch.setenv("SUDO_USER", "eh")
+    monkeypatch.setattr(dummy_v6.os, "geteuid", lambda: 0)
+    assert t.as_owner(["x"])[0] == "runuser"  # The owner's commands do go through runuser as root ...
+    assert "runuser" not in t.limit_probe() and t.limit_probe()[0] == dummy_v6.PYTHON  # ... the probe does not.
+
+
+def test_the_raised_limit_reaches_a_plain_child(monkeypatch):
+    t = make_test()
+    monkeypatch.setattr(dummy_v6, "PYTHON", sys.executable)  # A worktree has no .venv of its own.
+    soft, hard = dummy_v6.resource.getrlimit(dummy_v6.resource.RLIMIT_NOFILE)
+    try:
+        dummy_v6.resource.setrlimit(dummy_v6.resource.RLIMIT_NOFILE, (1024, hard))
+        assert t.nofile()["child_soft"] >= 13850
+    finally:
+        dummy_v6.resource.setrlimit(dummy_v6.resource.RLIMIT_NOFILE, (soft, hard))

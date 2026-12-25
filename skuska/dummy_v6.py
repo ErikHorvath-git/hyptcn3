@@ -37,8 +37,11 @@ the place --raw move uses, which the owner's consent dummy_mazanie covers too) a
 measure the collector's output apart from the SSD of the qcow2 images. SPACE_RULE: a run starts only when every disk
 its VMs write to holds the collector's reserve and the raw/ of the run's scenarios there (RUN_RAW_GIB). NOFILE_RULE:
 the driver raises its limit of open files to the largest max_concurrent of the protocol's profiles and a margin before
-the first run, and refuses unless a command run as the owner (as the collector runs the traffic generator) sees it
-(D1 run 3: the generator of eshop_high reached the 1024 a unit gets and died). The v6 audit of each session gets every
+the first run, and refuses unless a plain child of the driver sees it: the collector runs as the driver's child and
+starts the traffic generator as its own (collection.start_child), both as root, so both inherit it (D1 run 3: the
+generator of eshop_high reached the 1024 a unit gets and died). The probe never goes through runuser: runuser resets
+RLIMIT_NOFILE (util-linux 2.38 and later, runuser(1)), and so the probe of D2 at 2026-12-25T04:35:17Z, run as the owner,
+stopped the driver at its start. The v6 audit of each session gets every
 other session of the test as a peer (ZBERAC_IO_RULE of scripts/audit_v6.py).
 Every step leaves a line in <test>/dummy_v6.jsonl and the summary in <test>/summary.json; nothing here writes
 data/results/. ERROR_RULE: an exception that ends the driver is written there too (test-error: its type, message and
@@ -472,7 +475,7 @@ class Test:
 
 
     def nofile(self):
-        """NOFILE_RULE: {need, soft_before, hard, owner_soft}. The generator holds a socket per request in flight, at
+        """NOFILE_RULE: {need, soft_before, hard, child_soft}. The generator holds a socket per request in flight, at
         most one per user session in progress (max_concurrent); when the guest slows down they pile up (D1 run 3 v6a
         eshop_high, 2026-12-25T02:14Z: 1021 in flight under the soft limit 1024 of a systemd unit, then EMFILE)."""
         need = max(int(prof["max_concurrent"]) for prof in self.p["profiles"].values()) + NOFILE_MARGIN
@@ -481,16 +484,18 @@ class Test:
             if hard != resource.RLIM_INFINITY and hard < need:
                 raise ValueError(f"the hard limit of open files {hard} is below {need} (NOFILE_RULE)")
             resource.setrlimit(resource.RLIMIT_NOFILE, (need, hard))
-        probe = subprocess.run(self.as_owner(
-            [PYTHON, "-c", "import resource; print(resource.getrlimit(resource.RLIMIT_NOFILE)[0])"]),
-            capture_output=True, text=True)
+        probe = subprocess.run(self.limit_probe(), capture_output=True, text=True)
         if probe.returncode != 0 or not probe.stdout.strip().isdigit():
-            raise ValueError(f"the probe of the owner's open files failed: rc {probe.returncode}, stdout "
+            raise ValueError(f"the probe of a child's open files failed: rc {probe.returncode}, stdout "
                              f"{probe.stdout[-300:]!r}, stderr {probe.stderr[-600:]!r} (NOFILE_RULE)")
         seen = int(probe.stdout)
         if seen < need:
-            raise ValueError(f"a command run as the owner gets {seen} open files, NOFILE_RULE needs {need}")
-        return {"need": need, "soft_before": soft, "hard": hard, "owner_soft": seen}
+            raise ValueError(f"a child of the driver gets {seen} open files, NOFILE_RULE needs {need}")
+        return {"need": need, "soft_before": soft, "hard": hard, "child_soft": seen}
+
+    def limit_probe(self):
+        """NOFILE_RULE: a plain child of the driver, started as the collector is (never through runuser)."""
+        return [PYTHON, "-c", "import resource; print(resource.getrlimit(resource.RLIMIT_NOFILE)[0])"]
 
     def space_gate(self, archiver, batch, poll_s=60, free=None):
         """SPACE_RULE: a run starts only when every disk its VMs write to (the SSD of the test, the HDD of HDD_RULE)
