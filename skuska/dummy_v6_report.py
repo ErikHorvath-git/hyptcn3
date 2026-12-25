@@ -148,8 +148,9 @@ def svg_ecdf(kind, bucket, clean, path):
     Path(path).write_text("\n".join(parts))
 
 
-def windows_check(test_dirs, p):
-    """WINDOWS_RULE over the test directories."""
+def windows_check(test_dirs, p, audit_name="audit_v6.json"):
+    """WINDOWS_RULE over the test directories, the dropped trials, zberac_io and retries from each session's v6 audit
+    `audit_name` (the same file criterion 4 reads)."""
     out = {"events_planned": 0, "events_dropped": 0, "controls_planned": 0, "controls_dropped": 0,
            "v2v3_executed": 0, "violations": [], "zberac_io": {}, "retry_5xx": {}}
     for test_dir in test_dirs:
@@ -171,7 +172,7 @@ def windows_check(test_dirs, p):
             if hit:
                 out["violations"].append({"step": r["id"], "type": r["type"], "window_s": list(hit),
                                           "step_s": [r["start_unix"] - origin, r["end_unix"] - origin]})
-        for v6 in sorted(test_dir.glob("*/*/audit_v6.json")):
+        for v6 in sorted(test_dir.glob(f"*/*/{audit_name}")):
             doc = json.loads(v6.read_text())
             dropped = doc.get("dropped_trials") or []
             out["events_dropped"] += sum(d["trial"] == "event" for d in dropped)
@@ -217,7 +218,7 @@ def main(argv=None):
     doc = {"schema": "hyptcn3/dummy-v6-report/1", "tests": [str(p) for p in a.test_dir], "audit_name": a.audit_name,
            "criterion_4": stats,
            "criterion_6": sizes(a.test_dir),
-           "windows": windows_check(a.test_dir, json.loads(a.protocol.read_text()))}
+           "windows": windows_check(a.test_dir, json.loads(a.protocol.read_text()), a.audit_name)}
     (a.out / "kriteria_4_6.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: [v["vms"]] + [round(v[m]["ks_d"], 3) for m in ("mem_changed_ratio", "perbin_changed_ratio")]
                       for k, v in stats.items()}))

@@ -50,6 +50,18 @@ def test_the_retries_of_v0_are_reported_per_session(tmp_path):
     assert out["retry_5xx"]["s"] == {k: retry[k] for k in ("requests", "retries", "share", "deviations")}
 
 
+
+def test_the_windows_are_read_from_the_named_audit(tmp_path):
+    """A later classification (--audit-name) is the one counted, not the driver's audit_v6.json beside it."""
+    (tmp_path / "sessions.json").write_text(json.dumps([{"id": "s", "events": []}]))
+    (tmp_path / "v6a" / "s").mkdir(parents=True)
+    io = {"kind": "zberac_io", "busy_seconds": 186, "failed_requests": 3}
+    for name, windows in (("audit_v6.json", []), ("audit_v6_r2.json", [io])):
+        (tmp_path / "v6a" / "s" / name).write_text(json.dumps({
+            "session_id": "s", "dropped_trials": [], "windows": windows, "retry_5xx": None}))
+    out = dummy_v6_report.windows_check([tmp_path], P, "audit_v6_r2.json")
+    assert out["zberac_io"]["s"]["windows"] == 1 and out["zberac_io"]["s"]["busy_seconds"] == 186
+
 def test_ks_is_the_largest_ecdf_difference():
     assert dummy_v6_report.ks([0, 1, 2], [0, 1, 2]) == 0
     assert dummy_v6_report.ks([0, 0], [1, 1]) == 1
